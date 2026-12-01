@@ -18,7 +18,7 @@
    --------------------------------------------------------------- */
 
 // Set by the monthly freshness check. Shown on the site.
-const LAST_CHECKED = "November 2026";
+const LAST_CHECKED = "December 2026";
 
 const CATALOG = [
   // Cloud & AI Platforms — Fundamentals
@@ -77216,8 +77216,8 @@ const EXAMS = {
     "domains": [
       {
         "name": "Implement financial management",
-        "weight": "35-40%",
-        "mid": 38,
+        "weight": "40-45%",
+        "mid": 42.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/set-up-configure-financial-management-work-general-ledger/",
         "skills": [
           "Design and configure the chart of accounts, main accounts, and financial dimensions",
@@ -79145,8 +79145,8 @@ const EXAMS = {
     "domains": [
       {
         "name": "Plan AI-powered business solutions",
-        "weight": "25-30%",
-        "mid": 27.5,
+        "weight": "35-40%",
+        "mid": 37.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/architect-agentic-ai-business-solutions/",
         "skills": [
           "Assess the use of agents in task automation, data analytics, and decision-making",
@@ -79164,8 +79164,8 @@ const EXAMS = {
       },
       {
         "name": "Design AI-powered business solutions",
-        "weight": "25-30%",
-        "mid": 27.5,
+        "weight": "30-35%",
+        "mid": 32.5,
         "link": "https://learn.microsoft.com/en-us/training/modules/design-ai-agents-business-solutions/",
         "skills": [
           "Design task agents",
@@ -79183,8 +79183,8 @@ const EXAMS = {
       },
       {
         "name": "Deploy AI-powered business solutions",
-        "weight": "40-45%",
-        "mid": 42.5,
+        "weight": "20-25%",
+        "mid": 22.5,
         "link": "https://learn.microsoft.com/en-us/training/modules/analyze-monitor-tune-ai-powered-business-solutions/",
         "skills": [
           "Recommend the process and tools required for monitoring agents",
@@ -80987,7 +80987,7 @@ const EXAMS = {
     "cert": "Microsoft Certified: Dynamics 365 Sales AI Consultant Associate",
     "title": "As a candidate for this Microsoft Certification, you design and configure AI-enhanced sales solutions by using Dynamics 365 Sales, Copilot in Dynamics 365 Sales, and agent capabilities to help sellers work more efficiently throughout the lead-to-cash process.",
     "level": "Intermediate",
-    "beta": true,
+    "beta": false,
     "passScore": 700,
     "certUrl": "https://learn.microsoft.com/en-us/credentials/certifications/d365-sales-ai-consultant-associate/",
     "studyGuideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-210",
