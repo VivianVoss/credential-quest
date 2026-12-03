@@ -22,6 +22,16 @@ function fingerprint(text) {
   return createHash('sha256').update(text.replace(/\s+/g, ' ').trim()).digest('hex');
 }
 
+// The November 2026 edition prints codes with a typographic hyphen
+// (U+2010, as in AZ‐900), so every dash is normalized before matching.
+export function extractCodes(posterText) {
+  const text = posterText.replace(/[\u2010-\u2015\u2212]/g, '-');
+  return new Set(
+    (text.match(/\b[A-Z]{2,4}-[0-9]{3,4}\b/g) || [])
+      .filter(code => !KNOWN_NON_CREDENTIAL_CODES.has(code))
+  );
+}
+
 export async function checkPoster(catalog, execFileAsync) {
   const tmpPath = '/tmp/freshness-check-poster.pdf';
   const res = await fetch(POSTER_URL);
@@ -35,10 +45,7 @@ export async function checkPoster(catalog, execFileAsync) {
   const { stdout } = await execFileAsync('pdftotext', ['-layout', tmpPath, '-']);
   await fs.unlink(tmpPath).catch(() => {});
 
-  const found = new Set(
-    (stdout.match(/\b[A-Z]{2,4}-[0-9]{3,4}\b/g) || [])
-      .filter(code => !KNOWN_NON_CREDENTIAL_CODES.has(code))
-  );
+  const found = extractCodes(stdout);
 
   const catalogCodes = new Set(catalog.map(c => c.code));
   const added = [...found].filter(c => !catalogCodes.has(c)).sort();

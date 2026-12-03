@@ -20,6 +20,14 @@
 // Set by the monthly freshness check. Shown on the site.
 const LAST_CHECKED = "December 2026";
 
+// Exams retired from the poster, so old links can say what happened.
+const RETIRED = {
+  "AZ-500": { date: "31 August 2026" },
+  "MS-102": { date: "30 November 2026" },
+  "PL-200": { date: "31 August 2026" },
+  "PL-400": { date: "30 October 2026", replacedBy: "AB-400" },
+};
+
 const CATALOG = [
   // Cloud & AI Platforms — Fundamentals
   { code:"AZ-900", title:"Azure Fundamentals", category:"Cloud & AI Platforms", tier:"Fundamentals" },
@@ -56,7 +64,6 @@ const CATALOG = [
   { code:"PL-900", title:"Power Platform Fundamentals", category:"AI Business Solutions", tier:"Fundamentals" },
   // AI Business Solutions — Role-based
   { code:"MD-102", title:"Endpoint Administrator Associate", category:"AI Business Solutions", tier:"Role-based" },
-  { code:"MS-102", title:"Administrator Expert", category:"AI Business Solutions", tier:"Role-based", expert:true },
   { code:"MS-721", title:"Collaboration Communications Systems Engineer Associate", category:"AI Business Solutions", tier:"Role-based" },
   { code:"MS-700", title:"Teams Administrator Associate", category:"AI Business Solutions", tier:"Role-based" },
   { code:"MB-310", title:"Dynamics 365 Finance Functional Consultant Associate", category:"AI Business Solutions", tier:"Role-based" },
@@ -65,8 +72,7 @@ const CATALOG = [
   { code:"MB-800", title:"Dynamics 365 Business Central Functional Consultant Associate", category:"AI Business Solutions", tier:"Role-based" },
   { code:"MB-820", title:"Dynamics 365 Business Central Developer Associate", category:"AI Business Solutions", tier:"Role-based" },
   { code:"MB-230", title:"Dynamics 365 Customer Service Functional Consultant Associate", category:"AI Business Solutions", tier:"Role-based" },
-  { code:"PL-200", title:"Power Platform Functional Consultant Associate", category:"AI Business Solutions", tier:"Role-based" },
-  { code:"PL-400", title:"Power Platform Developer Associate", category:"AI Business Solutions", tier:"Role-based" },
+  { code:"AB-400", title:"Power Platform Developer Associate", category:"AI Business Solutions", tier:"Role-based", isNew:true },
   { code:"AB-410", title:"Intelligent Applications Builder Associate", category:"AI Business Solutions", tier:"Role-based", isNew:true },
   { code:"AB-100", title:"Agentic AI Business Solutions Architect", category:"AI Business Solutions", tier:"Role-based", expert:true },
   { code:"AB-250", title:"Dynamics 365 Contact Center AI Engineer Associate", category:"AI Business Solutions", tier:"Role-based", isNew:true },
@@ -80,7 +86,6 @@ const CATALOG = [
   // Security — Fundamentals
   { code:"SC-900", title:"Security, Compliance, and Identity Fundamentals", category:"Security", tier:"Fundamentals" },
   // Security — Role-based
-  { code:"AZ-500", title:"Azure Security Engineer Associate", category:"Security", tier:"Role-based" },
   { code:"SC-401", title:"Information Security Administrator Associate", category:"Security", tier:"Role-based" },
   { code:"SC-100", title:"Cybersecurity Architect Expert", category:"Security", tier:"Role-based", expert:true },
   { code:"SC-500", title:"Cloud and AI Security Engineer Associate Certification", category:"Security", tier:"Role-based", isNew:true },
@@ -41922,1062 +41927,6 @@ const EXAMS = {
       }
     ]
   },
-  "AZ-500": {
-    "code": "AZ-500",
-    "cert": "Microsoft Certified: Azure Security Engineer Associate",
-    "title": "Demonstrate the skills needed to implement security controls, maintain an organization's security posture, and identify and remediate security vulnerabilities.",
-    "level": "Intermediate",
-    "beta": false,
-    "passScore": 700,
-    "certUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-security-engineer/",
-    "studyGuideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-500",
-    "prereqs": [
-      "As the Azure security engineer, you implement, manage, and monitor security for resources in Azure, multi-cloud, and hybrid environments as part of an end-to-end infrastructure. You implement and manage security components and configurations by using Microsoft Defender for Cloud and other tools, ensuring the infrastructure aligns with standards and best practices such as the Microsoft Cloud Security Benchmark (MCSB).",
-      "You should have practical experience in administration of Microsoft Azure and hybrid environments, along with strong familiarity with Microsoft Entra ID, as well as compute, network, and storage in Azure."
-    ],
-    "resources": [
-      {
-        "label": "Exam AZ-500 study guide",
-        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-500"
-      },
-      {
-        "label": "Exam scoring and score reports",
-        "url": "https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports"
-      },
-      {
-        "label": "Exam sandbox",
-        "url": "https://aka.ms/examdemo"
-      },
-      {
-        "label": "Microsoft Q&A",
-        "url": "https://learn.microsoft.com/en-us/answers/products/"
-      }
-    ],
-    "domains": [
-      {
-        "name": "Secure identity and access",
-        "weight": "15-20%",
-        "mid": 17.5,
-        "link": "https://learn.microsoft.com/en-us/training/paths/secure-identity-access/",
-        "skills": [
-          "Manage Azure built-in role assignments",
-          "Manage custom roles, including Azure roles and Microsoft Entra roles",
-          "Plan and manage Azure resources in Microsoft Entra Privileged Identity Management, including settings and assignments",
-          "Implement multi-factor authentication (MFA) for access to Azure resources",
-          "Implement Conditional Access policies for cloud resources in Azure",
-          "Manage access to enterprise applications in Microsoft Entra ID, including OAuth permission grants",
-          "Manage Microsoft Entra app registrations",
-          "Configure app registration permission scopes",
-          "Manage app registration permission consent",
-          "Manage and use service principals",
-          "Manage managed identities"
-        ]
-      },
-      {
-        "name": "Secure networking",
-        "weight": "20-25%",
-        "mid": 22.5,
-        "link": "https://learn.microsoft.com/en-us/training/paths/secure-networking/",
-        "skills": [
-          "Plan and implement Network Security Groups (NSGs) and Application Security Groups (ASGs)",
-          "Manage virtual networks by using Azure Virtual Network Manager",
-          "Plan and implement user-defined routes (UDRs)",
-          "Plan and implement Virtual Network peering or VPN gateway",
-          "Plan and implement Virtual WAN, including secured virtual hub",
-          "Secure VPN connectivity, including point-to-site and site-to-site",
-          "Implement encryption over ExpressRoute",
-          "Configure firewall settings on Azure resources",
-          "Monitor network security by using Network Watcher",
-          "Plan and implement virtual network Service Endpoints",
-          "Plan and implement Private Endpoints",
-          "Plan and implement Private Link services",
-          "Plan and implement network integration for Azure App Service and Azure Functions",
-          "Plan and implement network security configurations for an App Service Environment (ASE)",
-          "Plan and implement network security configurations for an Azure SQL Managed Instance",
-          "Plan and implement Transport Layer Security (TLS) to applications, including Azure App Service and API Management",
-          "Plan, implement, and manage an Azure Firewall, including Azure Firewall Manager and firewall policies",
-          "Plan and implement an Azure Application Gateway",
-          "Plan and implement an Azure Front Door, including Content Delivery Network (CDN)",
-          "Plan and implement a Web Application Firewall (WAF)",
-          "Recommend when to use Azure DDoS Protection Standard"
-        ]
-      },
-      {
-        "name": "Secure compute, storage, and databases",
-        "weight": "20-25%",
-        "mid": 22.5,
-        "link": "https://learn.microsoft.com/en-us/training/paths/secure-compute-storage-databases/",
-        "skills": [
-          "Plan and implement remote access to virtual machines, including Azure Bastion and just-in-time (JIT) VM access",
-          "Configure network isolation for Azure Kubernetes Service (AKS)",
-          "Secure and monitor AKS",
-          "Configure authentication for AKS",
-          "Configure security monitoring for Azure Container Instances (ACIs)",
-          "Configure security monitoring for Azure Container Apps (ACAs)",
-          "Manage access to Azure Container Registry (ACR)",
-          "Configure disk encryption, including Azure Disk Encryption (ADE), encryption at host, and confidential disk encryption",
-          "Recommend security configurations for Azure API Management",
-          "Configure access control for storage accounts",
-          "Manage storage account access keys",
-          "Select and configure an appropriate method for access to Azure Files",
-          "Select and configure an appropriate method for access to Azure Blob Storage",
-          "Select and configure appropriate methods for protecting against data security threats, including soft delete, backups, versioning, and immutable storage",
-          "Configure Bring your own key (BYOK)",
-          "Enable double encryption at the Azure Storage infrastructure level",
-          "Enable Microsoft Entra database authentication",
-          "Enable database auditing",
-          "Plan and implement dynamic masking",
-          "Implement Transparent Data Encryption (TDE)",
-          "Recommend when to use Azure SQL Database Always Encrypted"
-        ]
-      },
-      {
-        "name": "Secure Azure using Microsoft Defender for Cloud and Microsoft Sentinel",
-        "weight": "30-35%",
-        "mid": 32.5,
-        "link": "https://learn.microsoft.com/en-us/training/paths/secure-azure-using-microsoft-defender-cloud-sentinel/",
-        "skills": [
-          "Create, assign, and interpret policies and initiatives in Azure Policy",
-          "Configure Azure Key Vault network settings",
-          "Configure access to Key Vault, including vault access policies and Azure Role Based Access Control",
-          "Manage certificates, secrets, and keys",
-          "Configure key rotation",
-          "Perform backup and recovery of certificates, secrets, and keys",
-          "Implement security controls to protect backups",
-          "Implement security controls for asset management",
-          "Identify and remediate security risks by using the Microsoft Defender for Cloud Secure Score and Inventory",
-          "Assess compliance against security frameworks by using Microsoft Defender for Cloud",
-          "Manage compliance standards in Microsoft Defender for Cloud",
-          "Add custom standards to Microsoft Defender for Cloud",
-          "Connect hybrid cloud and multi-cloud environments to Microsoft Defender for Cloud, including Amazon Web Services (AWS) and Google Cloud Platform (GCP)",
-          "Implement and use Microsoft Defender External Attack Surface Management (EASM)",
-          "Enable cloud workload protection plans in Microsoft Defender for Cloud",
-          "Configure Microsoft Defender for Servers, Microsoft Defender for Databases, and Microsoft Defender for Storage",
-          "Implement and manage agentless scanning for virtual machines in Microsoft Defender for Servers",
-          "Implement and manage Microsoft Defender Vulnerability Management for Azure virtual machines",
-          "Connect to and configure settings in Microsoft Defender for Cloud Devops Security, including GitHub, Azure DevOps, and GitLab",
-          "Manage and respond to security alerts in Microsoft Defender for Cloud",
-          "Configure workflow automation by using Microsoft Defender for Cloud",
-          "Monitor network security events and performance data by configuring data collection rules (DCRs) in Azure Monitor",
-          "Configure data connectors in Microsoft Sentinel",
-          "Enable analytics rules in Microsoft Sentinel",
-          "Configure automation in Microsoft Sentinel"
-        ]
-      }
-    ],
-    "questions": [
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "easy",
-        "q": "In Microsoft Entra multifactor authentication settings, the account lockout feature that temporarily locks accounts after repeated denied authentication attempts applies to which scenario?",
-        "options": [
-          "Conditional Access policy evaluation",
-          "Passwordless sign-in with the Authenticator app on a registered mobile device",
-          "Users authenticating with MFA Server on-premises entering a PIN",
-          "Any cloud-based MFA sign-in"
-        ],
-        "correct": 2,
-        "explain": "Account lockout in Microsoft Entra MFA settings only affects users who authenticate on-premises using MFA Server to enter a PIN; it does not apply to cloud-based multifactor authentication."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "An administrator blocks a user from receiving Microsoft Entra multifactor authentication requests after their phone is stolen. How long does the user remain blocked by default?",
-        "options": [
-          "30 days",
-          "24 hours",
-          "7 days",
-          "90 days"
-        ],
-        "correct": 3,
-        "explain": "According to the Microsoft Entra MFA settings documentation, a blocked user remains blocked for 90 days from the time they are blocked, or until an administrator manually unblocks them."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "You are configuring OATH hardware tokens for Microsoft Entra multifactor authentication. What refresh interval do the supported OATH TOTP SHA-1 tokens use?",
-        "options": [
-          "Every 30 or 60 seconds",
-          "Every 10 or 20 seconds",
-          "Every 5 minutes",
-          "Every 90 or 120 seconds"
-        ],
-        "correct": 0,
-        "explain": "Microsoft Entra ID supports OATH TOTP SHA-1 tokens that refresh codes every 30 or 60 seconds, and the secret key must be encoded in Base32 using only a-z, A-Z, and 1-7."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "How many OATH hardware tokens or authenticator app registrations can a single user have configured for use at any time in Microsoft Entra ID?",
-        "options": [
-          "Up to 10",
-          "Unlimited",
-          "Up to 2",
-          "Up to 5"
-        ],
-        "correct": 3,
-        "explain": "Per the Microsoft Entra multifactor authentication settings documentation, users can have a combination of up to five OATH hardware tokens or authenticator applications configured for use at any time."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "At what point in the sign-in flow are Microsoft Entra Conditional Access policies enforced?",
-        "options": [
-          "Before any credentials are submitted",
-          "Only during device enrollment",
-          "After first-factor authentication is completed",
-          "Only when a risky sign-in is detected by Identity Protection"
-        ],
-        "correct": 2,
-        "explain": "Conditional Access policies are enforced after first-factor authentication is completed; Conditional Access is not intended as an organization's first line of defense against attacks like denial-of-service."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "easy",
-        "q": "What are the two categories of access decisions that a Conditional Access policy can enforce?",
-        "options": [
-          "Audit and remediate",
-          "Allow and deny",
-          "Report-only and enforced",
-          "Block access and grant access"
-        ],
-        "correct": 3,
-        "explain": "Conditional Access common decisions are Block access, the most restrictive decision, and Grant access, which can still require conditions like MFA or a compliant device."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "When configuring the Grant access control in a Conditional Access policy, which of the following is NOT one of the documented access control options?",
-        "options": [
-          "Require Hybrid Microsoft Entra ID joined device",
-          "Require multifactor authentication",
-          "Require a minimum password length",
-          "Require the device to be marked as compliant"
-        ],
-        "correct": 2,
-        "explain": "The Grant access controls documented for Conditional Access include requiring MFA, a compliant device, a Hybrid Microsoft Entra ID joined device, or an approved client app -- not password length requirements."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "In Microsoft Entra Privileged Identity Management (PIM), what is the key difference between an eligible and an active role assignment?",
-        "options": [
-          "Eligible assignments never expire; active assignments always expire",
-          "Eligible assignments require the member to activate the role before use; active assignments grant the privileges immediately",
-          "There is no functional difference, only a display label",
-          "Eligible assignments apply only to Azure roles; active assignments apply only to Microsoft Entra roles across the whole tenant"
-        ],
-        "correct": 1,
-        "explain": "PIM documentation states that eligible assignments require the member to perform an action, such as activation or requesting approval, before using the role, while active assignments grant the privileges of the role immediately without further action."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "hard",
-        "q": "According to Microsoft's PIM deployment recommendations, which accounts should be the only ones with a permanent, active Global Administrator assignment?",
-        "options": [
-          "Two break-glass emergency access accounts",
-          "Every subscription owner",
-          "All members of the IT helpdesk team",
-          "The Microsoft Entra Connect service account"
-        ],
-        "correct": 0,
-        "explain": "PIM guidance recommends keeping zero permanently active assignments for privileged roles other than two recommended break-glass emergency access accounts, which should hold the permanent Global Administrator role."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "easy",
-        "q": "Which Microsoft Entra ID license is required to use Privileged Identity Management?",
-        "options": [
-          "Microsoft Entra ID Free",
-          "Microsoft Entra ID Governance only",
-          "Microsoft Entra ID P2",
-          "Microsoft Entra ID P1"
-        ],
-        "correct": 2,
-        "explain": "The training content lists Microsoft Entra Privileged Identity Management (PIM) as a capability available with Microsoft Entra ID P2, which allows just-in-time access to roles with time-limited assignments and detailed auditing."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "hard",
-        "q": "What is the maximum number of role-assignable groups that can be created in a single Microsoft Entra organization (tenant) for use with PIM for Groups?",
-        "options": [
-          "100",
-          "500",
-          "50",
-          "1,000"
-        ],
-        "correct": 1,
-        "explain": "The PIM documentation notes that a maximum of 500 role-assignable groups can be created in a single Microsoft Entra organization (tenant)."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "hard",
-        "q": "Can you assign a service principal as eligible for a Microsoft Entra role in Privileged Identity Management?",
-        "options": [
-          "No, but you can grant a service principal a time-limited active assignment",
-          "No, service principals cannot be assigned any PIM role",
-          "Yes, service principals can be made eligible the same as users",
-          "Yes, but only for Azure resource roles, never Microsoft Entra roles or PIM for Groups"
-        ],
-        "correct": 0,
-        "explain": "PIM documentation explicitly states you cannot assign service principals as eligible to Microsoft Entra roles, Azure roles, or PIM for Groups, but you can grant a time-limited active assignment to all three."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "What three elements make up an Azure RBAC role assignment?",
-        "options": [
-          "Policy, initiative, and effect",
-          "Tenant, subscription, and resource group",
-          "Security principal, role definition, and scope",
-          "User, group, and application"
-        ],
-        "correct": 2,
-        "explain": "Azure RBAC documentation defines a role assignment as consisting of three elements: a security principal (who), a role definition (what they can do), and a scope (where)."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "easy",
-        "q": "At which four levels can you specify an Azure RBAC scope?",
-        "options": [
-          "Global, regional, local, and device",
-          "Management group, subscription, resource group, and resource",
-          "Organization, project, environment, and workload",
-          "Tenant, region, zone, and resource"
-        ],
-        "correct": 1,
-        "explain": "Azure RBAC lets you specify a scope at four levels arranged in a parent-child relationship: management group, subscription, resource group, or resource."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "hard",
-        "q": "In Azure RBAC, what happens when a deny assignment and a role assignment both apply to the same action for a security principal?",
-        "options": [
-          "Azure evaluates whichever was created most recently",
-          "Both are ignored and access defaults to Reader",
-          "The deny assignment takes precedence and access is blocked",
-          "The role assignment always wins because it is more specific"
-        ],
-        "correct": 2,
-        "explain": "Azure RBAC documentation states that deny assignments block users from performing specified actions even if a role assignment grants them access -- deny assignments take precedence over role assignments."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "hard",
-        "q": "How does Azure Resource Manager compute a security principal's effective management permissions when a role's Actions include a wildcard?",
-        "options": [
-          "NotActions minus Actions",
-          "Actions minus NotActions",
-          "The highest-priority Action only",
-          "Actions plus NotActions"
-        ],
-        "correct": 1,
-        "explain": "Azure RBAC evaluation logic computes effective management permissions as Actions minus NotActions (and similarly DataActions minus NotDataActions) when the assigned role's Actions include a wildcard."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "Why is Azure RBAC role assignment data (role definitions, assignments, and deny assignments) stored globally rather than in a single region?",
-        "options": [
-          "So that access decisions can be made quickly regardless of the region a user connects from, since Azure Resource Manager has a global endpoint",
-          "Global storage is only used for classic subscription administrator roles",
-          "Because Microsoft Entra ID requires global storage for all data",
-          "To reduce storage costs"
-        ],
-        "correct": 0,
-        "explain": "Azure RBAC data is global because it is enforced by Azure Resource Manager, which has a global endpoint with requests routed to the nearest region, so the data must be replicated to all regions for timely access regardless of location."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "easy",
-        "q": "Which built-in Azure role grants full access to manage all resources but does NOT allow the holder to assign roles in Azure RBAC?",
-        "options": [
-          "Reader",
-          "Owner",
-          "Contributor",
-          "User Access Administrator"
-        ],
-        "correct": 2,
-        "explain": "The Contributor built-in role grants full access to manage all resources but specifically does not allow assigning roles in Azure RBAC, managing assignments in Azure Blueprints, or sharing image galleries -- that requires Owner."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "easy",
-        "q": "Which built-in Azure role lets a user manage other users' access to Azure resources without granting them broader resource management permissions?",
-        "options": [
-          "Reader",
-          "User Access Administrator",
-          "Security Admin",
-          "Contributor"
-        ],
-        "correct": 1,
-        "explain": "The User Access Administrator built-in role lets you manage user access to Azure resources, distinct from Contributor (which manages resources but cannot assign roles) and Owner (which can do both)."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "What is the primary distinction between Microsoft Entra role-based access control and Azure role-based access control (Azure RBAC)?",
-        "options": [
-          "They are functionally identical and interchangeable",
-          "Microsoft Entra roles control access to Microsoft Entra resources such as users and groups via Microsoft Graph; Azure roles control access to Azure resources via Azure Resource Manager",
-          "Microsoft Entra roles control access to Azure resources via Azure Resource Manager; Azure roles control access to Microsoft Entra resources such as users and groups via the Microsoft Graph API",
-          "Microsoft Entra roles can only be assigned to groups, never individual users"
-        ],
-        "correct": 1,
-        "explain": "Microsoft Entra roles control access to Microsoft Entra resources such as users, groups, and applications through the Microsoft Graph API, while Azure roles control access to Azure resources such as virtual machines or storage through Azure Resource Manager -- and permissions from one system cannot be used in the other."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "Which Microsoft Entra ID license is required to create and assign custom Microsoft Entra roles?",
-        "options": [
-          "No license is required, it is free like built-in roles for all users",
-          "Microsoft 365 E5 exclusively",
-          "Microsoft Entra ID P2 only",
-          "Microsoft Entra ID P1 for every user assigned a custom role"
-        ],
-        "correct": 3,
-        "explain": "While built-in Microsoft Entra roles are free to use, using custom roles requires a Microsoft Entra ID P1 license for every user who has a custom role assignment."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "What prerequisite role and license are needed before you can create a new custom role in the Microsoft Entra admin center?",
-        "options": [
-          "At least a Privileged Role Administrator with a Microsoft Entra ID P1 or P2 license",
-          "Application Administrator role with Microsoft 365 Business",
-          "Global Reader role and Entra ID Free license assigned to every user of the custom role",
-          "Security Reader role only, no license needed"
-        ],
-        "correct": 0,
-        "explain": "Creating a custom role in Microsoft Entra ID requires signing in as at least a Privileged Role Administrator and requires a Microsoft Entra ID P1 or P2 license, per the module's custom role creation prerequisites."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "An administrator wants to assign access to an enterprise application so that any current member of a specified group automatically gets access, without manually assigning each user. Which capability and licensing does this require?",
-        "options": [
-          "OAuth permission grants only, no license required",
-          "Group-based assignment, which requires Microsoft Entra ID P1 or P2",
-          "Individual assignment, available at no extra cost",
-          "Pass-through authentication, requiring Microsoft Entra ID Free for each user"
-        ],
-        "correct": 1,
-        "explain": "Group-based assignment to an enterprise application lets administrators assign a group so that membership determines access, and this capability requires Microsoft Entra ID P1 or P2, unlike individual assignment which has no such requirement."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "When an application in Microsoft Entra ID requires user assignment, what happens to Microsoft Entra ID user consent for that application?",
-        "options": [
-          "User consent is not allowed, even if it would otherwise be permitted for that app",
-          "User consent still works normally alongside assignment, just as it does for any other app",
-          "User consent becomes mandatory for every sign-in",
-          "Assignment automatically disables the application"
-        ],
-        "correct": 0,
-        "explain": "When user assignment is required for an application, user consent for that application is not allowed, even if users' consent would have otherwise been permitted -- tenant-wide admin consent should be granted instead for apps that require assignment."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "When you register a new application in Microsoft Entra ID through the portal, what happens automatically?",
-        "options": [
-          "A managed identity is automatically created instead of a service principal for the app in the home tenant",
-          "Only a service principal is created; no application object exists",
-          "Both an application object and a service principal are automatically created in the home tenant",
-          "Only an application object is created; a service principal must be created manually later"
-        ],
-        "correct": 2,
-        "explain": "When you register an application through the Microsoft Entra admin center, both an application object and a service principal object are automatically created in your home tenant; if you register through Microsoft Graph APIs instead, creating the service principal is a separate step."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "How many service principals does a single-tenant application have, and where?",
-        "options": [
-          "One service principal in every tenant where any user signs in",
-          "Zero service principals; single-tenant apps use only the application object in the home tenant",
-          "One service principal per registered redirect URI",
-          "Exactly one service principal, created and consented for use in its home tenant only"
-        ],
-        "correct": 3,
-        "explain": "A single-tenant application has only one service principal, created in its home tenant during application registration, whereas a multitenant application gets a service principal in every tenant where a user has consented to its use."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "When exposing a web API in an app registration's 'Expose an API' settings, what default value can be used for the Application ID URI?",
-        "options": [
-          "https://graph.microsoft.com/",
-          "api://",
-          "There is no default; a custom URI is always mandatory",
-          "urn:entra:default"
-        ],
-        "correct": 1,
-        "explain": "In the app registration's Expose an API page, you can use the default value of api:// as the Application ID URI, which acts as the prefix for scopes referenced in the API's code and must be globally unique."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "A scope is being added to a web API app registration and set so that only administrators can approve it. Which setting on the scope achieves this?",
-        "options": [
-          "Set State to Disabled",
-          "Set 'Who can consent' to Admins only",
-          "Set 'Who can consent' to Admins and users",
-          "Leave the Admin consent display name blank"
-        ],
-        "correct": 1,
-        "explain": "When adding a scope in 'Expose an API', setting 'Who can consent' to Admins only means the scope can be consented to only by an administrator, which is typical for higher-privileged operations such as Employees.Write.All in the module's example."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "In the comparison of delegated permissions versus application permissions for Microsoft Entra ID, which statement is accurate?",
-        "options": [
-          "Delegated permissions let the app act on behalf of a signed-in user and never exceed what that user could access themselves; application permissions let the app access data associated with the permission without a signed-in user",
-          "Application permissions require a signed-in user to be present at all times",
-          "Both permission types can always be consented to by any user without administrator involvement",
-          "Delegated permissions let the app access any data in the tenant regardless of the signed-in user"
-        ],
-        "correct": 0,
-        "explain": "Delegated permissions allow an app to act on behalf of a user and are limited by what that user could personally access, while application permissions (app roles) are used for app-only access without a signed-in user and only an administrator or service principal owner can consent to them."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "There are three types of service principal objects in Microsoft Entra ID. Which option lists them?",
-        "options": [
-          "User, group, and contact",
-          "Application, managed identity, and legacy",
-          "Federated, delegated, and application",
-          "Guest, member, and external"
-        ],
-        "correct": 1,
-        "explain": "Microsoft Entra ID documentation identifies three types of service principal: Application (local representation of an app object in a tenant), Managed identity (representing a managed identity), and Legacy (representing apps created before app registrations existed)."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "easy",
-        "q": "What happens to a system-assigned managed identity when the Azure resource it is attached to is deleted?",
-        "options": [
-          "Azure automatically deletes the service principal for the identity along with the resource",
-          "It is converted automatically into a user-assigned managed identity that remains in the resource group",
-          "It remains and must be deleted manually",
-          "It becomes a legacy service principal"
-        ],
-        "correct": 0,
-        "explain": "A system-assigned managed identity shares its lifecycle with the Azure resource it was created for; when the resource is deleted, Azure automatically deletes the associated service principal as well."
-      },
-      {
-        "domain": "Secure identity and access",
-        "difficulty": "medium",
-        "q": "What is a key advantage of a user-assigned managed identity over a system-assigned managed identity?",
-        "options": [
-          "It can only be used with virtual machines",
-          "It can be shared across multiple Azure resources",
-          "It does not require any role-based access control assignment",
-          "It is automatically deleted when any one resource using it is deleted"
-        ],
-        "correct": 1,
-        "explain": "Unlike a system-assigned managed identity, which is tied to a single resource's lifecycle and cannot be shared, a user-assigned managed identity is created as a standalone resource with an independent lifecycle and can be associated with multiple Azure resources."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "easy",
-        "q": "In an Azure network security group (NSG) rule, what determines the order in which rules are evaluated?",
-        "options": [
-          "Alphabetical order of the rule name",
-          "Rule size in characters",
-          "The order in which rules were created",
-          "Priority, a number between 100 and 4096, with lower numbers processed first"
-        ],
-        "correct": 3,
-        "explain": "Each NSG security rule has a priority between 100 and 4096; rules are processed in priority order with lower numbers evaluated before higher numbers, and once traffic matches a rule, processing stops."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "NSG security rules are evaluated and applied based on which set of properties, making NSGs stateful?",
-        "options": [
-          "The five-tuple: source, source port, destination, destination port, and protocol",
-          "Only the rule name and priority",
-          "Only the destination port",
-          "The Azure region and resource group"
-        ],
-        "correct": 0,
-        "explain": "NSG rules are evaluated using the five-tuple of source, source port, destination, destination port, and protocol; a flow record for existing connections makes the NSG stateful, so a matching outbound rule doesn't require a separate inbound rule for the response."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "What constraint applies to network interfaces that are members of the same Application Security Group (ASG)?",
-        "options": [
-          "They can span multiple virtual networks freely",
-          "ASG membership requires a Basic Load Balancer",
-          "All network interfaces assigned to an ASG must exist in the same virtual network as the first NIC assigned to it",
-          "ASGs can only contain a single network interface"
-        ],
-        "correct": 2,
-        "explain": "All network interfaces assigned to an application security group must exist in the same virtual network as the first network interface added to that ASG; you cannot add NICs from different virtual networks to the same ASG."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "What is a network group in Azure Virtual Network Manager used for?",
-        "options": [
-          "It replaces the need for network security groups entirely",
-          "It only supports dynamic membership through Azure Firewall Manager",
-          "It is a billing construct for grouping subscriptions",
-          "It is a logical container of networking resources (virtual networks) to which connectivity and security configurations are applied at scale"
-        ],
-        "correct": 3,
-        "explain": "In Azure Virtual Network Manager, a network group serves as a logical container of networking resources so that connectivity and security configurations can be applied at scale; membership can be static (manually selected) or dynamic (via Azure Policy)."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "Which Azure Virtual Network Manager configuration type allows you to define security rules that can override network security group rules across selected network groups?",
-        "options": [
-          "DDoS configuration",
-          "IP address management configuration",
-          "Connectivity configuration",
-          "Security admin configuration"
-        ],
-        "correct": 3,
-        "explain": "A security configuration (SecurityAdmin rules) in Azure Virtual Network Manager lets you define a collection of rules applied globally to one or more network groups, and these rules have the ability to override network security group rules."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "hard",
-        "q": "You create a user-defined route (UDR) with the address prefix 10.0.0.0/16 and next hop type of virtual appliance, and this is the only custom route in the route table. There is also a default system route for 10.0.0.0/16 with next hop type Virtual network. Which route does Azure use?",
-        "options": [
-          "Azure load-balances traffic between both routes",
-          "Neither route is used; traffic is dropped due to a conflict",
-          "The user-defined route, because UDRs override default system routes with the same prefix",
-          "The default system route, because system routes always win over UDRs sharing the same prefix"
-        ],
-        "correct": 2,
-        "explain": "When a UDR shares the same address prefix as a default system route, Azure marks the default route Invalid for that subnet because user-defined routes override default routes; Azure also prioritizes user-defined routes over BGP routes and system routes when multiple routes share the same prefix."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "When multiple routes in a route table have the same address prefix, what priority order does Azure use to select which route to apply?",
-        "options": [
-          "System route, then BGP route, then user-defined route",
-          "BGP route, then user-defined route, then system route",
-          "Whichever route was created most recently",
-          "User-defined route, then BGP route, then system route"
-        ],
-        "correct": 3,
-        "explain": "When multiple routes share the same address prefix, Azure selects the route type in this priority order: user-defined route first, then BGP route, then system route."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "You need to create a UDR that forces all outbound subnet traffic through a network virtual appliance. Which next hop type and IP address configuration is required on the NVA's network interface?",
-        "options": [
-          "Next hop type Internet; no special NIC configuration needed",
-          "Next hop type None, which silently drops all traffic",
-          "Next hop type Virtual network gateway with a public IP",
-          "Next hop type Virtual appliance, specifying the NVA's private IP address, with 'Enable IP forwarding' turned on for that NIC"
-        ],
-        "correct": 3,
-        "explain": "A UDR with next hop type virtual appliance requires specifying the private IP address of a network interface attached to a VM; that network interface must have the Azure 'Enable IP forwarding' option enabled, which disables the default source/destination address check."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "Which connectivity option provides low-latency, high-bandwidth connectivity between two Azure virtual networks entirely over the Microsoft backbone with no public internet involved and no gateway in the path?",
-        "options": [
-          "Azure Front Door",
-          "Virtual network peering",
-          "Azure Bastion",
-          "Site-to-site VPN gateway connection"
-        ],
-        "correct": 1,
-        "explain": "Virtual network peering connects two Azure virtual networks so traffic between VMs is routed through the Microsoft backbone infrastructure using private IP addresses only, with no gateway in the path and therefore no extra hops or added latency, unlike a VPN gateway connection."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "What does gateway transit allow in a virtual network peering scenario?",
-        "options": [
-          "It removes the 500 peering connection limit",
-          "It lets a peered virtual network share an ExpressRoute or VPN gateway instead of deploying a new one for connectivity",
-          "It allows peering across different Microsoft Entra tenants only",
-          "It automatically encrypts all peered traffic with IPsec instead of deploying a new VPN gateway for on-premises connectivity"
-        ],
-        "correct": 1,
-        "explain": "Gateway transit enables a peered virtual network to use another virtual network's gateway (such as a hub's ExpressRoute or VPN gateway) for connectivity to on-premises, instead of creating and managing a separate gateway, reducing cost and management overhead."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "Comparing virtual network peering and VPN Gateway connections, which statement is accurate?",
-        "options": [
-          "Peering supports transitive routing by default across all peered networks",
-          "VPN Gateway setup is always faster than peering",
-          "Peering traffic is routed over the public internet while VPN Gateway traffic never leaves Azure, so peering needs a custom IPsec/IKE policy and VPN Gateway does not use one",
-          "Peering adds no bandwidth restriction and needs no gateway, while VPN Gateway bandwidth varies by SKU and it supports custom IPsec/IKE policy"
-        ],
-        "correct": 3,
-        "explain": "Peering adds no extra bandwidth restriction and needs no gateway or encryption, while VPN Gateway bandwidth varies by gateway SKU and it supports a custom IPsec/IKE policy. Peering connections are also non-transitive by default."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "What protocol does Azure Virtual WAN use to connect on-premises sites to a virtual hub over the internet?",
-        "options": [
-          "Plain unencrypted GRE tunnel from the on-premises VPN device",
-          "SMB 3.0 direct connection",
-          "SSTP only",
-          "IPsec/IKE (IKEv1 and IKEv2) VPN connection"
-        ],
-        "correct": 3,
-        "explain": "Azure Virtual WAN connects to on-premises resources over an IPsec/IKE (IKEv1 and IKEv2) VPN connection, requiring an on-premises VPN device with an externally facing public IP address."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "For a point-to-site (P2S) VPN connection to an Azure virtual network, what is required on-premises that is NOT required for a site-to-site (S2S) connection?",
-        "options": [
-          "An Azure Bastion host",
-          "A dedicated ExpressRoute circuit",
-          "Nothing extra; unlike S2S, P2S does not require an on-premises public-facing IP address or a VPN device at all",
-          "A public-facing IP address on a VPN device"
-        ],
-        "correct": 2,
-        "explain": "Unlike site-to-site connections, which require an on-premises VPN device with a public IP address, point-to-site VPN connections are established directly from the client computer and don't require an on-premises public-facing IP address or VPN device."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "When configuring multiple VPN connections from a single virtual network gateway to different on-premises sites (a 'multi-site' connection), which VPN gateway type must be used?",
-        "options": [
-          "ExpressRoute gateway type",
-          "Basic SKU only",
-          "PolicyBased gateway",
-          "RouteBased VPN type"
-        ],
-        "correct": 3,
-        "explain": "When working with multiple VPN connections from one virtual network gateway, you must use a RouteBased VPN type (referred to as a dynamic gateway in classic deployments), since each virtual network can only have one VPN gateway shared across all connections."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "hard",
-        "q": "To implement encrypted transit between on-premises networks and Azure over ExpressRoute private peering without using the public internet, what does Azure recommend deploying?",
-        "options": [
-          "An Azure Virtual WAN IPsec/IKE VPN connection established over the ExpressRoute circuit's private peering",
-          "A Basic SKU Azure Firewall",
-          "A site-to-site VPN directly over the ExpressRoute public peering path with public IP addresses on each side",
-          "Azure Front Door with TLS termination"
-        ],
-        "correct": 0,
-        "explain": "To add encryption over ExpressRoute, Azure Virtual WAN can establish an IPsec/IKE VPN connection from on-premises to Azure over the private peering of an ExpressRoute circuit, providing encrypted transit without traversing the public internet or requiring public IP addresses."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "When implementing encryption over ExpressRoute with a coexisting VPN connection, how do you ensure traffic from Azure to on-premises prefers the encrypted IPsec path over the direct (unencrypted) ExpressRoute path?",
-        "options": [
-          "Advertise more specific prefixes on the VPN BGP session, or advertise disjoint prefixes between VPN and ExpressRoute",
-          "Disable BGP on the ExpressRoute circuit entirely",
-          "Set the VPN gateway to Basic SKU",
-          "It is not possible; ExpressRoute always takes priority"
-        ],
-        "correct": 0,
-        "explain": "To make Azure prefer the IPsec-protected VPN path, you can advertise more specific prefixes on the VPN BGP session than what's advertised over ExpressRoute private peering, or advertise disjoint (non-overlapping) prefixes for VPN versus ExpressRoute so the more specific or exclusive route is chosen."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "easy",
-        "q": "Which Azure Network Watcher diagnostic tool tells you whether a packet is allowed or denied to or from a specific IP address, and which security rule was responsible?",
-        "options": [
-          "Topology",
-          "Connection monitor",
-          "Traffic analytics",
-          "IP flow verify"
-        ],
-        "correct": 3,
-        "explain": "IP flow verify is a Network Watcher diagnostic tool that checks whether a packet is allowed or denied to or from an IP address and surfaces the identity of the network security rule responsible for allowing or denying the traffic."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "Which Network Watcher capability allows you to remotely create packet capture sessions to track traffic to and from a virtual machine?",
-        "options": [
-          "NSG diagnostics",
-          "Effective security rules",
-          "Packet capture",
-          "VPN troubleshoot"
-        ],
-        "correct": 2,
-        "explain": "Network Watcher's Packet capture tool allows you to remotely create packet capture sessions to track traffic to and from a VM or virtual machine scale set, useful for diagnosing network anomalies."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "What does the Network Watcher 'Effective security rules' tool show you?",
-        "options": [
-          "The aggregate of all security rules applied to a network interface, the subnet it's in, and their combination",
-          "Only the rules configured on the subnet's NSG",
-          "A list of denied requests from the last 24 hours only",
-          "Firewall Manager policy hierarchy"
-        ],
-        "correct": 0,
-        "explain": "Effective security rules in Network Watcher shows all security rules applied to a network interface, the rules applied to the subnet the interface is in, and the combined aggregate of both, which helps troubleshoot unexpected allow/deny behavior."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "A virtual network service endpoint for Azure Storage is enabled on a subnet. What effect does this have on outbound traffic to the storage account from that subnet?",
-        "options": [
-          "Traffic switches to use the subnet's private IPv4 addresses as the source when accessing the service, removing the need for reserved public IPs in firewall rules",
-          "All outbound internet traffic from the subnet is automatically blocked",
-          "Traffic continues to use public IPv4 addresses as the source",
-          "DNS resolution for the storage account changes to a private IP"
-        ],
-        "correct": 0,
-        "explain": "Once a service endpoint is enabled, Azure service traffic from that subnet switches from using public IP addresses to using the virtual network's private IP addresses as the source, letting you secure the resource to the VNet without reserved public IPs; note that DNS entries still resolve to the service's public IP."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "What limitation applies to virtual network service endpoints that does NOT apply to Azure Private Endpoints?",
-        "options": [
-          "Service endpoints require a dedicated subnet with a /27 minimum size",
-          "Service endpoints assign a private IP address to the Azure service itself inside the subnet, consuming address space in the virtual network",
-          "Service endpoints cannot be used for traffic originating from on-premises networks reaching Azure services directly over the endpoint",
-          "Service endpoints support only Azure SQL Database"
-        ],
-        "correct": 2,
-        "explain": "Service endpoints are enabled on subnets within Azure virtual networks and cannot be used for traffic from on-premises services directly to Azure services; Microsoft instead recommends Private Link and private endpoints, which do bring the service's private IP into the VNet and can be reached from on-premises via VPN or ExpressRoute."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "A private endpoint connection request to a Private Link resource is in the 'Pending' state. What does this mean?",
-        "options": [
-          "Traffic is being throttled due to rate limits",
-          "The connection was created using the manual approval method and is awaiting action by the private-link resource owner",
-          "The private endpoint has been rejected permanently",
-          "The connection is fully active and already sending traffic"
-        ],
-        "correct": 1,
-        "explain": "When a private endpoint connection uses the manual request method (because the requester lacks the automatic-approval RBAC permission), it is created in a Pending state until the private-link resource owner approves it; only an Approved connection can send traffic."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "How many NAT IP addresses can a service provider assign per Azure Private Link service to help it scale for consumer connections?",
-        "options": [
-          "Up to 8",
-          "Unlimited",
-          "Up to 4",
-          "Up to 2"
-        ],
-        "correct": 0,
-        "explain": "A Private Link service can have more than one NAT IP configuration, and service providers can assign up to eight NAT IP addresses per Private Link service to scale the number of ports available for TCP connections."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "For an Azure App Service plan on Windows integrated with a virtual network, how many separate virtual network integrations (to different subnets/virtual networks) can a single App Service plan have?",
-        "options": [
-          "Unlimited",
-          "Up to two",
-          "Up to five",
-          "Only one"
-        ],
-        "correct": 1,
-        "explain": "For Windows App Service plans, the virtual network integration feature supports two virtual interfaces per worker, meaning a Windows App Service plan can have virtual network integrations with up to two subnets/virtual networks; Linux App Service plans support only one."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "What does enabling 'outbound internet traffic' routing (WEBSITE_VNET_ROUTE_ALL) do for an App Service configured with virtual network integration?",
-        "options": [
-          "It grants inbound access to the app from the virtual network",
-          "It automatically enables a service endpoint for Azure Storage",
-          "It routes all outbound app traffic, not just private (RFC1918) traffic, into the integrated virtual network so NSGs and UDRs on the integration subnet apply to it",
-          "It disables virtual network integration entirely"
-        ],
-        "correct": 2,
-        "explain": "By default, virtual network integration routes only private (RFC1918) traffic and configured service endpoints into the VNet; enabling all traffic routing (outbound internet traffic) sends all outbound app traffic into the VNet, subjecting it to any NSGs and route tables applied to the integration subnet."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "What pricing tier must all App Service plans hosted in an App Service Environment (ASE) use?",
-        "options": [
-          "Free tier",
-          "Standard tier",
-          "Isolated pricing tier",
-          "Consumption tier"
-        ],
-        "correct": 2,
-        "explain": "All App Service plans created within an App Service Environment must use the Isolated pricing tier, since the ASE deploys dedicated supporting infrastructure directly into the customer's virtual network."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "By default, does Azure SQL Managed Instance allow public network access, and how can it be restricted per the Microsoft Cloud Security Benchmark guidance?",
-        "options": [
-          "Public access can only be restricted using a classic on-premises firewall appliance",
-          "SQL Managed Instance has no concept of public network access",
-          "Public access is enabled by default; it should be disabled using the Disable Public Network Access setting so access is limited to the virtual network or Private Endpoints",
-          "Public access is disabled by default and cannot be changed"
-        ],
-        "correct": 2,
-        "explain": "The security baseline for Azure SQL notes that disabling public network access (using the Disable Public Network Access toggle) on Azure SQL Managed Instance improves security by ensuring access only from inside virtual networks or via Private Endpoints."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "Which minimum TLS version does Microsoft recommend enforcing on Azure App Service and Azure API Management for optimal security and performance?",
-        "options": [
-          "SSL 3.0",
-          "TLS 1.1",
-          "TLS 1.2, with TLS 1.3 recommended when supported",
-          "TLS 1.0"
-        ],
-        "correct": 2,
-        "explain": "The TLS configuration guidance for App Service and API Management recommends setting the minimum TLS version to 1.2 or higher, with TLS 1.3 recommended for optimal security and performance, and disabling SSL 3.0, TLS 1.0, and TLS 1.1."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "easy",
-        "q": "Which Azure Firewall SKU adds signature-based intrusion detection and prevention (IDPS) with more than 67,000 threat signatures?",
-        "options": [
-          "Premium",
-          "Basic",
-          "Consumption",
-          "Standard"
-        ],
-        "correct": 0,
-        "explain": "Azure Firewall Premium adds advanced capabilities including signature-based IDPS with more than 67,000 signatures across over 50 categories, updated in real time, on top of the Layer 3-7 filtering and threat intelligence provided by Standard."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "Azure Firewall Basic is designed for which scenario, and what is one of its key limitations compared to Standard?",
-        "options": [
-          "Small and medium businesses; it supports Threat Intel alert mode only and is fixed to two backend VM instances",
-          "Government clouds only; it cannot use threat intelligence at all and runs on a single fixed backend VM instance",
-          "Container workloads exclusively; it has no firewall policy support",
-          "Large enterprises needing IDPS; it has no throughput limit"
-        ],
-        "correct": 0,
-        "explain": "Azure Firewall Basic targets SMB customers and, compared to Standard, supports Threat Intel alert mode only, runs on a fixed scale unit of two backend VM instances, and is recommended for environments with roughly 250 Mbps of throughput."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "What is the difference between a 'secured virtual hub' and a 'hub virtual network' in Azure Firewall Manager?",
-        "options": [
-          "A hub virtual network always includes DDoS Protection Standard by default",
-          "A secured virtual hub is a Virtual WAN Hub with security and routing policies associated; a hub virtual network is a standard, customer-managed virtual network with an Azure Firewall Policy associated",
-          "A secured virtual hub cannot use Azure Firewall",
-          "They are the same thing with different names"
-        ],
-        "correct": 1,
-        "explain": "Firewall Manager supports two architectures: a secured virtual hub, which is a Microsoft-managed Virtual WAN Hub with security and routing policies applied, and a hub virtual network, which is a standard virtual network you create and manage yourself, associated with an Azure Firewall Policy."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "In Azure Application Gateway, what determines which backend pool a request is routed to when using path-based routing rules?",
-        "options": [
-          "The path of the incoming URL, matched against configured URL path patterns, routing to the corresponding backend pool",
-          "The client's source IP address only",
-          "The TLS certificate presented by the client",
-          "The order in which backend pools were created"
-        ],
-        "correct": 0,
-        "explain": "Application Gateway performs Layer 7 (application layer) load balancing; a path-based routing rule routes requests to different backend pools based on the URL path (for example, /images vs /video), unlike a basic rule which forwards all requests on a listener to a single pool."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "What does enabling connection draining in an Application Gateway backend HTTP setting accomplish?",
-        "options": [
-          "It allows deregistering backend instances to complete existing connections without receiving new ones, up to a configured timeout of 1 to 3,600 seconds",
-          "It immediately terminates all connections to a backend the moment it's removed from the pool, so existing clients must reconnect to another backend instance",
-          "It forces all traffic to bypass health probes",
-          "It disables cookie-based session affinity"
-        ],
-        "correct": 0,
-        "explain": "Connection draining lets you gracefully remove backend pool members (explicitly removed, scaled-in, or marked unhealthy) by ensuring deregistering instances stop receiving new requests while existing connections continue until a configurable timeout between 1 and 3,600 seconds."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "easy",
-        "q": "Which base technology and rule set does the Web Application Firewall (WAF) on Azure Application Gateway use to protect against exploits like SQL injection and cross-site scripting?",
-        "options": [
-          "The OWASP Core Rule Set (CRS)",
-          "CIS Benchmark scripts",
-          "The MITRE ATT&CK framework directly",
-          "A proprietary Microsoft-only ruleset with no external basis"
-        ],
-        "correct": 0,
-        "explain": "WAF on Application Gateway is based on the Core Rule Set (CRS) from the Open Web Application Security Project (OWASP), with CRS 3.2 being the recommended version offering improved accuracy and protection."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "In WAF's Anomaly Scoring mode (the default for OWASP CRS 3.x), what happens when a single Critical-severity rule match occurs?",
-        "options": [
-          "Anomaly scoring applies solely to the Bot Manager ruleset",
-          "Traffic is always allowed regardless of severity",
-          "Only three Critical matches together will trigger a block",
-          "Because a Critical match contributes 5 points and the block threshold is 5, that single match is enough to block the request even in Prevention mode"
-        ],
-        "correct": 3,
-        "explain": "In Anomaly Scoring mode, rule severities contribute point values (Critical=5, Error=4, Warning=3, Notice=2) toward a request's Anomaly Score, and there is a threshold of 5 to block traffic, so a single Critical rule match alone is sufficient to block a request in Prevention mode."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "What is the difference between WAF Detection mode and Prevention mode on Application Gateway?",
-        "options": [
-          "Detection mode actively blocks all matched requests and returns a 403 response; Prevention mode monitors and logs threats without blocking traffic",
-          "Prevention mode is only available with Azure Front Door, not Application Gateway",
-          "Both modes behave identically but write to different logs",
-          "Detection mode monitors and logs threats without blocking traffic; Prevention mode actively blocks matched requests and returns a 403 response"
-        ],
-        "correct": 3,
-        "explain": "WAF Detection mode monitors and logs all threat alerts without blocking traffic, useful for initial tuning, while Prevention mode actively blocks intrusions and attacks that match rules, returning a 403 Unauthorized response and closing the connection -- Prevention mode is recommended for production after tuning."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "Which Azure service provides a global, Microsoft-managed content delivery network with integrated WAF and Layer 3-4 DDoS protection specifically designed for modern internet-first application delivery, distinct from a regional Application Gateway?",
-        "options": [
-          "Azure ExpressRoute",
-          "Azure Front Door",
-          "Azure Bastion",
-          "Azure Traffic Manager"
-        ],
-        "correct": 1,
-        "explain": "Azure Front Door is Microsoft's modern cloud CDN that delivers content through a global edge network of points of presence, offering built-in Layer 3-4 DDoS protection, a seamlessly attached WAF, TLS offload, and global load balancing/failover across origins."
-      },
-      {
-        "domain": "Secure networking",
-        "difficulty": "medium",
-        "q": "Which Azure DDoS Protection tier provides a pay-per-protected-IP model that includes DDoS rapid response support, cost protection, and discounts on WAF, in addition to the same core mitigation engineering as the network-wide tier?",
-        "options": [
-          "DDoS Network Protection",
-          "DDoS IP Protection",
-          "DDoS Firewall Manager",
-          "DDoS Basic"
-        ],
-        "correct": 1,
-        "explain": "Azure DDoS IP Protection is a pay-per-protected-IP model that shares the same core mitigation engineering as DDoS Network Protection but differs by adding value-added services such as DDoS rapid response, cost protection, and WAF discounts; it doesn't require a DDoS protection plan resource, unlike Network Protection."
-      }
-    ]
-  },
   "SC-401": {
     "code": "SC-401",
     "cert": "Microsoft Certified: Information Security Administrator Associate",
@@ -45425,98 +44374,74 @@ const EXAMS = {
     ],
     "domains": [
       {
-        "name": "Plan, implement, and manage a solution for data analytics",
-        "weight": "10-15%",
-        "mid": 12.5,
+        "name": "Maintain a data analytics solution",
+        "weight": "25-30%",
+        "mid": 27.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/secure-govern-analytics-data/",
         "skills": [
-          "Identify requirements for a solution, including components, features, performance, and capacity stock-keeping units (SKUs)",
-          "Recommend settings in the Fabric admin portal",
-          "Choose a data gateway type",
-          "Create a custom Power BI report theme",
-          "Implement workspace and item-level access controls for Fabric items",
-          "Implement data sharing for workspaces, warehouses, and lakehouses",
-          "Manage sensitivity labels in semantic models and lakehouses",
-          "Configure Fabric-enabled workspace settings",
-          "Manage Fabric capacity",
-          "Implement version control for a workspace",
+          "Implement workspace-level access controls",
+          "Implement item-level access controls",
+          "Implement row-level, column-level, object-level, and file-level access control",
+          "Apply sensitivity labels to items",
+          "Endorse items",
+          "Configure version control for a workspace",
           "Create and manage a Power BI Desktop project (.pbip)",
-          "Plan and implement deployment solutions",
-          "Perform impact analysis of downstream dependencies from lakehouses, data warehouses, dataflows, and semantic models",
+          "Create and configure deployment pipelines",
+          "Perform impact analysis of downstream dependencies from lakehouses, warehouses, dataflows, and semantic models",
           "Deploy and manage semantic models by using the XMLA endpoint",
           "Create and update reusable assets, including Power BI template (.pbit) files, Power BI data source (.pbids) files, and shared semantic models"
         ]
       },
       {
-        "name": "Prepare and serve data",
-        "weight": "40-45%",
-        "mid": 42.5,
+        "name": "Prepare data",
+        "weight": "45-50%",
+        "mid": 47.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/design-transform-analytics-data/",
         "skills": [
-          "Ingest data by using a data pipeline, dataflow, or notebook",
-          "Create and manage shortcuts",
-          "Implement file partitioning for analytics workloads in a lakehouse",
+          "Create a data connection",
+          "Discover data by using OneLake catalog and Real-Time hub",
+          "Ingest or access data as needed",
+          "Choose between different data stores",
+          "Implement OneLake integration for Eventhouse and semantic models",
           "Create views, functions, and stored procedures",
           "Enrich data by adding new columns or tables",
-          "Choose an appropriate method for copying data from a Fabric data source to a lakehouse or warehouse",
-          "Copy data by using a data pipeline, dataflow, or notebook",
-          "Add stored procedures, notebooks, and dataflows to a data pipeline",
-          "Schedule data pipelines",
-          "Schedule dataflows and notebooks",
-          "Implement a data cleansing process",
-          "Implement a star schema for a lakehouse or warehouse, including Type 1 and Type 2 slowly changing dimensions",
-          "Implement bridge tables for a lakehouse or a warehouse",
+          "Implement a star schema for a lakehouse or warehouse",
           "Denormalize data",
-          "Aggregate or de-aggregate data",
+          "Aggregate data",
           "Merge or join data",
           "Identify and resolve duplicate data, missing data, or null values",
-          "Convert data types by using SQL or PySpark",
+          "Convert column data types",
           "Filter data",
-          "Identify and resolve data loading performance bottlenecks in dataflows, notebooks, and SQL queries",
-          "Implement performance improvements in dataflows, notebooks, and SQL queries",
-          "Identify and resolve issues with Delta table file sizes"
+          "Select, filter, and aggregate data by using the Visual query editor",
+          "Select, filter, and aggregate data by using SQL",
+          "Select, filter, and aggregate data by using KQL",
+          "Select, filter, and aggregate data by using DAX"
         ]
       },
       {
         "name": "Implement and manage semantic models",
-        "weight": "20-25%",
-        "mid": 22.5,
+        "weight": "25-30%",
+        "mid": 27.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/design-manage-semantic-models-fabric/",
         "skills": [
-          "Choose a storage mode, including Direct Lake",
-          "Identify use cases for DAX Studio and Tabular Editor 2",
+          "Choose a storage mode",
           "Implement a star schema for a semantic model",
           "Implement relationships, such as bridge tables and many-to-many relationships",
           "Write calculations that use DAX variables and functions, such as iterators, table filtering, windowing, and information functions",
-          "Implement calculation groups, dynamic strings, and field parameters",
-          "Design and build a large format dataset",
-          "Design and build composite models that include aggregations",
-          "Implement dynamic row-level security and object-level security",
-          "Validate row-level security and object-level security",
+          "Implement calculation groups, dynamic format strings, and field parameters",
+          "Identify use cases for and configure large semantic model storage format",
+          "Design and build composite models",
           "Implement performance improvements in queries and report visuals",
-          "Improve DAX performance by using DAX Studio",
-          "Optimize a semantic model by using Tabular Editor 2",
-          "Implement incremental refresh"
-        ]
-      },
-      {
-        "name": "Explore and analyze data",
-        "weight": "20-25%",
-        "mid": 22.5,
-        "link": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint",
-        "skills": [
-          "Implement descriptive and diagnostic analytics",
-          "Integrate prescriptive and predictive analytics into a visual or report",
-          "Profile data",
-          "Query a lakehouse in Fabric by using SQL queries or the visual query editor",
-          "Query a warehouse in Fabric by using SQL queries or the visual query editor",
-          "Connect to and query datasets by using the XMLA endpoint"
+          "Improve DAX performance",
+          "Configure Direct Lake, including default fallback and refresh behavior",
+          "Choose between Direct Lake on OneLake and Direct Lake on SQL analytics endpoint",
+          "Implement incremental refresh for semantic models"
         ]
       }
     ],
     "questions": [
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "easy",
         "q": "In what order does Microsoft Fabric evaluate access when a user tries to query a table?",
         "options": [
@@ -45529,7 +44454,7 @@ const EXAMS = {
         "explain": "Fabric evaluates access sequentially: first whether the user can authenticate with Microsoft Entra ID, then whether the user can access Fabric, and finally whether the user can perform the requested action on a table or file (data security)."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "easy",
         "q": "A user is assigned the Viewer role on a workspace and has no other permissions configured. What is their default access to OneLake data in that workspace?",
         "options": [
@@ -45542,7 +44467,7 @@ const EXAMS = {
         "explain": "Users with only the Viewer workspace role (or only Read item permission) have no OneLake data access by default; you must create a OneLake security role and add them as a member to grant access to specific tables or folders."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "medium",
         "q": "Which workspace roles already have full read and write access to all OneLake data, meaning OneLake security roles do not restrict them?",
         "options": [
@@ -45555,7 +44480,7 @@ const EXAMS = {
         "explain": "Users with Admin, Member, or Contributor workspace roles already have full read and write access to all OneLake data; OneLake security roles are used to grant restricted access to Viewer-role or Read-permission users, not to further restrict higher roles."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "medium",
         "q": "What are the four components you define when creating a OneLake security role?",
         "options": [
@@ -45568,7 +44493,7 @@ const EXAMS = {
         "explain": "Each OneLake security role has four components: Data (the tables/folders users can access), Permission (Read or ReadWrite), Members (users or groups assigned), and Constraints (optional row or column filters)."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "hard",
         "q": "You create a custom OneLake security role that restricts a user to only the Orders table. The user was previously given the 'Read all Apache Spark and subscribe to events' sharing permission on the lakehouse. What must you also do?",
         "options": [
@@ -45581,7 +44506,7 @@ const EXAMS = {
         "explain": "Every new lakehouse automatically includes a DefaultReader role, and sharing with 'Read all Apache Spark and subscribe to events' adds the recipient to it. If you restrict that user to a custom role but leave them in DefaultReader, they still have full read access through the default role."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "medium",
         "q": "Which T-SQL statements are used to apply granular compute permissions on lakehouse data through the SQL analytics endpoint?",
         "options": [
@@ -45594,7 +44519,7 @@ const EXAMS = {
         "explain": "T-SQL granular permissions are applied using Data Control Language (DCL) commands: GRANT, DENY, and REVOKE, alongside row-level security, column-level security, and dynamic data masking."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "easy",
         "q": "How does dynamic data masking (DDM) protect a column in a Fabric warehouse?",
         "options": [
@@ -45607,7 +44532,7 @@ const EXAMS = {
         "explain": "Dynamic data masking obscures column values in query results without altering the underlying data; the real values stay intact in storage, and masking is applied at query time for nonprivileged users."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "medium",
         "q": "Which dynamic data masking function would show only the last four digits of a credit card number, like XXXX-XXXX-XXXX-3456?",
         "options": [
@@ -45620,7 +44545,7 @@ const EXAMS = {
         "explain": "The partial() masking function exposes a specified number of characters at the start and end with custom padding in between, which is exactly the pattern used to reveal only the last four digits of a credit card number."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "medium",
         "q": "By default, which users can see unmasked values in a column protected by dynamic data masking?",
         "options": [
@@ -45633,7 +44558,7 @@ const EXAMS = {
         "explain": "By default, only users with the CONTROL permission (Admins, Members, and Contributors) can view unmasked data. To let a specific non-admin user see real values, you must grant them the UNMASK permission."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "medium",
         "q": "A data engineer needs to be able to add or remove masking rules on warehouse columns, but should not be granted full admin rights. Which permission should you grant?",
         "options": [
@@ -45646,7 +44571,7 @@ const EXAMS = {
         "explain": "The ALTER ANY MASK permission lets a user add or remove masks from columns without requiring full admin or table-owner rights, separate from the UNMASK permission which only lets someone view already-masked data unmasked."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "easy",
         "q": "Sensitivity labels applied to Fabric items originate from which service?",
         "options": [
@@ -45659,7 +44584,7 @@ const EXAMS = {
         "explain": "Sensitivity labels are metadata tags from Microsoft Purview Information Protection that classify Fabric items (Public, General, Confidential, Highly Confidential, etc.) and can enforce protection policies."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "medium",
         "q": "A lakehouse is labeled Confidential. A semantic model and report are later built on top of it through a SQL analytics endpoint. What happens to the sensitivity label?",
         "options": [
@@ -45672,7 +44597,7 @@ const EXAMS = {
         "explain": "Fabric provides downstream inheritance: labels propagate automatically from upstream items to downstream items, so labeling a lakehouse at ingestion protects the entire chain of dependent items."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "medium",
         "q": "A user exports labeled Fabric data to a CSV file instead of Excel or PDF. What happens to the sensitivity label protection?",
         "options": [
@@ -45685,7 +44610,7 @@ const EXAMS = {
         "explain": "Sensitivity labels and their protections travel with exports through supported paths like Excel, PDF, PowerPoint, and .pbix files, but exports to CSV or TXT don't carry label protection, and Fabric displays a warning to the user."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "easy",
         "q": "What does enabling mandatory labeling do in a Fabric tenant?",
         "options": [
@@ -45698,7 +44623,7 @@ const EXAMS = {
         "explain": "When mandatory labeling is enabled, users can't save Power BI items without applying a label, which prevents unlabeled content from reaching consumers (support for non-Power BI Fabric items is limited)."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "easy",
         "q": "Which endorsement level can any user with write permissions apply, without administrator involvement?",
         "options": [
@@ -45711,7 +44636,7 @@ const EXAMS = {
         "explain": "Promotion is a low-friction signal: any user with write permissions can promote an item to indicate it is ready for team-level sharing and reuse, unlike Certified or Master data which require administrator-authorized reviewers."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "medium",
         "q": "Which endorsement level is reserved for core organizational reference data, such as a single customer master list, and can only be applied by users the Fabric administrator specifies?",
         "options": [
@@ -45724,7 +44649,7 @@ const EXAMS = {
         "explain": "Master data is applied only by users specified by the Fabric administrator, and only to items that contain data such as lakehouses and semantic models; it signals the item is the single source of truth for that data."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "medium",
         "q": "Nearly every Fabric and Power BI item type supports endorsement. Which item type is the notable exception?",
         "options": [
@@ -45737,7 +44662,7 @@ const EXAMS = {
         "explain": "Nearly all Fabric and Power BI items can be promoted or certified, including lakehouses, warehouses, semantic models, reports, notebooks, pipelines, and dataflows — the only exception is Power BI dashboards, which don't support endorsement."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "medium",
         "q": "Which tab of the OneLake catalog would you use to view governance recommendations, such as items missing descriptions or sensitivity labels, for data you own?",
         "options": [
@@ -45750,7 +44675,7 @@ const EXAMS = {
         "explain": "The OneLake catalog has three tabs: Explore (browse and filter items), Govern (view governance posture and recommendations for data you own), and Secure (manage workspace roles and OneLake security roles centrally)."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "medium",
         "q": "In a Power BI Desktop project (.pbip), what format is the semantic model definition stored in, enabling text-based diffing?",
         "options": [
@@ -45763,7 +44688,7 @@ const EXAMS = {
         "explain": "The <name>.SemanticModel folder in a .pbip project stores the model in Tabular Model Definition Language (TMDL) format, with each table, measure, and relationship as a separate readable text file, unlike the binary .pbix format."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "easy",
         "q": "Why do teams prefer .pbip over .pbix for source control?",
         "options": [
@@ -45776,7 +44701,7 @@ const EXAMS = {
         "explain": "Because every .pbip definition is a text file (TMDL for the model, JSON-based .pbir for the report), standard diff tools reveal exactly what changed — a renamed column or modified measure appears as a clear text change rather than an opaque binary difference."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "medium",
         "q": "When a Fabric workspace is connected to Git and another team member's changes are newer than the workspace, what action brings the workspace in sync?",
         "options": [
@@ -45789,7 +44714,7 @@ const EXAMS = {
         "explain": "Selecting 'Update all' pulls newer changes from the connected Git repository into the workspace, syncing it with the latest repository state; 'Commit' instead pushes local workspace changes to the repository."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "easy",
         "q": "What is the default access level of the XMLA endpoint for a Fabric or Power BI Premium workspace?",
         "options": [
@@ -45802,7 +44727,7 @@ const EXAMS = {
         "explain": "By default the XMLA endpoint is enabled for read-only access, letting you query model data and metadata; capacity administrators can enable read-write access for a workspace to unlock deployment and scripted operations."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "medium",
         "q": "What must be enabled on a semantic model before XMLA endpoint read-write access or query scaleout can be used?",
         "options": [
@@ -45815,7 +44740,7 @@ const EXAMS = {
         "explain": "The large semantic model storage format is a prerequisite for both XMLA endpoint read/write access and query scaleout. Direct Lake models enable it automatically; Import or DirectQuery models must enable it explicitly."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "medium",
         "q": "Which SemPy function would you use in a Fabric notebook to detect orphaned foreign keys before a semantic model goes to production?",
         "options": [
@@ -45828,7 +44753,7 @@ const EXAMS = {
         "explain": "fabric.list_relationship_violations() takes a dictionary of table DataFrames and the model's relationship metadata to find rows where a foreign key has no matching primary key, returning an empty result if all relationships are intact."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "hard",
         "q": "Which external tool is specifically used to compare the schema of a development semantic model against a production model before deployment?",
         "options": [
@@ -45841,7 +44766,7 @@ const EXAMS = {
         "explain": "ALM Toolkit compares schemas between two semantic models (for example, development and production) so you can review structural differences before deployment, complementing DAX Studio (query testing) and Tabular Editor (model editing and Best Practice Analyzer)."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "medium",
         "q": "By default, how many stages does a new Fabric deployment pipeline have, and what is the customizable range?",
         "options": [
@@ -45854,7 +44779,7 @@ const EXAMS = {
         "explain": "The default pipeline has three stages — Development, Test, and Production — but you can customize the number of stages between two and 10 and rename them to match your team's workflow."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "hard",
         "q": "A deployment pipeline needs development to connect to a test database while production connects to the live database, all without changing the underlying report or model. Which feature should you configure?",
         "options": [
@@ -45867,7 +44792,7 @@ const EXAMS = {
         "explain": "Deployment rules, specifically data source rules, let you change the server, database, or connection path when content moves between pipeline stages, so each stage automatically points to the correct environment without manual reconfiguration."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "medium",
         "q": "Before modifying a widely used lakehouse table, what should you check to see which downstream items would be affected?",
         "options": [
@@ -45880,7 +44805,7 @@ const EXAMS = {
         "explain": "Impact analysis lets you identify downstream items that would be affected before changing an item, and Fabric's lineage view visualizes how data flows from source to destination across dependent lakehouses, warehouses, dataflows, and semantic models."
       },
       {
-        "domain": "Plan, implement, and manage a solution for data analytics",
+        "domain": "Maintain a data analytics solution",
         "difficulty": "easy",
         "q": "What is the purpose of a Power BI data source (.pbids) file, as distinct from a Power BI template (.pbit)?",
         "options": [
@@ -45893,7 +44818,7 @@ const EXAMS = {
         "explain": "A .pbids file is a reusable asset that stores data source connection details (not visuals or a data model), letting users quickly open Power BI Desktop already connected to the right source, while a .pbit template captures the report and model structure without the data."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "easy",
         "q": "In a Microsoft Fabric lakehouse, which storage area contains Delta Lake tables that support SQL queries and enforce schema?",
         "options": [
@@ -45906,7 +44831,7 @@ const EXAMS = {
         "explain": "The Tables folder contains Delta Lake tables that support SQL queries through the SQL analytics endpoint, enforce schemas, support ACID transactions, and can be accessed in Power BI, while the Files folder stores raw or semi-structured data without schema enforcement."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "easy",
         "q": "When you create a new Fabric lakehouse, which schema is created automatically?",
         "options": [
@@ -45919,7 +44844,7 @@ const EXAMS = {
         "explain": "When you create a lakehouse, schemas are enabled by default and a schema named dbo is created automatically; you can create additional schemas such as sales or marketing to organize tables by business domain."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "What four-part namespace does a schema-enabled lakehouse support for cross-workspace queries?",
         "options": [
@@ -45932,7 +44857,7 @@ const EXAMS = {
         "explain": "Schema-enabled lakehouses support schema-level permissions and cross-workspace queries using the four-part namespace workspace.lakehouse.schema.table."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "What is a key limitation of the SQL analytics endpoint when working with lakehouse data?",
         "options": [
@@ -45945,7 +44870,7 @@ const EXAMS = {
         "explain": "The SQL analytics endpoint lets you query Delta tables using T-SQL in read-only mode — you can create views, functions, and apply SQL security, but you cannot modify the underlying data through it; use Lakehouse explorer or notebooks for that."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "easy",
         "q": "Which no-code lakehouse ingestion option lets you select a Parquet or CSV file in the explorer and create a Delta table without writing code?",
         "options": [
@@ -45958,7 +44883,7 @@ const EXAMS = {
         "explain": "Load to Table lets you select a file or folder in the lakehouse explorer and choose Load to Table to create a Delta table without code, supporting Parquet and CSV files with the option to append or overwrite."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "What is the defining characteristic of a OneLake shortcut?",
         "options": [
@@ -45971,7 +44896,7 @@ const EXAMS = {
         "explain": "Shortcuts let you integrate data into your lakehouse without copying it — a shortcut references data in external storage (or another Fabric item) and makes it appear as a folder in your lakehouse, with OneLake using your identity to authorize access to the target."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "What does a schema shortcut do that a regular table shortcut does not?",
         "options": [
@@ -45984,7 +44909,7 @@ const EXAMS = {
         "explain": "A schema shortcut maps an entire schema to a folder of Delta tables in another lakehouse or in Azure Data Lake Storage Gen2, and all referenced tables then appear as local tables within that schema — without copying data."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "A team needs to build traditional star-schema dimensional models with T-SQL and expects data to update only once per day in batch. Which data store best fits this scenario?",
         "options": [
@@ -45997,7 +44922,7 @@ const EXAMS = {
         "explain": "The warehouse provides better support for traditional dimensional modeling with fact and dimension tables and full T-SQL transactional capabilities, whereas an eventhouse is optimized for flat, append-only event data rather than normalized relational models."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "easy",
         "q": "Dataflows Gen2 in Microsoft Fabric use which interface for building transformation logic?",
         "options": [
@@ -46010,7 +44935,7 @@ const EXAMS = {
         "explain": "Dataflows Gen2 use Power Query Online, letting you visually build multi-step data ingestion and transformation logic without writing code, similar to Power Query in Excel or Power BI Desktop."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "Which of the following is a documented limitation of Dataflows Gen2?",
         "options": [
@@ -46023,7 +44948,7 @@ const EXAMS = {
         "explain": "A documented limitation of Dataflows Gen2 is that row-level security isn't supported; other limitations include that dataflows aren't a replacement for a data warehouse and they require a Fabric capacity workspace."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "In an ELT (Extract, Load, Transform) pattern using Fabric, what is the typical role of a Dataflow Gen2 relative to a pipeline?",
         "options": [
@@ -46036,7 +44961,7 @@ const EXAMS = {
         "explain": "In an ELT approach, a pipeline extracts and loads data into a destination like the lakehouse first, and then a Dataflow Gen2 connects to that lakehouse data to cleanse and transform it, offering the result as a curated semantic model for analysts."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "You need to remove exact duplicate rows from a Spark DataFrame in a Fabric notebook while keeping all columns. Which PySpark call does this?",
         "options": [
@@ -46049,7 +44974,7 @@ const EXAMS = {
         "explain": "df.dropDuplicates() removes exact duplicate rows across all columns; passing a column list like df.dropDuplicates(['order_id']) instead deduplicates by a specific business key."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "easy",
         "q": "In Spark SQL, which function replaces null values in a column with a specified default, such as replacing a null region with 'Unknown'?",
         "options": [
@@ -46062,7 +44987,7 @@ const EXAMS = {
         "explain": "COALESCE(region, 'Unknown') returns the first non-null value in the list, which is the standard way to replace nulls with a meaningful default in Spark SQL; the PySpark equivalent is df.fillna({'region': 'Unknown'})."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "Which PySpark method drops rows where a required column, such as customer_id, is null?",
         "options": [
@@ -46075,7 +45000,7 @@ const EXAMS = {
         "explain": "df.dropna(subset=['customer_id']) drops rows where the specified column is null, useful when a row is unusable without that value (for example, a sales record that can't be joined to customer data)."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "In PySpark, how should you combine multiple filter conditions to avoid operator precedence issues, such as filtering to year 2024 AND amount greater than 0?",
         "options": [
@@ -46088,7 +45013,7 @@ const EXAMS = {
         "explain": "In PySpark you wrap each condition in parentheses and use & for AND and | for OR, e.g. df.filter((year(col('order_date'))==2024) & (col('amount')>0)), which avoids Python operator precedence issues that Boolean 'and'/'or' would cause."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "easy",
         "q": "Which PySpark DataFrame method adds a new derived column, such as line_total computed from quantity times unit_price?",
         "options": [
@@ -46101,7 +45026,7 @@ const EXAMS = {
         "explain": "withColumn() adds (or replaces) a column in a DataFrame; multiplying two existing columns and aliasing the result as line_total is a standard calculated-column pattern used before loading data into a Delta table."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "Which PySpark function lets you build conditional (CASE WHEN-style) columns, such as categorizing orders into High/Medium/Low value tiers?",
         "options": [
@@ -46114,7 +45039,7 @@ const EXAMS = {
         "explain": "The when().otherwise() chain implements CASE WHEN-style conditional logic in PySpark, e.g. when(col('line_total')>500,'High').when(col('line_total')>100,'Medium').otherwise('Low'), equivalent to a Spark SQL CASE expression."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "A CSV-sourced column of amounts is read as a string. Which PySpark call correctly converts it to a decimal type for financial calculations?",
         "options": [
@@ -46127,7 +45052,7 @@ const EXAMS = {
         "explain": "The .cast() method explicitly converts a column's data type, e.g. col('amount').cast('decimal(10,2)'), which is necessary because CSV-sourced columns often load as strings and need explicit conversion for accurate downstream math."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "Which Spark join type returns all rows from both tables, with nulls where no match exists on either side?",
         "options": [
@@ -46140,7 +45065,7 @@ const EXAMS = {
         "explain": "A FULL OUTER join returns all rows from both tables, filling in nulls where no match exists on either side, unlike INNER (only matches) or LEFT/RIGHT (all rows from one side plus matches from the other)."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "After grouping sales by region with SUM(amount), you only want regions whose total exceeds 10,000. In Spark SQL, which clause filters on the aggregated result?",
         "options": [
@@ -46153,7 +45078,7 @@ const EXAMS = {
         "explain": "HAVING filters rows after aggregation (e.g. HAVING SUM(amount) > 10000), while WHERE filters rows before grouping; the PySpark equivalent is calling .filter() after .groupBy().agg()."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "hard",
         "q": "You need a running total of sales per customer, ordered by order date, without collapsing the individual order rows. Which approach is correct?",
         "options": [
@@ -46166,7 +45091,7 @@ const EXAMS = {
         "explain": "Window functions like SUM(amount) OVER (PARTITION BY customer_id ORDER BY order_date) calculate a value across related rows without collapsing the detail rows, unlike GROUP BY which reduces multiple rows into one summary row per group."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "Which window function assigns a sequential number within each partition, useful for numbering each customer's orders in date order?",
         "options": [
@@ -46179,7 +45104,7 @@ const EXAMS = {
         "explain": "ROW_NUMBER() assigns a sequential number within each partition based on the ORDER BY clause; RANK() assigns rank with gaps for ties, and LAG()/LEAD() access values from previous/next rows instead."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "What is the purpose of a common table expression (CTE) using WITH in Spark SQL?",
         "options": [
@@ -46192,7 +45117,7 @@ const EXAMS = {
         "explain": "A CTE defined with WITH lets you break a complex query into named, readable steps, each defining a temporary result set referenced by later parts of the query — in PySpark, the equivalent is chaining DataFrame operations across intermediate variables."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "What is the benefit of specifying explicit pivot values, like FOR quarter IN ('Q1','Q2','Q3','Q4'), in a Spark SQL PIVOT statement?",
         "options": [
@@ -46205,7 +45130,7 @@ const EXAMS = {
         "explain": "Specifying the pivot values explicitly improves performance because Spark doesn't need to scan the data first to discover the distinct values it would otherwise have to pivot on."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "easy",
         "q": "What is a warehouse view in Microsoft Fabric?",
         "options": [
@@ -46218,7 +45143,7 @@ const EXAMS = {
         "explain": "A view is a named SELECT statement stored as a database object; it does not store data itself, so it always reflects the current state of the underlying source tables when queried."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "Which of these is NOT listed as a benefit of using views for reusable transformation logic in a Fabric warehouse?",
         "options": [
@@ -46231,7 +45156,7 @@ const EXAMS = {
         "explain": "Views provide reusability, abstraction, and security benefits, but they do not guarantee faster performance than querying underlying tables directly — since a view runs its underlying query live, performance depends on the complexity of that query."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "When is materializing a transformation into a table generally preferred over defining it as a view?",
         "options": [
@@ -46244,7 +45169,7 @@ const EXAMS = {
         "explain": "If a transformation is expensive to compute, produces a large result set, or is queried frequently by performance-critical dashboards, materializing it into a table (for example via a stored procedure) is preferred over a live view."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "Which SQL statement modifies the definition of an existing warehouse view, such as adding a new column to its SELECT list?",
         "options": [
@@ -46257,7 +45182,7 @@ const EXAMS = {
         "explain": "ALTER VIEW followed by AS and a new SELECT statement redefines an existing view; after altering, every consumer of the view automatically gets the updated logic without needing to change their own queries."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "easy",
         "q": "In dimensional modeling for a lakehouse or warehouse, what role does a fact table typically play?",
         "options": [
@@ -46270,7 +45195,7 @@ const EXAMS = {
         "explain": "In a star schema, fact tables store measurable transactional data (such as sales amounts) along with foreign keys linking to dimension tables, which store descriptive attributes like product, customer, or date details."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "What does 'denormalizing' data typically mean when preparing data for analytics in a lakehouse or warehouse?",
         "options": [
@@ -46283,7 +45208,7 @@ const EXAMS = {
         "explain": "Denormalizing combines or flattens related tables (often through joins baked into a view or table) to reduce the number of joins reporting tools need to perform, trading some redundancy for simpler, faster analytical queries."
       },
       {
-        "domain": "Explore and analyze data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "In the Fabric Visual Query Editor for a warehouse, what action lets you persist a visual query as a reusable database object without writing T-SQL?",
         "options": [
@@ -46296,7 +45221,7 @@ const EXAMS = {
         "explain": "You can save a query built in the Visual Query Editor directly as a view by selecting the Save as view button, letting you persist a visual, no-code query for reuse without hand-writing T-SQL."
       },
       {
-        "domain": "Explore and analyze data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "Which DAX statement type is used to run an ad hoc query against a semantic model, such as through the XMLA endpoint or SemPy's evaluate_dax()?",
         "options": [
@@ -46309,7 +45234,7 @@ const EXAMS = {
         "explain": "DAX queries begin with EVALUATE and commonly use SUMMARIZECOLUMNS to group and aggregate data for a query result, as shown in SemPy's evaluate_dax() examples for testing measures against a published semantic model."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "Which method would a data analyst use to discover existing certified or master data items across the Fabric estate before building a new dataset from scratch?",
         "options": [
@@ -46322,7 +45247,7 @@ const EXAMS = {
         "explain": "The OneLake catalog is the centralized experience for finding, exploring, and governing data assets; its Explore tab lets you browse and filter by domain, item type, endorsement, and keyword to find and reuse existing certified or master data items."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "easy",
         "q": "Which Data Factory pipeline activity is used to move data from an external source into a Fabric lakehouse or warehouse?",
         "options": [
@@ -46335,7 +45260,7 @@ const EXAMS = {
         "explain": "Data Factory pipelines in Fabric use the Copy data activity to move data from external sources into a destination such as a lakehouse, as part of orchestrating ingestion and transformation tasks."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "In Lakehouse explorer, what does adding a 'reference lakehouse' let you do?",
         "options": [
@@ -46348,7 +45273,7 @@ const EXAMS = {
         "explain": "Lakehouse explorer lets you add reference lakehouses to the explorer pane so you can browse and manage tables across multiple lakehouses side by side, without leaving the current lakehouse view."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "What distinguishes a Fabric warehouse from a lakehouse in terms of query and transaction capabilities?",
         "options": [
@@ -46361,7 +45286,7 @@ const EXAMS = {
         "explain": "A Fabric warehouse provides full T-SQL transactional capabilities, including inserts, updates, and deletes, while a lakehouse's SQL analytics endpoint only supports read-only T-SQL querying of its Delta tables."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "When loading data into a Fabric warehouse, which loading strategies are commonly used to handle changing source data over time?",
         "options": [
@@ -46374,7 +45299,7 @@ const EXAMS = {
         "explain": "Warehouse loading strategies commonly include full loads (reload everything), incremental loads (load only new or changed data), and slowly changing dimension (SCD) patterns for tracking historical changes to dimension attributes, using data pipelines, T-SQL, or Dataflow Gen2."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "easy",
         "q": "Can a Dataflow Gen2 be included as a step within a Data Factory pipeline in Fabric?",
         "options": [
@@ -46387,7 +45312,7 @@ const EXAMS = {
         "explain": "You can integrate a Dataflow Gen2 into a pipeline by adding the Dataflow Gen2 activity to the orchestration, letting a pipeline trigger the dataflow's extract-and-transform logic as one step in a larger workflow."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "easy",
         "q": "In a Fabric notebook with a default lakehouse pinned, which PySpark call reads a table by name without specifying a full path?",
         "options": [
@@ -46400,7 +45325,7 @@ const EXAMS = {
         "explain": "With a default lakehouse pinned to the notebook, spark.table(\"raw_sales\") references a table by name without needing a full path, making the code portable across environments."
       },
       {
-        "domain": "Prepare and serve data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "Which Spark join type returns every combination of rows from both tables, regardless of any matching condition?",
         "options": [
@@ -46816,7 +45741,7 @@ const EXAMS = {
         "explain": "HASONEVALUE checks whether the filter context contains exactly one value for a column. Wrapping RANKX in IF(HASONEVALUE(...), RANKX(...)) ensures the Total row (which aggregates all products, so HASONEVALUE is false) returns BLANK instead of a misleading rank."
       },
       {
-        "domain": "Explore and analyze data",
+        "domain": "Prepare data",
         "difficulty": "easy",
         "q": "What kind of access does a lakehouse's SQL analytics endpoint provide over Delta tables?",
         "options": [
@@ -46829,7 +45754,7 @@ const EXAMS = {
         "explain": "The SQL analytics endpoint is a read-only T-SQL surface. To modify data, you switch to the lakehouse and use Spark."
       },
       {
-        "domain": "Explore and analyze data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "You need to query a CSV file in a lakehouse through the SQL analytics endpoint, but it doesn't appear. What should you do?",
         "options": [
@@ -46842,7 +45767,7 @@ const EXAMS = {
         "explain": "Only Delta tables appear in the SQL analytics endpoint. Parquet, CSV, and other formats can't be queried through it."
       },
       {
-        "domain": "Explore and analyze data",
+        "domain": "Prepare data",
         "difficulty": "hard",
         "q": "An external Delta table created with Spark code isn't visible in the SQL analytics endpoint. How do you make it visible?",
         "options": [
@@ -46855,7 +45780,7 @@ const EXAMS = {
         "explain": "External Delta tables created with Spark code aren't visible. Use shortcuts in the Tables section to expose them."
       },
       {
-        "domain": "Explore and analyze data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "Which objects can you create in a lakehouse's SQL analytics endpoint?",
         "options": [
@@ -46868,7 +45793,7 @@ const EXAMS = {
         "explain": "Within its read-only boundary, the endpoint lets you create views, functions, and stored procedures."
       },
       {
-        "domain": "Explore and analyze data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "You need to run INSERT and UPDATE statements with T-SQL in Fabric. Which item supports that?",
         "options": [
@@ -46881,7 +45806,7 @@ const EXAMS = {
         "explain": "A Fabric warehouse provides full transactional DDL and DML support. The SQL analytics endpoint is read-only."
       },
       {
-        "domain": "Explore and analyze data",
+        "domain": "Prepare data",
         "difficulty": "easy",
         "q": "Which tool gives a no-code way to build queries against a warehouse in the Fabric portal?",
         "options": [
@@ -46894,7 +45819,7 @@ const EXAMS = {
         "explain": "The visual query editor provides a no-code experience. You drag tables onto the canvas and design queries visually."
       },
       {
-        "domain": "Explore and analyze data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "How many rows does the Data preview show in the SQL analytics endpoint?",
         "options": [
@@ -46907,7 +45832,7 @@ const EXAMS = {
         "explain": "Data preview shows sample data from tables or views, limited to the top 1,000 rows."
       },
       {
-        "domain": "Explore and analyze data",
+        "domain": "Prepare data",
         "difficulty": "medium",
         "q": "Which tools can connect to a warehouse by using a T-SQL connection string?",
         "options": [
@@ -46920,108 +45845,173 @@ const EXAMS = {
         "explain": "You can use tools such as SSMS and Visual Studio Code with the MSSQL extension through a T-SQL connection string."
       },
       {
-        "domain": "Explore and analyze data",
-        "difficulty": "medium",
-        "q": "An analyst wants to find the root cause of a metric by drilling through dimensions in any order. Which visual fits?",
+        "domain": "Prepare data",
+        "difficulty": "easy",
+        "q": "Which Fabric data store is purpose-built for real-time analytics on streaming, time-series data like IoT telemetry, using KQL as its primary query language?",
         "options": [
-          "Card with a trend line",
-          "Gauge",
-          "Slicer",
-          "Decomposition tree"
-        ],
-        "correct": 3,
-        "explain": "The decomposition tree aggregates data, lets you drill in any order, and is valuable for root-cause analysis."
-      },
-      {
-        "domain": "Explore and analyze data",
-        "difficulty": "medium",
-        "q": "Which two inputs does a decomposition tree need?",
-        "options": [
-          "Legend and Tooltips",
-          "Source and Destination",
-          "Rows and Columns",
-          "Analyze and Explain by"
-        ],
-        "correct": 3,
-        "explain": "Analyze is the measure to examine, and Explain by holds the dimensions to drill into."
-      },
-      {
-        "domain": "Explore and analyze data",
-        "difficulty": "hard",
-        "q": "In a decomposition tree, what does selecting High value do?",
-        "options": [
-          "It sorts the root node alphabetically",
-          "It exports the highest row to Excel",
-          "AI picks the dimension that gives the highest value of the measure",
-          "It filters out all low values, and keeps only the rows above the average"
-        ],
-        "correct": 2,
-        "explain": "High value uses AI to analyze the Explain by categories and pick the one to drill into for the highest value."
-      },
-      {
-        "domain": "Explore and analyze data",
-        "difficulty": "medium",
-        "q": "You want to see which factors drive a metric such as customer rating. Which visual fits?",
-        "options": [
-          "Slicer with a date range",
-          "Table",
-          "Key influencers",
-          "Treemap"
-        ],
-        "correct": 2,
-        "explain": "Key influencers charts display the major contributors to a selected result or value."
-      },
-      {
-        "domain": "Explore and analyze data",
-        "difficulty": "medium",
-        "q": "Which visual type supports the anomaly detection feature in Power BI?",
-        "options": [
-          "Card",
-          "Pie chart",
-          "Matrix with subtotals",
-          "Line chart"
-        ],
-        "correct": 3,
-        "explain": "Anomaly detection works on time-series data in line charts, and is enabled on the Analytics tab."
-      },
-      {
-        "domain": "Explore and analyze data",
-        "difficulty": "hard",
-        "q": "You raise the sensitivity of anomaly detection on a chart. What's the effect?",
-        "options": [
-          "Even slight deviations are more likely to be marked as anomalies",
-          "Fewer points are marked as anomalies, because only the largest deviations count",
-          "The forecast length doubles",
-          "The expected range is hidden"
+          "Eventhouse",
+          "Dataflow Gen2",
+          "Lakehouse",
+          "Warehouse"
         ],
         "correct": 0,
-        "explain": "Higher sensitivity detects more anomalies. Lower sensitivity flags only the most significant deviations."
+        "explain": "An eventhouse is a workspace of KQL databases optimized for append-heavy, streaming ingestion of event-based and time-series data, with Kusto Query Language (KQL) as the primary query language, ideal for IoT telemetry and log analytics."
       },
       {
-        "domain": "Explore and analyze data",
+        "domain": "Prepare data",
         "difficulty": "medium",
-        "q": "You want Power BI to explain an anomaly by using only the Seller and City fields. Where do you add them?",
+        "q": "Which KQL function would you use to detect outliers in streaming time-series data as events arrive?",
         "options": [
-          "In the Explain by field well",
-          "In the Legend field well",
-          "In the Tooltips page of the report",
-          "In the report theme"
-        ],
-        "correct": 0,
-        "explain": "Dragging fields into Explain by restricts the analysis to those fields."
-      },
-      {
-        "domain": "Explore and analyze data",
-        "difficulty": "medium",
-        "q": "You want to add a predictive element to a report by projecting a time series forward. Which feature fits?",
-        "options": [
-          "Bookmarks",
-          "Conditional formatting on a table with a date column",
-          "Sync slicers",
-          "Forecast on a line chart, in the Analytics pane"
+          "make-series only",
+          "PIVOT",
+          "ROW_NUMBER",
+          "series_decompose_anomalies"
         ],
         "correct": 3,
-        "explain": "Forecasting is available in the Analytics pane, and only for line chart visuals."
+        "explain": "series_decompose_anomalies is a built-in KQL time-series function that identifies outliers in time-series data as events arrive, enabling automated alerts; series_decompose_forecast projects future values similarly."
+      },
+      {
+        "domain": "Prepare data",
+        "difficulty": "medium",
+        "q": "What write pattern is an eventhouse optimized for, compared to a lakehouse or warehouse?",
+        "options": [
+          "Batch-only nightly loads exclusively",
+          "Frequent UPDATE and DELETE of individual records",
+          "Append-heavy streaming ingestion with data rarely modified after ingestion",
+          "In-place row versioning with full ACID rollback"
+        ],
+        "correct": 2,
+        "explain": "Unlike the lakehouse and warehouse, the eventhouse is optimized for append-heavy workloads where new events stream in continuously and existing data is rarely modified; it isn't designed for heavy UPDATE/DELETE patterns."
+      },
+      {
+        "domain": "Prepare data",
+        "difficulty": "hard",
+        "q": "An eventhouse includes an 'Always-On' option. What is its purpose?",
+        "options": [
+          "It automatically certifies the eventhouse item",
+          "It disables autoscaling to save cost",
+          "It forces daily full reloads of KQL databases",
+          "It keeps the service continuously available with no startup latency for time-sensitive systems"
+        ],
+        "correct": 3,
+        "explain": "The Always-On option keeps the eventhouse service available continuously and scales according to the autoscale mechanism, intended for time-sensitive systems that can't tolerate any startup latency."
+      },
+      {
+        "domain": "Prepare data",
+        "difficulty": "easy",
+        "q": "Which query language is the primary way to select, filter, and aggregate data in a Fabric eventhouse?",
+        "options": [
+          "KQL (Kusto Query Language)",
+          "M (Power Query)",
+          "DAX",
+          "PySpark only"
+        ],
+        "correct": 0,
+        "explain": "Kusto Query Language (KQL) is the primary query language for the eventhouse, purpose-built for time-series analysis with operators for aggregations over time windows, anomaly detection, and pattern matching; a subset of T-SQL is also supported."
+      },
+      {
+        "domain": "Implement and manage semantic models",
+        "difficulty": "medium",
+        "q": "Which Direct Lake option never falls back to DirectQuery mode?",
+        "options": [
+          "Direct Lake on OneLake",
+          "Direct Lake on SQL analytics endpoints",
+          "Every Direct Lake model that uses row-level security",
+          "Direct Lake on SQL with fallback set to Automatic"
+        ],
+        "correct": 0,
+        "explain": "Direct Lake on OneLake runs only in DirectLakeOnly mode and doesn't support DirectQuery fallback. It's the recommended option for new models."
+      },
+      {
+        "domain": "Implement and manage semantic models",
+        "difficulty": "hard",
+        "q": "Which Direct Lake option does the DirectLakeBehavior setting apply to?",
+        "options": [
+          "Only Direct Lake on SQL analytics endpoints",
+          "Only Direct Lake on OneLake",
+          "Import tables in a composite model",
+          "Both Direct Lake options equally"
+        ],
+        "correct": 0,
+        "explain": "DirectLakeBehavior controls fallback, and only applies to Direct Lake on SQL analytics endpoints."
+      },
+      {
+        "domain": "Implement and manage semantic models",
+        "difficulty": "hard",
+        "q": "A Direct Lake on SQL model references a table with SQL row-level security defined at the SQL analytics endpoint. What happens to queries?",
+        "options": [
+          "They ignore the row-level security",
+          "They fall back to DirectQuery mode",
+          "They switch the table to Import mode",
+          "They fail with a permission error every time"
+        ],
+        "correct": 1,
+        "explain": "Queries stay in Direct Lake mode only when no referenced table has SQL RLS, dynamic data masking or OLS at the SQL analytics endpoint."
+      },
+      {
+        "domain": "Implement and manage semantic models",
+        "difficulty": "hard",
+        "q": "One table in a Direct Lake model exceeds a capacity guardrail, such as the number of Parquet files. What's the effect?",
+        "options": [
+          "Only that table is truncated to the guardrail",
+          "Only that table falls back to DirectQuery",
+          "It prevents Direct Lake mode for the entire model",
+          "The guardrail is raised for that table automatically"
+        ],
+        "correct": 2,
+        "explain": "A single table that exceeds any guardrail limit prevents Direct Lake mode for the entire model."
+      },
+      {
+        "domain": "Implement and manage semantic models",
+        "difficulty": "medium",
+        "q": "You need a semantic model that mixes Direct Lake tables with Import tables. Which option supports that?",
+        "options": [
+          "Only DirectQuery models can mix storage modes",
+          "Direct Lake on SQL analytics endpoints",
+          "Neither Direct Lake option supports composite models",
+          "Direct Lake on OneLake"
+        ],
+        "correct": 3,
+        "explain": "Composite modeling is supported for Direct Lake on OneLake, but not for Direct Lake on SQL analytics endpoints."
+      },
+      {
+        "domain": "Implement and manage semantic models",
+        "difficulty": "medium",
+        "q": "When should you choose Direct Lake on SQL over Direct Lake on OneLake?",
+        "options": [
+          "When you depend on RLS, CLS or OLS defined in the SQL analytics endpoint",
+          "When you need composite models with Import tables",
+          "When you need the fastest possible query performance",
+          "When you want no DirectQuery fallback at all"
+        ],
+        "correct": 0,
+        "explain": "Direct Lake on SQL fits when you rely on SQL analytics endpoint security rules with delegated identity, or need fallback for scenarios such as SQL views."
+      },
+      {
+        "domain": "Implement and manage semantic models",
+        "difficulty": "medium",
+        "q": "A Direct Lake on SQL model table is based on an unmaterialized SQL view. How are its queries processed?",
+        "options": [
+          "They fail, because views aren't supported",
+          "They're cached once and never refreshed",
+          "They fall back to DirectQuery mode",
+          "They run in Direct Lake mode as normal"
+        ],
+        "correct": 2,
+        "explain": "Direct Lake on SQL falls back to DirectQuery for tables based on unmaterialized SQL views, which can slow queries."
+      },
+      {
+        "domain": "Implement and manage semantic models",
+        "difficulty": "medium",
+        "q": "You changed the Delta tables behind a Direct Lake model. What must happen for queries to stay in Direct Lake mode?",
+        "options": [
+          "The workspace must be moved to a new capacity",
+          "The model must be refreshed (framed)",
+          "Every report must be republished",
+          "The lakehouse must be converted to a warehouse"
+        ],
+        "correct": 1,
+        "explain": "One of the conditions for staying in Direct Lake mode is that you refreshed (framed) the model after creating or modifying the underlying Delta tables."
       }
     ]
   },
@@ -54461,1428 +53451,6 @@ const EXAMS = {
         ],
         "correct": 1,
         "explain": "When coupled with the Application Gateway WAF, Azure DDoS Protection can provide full layer 3 to layer 7 mitigation capabilities, combining network-layer and application-layer protection."
-      }
-    ]
-  },
-  "MS-102": {
-    "code": "MS-102",
-    "cert": "Microsoft 365 Certified: Administrator Expert",
-    "title": "For administrators who deploy and manage Microsoft 365, performing tenant-level implementation and administration of cloud and hybrid environments across identity, security, and compliance.",
-    "level": "Advanced",
-    "beta": false,
-    "passScore": 700,
-    "certUrl": "https://learn.microsoft.com/en-us/credentials/certifications/m365-administrator-expert/",
-    "studyGuideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ms-102",
-    "prereqs": [
-      "This is an Expert-tier certification. The official certification page states: \"To become a Microsoft 365 Certified: Administrator Expert, you must earn at least one of the following: Microsoft 365 Certified: Endpoint Administrator Associate, Microsoft 365 Certified: Teams Administrator Associate, Microsoft Certified: Identity and Access Administrator Associate, Microsoft Certified: Information Security Administrator Associate certification.\"",
-      "As a candidate, you should have functional experience with all Microsoft 365 workloads and Microsoft Entra ID and have administered at least one of these. You should also have a working knowledge of networking, Active Directory Domain Services, DNS, and PowerShell."
-    ],
-    "resources": [
-      {
-        "label": "Exam MS-102 study guide",
-        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ms-102"
-      },
-      {
-        "label": "Exam scoring and score reports",
-        "url": "https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports"
-      },
-      {
-        "label": "Exam sandbox",
-        "url": "https://aka.ms/examdemo"
-      },
-      {
-        "label": "Microsoft Q&A",
-        "url": "https://learn.microsoft.com/en-us/answers/products/"
-      }
-    ],
-    "domains": [
-      {
-        "name": "Deploy and manage a Microsoft 365 tenant",
-        "weight": "25-30%",
-        "mid": 27.5,
-        "link": "https://learn.microsoft.com/en-us/training/paths/configure-your-microsoft-365-tenant/",
-        "skills": [
-          "Create a tenant",
-          "Implement and manage domains",
-          "Configure org settings, including Security & privacy and Organization profile",
-          "Monitor the health of Microsoft 365 services by using Service Health, including configuration of notifications",
-          "Configure and review Network connectivity insights",
-          "Configure and monitor software updates by using the Microsoft 365 admin center",
-          "Monitor Microsoft 365 adoption and usage",
-          "Configure and manage Microsoft 365 Backup",
-          "Create and manage users in Microsoft Entra ID, including external users",
-          "Create and manage contacts in the Microsoft 365 admin center",
-          "Create and manage groups, including Microsoft 365 Groups and manage shared mailboxes",
-          "Manage and monitor Microsoft 365 licenses, including group-based licensing",
-          "Perform bulk user management, including Microsoft Graph PowerShell and Microsoft Entra PowerShell",
-          "Implement and manage roles in Microsoft 365 and Microsoft Entra ID",
-          "Manage permissions for Microsoft Defender XDR, Microsoft Purview and other Microsoft 365 workloads using roles or role groups",
-          "Manage delegation by using administrative units",
-          "Manage Microsoft Entra ID roles in Microsoft Entra Privileged Identity Management (PIM)"
-        ]
-      },
-      {
-        "name": "Implement and manage Microsoft Entra identity and access",
-        "weight": "25-30%",
-        "mid": 27.5,
-        "link": "https://learn.microsoft.com/en-us/training/paths/implement-identity-synchronization/",
-        "skills": [
-          "Prepare for identity synchronization, including IdFix",
-          "Implement and manage directory synchronization by using Microsoft Entra Connect Sync or Microsoft Entra Cloud Sync",
-          "Monitor synchronization by using Microsoft Entra Connect Health",
-          "Troubleshoot synchronization, including Microsoft Entra Connect Sync and Microsoft Entra Cloud Sync",
-          "Implement and manage authentication methods",
-          "Implement and manage self-service password reset (SSPR)",
-          "Implement and manage Microsoft Entra Password Protection",
-          "Investigate and resolve authentication issues",
-          "Plan for identity protection",
-          "Implement and manage Microsoft Entra Identity Protection",
-          "Plan Conditional Access policies",
-          "Implement and manage Conditional Access policies",
-          "Implement and manage multifactor authentication (MFA) by using Conditional Access policies"
-        ]
-      },
-      {
-        "name": "Manage security and threats by using Microsoft Defender XDR",
-        "weight": "30-35%",
-        "mid": 32.5,
-        "link": "https://learn.microsoft.com/en-us/training/paths/implement-microsoft-365-threat-intelligence",
-        "skills": [
-          "Review and respond to threats by using Microsoft Security Exposure Management, including the Microsoft Secure Score",
-          "Review and respond to incidents and alerts generated by Microsoft Defender XDR, including advanced hunting",
-          "Review and respond to issues identified in Microsoft Defender XDR reports",
-          "Review and respond to threats identified by Microsoft Defender Threat Intelligence",
-          "Implement threat policies and rules in Microsoft Defender for Office 365",
-          "Configure alert policies in Microsoft Defender for Office 365",
-          "Investigate and respond to email and collaboration threats by using Microsoft Defender for Office 365",
-          "Manage attack simulations, including training campaigns",
-          "Manage restricted entities, including blocked users",
-          "Onboard devices to Microsoft Defender for Endpoint",
-          "Configure endpoint settings",
-          "Review and respond to vulnerabilities identified in the Microsoft Defender Vulnerability Management dashboard",
-          "Configure the app connector for Microsoft 365",
-          "Configure Microsoft Defender for Cloud Apps policies, including triggering alerts",
-          "Interpret activity log",
-          "Configure Cloud App Discovery",
-          "Review and respond to issues identified in Cloud App Discovery"
-        ]
-      },
-      {
-        "name": "Manage compliance by using Microsoft Purview",
-        "weight": "10-15%",
-        "mid": 12.5,
-        "link": "https://learn.microsoft.com/en-us/training/paths/implement-compliance-microsoft-365/",
-        "skills": [
-          "Implement and manage sensitive information types by using keywords, keyword lists, or regular expressions",
-          "Implement retention labels, retention label policies, and retention policies",
-          "Implement sensitivity labels and sensitivity label policies",
-          "Monitor label usage by using Content explorer, Activity explorer, and label reports",
-          "Configure DLP policies for Microsoft 365 workloads, including Exchange Online, SharePoint Online, OneDrive, Teams, Power BI, and Microsoft 365 Copilot",
-          "Configure Endpoint DLP",
-          "Review and respond to DLP alerts, events, and reports"
-        ]
-      }
-    ],
-    "questions": [
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "easy",
-        "q": "Which Microsoft 365 admin center feature notifies administrators about ongoing service issues and lets them configure preferences for how those notifications are delivered?",
-        "options": [
-          "Adoption Score",
-          "Network connectivity insights",
-          "Service Health",
-          "Message center"
-        ],
-        "correct": 2,
-        "explain": "Service Health in the Microsoft 365 admin center is used to monitor the health of Microsoft 365 services, including configuring notification preferences, as covered in the tenant management training path."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "easy",
-        "q": "An administrator wants to see how Microsoft 365 client and network traffic performance is affected by ISP routing and connection quality to Microsoft 365 endpoints. Which feature should they use?",
-        "options": [
-          "Network connectivity insights",
-          "Compliance Manager",
-          "Microsoft 365 usage analytics",
-          "Adoption Score"
-        ],
-        "correct": 0,
-        "explain": "Network connectivity insights, part of the Microsoft 365 admin center network tools, provides assessments of network connections to Microsoft 365 endpoints."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "medium",
-        "q": "Which two tools does the Microsoft 365 admin center offer for monitoring how an organization is adopting and using Microsoft 365 services?",
-        "options": [
-          "Compliance Manager and Content explorer",
-          "Adoption Score and usage analytics",
-          "Service Health and Message center only",
-          "Secure Score and Attack simulation training"
-        ],
-        "correct": 1,
-        "explain": "The tenant health module covers monitoring tenant health using Microsoft 365 Adoption Score and Microsoft 365 usage analytics as separate reporting tools."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "medium",
-        "q": "An organization wants fast, granular backup and restoration of Exchange Online, SharePoint Online, and OneDrive content directly from within Microsoft 365. Which capability should they configure?",
-        "options": [
-          "eDiscovery holds",
-          "Retention policies",
-          "Microsoft 365 Backup",
-          "Content explorer"
-        ],
-        "correct": 2,
-        "explain": "Microsoft 365 Backup is the feature covered in the tenant management training for fast content backup and restoration of Microsoft 365 workloads."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "easy",
-        "q": "Where in the Microsoft 365 admin center would an administrator update the organization's legal business name, address, and technical contact information?",
-        "options": [
-          "Service Health",
-          "Domains",
-          "Organization profile settings",
-          "Security & privacy settings"
-        ],
-        "correct": 2,
-        "explain": "Configuring org settings includes the Organization profile section, which holds company name, address, and contact details, distinct from Security & privacy settings."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "medium",
-        "q": "Before adding a custom domain like contoso.com to a Microsoft 365 tenant, what must an administrator do to prove ownership of the domain?",
-        "options": [
-          "Add a DNS TXT (or MX) verification record at the domain registrar",
-          "Enable Microsoft Entra Connect Cloud Sync",
-          "Create a retention label for the domain and publish it to all users",
-          "Assign an Exchange Administrator role"
-        ],
-        "correct": 0,
-        "explain": "Adding a custom domain requires DNS-based domain ownership verification, then adding further DNS records so services like Exchange Online route mail correctly, as covered in the custom domain training module."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "easy",
-        "q": "Which identity model should an organization choose if it wants user accounts to exist only in the cloud, with no on-premises Active Directory synchronization?",
-        "options": [
-          "Pass-through authentication identity",
-          "Synchronized identity",
-          "Cloud-only identity",
-          "Federated identity"
-        ],
-        "correct": 2,
-        "explain": "The 'Determine the user identity model' unit distinguishes cloud-only identity (accounts created and managed only in Microsoft Entra ID) from synchronized and federated identity models used with on-premises AD DS."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "medium",
-        "q": "An administrator needs to restore a user account that was deleted 20 days ago. What is required for this to succeed using the Microsoft 365 admin center?",
-        "options": [
-          "The account must be restored within the 30-day deleted user retention window",
-          "The tenant must have Microsoft 365 Backup enabled before the account was deleted",
-          "The account can never be restored after deletion",
-          "The account must be restored using IdFix"
-        ],
-        "correct": 0,
-        "explain": "The 'Recover deleted user accounts' unit explains that deleted users remain recoverable in Microsoft 365 for 30 days before being permanently removed."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "hard",
-        "q": "An admin needs to bulk-update the department attribute for thousands of Microsoft Entra ID user accounts in a single automated operation. Which tool set does the training path recommend for this bulk maintenance?",
-        "options": [
-          "The Microsoft 365 admin center guest invitation wizard, run once for each user account in the tenant",
-          "Microsoft Graph PowerShell or Microsoft Entra PowerShell cmdlets with a CSV input file",
-          "Content explorer bulk edit",
-          "Safe Attachments bulk policy editor"
-        ],
-        "correct": 1,
-        "explain": "The 'Perform bulk user maintenance in Microsoft Entra ID' unit covers using Microsoft Graph PowerShell / Microsoft Entra PowerShell cmdlets, often driven from a CSV file, to update many user accounts at once."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "medium",
-        "q": "Which feature allows an organization to invite external users to collaborate on internal resources such as SharePoint sites without creating full internal accounts for them?",
-        "options": [
-          "Restricted entities",
-          "Administrative units",
-          "Azure AD/Microsoft Entra B2B collaboration (guest users)",
-          "Federated identity"
-        ],
-        "correct": 2,
-        "explain": "The 'Create and manage guest users using B2B collaboration' unit covers inviting external users as guests who can then be given access to resources like SharePoint sites."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "easy",
-        "q": "What is the primary purpose of creating a mail contact in the Microsoft 365 admin center?",
-        "options": [
-          "To add an external email address to the address book so users can email that person without creating a mailbox",
-          "To grant PIM eligible role assignments to an external partner so that person can sign in and administer the tenant",
-          "To create a shared mailbox for a department",
-          "To register a device for Conditional Access"
-        ],
-        "correct": 0,
-        "explain": "The 'Create and manage contacts' unit explains that mail contacts represent people outside the organization and appear in the shared address book, without granting them a mailbox or sign-in access."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "medium",
-        "q": "Which licensing approach lets an administrator assign Microsoft 365 licenses to all members of a security group automatically, rather than assigning licenses to each user individually?",
-        "options": [
-          "Conditional Access licensing policy",
-          "Role-based access control (RBAC)",
-          "Group-based licensing",
-          "Administrative units"
-        ],
-        "correct": 2,
-        "explain": "Group-based licensing, covered under managing user licenses, lets administrators assign one or more product licenses to a group so membership changes automatically add or remove licenses."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "easy",
-        "q": "Which type of Microsoft 365 group provides a shared mailbox, calendar, and SharePoint site to support team collaboration, unlike a distribution group which only supports email distribution?",
-        "options": [
-          "Dynamic distribution group",
-          "Distribution group",
-          "Mail-enabled security group",
-          "Microsoft 365 Group"
-        ],
-        "correct": 3,
-        "explain": "The 'Manage groups in Microsoft 365' module distinguishes distribution groups, used for emailing multiple users, from Microsoft 365 Groups, which additionally support SharePoint collaboration."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "medium",
-        "q": "A shared mailbox is used by a small team to manage a support inbox. Which statement about shared mailboxes is accurate?",
-        "options": [
-          "Shared mailboxes can only be created via Microsoft Entra Connect Sync",
-          "Shared mailboxes automatically become Microsoft 365 Groups",
-          "Shared mailboxes do not require their own license as long as they stay under the storage limit for free shared mailboxes",
-          "Every shared mailbox always requires its own full Microsoft 365 license, regardless of how little storage it uses or how few people share it"
-        ],
-        "correct": 2,
-        "explain": "Shared mailboxes, covered alongside group management in the tenant configuration path, don't require a separate license by default provided they remain under the applicable storage threshold."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "hard",
-        "q": "An organization wants to delegate the ability to reset passwords and manage users only for a specific regional office, without granting that permission tenant-wide. Which Microsoft Entra ID feature should they use?",
-        "options": [
-          "Security defaults",
-          "Administrative units",
-          "Named locations",
-          "Role groups"
-        ],
-        "correct": 1,
-        "explain": "Administrative units let organizations restrict the scope of an administrator role, such as Helpdesk Administrator, to a defined subset of users, groups, or devices, as covered in 'Manage permissions using administrative units in Microsoft Entra ID'."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "medium",
-        "q": "Which built-in Microsoft Entra ID role would be assigned to an admin who needs to manage all aspects of Exchange Online but should not be able to reset other admins' passwords or manage other workloads?",
-        "options": [
-          "Exchange Administrator",
-          "Compliance Administrator",
-          "Global Administrator",
-          "Security Administrator"
-        ],
-        "correct": 0,
-        "explain": "The roles module covers common Microsoft 365 admin roles, including workload-specific roles like Exchange Administrator that scope permissions to a single service rather than granting Global Administrator rights."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "medium",
-        "q": "What is a role group, as distinct from an individual Microsoft Entra ID directory role, in the context of Microsoft Defender XDR and Microsoft Purview permissions?",
-        "options": [
-          "A Conditional Access named location",
-          "A collection of admins granted permissions to perform a common set of workload-specific tasks, such as in Defender or Purview role-based access control",
-          "A dynamic distribution group based on department attribute",
-          "A synchronization scope defined in Microsoft Entra Connect Sync"
-        ],
-        "correct": 1,
-        "explain": "The module on managing permissions explains that role groups (used in Defender XDR, Purview, and Exchange RBAC) bundle permissions for workload-specific administration, separate from Microsoft Entra directory roles."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "hard",
-        "q": "An organization wants Global Administrator rights to be time-limited and require justification and approval before activation, rather than being permanently assigned. Which capability satisfies this in Microsoft Entra ID?",
-        "options": [
-          "Creating a dynamic security group",
-          "Making the user an eligible assignment in Privileged Identity Management (PIM) and requiring activation",
-          "Enabling Microsoft Entra Password Protection",
-          "Adding the user to an administrative unit"
-        ],
-        "correct": 1,
-        "explain": "The PIM training module covers eligible vs. active role assignments; an eligible Global Administrator must activate the role — optionally requiring MFA, justification, or approval — for a limited, time-bound window."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "medium",
-        "q": "Which task is described in the module on delegating admin roles to partners in Microsoft 365?",
-        "options": [
-          "Granting a Cloud Solution Provider (CSP) partner delegated administrative privileges (such as GDAP) to manage the tenant on the customer's behalf",
-          "Creating a guest user account for a partner employee",
-          "Enabling federated identity with the partner's Active Directory",
-          "Configuring a DLP policy exception for partner domains"
-        ],
-        "correct": 0,
-        "explain": "The 'Delegate admin roles to partners' unit covers how Microsoft Cloud Solution Provider partners can be granted delegated administrative privileges to manage aspects of a customer's Microsoft 365 tenant."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "easy",
-        "q": "Which admin center feature specifically tracks the deployment status of Windows updates, Microsoft 365 Apps updates, and driver updates across the organization's devices?",
-        "options": [
-          "Content explorer",
-          "Service Health",
-          "Compliance Manager",
-          "Software updates in the Microsoft 365 admin center"
-        ],
-        "correct": 3,
-        "explain": "Configuring and monitoring software updates by using the Microsoft 365 admin center is an explicit skill in the tenant deployment domain of the study guide."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "medium",
-        "q": "Which task falls under 'Configure org settings, including Security & privacy and Organization profile' in the Microsoft 365 admin center?",
-        "options": [
-          "Onboarding a device to Microsoft Defender for Endpoint",
-          "Assigning a sensitivity label to a document",
-          "Enabling or disabling features like release preferences and password expiration policy under organization-wide settings",
-          "Creating a Conditional Access policy"
-        ],
-        "correct": 2,
-        "explain": "Org settings in the admin center include Security & privacy toggles (such as password expiration policy, third-party storage) and Organization profile details, both explicitly named in the MS-102 skills outline."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "hard",
-        "q": "A Microsoft Entra role holder wants a permanent record of every activation of a PIM-eligible role, including who approved it and why. Where is this information found?",
-        "options": [
-          "The Message center",
-          "The Content explorer",
-          "The Privileged Identity Management audit history",
-          "Attack simulation training reports for each role holder"
-        ],
-        "correct": 2,
-        "explain": "The PIM module covers reviewing audit history for role activations, which records requestor, approver, justification, and time window for every eligible role activation."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "medium",
-        "q": "Which statement about SharePoint permissions and 'oversharing' management, as covered in the roles and permissions training, is correct?",
-        "options": [
-          "Administrators can restrict external sharing settings and site-level permissions to prevent users from oversharing sensitive SharePoint content",
-          "Oversharing can only be prevented by disabling SharePoint entirely",
-          "SharePoint permissions cannot be restricted once a site is created",
-          "Only Global Administrators can view SharePoint site permissions"
-        ],
-        "correct": 0,
-        "explain": "The 'Manage SharePoint permissions to prevent oversharing of data' unit covers configuring sharing settings and permissions to reduce the risk of sensitive data being overshared."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "easy",
-        "q": "Which PowerShell module family is recommended for modern user and license management in Microsoft 365, replacing the deprecated MSOnline and AzureAD modules?",
-        "options": [
-          "Microsoft Graph PowerShell (and Microsoft Entra PowerShell)",
-          "Windows PowerShell ISE",
-          "Exchange Online Management module only",
-          "SharePoint Online Management Shell (and Exchange Online module)"
-        ],
-        "correct": 0,
-        "explain": "The bulk user maintenance skill explicitly names Microsoft Graph PowerShell and Microsoft Entra PowerShell as the current tools for these administrative tasks."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "medium",
-        "q": "What must an administrator configure so that a new custom domain works correctly for Exchange Online mail flow after domain verification?",
-        "options": [
-          "A retention label policy",
-          "A Conditional Access named location covering Microsoft 365 mail servers",
-          "A PIM eligible assignment",
-          "MX, SPF, and Autodiscover DNS records pointing to Microsoft 365"
-        ],
-        "correct": 3,
-        "explain": "The custom domain module covers the DNS records (MX, CNAME/Autodiscover, TXT/SPF) needed after verification for mail flow and client connectivity to function under the new domain."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "hard",
-        "q": "An admin needs to grant a helpdesk team the ability to manage users and reset passwords only within the 'West Region' administrative unit, using the least-privilege approach recommended in the training. What should they do?",
-        "options": [
-          "Assign Global Administrator to the helpdesk team",
-          "Add the helpdesk team to the Compliance Administrator role group",
-          "Create a Conditional Access policy targeting the West Region so that only the helpdesk team can sign in to those user accounts",
-          "Scope a Helpdesk Administrator role assignment to the West Region administrative unit rather than assigning it tenant-wide"
-        ],
-        "correct": 3,
-        "explain": "Administrative units allow role assignments (like Helpdesk Administrator) to be scoped to a defined unit of users/devices, matching the least-privilege delegation pattern taught in the roles module."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "medium",
-        "q": "Which of these is an explicit best practice covered in 'Examine best practices when configuring administrative roles'?",
-        "options": [
-          "Avoid using PIM because it adds unnecessary complexity",
-          "Limit the number of Global Administrators and use least-privilege, task-specific roles instead",
-          "Assign every IT staff member the Global Administrator role for convenience during routine support work",
-          "Disable MFA for all administrator accounts to simplify sign-in"
-        ],
-        "correct": 1,
-        "explain": "Microsoft's admin role best practices, referenced in the roles training, recommend minimizing standing Global Administrator assignments and preferring narrowly scoped roles."
-      },
-      {
-        "domain": "Deploy and manage a Microsoft 365 tenant",
-        "difficulty": "easy",
-        "q": "Which feature would an IT admin request assistance through if they hit a technical issue that self-service documentation cannot resolve?",
-        "options": [
-          "Attack simulation training",
-          "The 'Request assistance from Microsoft' support ticket workflow in the admin center",
-          "Content explorer",
-          "Network connectivity insights"
-        ],
-        "correct": 1,
-        "explain": "The tenant health module explicitly covers requesting assistance from Microsoft to address technical, presales, billing, and subscription support issues from within the admin center."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "easy",
-        "q": "Before running Microsoft Entra Connect Sync for the first time, which free tool should an administrator run against on-premises Active Directory to detect duplicate attributes and formatting errors that would break synchronization?",
-        "options": [
-          "Microsoft Entra Connect Health",
-          "Access reviews",
-          "Microsoft Graph PowerShell",
-          "IdFix"
-        ],
-        "correct": 3,
-        "explain": "IdFix is the tool named in 'Prepare for identity synchronization, including IdFix' — it scans on-premises AD for issues like duplicate UPNs or invalid characters prior to sync."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "medium",
-        "q": "An organization has a small IT footprint and wants a lightweight, agent-based way to synchronize identities to Microsoft Entra ID without deploying a full sync server, and wants to support multiple on-premises forests easily. Which tool best fits?",
-        "options": [
-          "Microsoft Entra Connect Sync (full installation)",
-          "Federation with AD FS",
-          "IdFix",
-          "Microsoft Entra Cloud Sync"
-        ],
-        "correct": 3,
-        "explain": "Microsoft Entra Cloud Sync uses a lightweight provisioning agent and is designed for simpler multi-forest scenarios, as distinguished from the full Microsoft Entra Connect Sync installation in the synchronization tools module."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "medium",
-        "q": "Which service should an administrator use to get alerts and a dashboard view of the health and performance of their Microsoft Entra Connect Sync servers?",
-        "options": [
-          "Microsoft Entra Connect Health",
-          "Content explorer",
-          "Microsoft Defender for Cloud Apps",
-          "Attack simulation training"
-        ],
-        "correct": 0,
-        "explain": "Microsoft Entra Connect Health, covered in 'Monitor synchronization services using Microsoft Entra Connect Health', provides monitoring and alerting for sync server health."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "hard",
-        "q": "Users report that recent password changes made on-premises are not being reflected in Microsoft Entra ID sign-in within the expected timeframe. Which area should the administrator investigate first according to the synchronization troubleshooting guidance?",
-        "options": [
-          "Whether Conditional Access session controls are misconfigured and rejecting the new passwords at cloud sign-in",
-          "Whether password hash synchronization is enabled and running on schedule in Microsoft Entra Connect Sync",
-          "Whether the user's sensitivity label has expired",
-          "Whether the DLP policy is blocking the sync"
-        ],
-        "correct": 1,
-        "explain": "Troubleshooting synchronization issues covers verifying the sync cycle and specific feature configuration, such as password hash synchronization, when on-premises changes aren't appearing in the cloud."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "easy",
-        "q": "Which authentication option lets Microsoft Entra ID validate a user's password by sending an encrypted hash of it to the cloud, without ever sending the plaintext password over the network for validation?",
-        "options": [
-          "Passwordless FIDO2 security key sign-in",
-          "Password hash synchronization (PHS)",
-          "Pass-through authentication (PTA)",
-          "Federation with AD FS"
-        ],
-        "correct": 1,
-        "explain": "Password hash synchronization is one of the core authentication options for hybrid identity taught alongside directory synchronization; it synchronizes a hash of the password hash to Microsoft Entra ID for cloud-side validation."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "medium",
-        "q": "In the Microsoft Entra ID authentication methods policy, what is the purpose of configuring 'authentication strength' when building a Conditional Access policy?",
-        "options": [
-          "To set the tenant's default password expiration interval",
-          "To require that only certain combinations of authentication methods (such as phishing-resistant MFA) satisfy the policy",
-          "To determine which users are eligible for PIM activation of their assigned administrator roles and for how many hours at a time",
-          "To configure DLP sensitivity thresholds"
-        ],
-        "correct": 1,
-        "explain": "The authentication methods module covers authentication strength, a Conditional Access grant control that can require specific method combinations, such as phishing-resistant MFA, rather than any MFA method."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "medium",
-        "q": "Which passwordless authentication method, covered in the passwordless authentication unit, relies on a physical security key that supports the FIDO2 / WebAuthn standard?",
-        "options": [
-          "Password hash synchronization",
-          "SMS-based one-time passcode",
-          "Legacy basic authentication",
-          "FIDO2 security keys"
-        ],
-        "correct": 3,
-        "explain": "FIDO2 security keys are explicitly named as one of the passwordless authentication options in Microsoft Entra ID, alongside Windows Hello for Business and the Microsoft Authenticator app."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "easy",
-        "q": "What must a user do before they can use self-service password reset (SSPR) to reset a forgotten password?",
-        "options": [
-          "Be added to an administrative unit",
-          "Wait for an administrator to enable federation",
-          "Register their authentication contact methods (such as phone or email) that SSPR uses for verification",
-          "Complete an attack simulation training campaign"
-        ],
-        "correct": 2,
-        "explain": "Configuring self-service password reset requires users to first register authentication methods used to verify their identity when resetting a forgotten password, as covered in the SSPR configuration unit."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "medium",
-        "q": "In a hybrid environment, what additional component must be deployed on-premises for SSPR password changes made in the cloud to be written back to on-premises Active Directory?",
-        "options": [
-          "Microsoft Defender for Cloud Apps app connector, deployed on-premises",
-          "Microsoft Entra Connect Health only",
-          "Password writeback, enabled through Microsoft Entra Connect",
-          "IdFix"
-        ],
-        "correct": 2,
-        "explain": "Configuring SSPR in a hybrid environment covers enabling password writeback in Microsoft Entra Connect so that cloud-initiated resets propagate back to on-premises AD DS."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "medium",
-        "q": "What is the purpose of Microsoft Entra Password Protection?",
-        "options": [
-          "To generate FIDO2 security key certificates",
-          "To block users from setting weak or commonly-breached passwords, using a global banned password list plus optional custom banned terms",
-          "To enforce Conditional Access session timeouts",
-          "To synchronize on-premises passwords to the cloud"
-        ],
-        "correct": 1,
-        "explain": "Microsoft Entra Password Protection evaluates new passwords against a Microsoft global banned password list and an admin-defined custom banned password list, blocking easily guessed passwords."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "hard",
-        "q": "Microsoft Entra Password Protection can also be extended to on-premises Active Directory Domain Services. What component is required on-premises to enforce this?",
-        "options": [
-          "Microsoft Defender for Identity sensor",
-          "AD FS federation servers",
-          "Microsoft Entra Cloud Sync provisioning agent only, installed on a member server in the domain",
-          "The DC agent on domain controllers and the proxy service on a domain-joined machine"
-        ],
-        "correct": 3,
-        "explain": "Extending Password Protection on-premises requires the DC agent on domain controllers, which evaluates password changes, and the proxy service on a domain-joined machine, which forwards policy requests to Microsoft Entra ID."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "medium",
-        "q": "Which Microsoft Entra ID Protection concept measures the likelihood that a specific sign-in attempt (as opposed to the account overall) is not authorized by the legitimate owner?",
-        "options": [
-          "Secure Score",
-          "Sign-in risk",
-          "Compliance score",
-          "User risk"
-        ],
-        "correct": 1,
-        "explain": "Identity Protection distinguishes sign-in risk (risk of a specific authentication event, e.g. anonymous IP, impossible travel) from user risk (probability the identity itself has been compromised)."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "medium",
-        "q": "A Conditional Access-based risk policy is configured to require a secure password change when user risk is High. What is this an example of?",
-        "options": [
-          "Group-based licensing",
-          "Password writeback",
-          "An administrative unit assignment scoped to high-risk users in the tenant",
-          "A risk-based remediation policy in Microsoft Entra Identity Protection"
-        ],
-        "correct": 3,
-        "explain": "Identity Protection risk policies let admins automatically respond to detected risk (e.g., require MFA or a password change) based on configured user risk or sign-in risk thresholds."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "easy",
-        "q": "What is the function of Conditional Access 'security defaults' in a Microsoft Entra tenant?",
-        "options": [
-          "A Defender for Endpoint onboarding package",
-          "A DLP policy template for Exchange Online",
-          "A retention policy applied to all mailboxes",
-          "A preconfigured baseline of identity security settings, such as requiring MFA for admins, intended for organizations without custom Conditional Access policies"
-        ],
-        "correct": 3,
-        "explain": "The Conditional Access module covers 'Plan security defaults' as a baseline set of Microsoft-managed protections, appropriate for tenants that haven't yet built custom Conditional Access policies."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "medium",
-        "q": "When planning a Conditional Access policy, which components make up the 'assignments' section that determines when the policy applies?",
-        "options": [
-          "Only the target sensitivity label",
-          "Only the retention period",
-          "Only the DLP rule priority",
-          "Users/groups, cloud apps or actions, and conditions (such as device platform, locations, or sign-in risk)"
-        ],
-        "correct": 3,
-        "explain": "The 'Implement Conditional Access policy controls and assignments' unit covers assignments (who/what the policy targets and under what conditions) as distinct from the grant/session controls that determine the enforcement action."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "medium",
-        "q": "Which Conditional Access grant control specifically requires that a user complete multifactor authentication before being granted access?",
-        "options": [
-          "Require approved client app",
-          "Require device to be marked as compliant",
-          "Block access",
-          "Require multifactor authentication"
-        ],
-        "correct": 3,
-        "explain": "Among the grant controls covered in implementing Conditional Access policy controls, 'Require multifactor authentication' is the specific control used to enforce MFA as a condition of access."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "hard",
-        "q": "An admin wants sign-in sessions to be re-evaluated in near real time if a user's risk level changes or their account is disabled mid-session, rather than waiting for the token to expire. Which capability, covered alongside session management, provides this?",
-        "options": [
-          "Smart lockout",
-          "Password writeback",
-          "Continuous access evaluation (CAE)",
-          "Named locations (trusted IP ranges)"
-        ],
-        "correct": 2,
-        "explain": "The session management unit covers continuous access evaluation, which allows critical events (like risk changes or account disablement) to revoke access near-instantly instead of waiting for token expiry."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "medium",
-        "q": "What is the purpose of defining 'named locations' when planning Conditional Access policies?",
-        "options": [
-          "To define trusted or specific IP ranges/countries that can be referenced as a condition in Conditional Access policies",
-          "To configure retention label scopes",
-          "To assign PIM eligible roles by region",
-          "To define which SharePoint sites are subject to DLP"
-        ],
-        "correct": 0,
-        "explain": "Named locations let administrators reference specific IP ranges or countries/regions as a Conditional Access condition, e.g. requiring MFA only for sign-ins from outside a trusted office network."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "medium",
-        "q": "Smart lockout, a feature covered alongside Conditional Access session and threshold configuration, is designed to do what?",
-        "options": [
-          "Automatically reset a user's MFA registration",
-          "Temporarily lock an account out after a threshold of failed sign-in attempts to slow down brute-force and password-spray attacks",
-          "Block a Conditional Access policy from applying to guests",
-          "Permanently disable an account after any failed sign-in"
-        ],
-        "correct": 1,
-        "explain": "Smart lockout thresholds, covered in the Conditional Access module's 'Configure smart lockout thresholds' unit, temporarily lock out an account after repeated failed attempts, distinguishing legitimate users from attackers using familiar vs. unfamiliar sign-in properties."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "hard",
-        "q": "An administrator creates a new Conditional Access policy but wants to verify its impact on real users before it starts blocking or requiring MFA for anyone. What should they use?",
-        "options": [
-          "Security defaults",
-          "Continuous access evaluation",
-          "Access reviews",
-          "Report-only mode"
-        ],
-        "correct": 3,
-        "explain": "The 'Test and troubleshoot Conditional Access policies' unit covers using report-only mode, which logs what the policy would have done without actually enforcing the grant/block controls, before switching the policy to On."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "medium",
-        "q": "Which Conditional Access capability restricts what a user can do within a cloud app session (for example, blocking downloads) rather than simply granting or blocking sign-in?",
-        "options": [
-          "Named locations",
-          "Smart lockout",
-          "Security defaults",
-          "App-enforced restrictions / Conditional Access App Control (session controls)"
-        ],
-        "correct": 3,
-        "explain": "Application controls and session controls, covered in the Conditional Access module, allow limiting in-session actions like download, print, or copy for a cloud app instead of only allow/block at sign-in."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "easy",
-        "q": "In Privileged Identity Management, what is the difference between an 'eligible' and an 'active' role assignment?",
-        "options": [
-          "An eligible assignment requires the user to activate the role (often with MFA, justification, or approval) before it becomes usable; an active assignment is usable immediately",
-          "Eligible assignments never expire while active assignments always expire after 24 hours; an active role must then be renewed by an administrator each day before it can be used again",
-          "There is no functional difference between the two",
-          "Active assignments require approval while eligible assignments do not, so an eligible role is usable immediately with no activation step"
-        ],
-        "correct": 0,
-        "explain": "PIM core capabilities distinguish eligible assignments, which require just-in-time activation, from active assignments, which grant standing access without an activation step."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "medium",
-        "q": "PIM for Groups extends just-in-time access beyond individual directory roles. What does it allow an organization to do?",
-        "options": [
-          "Create a role group in Microsoft Purview",
-          "Make membership or ownership of a group (and any access that group grants) eligible for time-bound activation, scaling JIT access to apps and resources tied to the group",
-          "Automatically sync group membership from on-premises AD",
-          "Apply DLP policies to a group's mailbox"
-        ],
-        "correct": 1,
-        "explain": "The 'Scaling with PIM for Groups' unit covers using PIM to make group membership itself eligible and time-bound, extending JIT access patterns to any resource or app that trusts that group."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "medium",
-        "q": "Which authentication method is described as tying a credential to a specific Windows device using a combination of a PIN or biometric gesture plus a cryptographic key pair?",
-        "options": [
-          "SMS one-time passcode",
-          "Windows Hello for Business",
-          "Password hash synchronization",
-          "Legacy authentication"
-        ],
-        "correct": 1,
-        "explain": "Windows Hello for Business, covered in the identity protection training, replaces passwords with strong two-factor authentication tied to a device, using a PIN or biometrics plus a cryptographic key pair."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "hard",
-        "q": "A help desk technician reports that a user cannot complete MFA because they lost their registered device and have no other method registered. Which Microsoft Entra ID capability, covered under investigating authentication issues, lets an admin securely reset the user's authentication methods without exposing the technician to their credentials directly?",
-        "options": [
-          "Deleting the user's account and recreating it",
-          "Disabling Conditional Access tenant-wide",
-          "Manually editing the user's password hash in Microsoft Entra Connect, then forcing a full synchronization cycle so the stored MFA methods are cleared in the cloud",
-          "Requiring the user to re-register authentication methods, using admin-initiated actions such as 'require re-register MFA' in the Entra admin center"
-        ],
-        "correct": 3,
-        "explain": "Investigating and resolving authentication issues covers admin-initiated remediation such as requiring users to re-register their authentication methods when they lose access to their existing ones."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "medium",
-        "q": "Why would an organization plan a Conditional Access policy that requires a compliant device for accessing Exchange Online and SharePoint Online, rather than relying on MFA alone?",
-        "options": [
-          "Because MFA cannot be combined with device compliance in the same policy",
-          "Because device compliance replaces the need for authentication entirely",
-          "Because compliant device checks are only available for guest users",
-          "To ensure access only comes from devices meeting organizational security configuration (e.g. managed, encrypted, up to date), adding device-state assurance beyond user authentication"
-        ],
-        "correct": 3,
-        "explain": "The Conditional Access planning unit covers combining grant controls like 'require compliant device' with or instead of MFA, adding device posture as an additional access control layer."
-      },
-      {
-        "domain": "Implement and manage Microsoft Entra identity and access",
-        "difficulty": "medium",
-        "q": "In the context of AI agent identities, what does Microsoft Entra Agent ID provide, as introduced alongside Conditional Access for agent identities?",
-        "options": [
-          "A retention label specifically for Copilot chat logs",
-          "A replacement for Microsoft Entra Connect Sync",
-          "A DLP sensitive information type for AI-generated content",
-          "A way to manage and protect non-human AI agent identities under the same identity and access governance (including Conditional Access) used for user identities"
-        ],
-        "correct": 3,
-        "explain": "The Conditional Access module's coverage of 'agent identities' explains that Microsoft Entra Agent ID extends identity governance, including Conditional Access, to AI agents acting on behalf of users or autonomously."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "easy",
-        "q": "Which score in Microsoft Defender XDR gives organizations a numeric measurement of their security posture based on configured controls, and recommends actions to improve it?",
-        "options": [
-          "Compliance score",
-          "Vulnerability severity score",
-          "Adoption Score",
-          "Microsoft Secure Score"
-        ],
-        "correct": 3,
-        "explain": "Microsoft Secure Score, reviewed as part of Microsoft Security Exposure Management, quantifies an organization's security posture and provides prioritized improvement actions."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "What is the primary purpose of Microsoft Security Exposure Management within Defender XDR?",
-        "options": [
-          "To onboard new custom domains",
-          "To synchronize on-premises identities to Microsoft Entra ID",
-          "To configure retention labels for SharePoint content",
-          "To provide a unified, proactive view of an organization's attack surface and exposure across identities, devices, and cloud resources"
-        ],
-        "correct": 3,
-        "explain": "Security Exposure Management, referenced in the study guide skill 'Review and respond to threats by using Microsoft Security Exposure Management, including the Microsoft Secure Score', gives a proactive, unified exposure view across the organization's estate."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "An analyst wants to write a custom query to search raw event and alert data across email, endpoints, and identities to proactively hunt for a specific attacker technique. Which Defender XDR capability supports this?",
-        "options": [
-          "Content explorer",
-          "Attack simulation training",
-          "Cloud App Discovery",
-          "Advanced hunting"
-        ],
-        "correct": 3,
-        "explain": "Advanced hunting is explicitly named in the skill 'Review and respond to incidents and alerts generated by Microsoft Defender XDR, including advanced hunting' as the query-based threat hunting tool across Defender XDR data sources."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "In Defender XDR, related alerts from multiple products (e.g., Defender for Endpoint and Defender for Office 365) that are part of the same attack are automatically correlated into what?",
-        "options": [
-          "A retention label",
-          "An incident",
-          "A role group",
-          "A named location"
-        ],
-        "correct": 1,
-        "explain": "Defender XDR automatically correlates related alerts across workloads into a single incident, which is what administrators review and respond to per the exam's incidents and alerts skill."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "Which Defender XDR feature provides curated reports on emerging threat actors, campaigns, and vulnerabilities, helping admins assess whether their organization is exposed?",
-        "options": [
-          "Microsoft Defender Threat Intelligence",
-          "Endpoint DLP",
-          "Microsoft Defender for Cloud Apps activity log",
-          "Content explorer"
-        ],
-        "correct": 0,
-        "explain": "The skill 'Review and respond to threats identified by Microsoft Defender Threat Intelligence' points to this dedicated threat intelligence capability for tracking actors and campaigns relevant to the organization."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "easy",
-        "q": "Which Microsoft Defender for Office 365 feature scans email attachments in a detonation environment before delivering them, to catch malware that signature-based filtering misses?",
-        "options": [
-          "Safe Attachments",
-          "Safe Links",
-          "Zero-hour auto purge (ZAP)",
-          "Tenant Allow/Block List"
-        ],
-        "correct": 0,
-        "explain": "Safe Attachments, covered in 'Manage Safe Attachments', opens attachments in an isolated environment (detonation chamber) to detect malicious behavior before the email reaches the mailbox."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "How does Safe Links protect users when they click a URL in an email that was safe at delivery time but is weaponized later?",
-        "options": [
-          "Safe Links only applies to links inside Word documents, not email",
-          "Safe Links rewrites and re-checks the URL at time-of-click, blocking access if the destination is now malicious",
-          "Safe Links blocks all hyperlinks in every email by default",
-          "Safe Links only scans URLs once, at the moment the email is delivered, so a link weaponized later is never checked again when users click it"
-        ],
-        "correct": 1,
-        "explain": "The 'Manage Safe Links' unit covers time-of-click URL verification, which is what allows Safe Links to catch a link that becomes malicious after delivery, unlike a delivery-time-only scan."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "An admin needs a specific sender's email to bypass an overly aggressive spam policy for a limited testing period, without turning off spam filtering tenant-wide. Which capability, covered in the threat policy module, should they use?",
-        "options": [
-          "Attack simulation training",
-          "Safe Attachments policy priority",
-          "The Tenant Allow/Block List with a time-limited allow entry",
-          "Data Loss Prevention exceptions added for that specific sender"
-        ],
-        "correct": 2,
-        "explain": "The Tenant Allow/Block List, part of Defender for Office 365's protection stack, lets admins create scoped allow or block entries (including for senders/domains/URLs) rather than disabling protection broadly."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "Which policy type in Microsoft Defender for Office 365 lets administrators get notified automatically when specific suspicious events occur, such as a spike in malware detections?",
-        "options": [
-          "DLP policies",
-          "Retention label policies",
-          "Alert policies",
-          "Conditional Access policies"
-        ],
-        "correct": 2,
-        "explain": "The skill 'Configure alert policies in Microsoft Defender for Office 365' covers configuring notification-triggering rules for security-relevant events distinct from DLP or retention policies."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "hard",
-        "q": "An organization wants to measure how susceptible its employees are to phishing and run targeted training for those who fail. Which Defender for Office 365 capability directly supports this?",
-        "options": [
-          "Attack simulation training",
-          "Threat Explorer",
-          "Tenant Allow/Block List",
-          "Zero-hour auto purge"
-        ],
-        "correct": 0,
-        "explain": "The skill 'Manage attack simulations, including training campaigns' points to Attack simulation training, which lets admins launch realistic phishing simulations and assign remedial training to users who fall for them."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "When a user is repeatedly compromised or flagged for sending outbound spam, Defender for Office 365 can add them to which category to prevent further outbound abuse?",
-        "options": [
-          "Named locations",
-          "Restricted entities (blocked users)",
-          "Administrative units (scoped admin roles)",
-          "Role groups"
-        ],
-        "correct": 1,
-        "explain": "The skill 'Manage restricted entities, including blocked users' refers to accounts that Microsoft 365 automatically or manually restricts from sending mail after suspicious outbound activity is detected."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "Which tool investigates email and collaboration threats by letting an analyst search, filter, and take remediation action (like soft-delete) directly on suspicious or malicious emails already delivered to mailboxes?",
-        "options": [
-          "Content explorer",
-          "Endpoint DLP",
-          "Cloud App Discovery",
-          "Threat Explorer"
-        ],
-        "correct": 3,
-        "explain": "Threat Explorer, part of Defender for Office 365's threat intelligence features, is used to investigate and respond to email and collaboration threats, including taking remediation actions on delivered mail."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "easy",
-        "q": "What is the first step required before a Windows device can be protected and monitored by Microsoft Defender for Endpoint?",
-        "options": [
-          "Onboarding the device using a supported method, such as via Microsoft Intune or a local onboarding script",
-          "Creating a Conditional Access named location",
-          "Assigning a sensitivity label to the device",
-          "Enabling Microsoft Entra Password Protection on the device before any Defender for Endpoint sensor is started"
-        ],
-        "correct": 0,
-        "explain": "The skill 'Onboard devices to Microsoft Defender for Endpoint' and the endpoint protection module both cover onboarding — via Intune, Group Policy, or a local script — as the prerequisite step before protection begins."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "Which Defender for Endpoint capability specifically identifies unmanaged devices connected to the corporate network that haven't yet been onboarded?",
-        "options": [
-          "Threat Explorer",
-          "Safe Attachments",
-          "Device discovery",
-          "Cloud App Discovery"
-        ],
-        "correct": 2,
-        "explain": "The endpoint protection module's 'Manage device discovery and vulnerability assessment' unit covers device discovery, which finds unmanaged/rogue devices on the network so they can be assessed and onboarded."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "Which Defender for Endpoint component gives admins prioritized security recommendations and lets them track and remediate software vulnerabilities across their device fleet?",
-        "options": [
-          "Microsoft Defender Vulnerability Management",
-          "Attack simulation training",
-          "Endpoint DLP",
-          "Cloud App Discovery"
-        ],
-        "correct": 0,
-        "explain": "The skill 'Review and respond to vulnerabilities identified in the Microsoft Defender Vulnerability Management dashboard' names this dashboard directly as the tool for prioritized vulnerability remediation."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "What does configuring 'endpoint settings' for Defender for Endpoint, typically via Microsoft Intune, primarily control?",
-        "options": [
-          "Device-level protection configuration, such as attack surface reduction rules, real-time protection, and onboarding policy settings",
-          "Group-based license assignment",
-          "Which sensitivity labels apply to email",
-          "The tenant's custom domain DNS records"
-        ],
-        "correct": 0,
-        "explain": "The skill 'Configure endpoint settings' and the module unit 'Configure Microsoft Defender for Endpoint in Microsoft Intune' cover pushing endpoint protection configuration (e.g. ASR rules, real-time protection) to managed devices."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "hard",
-        "q": "An admin reviews the Threat and Vulnerability Management module and finds a critical CVE affecting many devices with a high 'exposure score' impact. What should they do first, per the module's guidance on reducing exposure?",
-        "options": [
-          "Create a DLP policy to hide the vulnerable devices from reports",
-          "Disable Defender for Endpoint on the affected devices",
-          "Ignore it because exposure score is informational only",
-          "Act on the prioritized security recommendation to remediate the vulnerability, since it directly reduces the organization's threat and vulnerability exposure"
-        ],
-        "correct": 3,
-        "explain": "The 'Reduce your threat and vulnerability exposure' unit covers acting on prioritized, risk-based recommendations to lower an organization's overall exposure score."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "easy",
-        "q": "What must be configured first before Microsoft Defender for Cloud Apps can monitor a specific first-party cloud service like Microsoft 365 in more depth than Cloud Discovery alone provides?",
-        "options": [
-          "An administrative unit",
-          "A Conditional Access named location for that cloud app",
-          "The app connector (API connector) for that cloud app",
-          "A retention label"
-        ],
-        "correct": 2,
-        "explain": "The skill 'Configure the app connector for Microsoft 365' and the module unit 'Deploy Microsoft Defender for Cloud Apps' cover connecting apps via API connectors so Defender for Cloud Apps can apply deeper visibility and control."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "Which Defender for Cloud Apps policy type would trigger an alert when a user downloads an unusually large volume of files in a short period, suggesting possible data exfiltration?",
-        "options": [
-          "A retention policy",
-          "An anomaly detection policy",
-          "A file policy limiting file types",
-          "A Conditional Access app control session policy only"
-        ],
-        "correct": 1,
-        "explain": "Configuring Defender for Cloud Apps policies, including triggering alerts, covers anomaly detection policies designed to flag unusual behavioral patterns such as mass downloads."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "Which Defender for Cloud Apps feature specifically inspects and controls files stored in connected cloud apps based on criteria like sharing level or sensitivity label?",
-        "options": [
-          "Activity log",
-          "Cloud Discovery",
-          "File policies",
-          "App connector authentication"
-        ],
-        "correct": 2,
-        "explain": "The 'Configure file policies in Microsoft Defender for Cloud Apps' unit covers controlling and governing files across cloud apps based on metadata like sharing state and classification."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "Where would an analyst go in Defender for Cloud Apps to see a chronological record of user and admin actions performed across connected cloud apps, useful for investigating a specific incident?",
-        "options": [
-          "Secure Score",
-          "Cloud Discovery dashboard",
-          "Threat Explorer",
-          "The activity log"
-        ],
-        "correct": 3,
-        "explain": "The skill 'Interpret activity log' refers to this feature, which surfaces a searchable timeline of user/admin activities recorded from connected apps for investigation purposes."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "hard",
-        "q": "Cloud App Discovery analyzes traffic logs (e.g. from firewalls or Defender for Endpoint) to reveal what?",
-        "options": [
-          "Shadow IT — cloud apps being used in the organization that IT has not sanctioned or is unaware of",
-          "Which retention labels apply to a document",
-          "Which devices failed onboarding to Defender for Endpoint and still need the onboarding package applied",
-          "Which Conditional Access policy blocked a sign-in"
-        ],
-        "correct": 0,
-        "explain": "The skill 'Configure Cloud App Discovery' addresses discovering shadow IT — unsanctioned cloud app usage — by analyzing network traffic logs uploaded to or streamed into Defender for Cloud Apps."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "After reviewing Cloud App Discovery results, an admin finds an unsanctioned file-sharing app with a poor risk score being used by several employees. What is the appropriate response covered by the skill 'Review and respond to issues identified in Cloud App Discovery'?",
-        "options": [
-          "Disable Cloud App Discovery entirely",
-          "Tag the app as unsanctioned and optionally block it (e.g., via a Conditional Access App Control or network integration)",
-          "Ignore it since Cloud Discovery is read-only and cannot inform any action, so employees simply keep using the app as before",
-          "Immediately delete all company data across the tenant"
-        ],
-        "correct": 1,
-        "explain": "Reviewing and responding to Cloud App Discovery issues includes sanctioning or unsanctioning discovered apps and taking action, such as blocking risky ones, based on their risk score."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "hard",
-        "q": "Cloud Discovery in Defender for Cloud Apps isn't returning any results after log upload. According to the troubleshooting unit, what is a common cause?",
-        "options": [
-          "Log files are in an unsupported format or firewall/proxy log collector configuration is incorrect",
-          "The user hasn't completed attack simulation training",
-          "The tenant has too many Microsoft Secure Score points, which pauses parsing of any newly uploaded traffic logs",
-          "Safe Attachments policies are disabled"
-        ],
-        "correct": 0,
-        "explain": "The 'Troubleshoot Cloud Discovery in Microsoft Defender for Cloud Apps' unit covers common causes like unsupported log formats or misconfigured log collectors preventing traffic logs from being parsed."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "Which Exchange Online Protection (EOP) capability is the baseline layer of protection against phishing, spoofing, spam, and malware, which Defender for Office 365 then extends?",
-        "options": [
-          "Endpoint DLP",
-          "Defender for Cloud Apps file policies",
-          "Exchange Online Protection's built-in anti-spam, anti-malware, and anti-phishing filtering",
-          "Microsoft Entra Password Protection"
-        ],
-        "correct": 2,
-        "explain": "The email protection training explains that EOP provides baseline protection (spam, bulk mail, malware filtering) before mail even reaches Defender for Office 365's additional Safe Attachments/Safe Links layer."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "What is 'zero-hour auto purge' (ZAP) in Exchange Online Protection / Defender for Office 365 designed to do?",
-        "options": [
-          "Automatically delete all attachments after zero days",
-          "Reset a user's MFA registration",
-          "Retroactively remove or quarantine an email that is later identified as malicious, even after it was already delivered to the mailbox",
-          "Purge all mail from a mailbox after a compliance hold expires"
-        ],
-        "correct": 2,
-        "explain": "ZAP is a post-delivery protection feature: if a message is retroactively determined to be malware or phishing after delivery, ZAP removes or quarantines it from the recipient's mailbox."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "Which layer of protection does 'spoof intelligence', covered in the email protection enhancement module, address?",
-        "options": [
-          "Detecting and controlling senders that are spoofing your domain or other domains in the From address",
-          "Detecting malware hidden in attachments",
-          "Detecting oversharing of SharePoint files",
-          "Detecting risky sign-ins from unfamiliar locations and prompting those users for multifactor authentication"
-        ],
-        "correct": 0,
-        "explain": "Spoof intelligence, part of Defender for Office 365's enhanced protection, identifies senders spoofing domains in email headers and lets admins allow or block them explicitly."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "hard",
-        "q": "An organization needs to prevent a specific Safe Links policy from rewriting URLs in messages sent to an internal security testing distribution list. Which mechanism, covered under managing Safe Links, allows this exception?",
-        "options": [
-          "A Conditional Access named location exclusion",
-          "A retention label applied to the distribution list",
-          "A mail flow (transport) rule that disables the Safe Links policy for that specific scenario",
-          "An administrative unit scoped to the distribution list that removes its members from the Safe Links policy"
-        ],
-        "correct": 2,
-        "explain": "The 'Manage Safe Links' unit explicitly covers using transport rules to disable a Safe Links policy from applying in certain scenarios, such as excluding specific recipients."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "Which statement about Microsoft Defender XDR incident severity and prioritization is accurate, based on the incidents and alerts skill area?",
-        "options": [
-          "All incidents have identical severity regardless of impact",
-          "Severity can only be assigned manually by a Global Administrator",
-          "Defender XDR automatically assigns severity to correlated incidents, helping analysts prioritize which incidents to investigate and respond to first",
-          "Incident severity is determined solely by the number of devices in the tenant, so larger organizations see every incident rated higher than smaller ones do"
-        ],
-        "correct": 2,
-        "explain": "Defender XDR automatically scores and assigns severity to incidents based on the correlated alerts and their potential impact, supporting the exam skill of reviewing and responding to incidents and alerts."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "medium",
-        "q": "Within Microsoft Defender XDR reporting, what is the value of the built-in reports referenced in the skill 'Review and respond to issues identified in Microsoft Defender XDR reports'?",
-        "options": [
-          "They replace the need for Conditional Access entirely",
-          "They aggregate trends across incidents, threat protection, and device health so admins can spot patterns and prioritize remediation",
-          "They are limited to Microsoft Defender for Cloud Apps data only, so incidents, threat protection, and device health have to be reviewed in other portals",
-          "They only display billing information"
-        ],
-        "correct": 1,
-        "explain": "Defender XDR reports surface cross-workload trend data (threat protection status, device health, etc.), which admins review to identify and respond to systemic issues, not just individual alerts."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "hard",
-        "q": "A phishing simulation campaign run through Attack simulation training shows a high click-through rate in the Finance department. What is the recommended next step covered by the training campaign management skill?",
-        "options": [
-          "Escalate directly to Microsoft Support without further tenant action, since Attack simulation training cannot follow up with users who clicked",
-          "Delete the Finance department's mailboxes",
-          "Disable Safe Links for the whole tenant",
-          "Assign targeted training content to the users who clicked or entered credentials, as part of the same simulation workflow"
-        ],
-        "correct": 3,
-        "explain": "Managing attack simulations includes assigning remedial, targeted training to users identified as vulnerable through simulation results, closing the loop between simulation and education."
-      },
-      {
-        "domain": "Manage security and threats by using Microsoft Defender XDR",
-        "difficulty": "easy",
-        "q": "Which Microsoft Defender for Office 365 threat intelligence feature lets an analyst view trending malware campaigns and phishing techniques currently targeting the organization, distinct from the incident-level Threat Explorer view?",
-        "options": [
-          "Threat Trackers",
-          "Endpoint DLP",
-          "Cloud Discovery",
-          "Preservation Lock"
-        ],
-        "correct": 0,
-        "explain": "Threat Trackers, named alongside Threat Explorer and Attack simulation training in the Defender for Office 365 protection stack, surface trending and noteworthy campaigns relevant to the tenant."
-      },
-      {
-        "domain": "Manage compliance by using Microsoft Purview",
-        "difficulty": "easy",
-        "q": "Which Microsoft Purview capability lets an organization define a pattern (such as credit card or national ID number formats) using keywords, keyword lists, or regular expressions to automatically detect sensitive data?",
-        "options": [
-          "Retention labels",
-          "Sensitive information types (SITs)",
-          "Content explorer",
-          "Insider Risk Management policies (IRM)"
-        ],
-        "correct": 1,
-        "explain": "The skill 'Implement and manage sensitive information types by using keywords, keyword lists, or regular expressions' names SITs as the mechanism for pattern-based detection of sensitive data, which DLP and other Purview features then reference."
-      },
-      {
-        "domain": "Manage compliance by using Microsoft Purview",
-        "difficulty": "medium",
-        "q": "What is the key difference between a retention label and a retention policy in Microsoft Purview data lifecycle management?",
-        "options": [
-          "There is no functional difference between the two",
-          "Retention policies require a sensitivity label to function, while retention labels do not, so a location such as a mailbox or site is covered only after a sensitivity label has been applied to every item in it",
-          "A retention label is applied at the item level (manually or automatically) and can travel with content, while a retention policy applies broadly to a location such as a mailbox or site",
-          "Retention labels only apply to Teams chats, while retention policies only apply to email, so neither one can be used for a site or for documents stored in SharePoint"
-        ],
-        "correct": 2,
-        "explain": "The module comparing capabilities of retention policies and retention labels explains that labels are item-level and portable, while policies are typically scoped to a container or workload."
-      },
-      {
-        "domain": "Manage compliance by using Microsoft Purview",
-        "difficulty": "medium",
-        "q": "Which retention scope automatically applies a retention policy to locations based on evaluated conditions (such as content containing specific sensitive information), rather than a fixed, manually chosen list of locations?",
-        "options": [
-          "Preservation Lock",
-          "Adaptive scope",
-          "Static scope",
-          "Endpoint DLP scope"
-        ],
-        "correct": 1,
-        "explain": "The 'Define the scope of a retention policy' unit distinguishes adaptive scopes, which dynamically evaluate criteria like department or content, from static scopes, which target a manually specified set of locations."
-      },
-      {
-        "domain": "Manage compliance by using Microsoft Purview",
-        "difficulty": "hard",
-        "q": "An organization wants to guarantee that a retention policy cannot be shortened, deleted, or otherwise weakened by any administrator, even a Global Administrator, for regulatory purposes. What should they apply?",
-        "options": [
-          "Endpoint DLP",
-          "A sensitivity label",
-          "Preservation Lock",
-          "A DLP alert policy"
-        ],
-        "correct": 2,
-        "explain": "The 'Restrict retention changes by using Preservation Lock' unit covers locking a retention policy so it can only be made more restrictive, never relaxed or removed, once locked — even by admins."
-      },
-      {
-        "domain": "Manage compliance by using Microsoft Purview",
-        "difficulty": "medium",
-        "q": "When both a retention label marking content for deletion and a separate eDiscovery hold apply to the same item, which principle of retention determines the outcome?",
-        "options": [
-          "'Retention wins over deletion' — if any rule says to keep content, it's retained, even if another rule says to delete it",
-          "Deletion always takes priority over retention",
-          "The most recently applied rule always wins",
-          "eDiscovery holds are ignored if a retention label exists, so the item is deleted on schedule even while the hold is in place"
-        ],
-        "correct": 0,
-        "explain": "The 'Examine the principles of retention' unit covers key principles including that retention (preservation) always takes precedence over deletion when multiple retention settings conflict on the same content."
-      },
-      {
-        "domain": "Manage compliance by using Microsoft Purview",
-        "difficulty": "easy",
-        "q": "What is the purpose of a sensitivity label in Microsoft Purview Information Protection?",
-        "options": [
-          "To determine how long content is retained before deletion",
-          "To detect malware in email attachments",
-          "To classify and optionally protect content (e.g., encrypt, add watermark, restrict sharing) based on its sensitivity level, such as Confidential or Highly Confidential",
-          "To trigger an attack simulation training campaign"
-        ],
-        "correct": 2,
-        "explain": "Sensitivity labels classify and can enforce protection (encryption, headers/footers, access restrictions) on content according to organizational sensitivity levels, distinct from retention labels which govern lifecycle."
-      },
-      {
-        "domain": "Manage compliance by using Microsoft Purview",
-        "difficulty": "medium",
-        "q": "Once sensitivity labels are created, how are they made available to users in apps like Word, Excel, and Outlook?",
-        "options": [
-          "Sensitivity labels are automatically available tenant-wide with no label policy needed",
-          "By configuring them as Conditional Access grant controls",
-          "By publishing them to specific users or groups through a sensitivity label policy",
-          "By assigning them directly via Microsoft Entra Connect Sync"
-        ],
-        "correct": 2,
-        "explain": "A sensitivity label must be published through a label policy, which determines which users/groups see the label and can apply it, and can also set defaults or mandatory labeling."
-      },
-      {
-        "domain": "Manage compliance by using Microsoft Purview",
-        "difficulty": "medium",
-        "q": "Which tool would a compliance admin use to see where labeled sensitive content actually resides across the organization's data estate, including counts by location and label?",
-        "options": [
-          "Label reports (Label analytics)",
-          "Activity explorer",
-          "Both Content explorer and Activity explorer, plus label analytics reports",
-          "Content explorer"
-        ],
-        "correct": 2,
-        "explain": "The skill 'Monitor label usage by using Content explorer, Activity explorer, and label reports' names all three: Content explorer shows where labeled content lives, Activity explorer shows label-related user actions over time, and label reports/analytics summarize adoption."
-      },
-      {
-        "domain": "Manage compliance by using Microsoft Purview",
-        "difficulty": "medium",
-        "q": "What distinguishes Activity explorer from Content explorer in Microsoft Purview?",
-        "options": [
-          "They are two names for the exact same feature",
-          "Content explorer requires Endpoint DLP to be enabled, while Activity explorer does not, so it only shows content on onboarded devices",
-          "Activity explorer only works with retention labels, while Content explorer only works with sensitivity labels, so the two tools can never be used together to review the same labeled item or location",
-          "Activity explorer shows a timeline of actions taken on labeled content (e.g., label changed, file copied), while Content explorer shows a current snapshot of where labeled content is located"
-        ],
-        "correct": 3,
-        "explain": "Content explorer provides a point-in-time view of where classified/labeled content exists, while Activity explorer tracks a historical log of label- and DLP-related user activities over time."
-      },
-      {
-        "domain": "Manage compliance by using Microsoft Purview",
-        "difficulty": "medium",
-        "q": "When creating a DLP policy that must cover Exchange Online, SharePoint Online, OneDrive, Teams, and Power BI in one place, what is the recommended approach described in the DLP planning module?",
-        "options": [
-          "Create a completely separate DLP policy for each workload since cross-workload policies aren't supported by Purview",
-          "DLP can only be applied to one location at a time",
-          "Use a single DLP policy with multiple selected locations, rather than creating a separate policy per workload",
-          "Only Exchange Online supports DLP; the others require Conditional Access instead"
-        ],
-        "correct": 2,
-        "explain": "The 'Plan to implement Microsoft Purview Data Loss Prevention' unit covers selecting multiple workload locations (Exchange, SharePoint, OneDrive, Teams, Power BI, and Copilot) within a single DLP policy definition."
-      },
-      {
-        "domain": "Manage compliance by using Microsoft Purview",
-        "difficulty": "medium",
-        "q": "What is a 'policy tip', as covered in the DLP policy configuration module?",
-        "options": [
-          "An automated email sent only to administrators after a violation",
-          "A brief notification shown to a user in an app like Outlook or SharePoint warning them that they may be violating a DLP policy before they complete the action",
-          "A Secure Score improvement action",
-          "A retention label recommendation"
-        ],
-        "correct": 1,
-        "explain": "The 'Configure policy tips for DLP policies' unit covers policy tips as real-time, in-app guidance shown to end users so they can self-correct potential policy violations before sending or sharing content."
-      },
-      {
-        "domain": "Manage compliance by using Microsoft Purview",
-        "difficulty": "hard",
-        "q": "An organization wants to prevent sensitive data from being copied to USB drives or pasted into unallowed browser sessions from managed Windows devices. Which DLP capability specifically addresses this endpoint scenario?",
-        "options": [
-          "Retention label policies",
-          "Endpoint DLP",
-          "Cloud App Discovery",
-          "Content explorer"
-        ],
-        "correct": 1,
-        "explain": "The skill 'Configure Endpoint DLP' addresses device-level enforcement of DLP policies, such as restricting copy-to-USB or paste actions, extending Purview DLP protection beyond cloud workloads to the endpoint itself."
-      },
-      {
-        "domain": "Manage compliance by using Microsoft Purview",
-        "difficulty": "medium",
-        "q": "Where would a compliance administrator go to review triggered DLP matches, false positives, and overall policy match trends across the organization?",
-        "options": [
-          "Microsoft Defender Vulnerability Management dashboard in the Defender portal",
-          "Cloud Discovery dashboard",
-          "Message center",
-          "DLP alerts, events, and reports in the Microsoft Purview compliance portal"
-        ],
-        "correct": 3,
-        "explain": "The skill 'Review and respond to DLP alerts, events, and reports' points to the DLP-specific alerts and reporting views in the Purview compliance portal, used to tune policies and investigate matches."
       }
     ]
   },
@@ -68394,20 +65962,17 @@ const EXAMS = {
     ],
     "domains": [
       {
-        "name": "Describe Business Central",
-        "weight": "10-15%",
-        "mid": 12.5,
+        "name": "Design Business Central solutions",
+        "weight": "5-10%",
+        "mid": 7.5,
         "link": "https://learn.microsoft.com/en-us/training/modules/application-types/",
         "skills": [
-          "Describe the Business Central architecture",
-          "Describe the components and capabilities of Business Central",
-          "Describe the core solution and extensions approach for Business Central",
-          "Describe the update lifecycle for customizations of Business Central",
+          "Extend the Business Central core solution",
+          "Plan the update lifecycle for customizations of Business Central",
           "Differentiate Business Central online and Business Central on-premises features",
-          "Describe Business Central apps",
-          "Differentiate between the base app and the system app",
-          "Describe the functionality of apps",
-          "Describe the process of bringing an app to AppSource"
+          "Differentiate between the base application and system applications",
+          "Differentiate between types of apps, including connect, add-on, library, and dependency applications",
+          "Validate an app for Microsoft Marketplace submission"
         ]
       },
       {
@@ -68416,127 +65981,116 @@ const EXAMS = {
         "mid": 12.5,
         "link": "https://learn.microsoft.com/en-us/training/modules/intro-development-environment/",
         "skills": [
-          "Install and configure a Business Central development environment",
-          "Describe the development environment for Business Central",
           "Install and configure the development environment",
           "Manage configuration files for an AL extension",
-          "Manage multiple AL extensions in one workspace",
-          "Create, debug, and deploy an extension in Business Central",
-          "Debug an extension with Visual Studio Code",
+          "Manage AL extensions within a workspace",
+          "Manage namespaces and cross-app dependencies",
+          "Enable code analysis",
+          "Debug an extension by using Visual Studio Code",
           "Deploy an extension",
-          "Create or modify a Business Central extension in Visual Studio Code",
+          "Create or modify an extension",
           "Manage multilanguage development",
-          "Maintain extensions"
+          "Maintain extensions",
+          "Implement debug configuration, including snapshot and attach"
         ]
       },
       {
-        "name": "Develop by using AL objects",
-        "weight": "35-40%",
-        "mid": 37.5,
+        "name": "Develop objects by using AL",
+        "weight": "30-35%",
+        "mid": 32.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/foundation-customize-business-central/",
         "skills": [
-          "Build and extend tables and pages in Business Central",
           "Develop Role Center pages",
-          "Identify different page types",
           "Build and extend page objects",
           "Build and extend tables",
           "Build and extend enums",
-          "Build and extend reports",
+          "Develop control add-ins",
           "Substitute a report",
           "Create a report layout",
           "Create document reports",
           "Design the data model of a report",
-          "Implement multilanguage in reports",
-          "Use report triggers, functions, and processing-only reports",
+          "Implement multilanguage reports",
+          "Create report triggers, functions, and processing-only reports",
           "Develop the report request page",
-          "Design and create an XMLport",
-          "Configure different XMLport properties",
-          "Configure nodes and their properties",
-          "Use XMLports in AL code",
-          "Develop codeunits",
+          "Extend reports by using report extension objects",
           "Create and access codeunits",
-          "Use events and triggers",
+          "Create events and triggers",
           "Implement interfaces",
           "Create installation and upgrade codeunits",
-          "Create entitlement and permission set objects",
+          "Create and manage scheduled tasks",
           "Create and extend permission sets",
-          "Override entitlements with inherent permissions",
+          "Override entitlements by using inherent permissions",
           "Troubleshoot permission sets",
-          "Create queries in Business Central",
           "Link and join data items",
-          "Apply filters in query objects",
-          "Use queries instead of record variables",
-          "Aggregate data in query objects",
-          "Use a query to create a report"
+          "Apply filters to query objects",
+          "Retrieve data from multiple tables by using queries",
+          "Aggregate data by using query objects",
+          "Use a query to create a report",
+          "Create query objects"
         ]
       },
       {
-        "name": "Develop by using AL",
+        "name": "Develop user experiences and logic by using AL",
         "weight": "15-20%",
         "mid": 17.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/application-foundation-al-language/",
         "skills": [
-          "Customize the UI experience, and implement onboarding techniques",
-          "Create profiles in AL",
-          "Use and create views in AL",
+          "Create profiles",
+          "Use and create views",
           "Develop the UI by using the user assistance model",
           "Integrate assisted setup",
-          "Create teaching tips and in-app tours to onboard users",
-          "Create an onboarding checklist",
-          "Describe the essential development standards",
-          "Implement the data process model in Business Central",
-          "Define the different functional table types and characteristics",
-          "Use document standards in Business Central",
+          "Implement the data process model",
+          "Differentiate functional table types and characteristics",
+          "Apply document patterns",
           "Implement master data standards and design patterns",
-          "Use AL to extend Business Central",
           "Create custom procedures",
-          "Use data types in code",
+          "Declare data types",
           "Manage files",
           "Manipulate data by using code",
-          "Describe the basics of the AL",
-          "Use the different types of expressions",
-          "Use AL built-in functions and AL statements",
-          "Work with variables and define them in AL code",
+          "Implement the basics of AL programming",
+          "Implement built-in functions",
+          "Declare variables",
           "Manage errors",
-          "Use access modifiers to limit access"
+          "Limit access by using access modifiers",
+          "Implement statements"
         ]
       },
       {
-        "name": "Work with development tools",
+        "name": "Test and monitor AL code",
         "weight": "10-15%",
         "mid": 12.5,
         "link": "https://learn.microsoft.com/en-us/training/modules/test-automation/",
         "skills": [
-          "Implement semiautomated test processes, and run standard Business Central tests",
-          "Test applications in Business Central",
+          "Test applications",
           "Install and run the Test Toolkit",
           "Develop test codeunits and procedures",
-          "Manage and analyze telemetry",
           "Monitor and analyze telemetry",
           "Configure telemetry",
-          "Create custom telemetry signals"
+          "Create custom telemetry events"
         ]
       },
       {
         "name": "Integrate Business Central with other applications",
-        "weight": "10-15%",
-        "mid": 12.5,
+        "weight": "15-20%",
+        "mid": 17.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/interface-with-business-central/",
         "skills": [
-          "Access Representational State Transfer (REST) services from within Business Central",
-          "Use the different HTTP classes and their functions",
+          "Apply HTTP classes and their functions",
           "Get data from and send data to an external REST service",
-          "Use and read JSON",
-          "Implement APIs",
-          "Create and work with APIs",
+          "Create and parse JSON files",
+          "Develop APIs",
           "Create and manage OData bound and unbound actions",
-          "Use Read Scale-Out to improve performance"
+          "Improve API performance by using Read Scale-Out",
+          "Protect sensitive data by using Isolated Storage",
+          "Build Copilot capability",
+          "Build Copilot user experiences",
+          "Create agents"
         ]
       }
     ],
     "questions": [
       {
-        "domain": "Describe Business Central",
+        "domain": "Design Business Central solutions",
         "difficulty": "easy",
         "q": "In Business Central's application architecture, which layer consists of open-source modules that make it easier to build, maintain, and upgrade apps, without itself containing the business logic?",
         "options": [
@@ -68549,7 +66103,7 @@ const EXAMS = {
         "explain": "The System Application is a set of open-source modules that interact with the platform to support the business logic, letting developers focus on business needs. The Base Application is where the actual business logic for Business Central functionality lives."
       },
       {
-        "domain": "Describe Business Central",
+        "domain": "Design Business Central solutions",
         "difficulty": "hard",
         "q": "A module in the System Application must perform an operation that is unsafe to run directly in a cloud (SaaS) environment. According to Business Central's module architecture rules, what should the developer do?",
         "options": [
@@ -68562,7 +66116,7 @@ const EXAMS = {
         "explain": "Every module must initially target the most restrictive environment (Cloud). If unsafe operations are required, they should result in a System Application module where the unsafe operations are wrapped with safe APIs, achieved by setting Target to OnPrem for that module."
       },
       {
-        "domain": "Describe Business Central",
+        "domain": "Design Business Central solutions",
         "difficulty": "medium",
         "q": "Under Business Central's module architecture rules for the System Application, what is required of a module's facade codeunit?",
         "options": [
@@ -68575,7 +66129,7 @@ const EXAMS = {
         "explain": "A module facade must have Access = Public (set explicitly), expose all external methods, and can't contain logic or local functions. Internal implementation details, such as *Impl codeunits, are marked Access = Internal instead."
       },
       {
-        "domain": "Describe Business Central",
+        "domain": "Design Business Central solutions",
         "difficulty": "easy",
         "q": "Which statement correctly distinguishes a Connect app from an Add-on app in Business Central?",
         "options": [
@@ -68588,7 +66142,7 @@ const EXAMS = {
         "explain": "Connect apps use Business Central's ready-to-use REST APIs to create a point-to-point connection with an external service, and can be written in any language capable of calling REST APIs. Add-on apps are built with AL and Extensions v2.0 in Visual Studio Code and integrate into the Business Central user experience."
       },
       {
-        "domain": "Describe Business Central",
+        "domain": "Design Business Central solutions",
         "difficulty": "medium",
         "q": "Approximately how many standard 'ready-to-use' APIs does Business Central expose that a Connect app can call immediately, according to Microsoft's application-types training content?",
         "options": [
@@ -68601,7 +66155,7 @@ const EXAMS = {
         "explain": "The training content states that Business Central currently offers 44 standard APIs that a Connect app can call from within its preferred coding language, with more planned over time."
       },
       {
-        "domain": "Describe Business Central",
+        "domain": "Design Business Central solutions",
         "difficulty": "medium",
         "q": "A publisher wants to share common licensing and registration code across several AppSource apps, without that shared code appearing as its own listing on AppSource. Which app type should the publisher create?",
         "options": [
@@ -68614,7 +66168,7 @@ const EXAMS = {
         "explain": "A library app contains common code that other apps depend on, but it does not appear on AppSource itself — the service installs it behind the scenes when a customer installs an app that depends on it."
       },
       {
-        "domain": "Describe Business Central",
+        "domain": "Design Business Central solutions",
         "difficulty": "medium",
         "q": "How does a dependency app differ from a library app in Business Central's AppSource app model?",
         "options": [
@@ -68627,7 +66181,7 @@ const EXAMS = {
         "explain": "Unlike a library app, a dependency app does have its own offer listed on AppSource. Behind the scenes, both library and dependency apps behave the same way when Business Central walks the dependency chain and auto-installs what a top-level app depends on."
       },
       {
-        "domain": "Describe Business Central",
+        "domain": "Design Business Central solutions",
         "difficulty": "hard",
         "q": "A customer installs an AppSource app that depends on two library apps. Later, the customer updates the AppSource app to a newer version. What currently happens to the library apps?",
         "options": [
@@ -68640,7 +66194,7 @@ const EXAMS = {
         "explain": "According to the application-types training, updating of apps does not currently handle the library dependency chain, so library dependency apps must be uninstalled and reinstalled manually to get the latest version."
       },
       {
-        "domain": "Describe Business Central",
+        "domain": "Design Business Central solutions",
         "difficulty": "easy",
         "q": "Which Business Central object type exists purely to group reusable AL procedures that other objects call to complete a specific task?",
         "options": [
@@ -68653,20 +66207,7 @@ const EXAMS = {
         "explain": "A codeunit is a container of programming code — functions grouped together so they can be reused and called from other objects."
       },
       {
-        "domain": "Describe Business Central",
-        "difficulty": "easy",
-        "q": "Which Business Central object type is used to import or export data in XML or text format?",
-        "options": [
-          "XMLport",
-          "Query",
-          "Report",
-          "Table Extension"
-        ],
-        "correct": 0,
-        "explain": "The XMLport object type is specifically designed to import or export data in XML or text format."
-      },
-      {
-        "domain": "Describe Business Central",
+        "domain": "Design Business Central solutions",
         "difficulty": "medium",
         "q": "To register an object prefix or suffix for objects that will be submitted to AppSource, what does Microsoft's guidance require?",
         "options": [
@@ -68679,7 +66220,7 @@ const EXAMS = {
         "explain": "To meet AppSource technical validation, a publisher must have a registered three-letter prefix/suffix and must provide at least five three-character suggestions (prefixes/suffixes aren't case-sensitive) when requesting one from Microsoft."
       },
       {
-        "domain": "Describe Business Central",
+        "domain": "Design Business Central solutions",
         "difficulty": "easy",
         "q": "For a per-tenant extension that will not be published on AppSource, what does Microsoft recommend regarding object prefixes or suffixes?",
         "options": [
@@ -68692,7 +66233,7 @@ const EXAMS = {
         "explain": "Per-tenant extensions aren't required to use a prefix or suffix, but Microsoft strongly recommends doing so — for example using 'pte' — to avoid conflicts with AppSource apps or base objects."
       },
       {
-        "domain": "Describe Business Central",
+        "domain": "Design Business Central solutions",
         "difficulty": "medium",
         "q": "Which object number range is intended for partners obtaining IDs for extensions distributed through the Microsoft commercial marketplace for Business Central online, and that Microsoft currently advises new publishers to request?",
         "options": [
@@ -68705,7 +66246,7 @@ const EXAMS = {
         "explain": "The App Object Range (70,000,000–74,999,999) was designed for apps in the Microsoft commercial marketplace for Business Central online, and Microsoft currently advises new publishers to request from this range rather than the RSP range."
       },
       {
-        "domain": "Describe Business Central",
+        "domain": "Design Business Central solutions",
         "difficulty": "medium",
         "q": "Which step is part of bringing a Business Central app to AppSource?",
         "options": [
@@ -68718,7 +66259,7 @@ const EXAMS = {
         "explain": "The AppSource submission process module explains what is required from a technical and marketing point of view for an app to be validated for publication on AppSource."
       },
       {
-        "domain": "Describe Business Central",
+        "domain": "Design Business Central solutions",
         "difficulty": "medium",
         "type": "order",
         "q": "Put the following Business Central AL object number ranges in ascending order, starting with the lowest range.",
@@ -68731,7 +66272,7 @@ const EXAMS = {
         "explain": "Object numbering starts with Microsoft's base app (0–49,999), then customization/test ranges (50,000–99,999), then Microsoft's localized/regional objects (100,000–999,999), and finally the RSP object range used by partners (1,000,000–69,999,999), below the App Object Range of 70,000,000–74,999,999."
       },
       {
-        "domain": "Describe Business Central",
+        "domain": "Design Business Central solutions",
         "difficulty": "hard",
         "type": "multi",
         "q": "Which two of the following statements about the Extensibility property in Business Central's module architecture are correct? (Select two.)",
@@ -68748,7 +66289,7 @@ const EXAMS = {
         "explain": "If a module shouldn't be extensible, the Extensibility property on its tables, pages, and enums must be set to False. Designing for (or against) extensibility is described as something that must be thought into every module's internal implementation."
       },
       {
-        "domain": "Describe Business Central",
+        "domain": "Design Business Central solutions",
         "difficulty": "easy",
         "type": "multi",
         "q": "Which two of the following correctly describe how Add-on apps are built and distributed? (Select two.)",
@@ -69007,7 +66548,7 @@ const EXAMS = {
         "explain": "You first enable XLIFF generation in app.json, then build the project to produce the .xlf file, then translate the labels by adding target-language and <target> elements, and finally publish and switch the UI language to see the result."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "Which type of table only exists in the memory of a client, keeps an image or copy of another database table, and has no persisted data of its own?",
         "options": [
@@ -69020,7 +66561,7 @@ const EXAMS = {
         "explain": "A temporary table only exists in client memory, keeps a copy of another database table's structure, has no data of its own, and is frequently used in posting routines and document reports."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "Which technical table type has its definition stored in the database, but its data is generated at runtime and not stored — and which a developer doesn't have rights to write to?",
         "options": [
@@ -69033,7 +66574,7 @@ const EXAMS = {
         "explain": "A virtual table's definition exists in the database, but its data is created at runtime and isn't stored; developers don't have write access to it. The active session table is an example."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "easy",
         "q": "Functionally, which table type is used to store configuration for a module, such as the G/L Setup or Sales & Receivables Setup tables?",
         "options": [
@@ -69046,7 +66587,7 @@ const EXAMS = {
         "explain": "Setup tables hold the configuration data for a module, like G/L Setup and Sales & Receivables Setup."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "Which functional table type acts as a table of contents for its corresponding ledger tables, registering historical/transactional information — for example the G/L Register table?",
         "options": [
@@ -69059,7 +66600,7 @@ const EXAMS = {
         "explain": "Register tables function as a table of contents for their corresponding ledger tables, registering historical and transactional information, such as the G/L Register and Item Register tables."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "hard",
         "q": "A table has both a primary key and several secondary keys defined. Which statement about these keys is accurate?",
         "options": [
@@ -69072,7 +66613,7 @@ const EXAMS = {
         "explain": "Every table has exactly one primary key, defined first in the table object; it's always active and determines the logical storage order. Secondary keys are optional, don't have to be unique, and can be disabled/re-enabled; the primary key cannot be disabled."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "What is the maximum number of keys you can define on a single Business Central table, and the maximum number of fields per key?",
         "options": [
@@ -69085,7 +66626,7 @@ const EXAMS = {
         "explain": "A table can have up to 40 keys, and each key can consist of a maximum of 20 fields."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "hard",
         "q": "You need a secondary key that speeds up queries filtering and sorting on several fields together, without exceeding the maximum number of fields allowed directly in the key. Which key property lets you add extra, non-key fields to a non-clustered secondary key to cover more queries?",
         "options": [
@@ -69098,7 +66639,7 @@ const EXAMS = {
         "explain": "The IncludedFields property lets you add fields to a non-clustered secondary key that aren't part of the key itself (SQL Server 'included columns'), letting a single index cover more queries and bypass the field-count limit of the key itself."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "hard",
         "q": "A developer wants to replace several SIFT (SumIndexField) keys used for real-time analytics on a large table with a single index that avoids SIFT's locking issues. Which key property should they use?",
         "options": [
@@ -69111,7 +66652,7 @@ const EXAMS = {
         "explain": "The ColumnStoreIndex property creates a non-clustered columnstore index in SQL Server, which can replace multiple SIFT keys for real-time operational analytics while avoiding the locking issues SIFT indexes can impose."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "Which key property determines the physical storage order of records in a table, with at most one such key allowed per table (the primary key is configured this way by default)?",
         "options": [
@@ -69124,7 +66665,7 @@ const EXAMS = {
         "explain": "The Clustered property creates a clustered index that determines the physical storage order of records; only one clustered index is allowed per table, and by default the primary key is configured as the clustered key."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "Which table field property determines whether a field's value is stored in the database (Normal), calculated on the fly using a formula (FlowField), or holds a temporary end-user filter value used inside a FlowField's calculation (FlowFilter)?",
         "options": [
@@ -69137,7 +66678,7 @@ const EXAMS = {
         "explain": "The FieldClass property can be Normal, FlowField, or FlowFilter. A FlowField requires a CalcFormula, while a FlowFilter supplies a runtime filter value used by that formula."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "Which FlowField calculation formula type returns a Boolean indicating whether any records exist in a specified set in a table?",
         "options": [
@@ -69150,7 +66691,7 @@ const EXAMS = {
         "explain": "The Exist formula type indicates whether any records exist in a specified set in a table, and returns a Boolean value. Count returns an integer, Sum/Average return decimals, and Lookup returns the data type of the looked-up field."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "easy",
         "q": "Which page type is used with master tables such as Customer, Item, and Vendor to input editable data for a single record?",
         "options": [
@@ -69163,7 +66704,7 @@ const EXAMS = {
         "explain": "The Card page type is used with every master table to input data, and is an editable form for a single record."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "Which page type is used for entering documents such as sales orders and invoices, and typically embeds a ListPart page to show detail lines linked to the header?",
         "options": [
@@ -69176,7 +66717,7 @@ const EXAMS = {
         "explain": "A Document page looks like a Card page but also includes a list of lines (via a linked ListPart page). For example, the Sales Order document page is linked to the Sales Header table and embeds a ListPart showing Sales Line records."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "Which page type is displayed at the top of a RoleCenter page to show important insights such as the top customer or top-selling item?",
         "options": [
@@ -69189,7 +66730,7 @@ const EXAMS = {
         "explain": "The HeadlinePart page type is shown at the top of a RoleCenter page and displays key insights, such as top customer or top-selling item."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "easy",
         "q": "Which statement about a RoleCenter page is correct?",
         "options": [
@@ -69202,7 +66743,7 @@ const EXAMS = {
         "explain": "A RoleCenter page is never linked to a source table itself — it's assembled from parts (ListParts, CardParts, HeadlineParts), each of which is linked to its own source table."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "Which page type is commonly used to build wizard-style experiences in Business Central, such as those seen in Assisted Setup guides?",
         "options": [
@@ -69215,7 +66756,7 @@ const EXAMS = {
         "explain": "The Navigate page type (NavigatePage) can be used to create wizards in Business Central, as seen in Assisted Setup functionality."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "hard",
         "q": "For a table extension object (as opposed to a table object), which statement about defining keys is correct as of Business Central 2021 release wave 1 and later?",
         "options": [
@@ -69228,7 +66769,7 @@ const EXAMS = {
         "explain": "As of 2021 release wave 1, keys in table extension objects can include fields from either the base table object or the table extension object, but a single key can't mix fields from both — and any key defined in a table extension is always considered a secondary key."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "easy",
         "q": "Which module in the 'Discover the foundation of customizing Microsoft Dynamics 365 Business Central' learning path specifically covers adding fields to, or removing fields from, an existing table without modifying its source code?",
         "options": [
@@ -69241,7 +66782,7 @@ const EXAMS = {
         "explain": "The 'Extend and modify an existing table' module explains how to add extra fields to an existing table using table extension objects, since the source code of built-in objects can't be changed directly."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "In Business Central's data model for reports, what does a 'data item' correspond to, and how does the report engine process it?",
         "options": [
@@ -69254,7 +66795,7 @@ const EXAMS = {
         "explain": "A data item corresponds to a table; when a report runs, each data item is iterated over all records of its underlying table. Reports based on more than one table establish a hierarchy of data items by indenting them."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "To build a report's dataset from a Query object instead of directly from tables, what must the report's data item definition include?",
         "options": [
@@ -69267,7 +66808,7 @@ const EXAMS = {
         "explain": "To use a query in a report's dataset definition, you add a global variable that points to the query object, define the data item as an Integer, and add OnPreDataItem and OnAfterGetRecord triggers."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "Which report property, when set to true, replaces the Print and Preview buttons on the report's request page with just an OK button, and causes the report to only process records rather than generate printed output?",
         "options": [
@@ -69280,7 +66821,7 @@ const EXAMS = {
         "explain": "Setting the ProcessingOnly property to true turns a report into a processing-only report — it processes table data (typically most code goes in OnAfterGetRecord) but does not generate printed output, and its request page shows an OK button instead of Print/Preview."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "easy",
         "q": "Which report trigger runs immediately before the report run completes, and is commonly used to show a final summary message such as a processed-record count?",
         "options": [
@@ -69293,7 +66834,7 @@ const EXAMS = {
         "explain": "OnPostReport contains statements implemented immediately before the report run completes — for example, showing a message with the number of records processed. OnPreReport runs immediately before the report is run, and OnInitReport runs even earlier during initialization."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "In a Query object, which property lets you specify a totals calculation, such as Sum, Average, Min, Max, or Count, on a column?",
         "options": [
@@ -69306,7 +66847,7 @@ const EXAMS = {
         "explain": "The Method property on a query column specifies a totals/aggregation method — Sum, Average, Min, Max, or Count — and corresponds directly to SQL Server aggregate functions."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "In a Query object, which property defines the sort order of the resulting dataset, and requires the sorted column to already be part of that dataset?",
         "options": [
@@ -69319,7 +66860,7 @@ const EXAMS = {
         "explain": "The OrderBy property defines the sort order of a query's resulting dataset (e.g., OrderBy = descending(ColumnName)); you can't sort by a column that isn't already included in the query's dataset."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "hard",
         "q": "A query groups and totals revenue by year using a Date method on a DateTime field, and the Business Central environment uses a non-UTC time zone. What issue can occur?",
         "options": [
@@ -69332,7 +66873,7 @@ const EXAMS = {
         "explain": "SQL Server processes date/time using UTC. If a solution uses a non-UTC time zone and applies a date method to a DateTime field, the corresponding UTC date can fall on the next or previous day, causing a difference between the returned value and the actual local day/month/year. Using the date method on a Date field instead avoids this."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "easy",
         "q": "How do you access the other (non-OnRun) functions of a codeunit that is invoked from a page action's RunObject property?",
         "options": [
@@ -69345,7 +66886,7 @@ const EXAMS = {
         "explain": "If you use the RunObject property on an action, only the codeunit's OnRun trigger runs. To call other functions, you use the OnAction trigger, declare a Codeunit variable, and call the function directly."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "What is the primary purpose of the 'this' keyword introduced for codeunits in AL?",
         "options": [
@@ -69358,7 +66899,7 @@ const EXAMS = {
         "explain": "The 'this' keyword lets a codeunit pass a reference to itself as a method argument and improves readability by clearly indicating that a symbol is a member of the object itself, similar to 'this' in C# or JavaScript."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "Which AL object type is used to describe which Business Central objects a customer is entitled to use, based on their purchased license or Microsoft Entra ID role, and can only reference permission sets from the same app?",
         "options": [
@@ -69371,7 +66912,7 @@ const EXAMS = {
         "explain": "The entitlement object describes which objects a customer is entitled to use according to their license or Microsoft Entra ID role. An entitlement can only include permission set objects that reference objects within the same app."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "hard",
         "q": "In a permission set object, what does setting the property 'IncludedPermissionSets = \"Sales Person\";' do?",
         "options": [
@@ -69384,7 +66925,7 @@ const EXAMS = {
         "explain": "The IncludedPermissionSets property lets one permission set include the permissions of one or more other named permission sets, composing broader, functional assignable permission sets from smaller building blocks."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "Which statement correctly describes a PermissionSetExtension object?",
         "options": [
@@ -69397,7 +66938,7 @@ const EXAMS = {
         "explain": "A permission set extension object adds permissions to an existing permission set defined in AL; it can't remove permissions — only make additive changes."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "hard",
         "q": "A developer needs a specific AL procedure to briefly read data from a table the calling user doesn't otherwise have permission to access, without granting that user long-term elevated permissions. Which feature is designed for this?",
         "options": [
@@ -69410,7 +66951,7 @@ const EXAMS = {
         "explain": "Inherent permissions (the InherentPermissions attribute) let a developer grant elevated permissions to a specific method or event only while that code executes; permissions are revoked as soon as execution completes, and this can only be used for objects within the same extension."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "easy",
         "q": "Which permission set scope describes a permission set that end users can copy to create their own editable version, but cannot edit directly, because it was included with Microsoft or an AppSource app?",
         "options": [
@@ -69423,7 +66964,7 @@ const EXAMS = {
         "explain": "Permission sets included with Microsoft or AppSource apps, defined as AL objects, are of type System. End users can't edit them directly but can copy them to create editable User-Defined permission sets."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "type": "multi",
         "q": "Which two of the following are functional table types described in Business Central's table-type model? (Select two.)",
@@ -69440,7 +66981,7 @@ const EXAMS = {
         "explain": "Master and Ledger tables are two of the nine functional table types (along with Supplemental, Setup, Register, Subsidiary, Journal, Document, and Document history tables). Virtual and Temporary tables are technical implementation types, not functional types."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "type": "multi",
         "q": "Which two of the following are valid FlowField calculation formula types in Business Central? (Select two.)",
@@ -69457,7 +66998,7 @@ const EXAMS = {
         "explain": "Valid FlowField calculation formulas include Sum, Lookup, Count, Exist, Average, Min, and Max. Modify and Insert are data-manipulation statements, not FlowField formula types."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "type": "multi",
         "q": "Which two statements about entitlement and permission set objects in AL are correct? (Select two.)",
@@ -69474,7 +67015,7 @@ const EXAMS = {
         "explain": "Entitlements can only include same-app permission sets and are online-only. Permission set extensions are additive-only (can't remove permissions), and System-type permission sets can't be edited directly by end users — only copied."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "type": "multi",
         "q": "Which two of the following are valid page types in Business Central, according to Microsoft's page-types training content? (Select two.)",
@@ -69491,7 +67032,7 @@ const EXAMS = {
         "explain": "CardPart and HeadlinePart are among the documented Business Central page types (along with Card, List, ListPart, Document, RoleCenter, Worksheet, ConfirmationDialog, StandardDialog, ListPlus, Navigate, and API). 'TablePart' and 'GridPart' are not Business Central page types."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "hard",
         "type": "multi",
         "q": "Which two of the following are true about non-clustered columnstore indexes (ColumnStoreIndex property) on Business Central tables? (Select two.)",
@@ -69508,7 +67049,7 @@ const EXAMS = {
         "explain": "A non-clustered columnstore index can significantly speed up analytical queries on large tables and can replace multiple SIFT keys that were previously used for summation/count operations, avoiding SIFT's locking issues."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "type": "order",
         "q": "Put the following steps for building a table's structure in Visual Studio Code, using the concepts covered in Business Central's 'Work with tables' training, in a logical order.",
@@ -69521,7 +67062,7 @@ const EXAMS = {
         "explain": "Table design starts with choosing the right type of table, then creating the table object and its properties, then defining fields (including whether each is Normal, FlowField, or FlowFilter), and finally defining keys — where the first key defined becomes the primary key."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "type": "order",
         "q": "Put the following steps for creating a processing-only report in AL in the correct order.",
@@ -69534,7 +67075,7 @@ const EXAMS = {
         "explain": "You mark the report ProcessingOnly, add the data items for the tables you'll read, put per-record logic in OnAfterGetRecord, and use OnPostReport (which runs immediately before the report run completes) to summarize the result, such as showing how many records were processed."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "hard",
         "type": "order",
         "q": "Put the following levels of the Business Central primary/secondary key model in order from the property that determines physical storage order to the property that only adds non-key covering fields.",
@@ -69547,7 +67088,7 @@ const EXAMS = {
         "explain": "Clustered determines physical storage order and is limited to one per table. A unique secondary key enforces uniqueness of the value combination. An ordinary secondary key just creates a supporting index without a uniqueness guarantee. IncludedFields goes a step further, adding extra columns to a non-clustered index purely to cover more queries without making them part of the key itself."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "easy",
         "q": "Which Business Central object type would you use to link and join data from several tables, apply filters, and aggregate results — for example, to publish as a web service or feed a report dataset — instead of iterating record variables manually?",
         "options": [
@@ -69560,7 +67101,7 @@ const EXAMS = {
         "explain": "The Query object provides a relational data model for direct and efficient querying of the underlying database, including joins, filters, and aggregation, and can be used instead of iterating record variables or to feed a report's dataset."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "Which module in the 'Discover the foundation of customizing' learning path teaches how to add or remove fields from an existing page's layout without modifying the base object's source code?",
         "options": [
@@ -69573,7 +67114,7 @@ const EXAMS = {
         "explain": "The 'Extend and modify an existing page' module explains how to add or remove fields from an existing page using page extension objects, and how the Page Designer can be used to change a page's layout."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "easy",
         "q": "Within a report object's dataset, which of these can serve as a column?",
         "options": [
@@ -69586,7 +67127,7 @@ const EXAMS = {
         "explain": "A report column can be a field in a table, a variable, an expression, or even a caption that isn't related to a specific table — not just table fields."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "When a Business Central report is built from more than one table, how does the developer control the order in which data is collected and how the data items relate to each other?",
         "options": [
@@ -69599,7 +67140,7 @@ const EXAMS = {
         "explain": "When a report is based on more than one table, the developer establishes a hierarchy of data items by indenting them, controlling how information is collected across the related tables."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "Reviewing Business Central's page-type documentation, which page type looks like a Card page but also includes a list of detail lines, and is used for entering documents such as sales orders?",
         "options": [
@@ -69612,7 +67153,7 @@ const EXAMS = {
         "explain": "A Document page looks like a Card page but also includes a list with lines (implemented via a linked ListPart page), and is used for documents such as sales orders, invoices, and credit memos."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "q": "What is the primary purpose of a PermissionSet object's Assignable property when set to true?",
         "options": [
@@ -69625,7 +67166,7 @@ const EXAMS = {
         "explain": "Setting Assignable = true on a permission set makes it discoverable and assignable to users through the Permission Sets page in Business Central; non-assignable permission sets act only as building blocks for other permission sets."
       },
       {
-        "domain": "Develop by using AL objects",
+        "domain": "Develop objects by using AL",
         "difficulty": "hard",
         "q": "A permission set grants tabledata Customer = RIMD. What does the RIMD notation represent?",
         "options": [
@@ -69638,7 +67179,7 @@ const EXAMS = {
         "explain": "In a Permissions list, letters like R, I, M, D represent Read, Insert, Modify, and Delete access granted on the table's data — for example, tabledata Customer = RIMD grants full read/insert/modify/delete rights on Customer records."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "In AL, what is the key limitation of the Option data type compared to an Enum object?",
         "options": [
@@ -69651,7 +67192,7 @@ const EXAMS = {
         "explain": "An Option is a zero-based enumerator whose values are stored as integers, but if you want to reuse the same list elsewhere you must redefine every value, and Options on a table field aren't extendable with a table extension — this is why Enum objects, which are separate reusable and extensible objects, are preferred."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "For an Enum object's values to be extended by an enum extension, what must be true?",
         "options": [
@@ -69664,7 +67205,7 @@ const EXAMS = {
         "explain": "Only enums with the Extensible property set to true can be extended by an enumextension object."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "hard",
         "q": "When extension B extends a base enum that extension A has already extended (both adding new values), in what order are the enum values displayed in the UI?",
         "options": [
@@ -69677,7 +67218,7 @@ const EXAMS = {
         "explain": "Enum values are sorted by order of declaration in the UI; if extension B extends extension A, the values declared in extension A are displayed before those declared in extension B."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "What problem can occur if an enum value's Caption contains a comma, such as Caption = 'Diamond Level, with bonus'?",
         "options": [
@@ -69690,7 +67231,7 @@ const EXAMS = {
         "explain": "Having a comma in an enum value's caption can cause it to display over multiple lines in the UI, and the value the user appears to select may not correspond to what's actually saved — which is why AppSourceCop warns if .xlf files contain commas in enum captions."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "When you pass a parameter to an AL procedure by value (the default for fundamental types), what happens to the caller's original variable if the procedure changes the parameter inside its body?",
         "options": [
@@ -69703,7 +67244,7 @@ const EXAMS = {
         "explain": "Passing by value copies the value into the procedure; changes inside the procedure to that parameter do not affect the caller's original variable. To affect the caller's variable, the parameter must be passed by reference using the var keyword."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "easy",
         "q": "Which AL keyword must precede a procedure parameter's declaration to pass it by reference instead of by value?",
         "options": [
@@ -69716,7 +67257,7 @@ const EXAMS = {
         "explain": "Adding the var keyword in front of a parameter passes it by reference, so changes made to the parameter inside the procedure affect the caller's original variable."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "AL procedures can now specify a complex return type directly in the signature, for example: procedure GetCustomerByName(Name: Text): record Customer. What is the main benefit of this over the older pattern of passing a var Customer parameter?",
         "options": [
@@ -69729,7 +67270,7 @@ const EXAMS = {
         "explain": "Returning a complex type (like a Record) directly from a procedure simplifies the code and lets you access members of the returned value directly in expressions, such as calling a field on the result inside an IF statement."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "Which three participants are involved in AL's event-based architecture, according to Microsoft's training content?",
         "options": [
@@ -69742,7 +67283,7 @@ const EXAMS = {
         "explain": "The three participants in AL's event-based architecture are the event (a declaration of an occurrence of change), the publisher (the object containing the event publisher function), and the subscriber (the function that listens for and handles the event)."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "What is the key difference between a Business event and an Integration event in AL?",
         "options": [
@@ -69755,7 +67296,7 @@ const EXAMS = {
         "explain": "Business events are custom events, published by ISVs including Microsoft, that define a formal contract promising their signature won't change in future releases. Integration events don't carry that same promise and can change over time."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "easy",
         "q": "Which type of event is automatically raised by the system when a database table operation such as insert, modify, delete, or rename occurs — without the developer writing an explicit publisher call?",
         "options": [
@@ -69768,7 +67309,7 @@ const EXAMS = {
         "explain": "Trigger events are pre-defined events raised automatically by the system when it performs database table operations (insert, modify, delete, rename), closely associated with table triggers like OnInsert, OnModify, OnDelete, and OnRename."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "In the [IntegrationEvent(IncludeSender, GlobalVarAccess)] attribute, what does setting the first parameter (IncludeSender) to true allow?",
         "options": [
@@ -69781,7 +67322,7 @@ const EXAMS = {
         "explain": "If IncludeSender is set to true on an IntegrationEvent, subscribers can access the publishing object, and therefore call other functions on that same instance. The second parameter, GlobalVarAccess, is deprecated and should always be false."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "hard",
         "q": "An event is declared as an isolated event using [InternalEvent(false, true)]. If one of several subscribers to that event throws an error, what happens?",
         "options": [
@@ -69794,7 +67335,7 @@ const EXAMS = {
         "explain": "Isolated events separate each subscriber into its own transaction. If a subscriber's code errors, only that subscriber's transaction (and its database Modify/Delete/Insert changes) roll back, and execution continues to the next subscriber or is handed back to the caller — the publisher's code keeps running."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "Which keyboard shortcut opens the Event Lookup tool in the AL code editor, letting a developer search for a published event and insert a matching event subscriber at the cursor?",
         "options": [
@@ -69807,7 +67348,7 @@ const EXAMS = {
         "explain": "Shift+Alt+E invokes the Event Lookup list in the AL code editor, letting you search and insert an event subscriber template for a selected event at the cursor position."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "In AL, what is the purpose of the interface object type?",
         "options": [
@@ -69820,7 +67361,7 @@ const EXAMS = {
         "explain": "An AL interface declares an interface name along with method signatures only (no code); codeunits (or extensible enums) that implement the interface must use the implements keyword and provide the actual logic."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "Which AL snippet shortcut creates the basic layout for a new interface object in Visual Studio Code?",
         "options": [
@@ -69833,7 +67374,7 @@ const EXAMS = {
         "explain": "Typing 'tinterface' creates the basic layout for an interface object when using the AL Language extension."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "Which two new AL operators, introduced for interfaces, let you test whether an interface variable supports a specific interface and cast it to that interface?",
         "options": [
@@ -69846,7 +67387,7 @@ const EXAMS = {
         "explain": "The 'is' operator tests whether an interface instance (or a Variant) supports a specific interface, and the 'as' operator casts an interface instance (or Variant) to a target interface, throwing a runtime error if the cast isn't supported."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "hard",
         "q": "An extensible enum is used to select which codeunit implementation of an interface should run. An enum extension that supplied one of the values gets uninstalled, but the persisted setting still points at that now-missing value. Which enum property is designed to gracefully handle this situation?",
         "options": [
@@ -69859,7 +67400,7 @@ const EXAMS = {
         "explain": "The UnknownValueImplementation property specifies the interface implementer to use for ordinal enum values that aren't in the currently installed list of values — for example, after an enum extension providing that value has been uninstalled — avoiding a raw technical error."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "Which AL attribute must be added to a local procedure so that it can be called using the OK := MyProcedure(...) pattern, catching runtime errors instead of letting them propagate normally?",
         "options": [
@@ -69872,7 +67413,7 @@ const EXAMS = {
         "explain": "Setting the TryFunction attribute on a procedure turns it into a try method: it has a Boolean return, and if the caller uses that return value (e.g., in an if or OK := statement), errors inside it are caught rather than propagated as usual."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "hard",
         "q": "Which statement about try methods (TryFunction) in AL is correct?",
         "options": [
@@ -69885,7 +67426,7 @@ const EXAMS = {
         "explain": "Changes made to the database by a try method are not rolled back, and by default Business Central server configuration prevents including database write transactions inside a try method (doing so causes a runtime error). Try methods can't have a user-defined return type — only the Boolean try-success value."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "hard",
         "q": "A procedure is marked with [ErrorBehavior(ErrorBehavior::Collect)]. What effect does this have on error handling inside that procedure's scope?",
         "options": [
@@ -69898,7 +67439,7 @@ const EXAMS = {
         "explain": "The ErrorBehavior(ErrorBehavior::Collect) attribute enables collectible errors: instead of stopping on the first error, AL code implementation continues to the end and gathers errors as they occur, which can then be retrieved with System.GetCollectedErrors()."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "Which System data type method returns a value indicating whether any errors have been collected in the current error-collection scope?",
         "options": [
@@ -69911,7 +67452,7 @@ const EXAMS = {
         "explain": "System.HasCollectedErrors() indicates whether errors have been collected in the current scope; System.GetCollectedErrors() retrieves them, and System.ClearCollectedErrors() clears the list."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "Which AL statement retrieves records from a table and lets you specify field(s) to sort by before running a Find or FindSet statement?",
         "options": [
@@ -69924,7 +67465,7 @@ const EXAMS = {
         "explain": "SetCurrentKey lets you specify the field(s) to sort by before calling Find/FindSet/FindFirst, which changes the order (and can change the specific record returned by FindFirst)."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "Which statement about SetRange versus SetFilter in AL is correct?",
         "options": [
@@ -69937,7 +67478,7 @@ const EXAMS = {
         "explain": "SetRange lets you specify a From/To value for a field but can't express greater-than/less-than conditions. SetFilter accepts a string with operators like >, <, <>, .., &, and | for more complex filter expressions."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "type": "multi",
         "q": "Which two of the following are true about the Option data type and Enum object types in AL? (Select two.)",
@@ -69954,7 +67495,7 @@ const EXAMS = {
         "explain": "Option is a zero-based enumerator whose values are stored as integers. Enums, unlike Options, are separate reusable objects and can be extended with enum extensions when Extensible = true. Options on table fields are NOT extendable via table extension."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "type": "multi",
         "q": "Which two of the following are among the three types of events described in Business Central's event-based architecture training? (Select two.)",
@@ -69971,7 +67512,7 @@ const EXAMS = {
         "explain": "The training describes three types of events: Business, Integration, and Trigger events. 'Scheduled events' and 'Webhook events' are not part of this AL event taxonomy."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "hard",
         "type": "multi",
         "q": "Which two of the following statements correctly describe collectible errors (ErrorBehavior::Collect) in AL? (Select two.)",
@@ -69988,7 +67529,7 @@ const EXAMS = {
         "explain": "System.GetCollectedErrors() retrieves collected errors, and ErrorInfo.AddAction() lets you define a custom action (caption, codeunit ID, method name) shown in the error UI. Clearing collected errors does NOT roll back database changes, and collectible errors can be used across codeunits and page extensions, not just table triggers."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "type": "order",
         "q": "Put the following steps for publishing and subscribing to a custom AL integration event in the correct order.",
@@ -70001,7 +67542,7 @@ const EXAMS = {
         "explain": "Implementing events follows: publish the event (declare the publisher function with the IntegrationEvent attribute), raise the event (call the publisher function from the relevant code), subscribe to the event (declare a subscriber with EventSubscriber pointing to the publisher), and then implement the subscriber's handling logic."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "Which statement about local versus global procedures in AL is correct?",
         "options": [
@@ -70014,7 +67555,7 @@ const EXAMS = {
         "explain": "A procedure declared without the local keyword is global and can be called from other AL objects; a procedure declared as local can only be called from within the object where it's defined."
       },
       {
-        "domain": "Develop by using AL",
+        "domain": "Develop user experiences and logic by using AL",
         "difficulty": "easy",
         "q": "Which built-in AL method retrieves the text of the most recent error raised by Business Central, typically used after a try-method call returns false?",
         "options": [
@@ -70027,7 +67568,7 @@ const EXAMS = {
         "explain": "GetLastErrorText() retrieves the text of the last error generated by Business Central, commonly used to display a friendlier message after a try method call returns false."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Test and monitor AL code",
         "difficulty": "medium",
         "q": "According to Microsoft's app-testing guidance, why should a developer avoid testing an AppSource-bound extension only in an on-premises deployment before submission?",
         "options": [
@@ -70040,7 +67581,7 @@ const EXAMS = {
         "explain": "The guidance states you should always test in a Business Central online environment, because testing only on-premises might miss errors that would surface online — and Microsoft validates apps online using Docker-based builds matching the current production version."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Test and monitor AL code",
         "difficulty": "medium",
         "q": "When testing an extension before AppSource submission, why is it recommended NOT to test using a user assigned the SUPER permission set?",
         "options": [
@@ -70053,7 +67594,7 @@ const EXAMS = {
         "explain": "A SUPER user can do everything without issue, so testing with that permission set won't catch true app bugs related to missing permissions. Instead, testing should use a user with only BUS FULL ACCESS, LOCAL, and the extension's own permission sets."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Test and monitor AL code",
         "difficulty": "medium",
         "q": "What is the primary purpose of the in-client page scripting tool in the Business Central web client?",
         "options": [
@@ -70066,7 +67607,7 @@ const EXAMS = {
         "explain": "The page scripting tool records interactions with the UI (opening pages, selecting actions, filling fields) and can replay them to automatically repeat the same actions, giving real-time success/failure feedback per step — commonly used for user acceptance testing (UAT)."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Test and monitor AL code",
         "difficulty": "medium",
         "q": "Which permission set (or equivalent permissions) does a user account need in order to record a scenario with the Business Central page scripting tool?",
         "options": [
@@ -70079,7 +67620,7 @@ const EXAMS = {
         "explain": "To record a scenario with the page scripting tool, the user account needs the PAGESCRIPTING - REC permission set (or equivalent permissions); PAGESCRIPTING - PLAY is needed to play back a recording."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Test and monitor AL code",
         "difficulty": "hard",
         "q": "What is a documented limitation of the Business Central page scripting tool?",
         "options": [
@@ -70092,7 +67633,7 @@ const EXAMS = {
         "explain": "The page scripting tool focuses on capturing actions from executing AL code — it is not a generic HTML automation tool, so it can't automate control add-ins, embedded Power BI reports, or anything outside the Business Central web client experience."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Test and monitor AL code",
         "difficulty": "medium",
         "q": "In Business Central, telemetry can be enabled at which two levels (pick the description that correctly reflects both)?",
         "options": [
@@ -70105,7 +67646,7 @@ const EXAMS = {
         "explain": "Telemetry in Business Central can be enabled at the environment level and separately at the app/extension level (via an Application Insights connection string in app.json), and both online and on-premises deployments can emit telemetry to Azure Application Insights."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Test and monitor AL code",
         "difficulty": "medium",
         "q": "Which Azure service, described as an extensible Application Performance Management (APM) service, is used to gather and analyze Business Central telemetry data?",
         "options": [
@@ -70118,7 +67659,7 @@ const EXAMS = {
         "explain": "Application Insights, a feature of Azure Monitor, is an extensible APM service used to monitor live applications, detect anomalies, and analyze telemetry — including telemetry emitted by Business Central."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Test and monitor AL code",
         "difficulty": "hard",
         "q": "In Application Insights, Business Central telemetry is stored as traces in Azure Monitor Logs. Which query language is used to write log queries against this data?",
         "options": [
@@ -70131,7 +67672,7 @@ const EXAMS = {
         "explain": "Telemetry from Business Central is stored in Azure Monitor Logs in the traces table, and log queries against it are written in the Kusto Query Language (KQL) — for example, 'traces | take 100 | sort by timestamp desc'."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Test and monitor AL code",
         "difficulty": "medium",
         "q": "Which of the following is NOT one of the operation categories Business Central currently offers telemetry on, according to Microsoft's training content?",
         "options": [
@@ -70144,7 +67685,7 @@ const EXAMS = {
         "explain": "Documented telemetry operation categories include Authorization, Company lifecycle, Long running operation (SQL query), Report generation, and Web service requests. 'Client-side JavaScript rendering time' is not one of them."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Test and monitor AL code",
         "difficulty": "medium",
         "q": "To send Business Central telemetry to a specific Azure Application Insights resource, what must be entered on the Application Insights Key page in the Business Central administration center?",
         "options": [
@@ -70157,7 +67698,7 @@ const EXAMS = {
         "explain": "After creating an Application Insights resource in Azure, you enter its connection string or instrumentation key for the environment in the Business Central administration center, which triggers a required environment restart. Microsoft recommends the connection string, because support for instrumentation key ingestion ended on March 31, 2025."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Test and monitor AL code",
         "difficulty": "medium",
         "q": "How is Azure Application Insights typically billed?",
         "options": [
@@ -70170,7 +67711,7 @@ const EXAMS = {
         "explain": "Azure Application Insights is billed based on the volume of telemetry data sent (data ingestion) and how long you want the data retained (data retention)."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Test and monitor AL code",
         "difficulty": "easy",
         "q": "Which tool would a project manager or functional consultant, who prefers a no-code approach, use to set up alerts based on Business Central telemetry?",
         "options": [
@@ -70183,7 +67724,7 @@ const EXAMS = {
         "explain": "For project managers, product owners, or functional consultants, the no-code option recommended for telemetry alerting is Power BI Metrics; Azure Application Insights Alerts, Azure Logic Apps, and Power Automate are the suggested low-code alternatives for more control."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Install, develop, and deploy for Business Central",
         "difficulty": "medium",
         "q": "Which AL code analyzer enforces the official AL Coding Guidelines and flags issues such as missing whitespace around binary operators (rule AA0001)?",
         "options": [
@@ -70196,7 +67737,7 @@ const EXAMS = {
         "explain": "CodeCop is the analyzer that enforces the official AL Coding Guidelines; rule AA0001 (spacing around binary operators such as := + - AND OR =) is one of its documented rules."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Install, develop, and deploy for Business Central",
         "difficulty": "medium",
         "q": "Which analyzer enforces rules that must be respected by extensions meant to customize the Business Central Web Client?",
         "options": [
@@ -70209,7 +67750,7 @@ const EXAMS = {
         "explain": "UICop enforces rules for extensions meant to customize the Web Client experience, distinct from CodeCop (general coding guidelines), AppSourceCop (AppSource submission rules), and PerTenantExtensionCop (per-tenant extension rules)."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Test and monitor AL code",
         "difficulty": "medium",
         "type": "multi",
         "q": "Which two of the following recommendations are part of Microsoft's guidance for testing an extension before submitting it to AppSource? (Select two.)",
@@ -70226,7 +67767,7 @@ const EXAMS = {
         "explain": "Guidance calls for testing 100% of the app's functionality (Microsoft won't test it all for you) and confirming the extension can be installed/published/uninstalled/republished cleanly. Testing should avoid SUPER users and should be done online, not only on-premises."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Test and monitor AL code",
         "difficulty": "medium",
         "type": "multi",
         "q": "Which two of the following are true about Business Central telemetry, per Microsoft's Application Insights training content? (Select two.)",
@@ -70243,7 +67784,7 @@ const EXAMS = {
         "explain": "Per-extension telemetry is enabled via a connection string in app.json, and telemetry data is queried as traces using KQL. Both online and on-premises environments can emit telemetry, and setting the Application Insights key does trigger a required environment restart."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Test and monitor AL code",
         "difficulty": "medium",
         "type": "order",
         "q": "Put the following steps for enabling environment-level Application Insights telemetry for a Business Central environment in the correct order.",
@@ -70256,7 +67797,7 @@ const EXAMS = {
         "explain": "You first provision the Application Insights resource in Azure to get an instrumentation key, then navigate to the environment in the Business Central administration center, enter the key and save, which automatically triggers the required environment restart."
       },
       {
-        "domain": "Work with development tools",
+        "domain": "Test and monitor AL code",
         "difficulty": "easy",
         "q": "Which permission set (or equivalent permissions) is required to play back a previously recorded scenario using the Business Central page scripting tool?",
         "options": [
@@ -70483,6 +68024,292 @@ const EXAMS = {
         ],
         "correct": 3,
         "explain": "The JsonObject, JsonArray, and JsonToken data types are used to read and construct JSON data in AL when working with REST services, as covered in the 'Use and read JSON in Business Central' unit."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "easy",
+        "q": "Which page type do you use to build a Copilot experience in Business Central, with input and output areas and built-in safety controls?",
+        "options": [
+          "NavigatePage with a wizard step",
+          "ConfigurationDialog",
+          "StandardDialog",
+          "PromptDialog"
+        ],
+        "correct": 3,
+        "explain": "The PromptDialog page type, introduced in runtime 12.1, gives a consistent Copilot experience with signature visuals and built-in safety controls."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "medium",
+        "q": "How do you register a new Copilot capability in AL?",
+        "options": [
+          "Create a permission set named after the capability",
+          "Publish an API page whose entity name matches the capability, then add it to app.json features",
+          "Extend the Copilot Capability enum, then register it with the Copilot Capability codeunit",
+          "Add a capability entry to app.json under features"
+        ],
+        "correct": 2,
+        "explain": "You add an enumextension of the Copilot Capability enum, then register it through the Copilot Capability codeunit, typically from an install codeunit."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "medium",
+        "q": "An extension calls the AI module with a Copilot capability it never registered. What happens?",
+        "options": [
+          "An error is thrown",
+          "The capability registers itself automatically",
+          "The call silently returns an empty response",
+          "The call runs in preview mode"
+        ],
+        "correct": 0,
+        "explain": "Every extension must register its capability. If the extension using a capability hasn't registered it, an error is thrown."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "medium",
+        "q": "Where can a customer administrator deactivate a registered Copilot capability?",
+        "options": [
+          "The Profiles (Roles) page",
+          "The Extension Management page, by uninstalling the app",
+          "The Copilot & agent capabilities page",
+          "The Database Access Intent List page"
+        ],
+        "correct": 2,
+        "explain": "Registered capabilities appear on the Copilot & agent capabilities page. They're active by default, and admins can deactivate them there at any time."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "easy",
+        "q": "What does setting IsPreview to true on a PromptDialog page do?",
+        "options": [
+          "Shows a Preview label in all display modes",
+          "Hides the page from users without a preview license",
+          "Blocks the page in production environments",
+          "Turns off telemetry for the page"
+        ],
+        "correct": 0,
+        "explain": "IsPreview adds a Preview label on all display modes, telling users the feature is subject to change. Microsoft recommends most new Copilot experiences start in preview."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "medium",
+        "q": "Which Image property value should the action that opens a Copilot experience use?",
+        "options": [
+          "AI",
+          "Lightning",
+          "Sparkle",
+          "Copilot"
+        ],
+        "correct": 2,
+        "explain": "For consistency across generative AI experiences, the invoking action's Image property should be Sparkle, or SparkleFilled to make one option more prominent."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "medium",
+        "q": "What are the PromptMode values of a PromptDialog page?",
+        "options": [
+          "Input, Output and Confirm",
+          "Edit, View and Close",
+          "Draft, Review and Publish",
+          "Prompt, Generate and Content"
+        ],
+        "correct": 3,
+        "explain": "PromptMode defaults to Prompt. Generate triggers generating output, and Content shows the result. You can set CurrPage.PromptMode before the page opens."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "hard",
+        "q": "Where do you define the Generate action on a PromptDialog page?",
+        "options": [
+          "As a field with the ExtendedDatatype Generate",
+          "In the page's OnOpenPage trigger",
+          "As systemaction(Generate) in an area(SystemActions) control",
+          "As a normal action in area(Processing), with the Generate tag set on the action itself"
+        ],
+        "correct": 2,
+        "explain": "PromptDialog supports system actions. You add an area(SystemActions) control and define systemaction(Generate), whose OnAction trigger runs the generation code."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "hard",
+        "q": "Why should a PromptDialog page set Extensible to false?",
+        "options": [
+          "So the capability is billed by Microsoft",
+          "So other providers' extensions can't interfere with your Copilot experience",
+          "So the page loads faster for users on mobile devices and slow network connections",
+          "So the page can be translated into other languages"
+        ],
+        "correct": 1,
+        "explain": "Microsoft's guidance is to set Extensible to false so that extensions from other providers don't interfere with the experience you provide."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "medium",
+        "q": "Which of these does the Business Central AI module support?",
+        "options": [
+          "Chat completion and embeddings",
+          "Speech transcription with Whisper",
+          "Video summarization",
+          "Image generation with DALL-E"
+        ],
+        "correct": 0,
+        "explain": "The AI module supports text completion, chat completion and embeddings. It doesn't support image generation or speech transcription."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "easy",
+        "q": "Which two availability levels can you register a Copilot capability with?",
+        "options": [
+          "Preview or generally available",
+          "Free or billed",
+          "Sandbox or production",
+          "Internal or AppSource"
+        ],
+        "correct": 0,
+        "explain": "The Copilot Availability enum has two values: in preview, or generally available."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "hard",
+        "q": "From Business Central 2025 release wave 2, which billing types can a developer choose for a Copilot capability?",
+        "options": [
+          "Custom Billed, Microsoft Billed, or Not Billed",
+          "Prepaid, postpaid, or trial",
+          "Monthly, yearly, or perpetual",
+          "Per user, per tenant, or per call, depending on the publisher's license agreement"
+        ],
+        "correct": 0,
+        "explain": "The developer chooses Custom Billed (by the partner), Microsoft Billed, or Not Billed."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "hard",
+        "q": "Which agent interface defines how agent instances are created and configured, including default settings and setup pages?",
+        "options": [
+          "IAgentTaskExecution",
+          "IAgentFactory",
+          "IAgentMetadata",
+          "IAgentInstructions"
+        ],
+        "correct": 1,
+        "explain": "IAgentFactory covers creation and configuration. IAgentMetadata provides runtime metadata, and IAgentTaskExecution controls how tasks run."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "hard",
+        "q": "Where can't you create Business Central agent instances programmatically?",
+        "options": [
+          "In an interactive user session",
+          "In page actions that a user selects from a list page in the web client",
+          "In install codeunits, upgrade codeunits, or background sessions",
+          "In a custom setup wizard"
+        ],
+        "correct": 2,
+        "explain": "Agent creation needs an interactive user session, so it isn't possible from install or upgrade codeunits, or background sessions."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "medium",
+        "q": "Which codeunit do you use to create agent tasks from AL, for example from a page action or a business event?",
+        "options": [
+          "Agent Task Builder",
+          "Task Scheduler",
+          "Copilot Capability",
+          "Job Queue Dispatcher"
+        ],
+        "correct": 0,
+        "explain": "The Agent Task Builder codeunit is the primary interface for creating agent tasks from actions, events or email triggers."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "hard",
+        "q": "Your IAgentFactory implementation returns false from ShowCanCreateAgent. What's the effect?",
+        "options": [
+          "Existing instances are deactivated",
+          "Only agent administrators can create instances in the UI, and code can't create any",
+          "No instances can be created at all, even from code",
+          "Users can't create instances in the UI, but code still can"
+        ],
+        "correct": 3,
+        "explain": "Returning false hides creation in the UI, but it doesn't prevent programmatic creation of agents."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "medium",
+        "q": "How is each Business Central agent instance uniquely identified in the agent APIs?",
+        "options": [
+          "By its company name",
+          "By its User Security ID",
+          "By its display name",
+          "By its Copilot capability value"
+        ],
+        "correct": 1,
+        "explain": "Each agent instance is identified by its User Security ID, which is passed to all the methods of the API."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "medium",
+        "q": "Which objects support the DataAccessIntent property for read scale-out?",
+        "options": [
+          "Role Center pages and profiles",
+          "Reports, API pages, and queries",
+          "Codeunits and XMLports",
+          "Tables, table extensions, and enums"
+        ],
+        "correct": 1,
+        "explain": "Read scale-out supports reports, API pages and query objects. On pages, the property only applies to API pages."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "hard",
+        "q": "You set DataAccessIntent to ReadOnly on a query. What does that guarantee?",
+        "options": [
+          "Nothing: it's only a hint that a read-only replica can be used",
+          "The query also blocks every write in the same transaction until it has finished",
+          "The query can never return stale data",
+          "The query always runs on the secondary replica"
+        ],
+        "correct": 0,
+        "explain": "ReadOnly states that the code only needs read access. It doesn't guarantee the secondary replica is used, and for queries it only fully applies when exposed through OData."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "hard",
+        "q": "How can a caller override the data access intent when calling an API page?",
+        "options": [
+          "With the Data-Access-Intent HTTP request header",
+          "With a $readonly OData query option",
+          "By calling the page from a background session",
+          "By setting the page's Editable property at runtime"
+        ],
+        "correct": 0,
+        "explain": "When calling an API page or API query, the property value can be overridden with the Data-Access-Intent request header."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "medium",
+        "q": "An extension calls IsolatedStorage.Get without a DataScope. Which scope is used?",
+        "options": [
+          "CompanyAndUser",
+          "User",
+          "Company",
+          "Module"
+        ],
+        "correct": 3,
+        "explain": "If no DataScope is passed, the default DataScope::Module is used, which makes the value available in the extension's context."
+      },
+      {
+        "domain": "Integrate Business Central with other applications",
+        "difficulty": "medium",
+        "q": "Which IsolatedStorage DataScope makes a value available only to one user in one company, within the app?",
+        "options": [
+          "Module",
+          "Company",
+          "User",
+          "CompanyAndUser"
+        ],
+        "correct": 3,
+        "explain": "CompanyAndUser scopes the record to a specific user and company within the app context."
       }
     ]
   },
@@ -82937,1928 +80764,6 @@ const EXAMS = {
       }
     ]
   },
-  "PL-200": {
-    "code": "PL-200",
-    "cert": "Microsoft Certified: Power Platform Functional Consultant Associate",
-    "title": "Demonstrate the use of Microsoft Power Platform solutions to simplify, automate, and empower business processes for organizations in the role of a Functional Consultant.",
-    "level": "Intermediate",
-    "beta": false,
-    "passScore": 700,
-    "certUrl": "https://learn.microsoft.com/en-us/credentials/certifications/power-platform-functional-consultant-associate/",
-    "studyGuideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-200",
-    "prereqs": [
-      "As a candidate for this certification, you perform discovery, capture requirements, engage subject matter experts and stakeholders, and configure business solutions by using Microsoft Power Platform tools and components. You create application enhancements, tailored user experiences, and process automation.",
-      "As a candidate, you implement the design provided by and in collaboration with a solution architect and the standards, branding, and artifacts established by user experience designers. You implement integrations with third-party applications and services. You generate training documentation, and you facilitate training and enablement.",
-      "You must interact and effectively communicate with members of a delivery team, stakeholders, and customer teams while championing for their success. You must have an understanding of application lifecycle management (ALM) practices for Microsoft Power Platform and quality assurance. You should be familiar with using Microsoft Dataverse, Microsoft Power Apps, Microsoft Power Automate cloud flows, Microsoft Power Pages, and Microsoft Power Platform environments, and have proficiency in data modeling, user experience design, and requirements analysis."
-    ],
-    "resources": [
-      {
-        "label": "Exam PL-200 study guide",
-        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-200"
-      },
-      {
-        "label": "Exam scoring and score reports",
-        "url": "https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports"
-      },
-      {
-        "label": "Exam sandbox",
-        "url": "https://aka.ms/examdemo"
-      },
-      {
-        "label": "Microsoft Q&A",
-        "url": "https://learn.microsoft.com/en-us/answers/products/"
-      }
-    ],
-    "domains": [
-      {
-        "name": "Configure Microsoft Dataverse",
-        "weight": "25-30%",
-        "mid": 27.5,
-        "link": "https://learn.microsoft.com/en-us/training/modules/get-started-with-powerapps-common-data-service/",
-        "skills": [
-          "Create or modify standard, activity, or virtual tables",
-          "Create new tables or modify existing tables",
-          "Determine which type of relationship to implement, including one-to-many and many-to-many",
-          "Configure table relationships including behaviors and cascading rules",
-          "Create new or modify existing columns, including rollup and formula",
-          "Configure table properties",
-          "Configure Dataverse search, and manage the search index",
-          "Manage auditing",
-          "Describe options for importing and exporting data",
-          "Configure duplicate detection settings",
-          "Configure bulk deletion",
-          "Configure security settings",
-          "Manage business units",
-          "Create and manage security roles",
-          "Create and manage users and teams",
-          "Create and manage column security",
-          "Configure hierarchy security",
-          "Configure Microsoft Entra ID group teams"
-        ]
-      },
-      {
-        "name": "Create apps by using Microsoft Power Apps",
-        "weight": "25-30%",
-        "mid": 27.5,
-        "link": "https://learn.microsoft.com/en-us/training/modules/get-started-with-model-driven-apps-in-powerapps/",
-        "skills": [
-          "Create and configure multiple form types",
-          "Use controls in the form designer",
-          "Create and configure views",
-          "Configure custom pages",
-          "Configure modern commanding by using Power Fx",
-          "Embed a canvas app in a model-driven app form",
-          "Add Microsoft Power BI dashboards and reports in a model-driven app",
-          "Describe canvas apps",
-          "Describe canvas app structure",
-          "Describe form navigation, formulas, variables and collections, and error handling",
-          "Describe how Microsoft Power Automate flows are called from a canvas app",
-          "Configure pages, forms, lists, and navigation (Power Pages)",
-          "Describe advanced Power Pages features, including document management, search, multi-step forms, and Power BI",
-          "Configure website security including web roles and page access",
-          "Describe use cases for templates",
-          "Describe authentication options"
-        ]
-      },
-      {
-        "name": "Create and manage logic and process automation",
-        "weight": "25-30%",
-        "mid": 27.5,
-        "link": "https://learn.microsoft.com/en-us/training/modules/introduction-expressions/",
-        "skills": [
-          "Describe types of flows, use cases, and flow components, including when to use a classic workflow",
-          "Describe components of a connector",
-          "Implement logic controls including branches, loops, conditions, error handling, and variables",
-          "Implement dynamic content and expressions",
-          "Work with the Dataverse connector",
-          "Manage and troubleshoot flows",
-          "Configure a business process flow",
-          "Add stages, workflows, and flow steps to a business process flow",
-          "Manage the business process flow table for a business process flow",
-          "Configure a workflow",
-          "Troubleshoot workflows",
-          "Manage workflow logs",
-          "Configure low-code plug-ins",
-          "Create and manage Power Fx functions and formulas",
-          "Create and configure business rules"
-        ]
-      },
-      {
-        "name": "Manage environments",
-        "weight": "15-20%",
-        "mid": 17.5,
-        "link": "https://learn.microsoft.com/en-us/training/modules/introduction-solutions/",
-        "skills": [
-          "Describe use cases for app checker and solution checker",
-          "Create and manage Dataverse solutions",
-          "Describe the difference between managed and unmanaged Dataverse solutions",
-          "Manage Microsoft Power Platform environments for development",
-          "Import and export Dataverse solutions",
-          "Configure email integration",
-          "Configure Microsoft SharePoint integration",
-          "Describe options for document management",
-          "Work with Microsoft Word templates"
-        ]
-      }
-    ],
-    "questions": [
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "easy",
-        "q": "You need to create a table whose rows are populated at runtime with data from an external Azure SQL Database, without duplicating that data inside Dataverse. Which table type should you use?",
-        "options": [
-          "Virtual table",
-          "Standard table",
-          "Elastic table",
-          "Activity table"
-        ],
-        "correct": 0,
-        "explain": "Virtual tables are custom Dataverse tables whose columns contain data sourced dynamically at runtime from an external data source, so the data isn't duplicated into Dataverse. Standard tables store native Dataverse data, activity tables track time-based interactions, and elastic tables (backed by Azure Cosmos DB) are for very large native datasets."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "q": "Which statement about Dataverse activity tables is correct?",
-        "options": [
-          "Activity tables cannot have a primary column such as Subject",
-          "Custom activity tables cannot be created",
-          "Activity tables can be owned by an organization",
-          "Activity tables can only be owned by a user or a team"
-        ],
-        "correct": 3,
-        "explain": "Activity tables are a special kind of table that only a user or team can own; an organization can't own activity tables. They do have a primary column, which is automatically set to Subject, and custom activity tables can be created by selecting the Activity type when creating a table."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "q": "A maker wants users to select multiple applicable product categories on one row and also wants that column referenced inside a rollup column. Which limitation of the Dataverse Choices (multi-select) column type is most relevant?",
-        "options": [
-          "Choices columns can't be used in workflows, business process flows, business rules, charts, rollup columns, or calculated columns",
-          "Choices columns can only store a maximum of two selected values per row",
-          "Choices columns are not supported on any model-driven app forms",
-          "Choices columns cannot be marked as required"
-        ],
-        "correct": 0,
-        "explain": "Multi-select Choices columns have documented limitations: they can't be used in workflows, business process flows, business rules, charts, rollup columns, or calculated columns, and aren't supported in legacy or bulk-edit forms."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "easy",
-        "q": "When you add a Currency data type column to a Dataverse table, how many actual columns are created?",
-        "options": [
-          "2",
-          "1",
-          "3",
-          "4"
-        ],
-        "correct": 3,
-        "explain": "Adding a currency column creates four columns: the numeric Currency value, a read-only Currency(Base) value converted to the base currency, a Currency lookup to the active currency, and a decimal Exchange rate column."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "q": "A maker needs to reference a numeric column inside a Dataverse calculated column formula. Which numeric data type should be avoided because several Dataverse features, including calculated columns, don't support it?",
-        "options": [
-          "Currency",
-          "Float",
-          "Whole Number",
-          "Decimal"
-        ],
-        "correct": 1,
-        "explain": "Float stores only a close approximation of a value, and several Dataverse features, including calculated columns, don't support it. Whole Number, Decimal, and Currency don't have this restriction."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "q": "An organization wants to guarantee that a Location record can never be deleted while related Desk records still reference it. Which Delete action setting should be configured on the one-to-many relationship?",
-        "options": [
-          "Cascade Active",
-          "Restrict",
-          "Cascade All",
-          "Remove Link"
-        ],
-        "correct": 1,
-        "explain": "The Delete action supports Cascade All, Remove Link, and Restrict. Restrict prevents the primary table row from being deleted while related rows exist; Cascade Active is not a valid option for the Delete action."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "hard",
-        "q": "A solution architect wants a new one-to-many relationship, from a custom table to an existing related system table, to cascade Delete so that removing the custom-table row automatically deletes the related system-table rows. What should the architect expect?",
-        "options": [
-          "A custom table can't be the primary table in a relationship with a related system table where any action is set to Cascade All, Cascade Active, or Cascade User-Owned",
-          "Cascading behaviors are blocked only for many-to-many relationships, not one-to-many",
-          "Cascading first requires hierarchy security to be enabled on the environment",
-          "This configuration is fully supported for both custom and system related tables"
-        ],
-        "correct": 0,
-        "explain": "Microsoft documents a limitation: a custom table can't be the primary table in a relationship with a related system table that cascades, meaning no action can be set to Cascade All, Cascade Active, or Cascade User-Owned in that configuration."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "q": "Which action on a Dataverse one-to-many relationship defines what happens to a related child row when its lookup value in a parental relationship is changed to point at a different parent row?",
-        "options": [
-          "Merge",
-          "Share",
-          "Reparent",
-          "Assign"
-        ],
-        "correct": 2,
-        "explain": "The Reparent action controls behavior when the lookup value of a related table row in a parental relationship changes to reference a different primary row."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "hard",
-        "type": "multi",
-        "q": "Which two of the following are valid cascading behavior options for the Assign action on a Dataverse one-to-many relationship? (Select two.)",
-        "options": [
-          "Cascade User-Owned",
-          "Restrict",
-          "Remove Link",
-          "Cascade All"
-        ],
-        "correct": [
-          0,
-          3
-        ],
-        "explain": "The Assign action supports Cascade All, Cascade Active, Cascade User-Owned, and Cascade None. Restrict and Remove Link are options for the Delete action only."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "easy",
-        "q": "How does Dataverse implement a many-to-many (N:N) relationship between two tables?",
-        "options": [
-          "By adding one lookup column to each table that points directly at the other table",
-          "By placing both tables in the same business unit",
-          "By using a special intersect (relationship) table that links rows of both tables",
-          "By duplicating every row between the two tables"
-        ],
-        "correct": 2,
-        "explain": "A many-to-many relationship depends on a special relationship (intersect) table, so that many rows of one table can be related to many rows of another table."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "q": "A functional consultant needs to grant a group of users temporary Read, Write, and Append access to records they don't own, without assigning security roles directly to the group. Which Dataverse team type fits this requirement?",
-        "options": [
-          "Business unit",
-          "Microsoft Entra ID group team",
-          "Owner team",
-          "Access team"
-        ],
-        "correct": 3,
-        "explain": "An access team doesn't own records and doesn't have security roles assigned to it; its members' privileges come from their own roles, and records are shared with the team, granting it access rights such as Read, Write, and Append."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "q": "Which statement correctly describes a Microsoft Entra ID group team in Dataverse?",
-        "options": [
-          "It can own records and have security roles assigned, and membership is dynamically derived from the corresponding Microsoft Entra ID group",
-          "It cannot be assigned a security role under any circumstance",
-          "Team membership must always be added and removed manually inside the environment",
-          "It behaves identically to an access team and can never own records"
-        ],
-        "correct": 0,
-        "explain": "Like owner teams, a Microsoft Entra ID group team can own records and have security roles assigned. Team members are dynamically derived (added and removed) based on their Microsoft Entra ID group membership when they access the environment."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "type": "multi",
-        "q": "A maker is choosing which columns to secure with Dataverse column-level security. Which two of the following column types can NOT be secured? (Select two.)",
-        "options": [
-          "Whole Number columns",
-          "Single line of text columns",
-          "Lookup columns",
-          "Formula columns"
-        ],
-        "correct": [
-          2,
-          3
-        ],
-        "explain": "Columns that can't be secured include lookup columns, formula columns, primary name columns, and system columns such as createdon and statecode. Single line of text and Whole Number columns can generally be secured."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "easy",
-        "q": "Which security role is required to configure column-level security in a Dataverse environment?",
-        "options": [
-          "Environment Maker",
-          "System Customizer",
-          "Basic User",
-          "System Administrator"
-        ],
-        "correct": 3,
-        "explain": "Configuring column-level security requires the System Administrator role; data is never hidden from system administrators, so testing must be done with a non-admin account."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "hard",
-        "q": "A customer service organization wants managers to view case records handled by teams in other business units, based on an assigned job position rather than the formal reporting (manager) relationship. Which hierarchy security model should be enabled?",
-        "options": [
-          "Column-level security",
-          "Business unit hierarchy",
-          "Manager hierarchy",
-          "Position hierarchy"
-        ],
-        "correct": 3,
-        "explain": "The position hierarchy model allows data access across business units and is based on tagging users with defined job positions, rather than the direct manager reporting structure used by the manager hierarchy model."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "q": "By default in the manager hierarchy security model, what relationship must exist between a manager's business unit and a direct report's business unit?",
-        "options": [
-          "The manager must always hold the System Administrator role",
-          "They must always be different business units",
-          "The manager must be in the same business unit as the report, or in a parent business unit of the report's business unit",
-          "There is no restriction of any kind by default"
-        ],
-        "correct": 2,
-        "explain": "By default (ManagersMustBeInSameOrParentBusinessUnitAsReports = true), a manager must be in the same business unit as the report or in a parent business unit of the report's business unit, unless this restriction is explicitly changed."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "easy",
-        "q": "Within a single Dataverse duplicate detection rule that contains multiple matching criteria lines, how are those criteria lines evaluated?",
-        "options": [
-          "Only the first line is evaluated",
-          "As an AND condition",
-          "As an OR condition",
-          "In random order"
-        ],
-        "correct": 1,
-        "explain": "Criteria lines within a single duplicate detection rule are combined with AND logic. To achieve OR logic, you must create separate rules."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "easy",
-        "q": "Before you can create a duplicate detection rule for a table in Dataverse, what must first be true?",
-        "options": [
-          "The table must be a virtual table",
-          "The table must participate in a many-to-many relationship",
-          "The table must have the Apply duplicate detection rules option enabled in its properties",
-          "Auditing must already be enabled on the table"
-        ],
-        "correct": 2,
-        "explain": "You can only create duplicate detection rules for tables that have been enabled for duplicate detection by editing the table's properties in the maker portal."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "q": "A recurring background job that scans a table's rows for potential duplicates using a published duplicate detection rule can be scheduled to run at which of the following intervals?",
-        "options": [
-          "Only a single time, ever",
-          "Continuously, in real time as records are saved",
-          "Every 7, 30, 90, 180, or 365 days",
-          "Every hour, on the hour"
-        ],
-        "correct": 2,
-        "explain": "Duplicate detection jobs are created with a wizard and can be run once or scheduled to run every 7, 30, 90, 180, or 365 days."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "easy",
-        "q": "By default, when a new Dataverse environment is provisioned, what is the state of data change auditing?",
-        "options": [
-          "Enabled at both the environment and table level",
-          "Enabled only for custom tables",
-          "Enabled, but read-only for administrators",
-          "Disabled at the environment level"
-        ],
-        "correct": 3,
-        "explain": "Auditing is disabled by default in each Dataverse environment and must be manually enabled through the Power Platform admin center before any auditing data is captured."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "q": "A maker enables auditing on a custom table and several of its columns inside a solution in a development environment. What happens when that solution is imported into a test environment?",
-        "options": [
-          "Audit settings apply only to the environment where they were originally configured and are ignored elsewhere",
-          "Audit settings never move with solutions and must be manually reconfigured in every environment",
-          "Auditing is automatically enabled at the environment level in test as part of the solution import, so the audit settings take effect with no further steps",
-          "The audit settings transport with the solution, but auditing must still be separately enabled at the environment level in test for them to take effect"
-        ],
-        "correct": 3,
-        "explain": "Table and column audit settings are solution-aware and transport with the schema. However, each environment must independently have auditing enabled at the environment level for those settings to actually capture data."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "q": "What determines which columns are included in the Dataverse search index for a table?",
-        "options": [
-          "All columns on the table are automatically indexed, regardless of type",
-          "The View Columns shown on the table's main form",
-          "The Find by columns defined on the table's Quick Find view",
-          "Only columns marked as business-required"
-        ],
-        "correct": 2,
-        "explain": "The Find by columns configured on a table's Quick Find view define the searchable fields used to build the Dataverse search index; the View Columns instead control what is displayed in search results."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "q": "Which statement accurately distinguishes Dataverse search from categorized search in a model-driven app?",
-        "options": [
-          "Categorized search is the newer feature and provides AI-based relevance ranking that Dataverse search lacks for results from multiple tables",
-          "Dataverse search cannot search text stored inside documents such as PDFs",
-          "Dataverse search replaces categorized search and returns relevance-sorted results from multiple searchable tables in a single list",
-          "Dataverse search can search only one table at a time, while categorized search searches every table"
-        ],
-        "correct": 2,
-        "explain": "Dataverse search delivers fast, comprehensive results sorted by relevance across searchable tables in a single list and replaces categorized search; it can also search text within stored documents like PDF and Office files."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "hard",
-        "type": "order",
-        "q": "Put the following steps in the correct order for how Dataverse performs inherited access rights cleanup after a Reparent or Share cascading relationship is changed to Cascade None.",
-        "items": [
-          "Identify and collect all tables that were in a cascading relationship with the updated parent",
-          "Identify and collect the users who were granted access to the related tables through inherited access",
-          "Check for users who were given direct access to a related table and remove them from the collection",
-          "Remove inherited access for the remaining collected users on the collected tables"
-        ],
-        "explain": "Per Microsoft documentation, inherited access rights cleanup runs in this order: it collects the affected tables, collects users with inherited access, removes users who have direct access from that collection, and then strips inherited access from what remains."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "easy",
-        "q": "Which statement about Dataverse autonumber columns is correct?",
-        "options": [
-          "An autonumber column can be created by converting an existing single line of text column",
-          "Autonumber columns can only be created at the time the table itself is first created in Dataverse",
-          "Autonumber columns can only ever store purely numeric values with no prefix text",
-          "Autonumber values can be freely edited by any user at any time"
-        ],
-        "correct": 0,
-        "explain": "You can edit an existing single line of text column and change its data type to an autonumber column, letting Dataverse generate matching values automatically."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "type": "order",
-        "q": "Put the following steps in the correct order to secure a Dataverse column and grant a set of users controlled access to it.",
-        "items": [
-          "Enable column security on the column in the table's column definition",
-          "Optionally select a masking rule for the column",
-          "Create or select a column security profile and add the relevant teams or users to it",
-          "Configure the Read, Read unmasked, Update, and Create permissions on the profile"
-        ],
-        "explain": "Microsoft documents this order: enable column-level security on the column, optionally apply a masking rule, then associate one or more column security profiles (adding users/teams) and configure their permissions."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "q": "Which of the following is NOT a valid option for the Delete action on a Dataverse one-to-many relationship?",
-        "options": [
-          "Remove Link",
-          "Cascade Active",
-          "Cascade All",
-          "Restrict"
-        ],
-        "correct": 1,
-        "explain": "The Delete action only supports Cascade All, Remove Link, and Restrict. Cascade Active is valid for actions such as Assign, Share, Reparent, Unshare, and Rollup View, but not for Delete."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "easy",
-        "q": "When a Dataverse environment is provisioned, which business unit is automatically created and cannot be deleted?",
-        "options": [
-          "No business unit is created automatically",
-          "The default (root) business unit",
-          "A child business unit named after the app",
-          "The System Administrator business unit"
-        ],
-        "correct": 1,
-        "explain": "Every Dataverse environment automatically has a root (default) business unit created when it is provisioned; this root business unit cannot be deleted, though additional child business units can be created underneath it."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "q": "A user's security role grants Read privilege at the 'Business Unit' access level on the Case table. What can this user access?",
-        "options": [
-          "No cases at all, since Business Unit level doesn't grant record access",
-          "Only cases that the user personally owns",
-          "All cases across every business unit in the environment",
-          "All cases owned by users within the user's own business unit"
-        ],
-        "correct": 3,
-        "explain": "The Business Unit access level on a privilege grants access to records owned by any user (or team) within the same business unit as the user, not just records the user personally owns."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "easy",
-        "q": "After a custom Dataverse table has been created and saved, which property can no longer be changed?",
-        "options": [
-          "Display name",
-          "Table ownership (user/team vs. organization)",
-          "Icon",
-          "Description"
-        ],
-        "correct": 1,
-        "explain": "Table ownership type (User or team vs. Organization) is fixed once a custom table is created; to change it you would need to delete the table and recreate it with the correct ownership."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "q": "A project needs to store a dataset expected to grow to hundreds of millions of rows while maintaining high-throughput performance. Which Dataverse table type is purpose-built for this scenario?",
-        "options": [
-          "Activity table",
-          "Elastic table",
-          "Virtual table",
-          "Standard table"
-        ],
-        "correct": 1,
-        "explain": "Elastic tables, powered by Azure Cosmos DB, offer performance benefits over standard tables specifically when a table stores a very large dataset (tens of millions of rows or more)."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "q": "An administrator wants to periodically remove old, inactive Case records in bulk on a recurring schedule, based on a saved query, without manually deleting each row.",
-        "options": [
-          "Bulk deletion job",
-          "Solution checker run",
-          "Duplicate detection job",
-          "Auditing job"
-        ],
-        "correct": 0,
-        "explain": "Bulk deletion in Dataverse lets administrators define a query or view of matching records and run or schedule a job that deletes those records in bulk on a recurring basis."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "easy",
-        "q": "Which of the following is a supported Dataverse option for importing data into a table?",
-        "options": [
-          "Data can only be loaded through Power BI dataflows",
-          "Importing data from a CSV, XML spreadsheet, or Excel worksheet using the Import Data wizard",
-          "Data can only be loaded through Azure Data Factory",
-          "Dataverse only accepts data entered manually through model-driven app forms or canvas app screens"
-        ],
-        "correct": 1,
-        "explain": "Dataverse provides an Import Data wizard that supports importing from formats such as CSV, XML spreadsheets, and Excel worksheets, in addition to other integration options."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "hard",
-        "type": "multi",
-        "q": "A functional consultant is configuring a relationship so that a manager's active Task activities are automatically reassigned when the manager record is reassigned, while completed or canceled tasks are left alone. Which two facts about this configuration are correct?",
-        "options": [
-          "The Assign action supports a Cascade Active option that reassigns only active related rows",
-          "The Assign action only supports Cascade All or Cascade None; no partial cascading is possible",
-          "A relationship configured to cascade Active/All/User-Owned on Assign is treated as a parental relationship",
-          "Cascading rules apply only to the Delete action and never to Assign"
-        ],
-        "correct": [
-          0,
-          2
-        ],
-        "explain": "Cascade Active is a valid Assign option that reassigns only active related rows, and per Microsoft's documentation, a 1:N relationship where Assign (or similar actions) is set to Cascade All, Cascade Active, or Cascade User-Owned is considered a parental table relationship."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "easy",
-        "q": "What is the default state of hierarchy security in a newly created Dataverse environment?",
-        "options": [
-          "Enabled, but requires a separate Azure AD Premium license to activate",
-          "Disabled",
-          "Enabled with the Manager hierarchy model",
-          "Enabled with the Position hierarchy model"
-        ],
-        "correct": 1,
-        "explain": "Hierarchy security is disabled by default; an administrator must explicitly enable either the Manager hierarchy or Position hierarchy model in the environment's Users + Permissions settings."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "q": "In Dataverse hierarchy security, what does the Depth setting control?",
-        "options": [
-          "The maximum number of security roles a single user can be assigned",
-          "The number of teams a single user can belong to",
-          "How many child business units can be created under the root business unit before hierarchy security stops applying",
-          "How many levels deep a manager or higher position has read-only access to reports' or lower positions' data"
-        ],
-        "correct": 3,
-        "explain": "Depth limits how many levels deep a manager (or a higher position in the position hierarchy) has read-only access to the data of their reports or lower positions in the hierarchy."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "medium",
-        "type": "multi",
-        "q": "Which two permissions can be individually configured for a set of users or teams on a Dataverse column security profile?",
-        "options": [
-          "Delete",
-          "Assign",
-          "Update",
-          "Read"
-        ],
-        "correct": [
-          2,
-          3
-        ],
-        "explain": "A column security profile configures Read, Read unmasked, Update, and Create permissions on secured columns. Delete and Assign are not permissions controlled by column security profiles."
-      },
-      {
-        "domain": "Configure Microsoft Dataverse",
-        "difficulty": "easy",
-        "q": "A maker wants a set of dropdown options to be reusable across multiple columns on multiple different tables, sharing a single centrally managed list of values. Which choice configuration should be used?",
-        "options": [
-          "Global choice",
-          "Choices (multi-select) column",
-          "Yes/No column",
-          "Local choice"
-        ],
-        "correct": 0,
-        "explain": "A global choice is a separate, reusable component whose list of options is shared across every column that syncs with it, across multiple tables. A local choice exists only for a single table column."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "A functional consultant creates several Main forms for the Account table, each tailored to a different security role. What must every table have to handle users whose security role doesn't match any of the role-tailored forms?",
-        "options": [
-          "A Quick Create form",
-          "A Quick View form",
-          "A Card form",
-          "A designated fallback form"
-        ],
-        "correct": 3,
-        "explain": "Each table must have a designated fallback form, shown to users whose security role doesn't match any of the role-tailored forms. Fallback forms apply only to Main forms, not to quick create, quick view, or card forms."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "Which statement correctly describes Quick Create forms in a model-driven app?",
-        "options": [
-          "Quick create forms are only available on Dynamics 365 mobile apps, never on the web client",
-          "Quick create forms support form scripts but not business rules",
-          "Multiple quick create forms can be actively used at the same time, selectable by the user from the form selector",
-          "Only one quick create form per table can be designated for use, and security roles cannot be assigned to it"
-        ],
-        "correct": 3,
-        "explain": "Although you can create multiple quick create forms for a table, only one can be designated for use (set by form order); they can't be assigned to security roles and users can't switch between them."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "easy",
-        "q": "A Quick View form is added to a Contact main form to show related Account details without navigating away. Which statement about this Quick View control is correct?",
-        "options": [
-          "Quick View forms support form scripts just like Main forms",
-          "Quick View forms can only be used on Card forms",
-          "Users can edit the Account data directly inside the Quick View control without navigating away from the Contact form",
-          "The Quick View control is associated with a lookup column, and is not visible if that lookup value isn't set"
-        ],
-        "correct": 3,
-        "explain": "A Quick View control is tied to a lookup column on the hosting form. If the lookup value isn't set, the control isn't visible. Data in a Quick View control is read-only, and Quick View forms don't support form scripts."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "easy",
-        "q": "Which model-driven app form type presents row information in a compact format for views, and is added to a view using the Read-only Grid control rather than as an app component?",
-        "options": [
-          "Main form",
-          "Card form",
-          "Quick View form",
-          "Quick Create form"
-        ],
-        "correct": 1,
-        "explain": "Card forms present information in a compact format suitable for mobile devices and are added to views through the Read-only Grid control, unlike other form types that are added as app components."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "Which of the following correctly categorizes the three types of views available for a table in a model-driven app?",
-        "options": [
-          "Grid, Card, and List",
-          "Active, Inactive, and Draft",
-          "Default, Associated, and Quick Find",
-          "Personal, System, and Public"
-        ],
-        "correct": 3,
-        "explain": "Dataverse views come in three types: Personal views (visible only to their creator unless shared), System views (used internally by the application, editable only by admins/customizers), and Public views (customizable and available to all app users)."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "A system administrator wants to modify one of a table's four built-in system views. What is true about system views?",
-        "options": [
-          "System views aren't immediately shown in the view selector and can't be deleted or deactivated, though a system administrator can edit them",
-          "System views cannot be edited under any circumstances",
-          "System views automatically become public views once a custom table is created",
-          "System views can be freely deleted by any app maker"
-        ],
-        "correct": 0,
-        "explain": "System views aren't shown by default in the view selector and can't be deleted or deactivated. However, a system administrator can still edit them, the same way they would edit a public view."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "easy",
-        "q": "Which capability does the Power Apps grid control add to views and subgrids in a model-driven app?",
-        "options": [
-          "Automatic creation of duplicate detection rules for each column shown in a view or subgrid",
-          "The ability to embed a canvas app directly inside a cell",
-          "Built-in Power BI report rendering",
-          "A data browsing experience with infinite scrolling and customizable column appearance"
-        ],
-        "correct": 3,
-        "explain": "The Power Apps grid control provides inline editing plus additional capabilities such as infinite scrolling through records and the ability to customize the visual appearance of columns."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "hard",
-        "q": "A functional consultant needs to add a highly integrated, low-code page to a model-driven app that can include multiple tables and be displayed as a side pane, while offering deeper context awareness than an embedded canvas app. Which feature should be used?",
-        "options": [
-          "A custom page",
-          "A business process flow",
-          "A classic Dataverse workflow",
-          "A dashboard"
-        ],
-        "correct": 0,
-        "explain": "Custom pages bring canvas app capabilities directly into a model-driven app with tighter integration, better performance, and deeper context awareness than embedded canvas apps, and can be displayed as a full page, center dialog, or side dialog/app side pane."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "What is a key limitation to keep in mind when adding custom pages to a model-driven app?",
-        "options": [
-          "Custom pages replace all Main forms in the app",
-          "A model-driven app should not exceed 25 custom pages, or first-launch wait time can increase",
-          "Custom pages can only be created outside of a solution",
-          "Custom pages can never include Dataverse table data"
-        ],
-        "correct": 1,
-        "explain": "Microsoft recommends not exceeding 25 custom pages in a model-driven app, since adding more can increase the wait time users experience on the app's first launch after the last publish."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "Which statement correctly distinguishes an embedded canvas app from a custom page in a model-driven app?",
-        "options": [
-          "A custom page can only be placed on a model-driven form, while an embedded canvas app offers deeper integration and isn't limited to any form",
-          "An embedded canvas app can only be placed on a model-driven form, while a custom page offers deeper integration and isn't limited to a form",
-          "Custom pages cannot use Power Apps component framework controls, but embedded canvas apps can",
-          "Embedded canvas apps and custom pages are functionally identical with no differences"
-        ],
-        "correct": 1,
-        "explain": "Embedded canvas apps act like a low-code component that can only be placed on a model-driven form, while custom pages provide a more integrated experience and aren't limited to that placement."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "hard",
-        "q": "A maker wants to embed a canvas app on the web client of an Account main form that already has three enabled embedded canvas apps. Will this fourth embedded canvas app be allowed on that form for the Web client?",
-        "options": [
-          "No, only three embedded canvas apps can be enabled per form for the Web client type",
-          "No, only one embedded canvas app is ever allowed per form",
-          "Yes, there is no limit to embedded canvas apps per form",
-          "Yes, as long as the apps use different data sources and are each enabled for the Web client"
-        ],
-        "correct": 0,
-        "explain": "Embedded canvas apps are supported only in Unified Interface model-driven apps, and a maximum of three can be enabled per form for the Web client type (one each for Tablet and Phone client types)."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "Before a Power BI tile or report can be embedded and successfully authenticate inside a model-driven app, which browser setting must be enabled?",
-        "options": [
-          "Third-party cookies",
-          "Pop-up blocking",
-          "Do Not Track",
-          "JavaScript disabled"
-        ],
-        "correct": 0,
-        "explain": "Third-party cookies must be enabled in the browser, or authentication to Power BI will fail when embedding Power BI content in a model-driven app."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "A maker is customizing a modern command on a model-driven app's command bar using Power Fx. Which two properties can be configured with a Power Fx formula?",
-        "type": "multi",
-        "options": [
-          "Visible",
-          "OnSelect",
-          "TabIndex",
-          "BorderColor"
-        ],
-        "correct": [
-          0,
-          1
-        ],
-        "explain": "Modern commanding supports Power Fx formulas in two places: OnSelect (executed when the command is chosen) and Visible, which is evaluated using a 'Show on condition formula' setting to determine whether the command is shown or hidden."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "hard",
-        "q": "A command bar formula needs to check whether more than zero rows are currently selected in a subgrid before allowing an action to run. Which expression correctly achieves this using the command's Selected property?",
-        "options": [
-          "Self.Selected.Item.Count > 0",
-          "CountRows(Self.Selected.AllItems) > 0",
-          "IsBlank(Self.Selected)",
-          "Self.State = 1"
-        ],
-        "correct": 1,
-        "explain": "The Selected property exposes an AllItems field containing a table of all selected rows when multiple rows are selected from a grid; CountRows(Self.Selected.AllItems) > 0 checks that at least one row is selected."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "easy",
-        "q": "In a canvas app, which function is used to create or update a global variable that is available throughout the entire app on every screen?",
-        "options": [
-          "UpdateContext",
-          "Set",
-          "Navigate",
-          "Collect"
-        ],
-        "correct": 1,
-        "explain": "The Set function creates or updates a global variable, which is available throughout the app on all screens. UpdateContext instead creates variables scoped only to the current screen."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "A maker sets a variable with UpdateContext({ShowLogo: true}) on Screen1 and then navigates to Screen2. Can a formula on Screen2 directly reference ShowLogo?",
-        "options": [
-          "No, UpdateContext values are cleared as soon as the user changes screens",
-          "Yes, context variables are automatically available on every screen",
-          "No, context variables are scoped to the screen where they were created; Screen2 can't reference it directly unless it's passed through Navigate or a global variable is used instead",
-          "Yes, but only if the app is republished first"
-        ],
-        "correct": 2,
-        "explain": "Context variables created with UpdateContext are scoped to the screen where the formula runs; a formula on a different screen can't refer to that context variable directly. To share the value across screens, pass it using the Navigate function or use a global variable created with Set instead."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "Which formula correctly passes a context variable value to a target screen while navigating in a canvas app?",
-        "options": [
-          "Back(Target, {Language: \"English\"})",
-          "UpdateContext(Target.Language = \"English\")",
-          "Navigate(Target, ScreenTransition.Fade, {Language: \"English\"})",
-          "Set(Target, {Language: \"English\"})"
-        ],
-        "correct": 2,
-        "explain": "The Navigate function accepts an optional record of context variables as its third argument, e.g., Navigate(Target, ScreenTransition.Fade, {Language:\"English\"}), which sets a context variable that's then available on the Target screen."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "easy",
-        "q": "How does a canvas app call an existing Power Automate cloud flow that has no input parameters, from a button's OnSelect property?",
-        "options": [
-          "FlowName.Run()",
-          "Navigate(FlowName)",
-          "Collect(FlowName)",
-          "Patch(FlowName, {})"
-        ],
-        "correct": 0,
-        "explain": "Once a flow is added to a canvas app via the Power Automate pane, it's referenced in a formula using FlowName.Run(), passing any required parameters as arguments; a flow with no inputs is simply called as FlowName.Run()."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "Which requirement must an existing Power Automate flow meet before a maker can add it to a canvas app from the Power Automate pane?",
-        "options": [
-          "It must use the Dataverse connector exclusively for its trigger and all of its actions",
-          "It must have a Power Apps trigger, and the maker must have access to it",
-          "It must be a classic Dataverse workflow",
-          "It must already be embedded in a model-driven app"
-        ],
-        "correct": 1,
-        "explain": "To add an existing flow to a canvas app, the maker must have access to the flow (including flows that are part of the same solution) and the flow must have a Power Apps trigger."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "easy",
-        "q": "What primarily differentiates a canvas app from a model-driven app in Power Apps?",
-        "options": [
-          "Model-driven apps require writing full custom code, while canvas apps never do",
-          "Canvas apps are designed pixel-by-pixel by the maker and can connect to virtually any data source, while model-driven app layout is largely determined by the data model",
-          "There is no meaningful difference between the two app types",
-          "Canvas apps can only ever use Dataverse as a data source"
-        ],
-        "correct": 1,
-        "explain": "Canvas apps give the maker full control over screen-by-screen layout and can connect to virtually any data source, whereas model-driven app design emphasizes quickly viewing business data, with layout largely driven by the underlying data model and components added."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "easy",
-        "q": "In Power Pages, which authentication approach uses Dataverse contact rows and built-in forms-based sign-in, without delegating credential management to an external provider?",
-        "options": [
-          "Local authentication",
-          "WS-Federation",
-          "OpenID Connect",
-          "SAML 2.0"
-        ],
-        "correct": 0,
-        "explain": "Local authentication is the common forms-based authentication approach in Power Pages that uses contact rows for authentication, as opposed to external authentication, which delegates credential and password management to a trusted identity provider."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "type": "multi",
-        "q": "Which two industry-standard protocols does Power Pages support for external authentication with identity providers? (Select two.)",
-        "options": [
-          "FTP",
-          "SMTP",
-          "OpenID Connect",
-          "SAML 2.0"
-        ],
-        "correct": [
-          2,
-          3
-        ],
-        "explain": "Power Pages supports external authentication using protocols such as WS-Federation and SAML 2.0, OAuth2 (with providers like Microsoft, Google, and Facebook), and OpenID Connect (Microsoft Entra ID and Microsoft Entra ID B2C)."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "Which identity provider does Microsoft recommend for external authentication on a Power Pages website, citing benefits like customer identity and access management, a branded sign-in experience, and multifactor authentication support?",
-        "options": [
-          "LinkedIn OAuth2",
-          "Twitter OAuth2",
-          "Microsoft Entra ID B2C",
-          "Yahoo OAuth2"
-        ],
-        "correct": 2,
-        "explain": "Microsoft Entra ID B2C (Azure AD B2C) is the recommended identity provider for Power Pages authentication, offering customer identity and access management, branding, platform-agnostic support, and identity protection through security controls like multifactor authentication."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "hard",
-        "type": "order",
-        "q": "A Power Pages site currently uses a deprecated third-party identity provider. Put the recommended migration steps to Microsoft Entra ID B2C in the correct order.",
-        "items": [
-          "Mark the other identity providers as deprecated",
-          "Migrate the deprecated identity providers to Microsoft Entra ID B2C",
-          "Disable local sign-in"
-        ],
-        "explain": "Microsoft documents this migration sequence: first mark other identity providers as deprecated, then migrate users from those deprecated providers to Microsoft Entra ID B2C, and finally disable local sign-in to complete the move to a single, consistent authentication experience."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "In Power Pages table permissions, which access type applies the selected permission and privileges to every row of the secured table, regardless of any relationship to the signed-in user?",
-        "options": [
-          "Global access",
-          "Account access",
-          "Contact access",
-          "Self access"
-        ],
-        "correct": 0,
-        "explain": "Global access applies the selected table permission and privileges to users from the selected role for all records of the table, unlike Contact, Account, or Self access, which scope access based on a relationship to the signed-in user or their account."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "A website user belongs to two web roles: one grants Read access to a table via a table permission, and another grants Read and Write access to the same table for overlapping rows. What access does the user ultimately have to those overlapping rows?",
-        "options": [
-          "Only Read, because permissions are always evaluated using the most restrictive role",
-          "Both Read and Write, because table permission rights are cumulative across roles",
-          "Only Write, because the newest role assignment always wins",
-          "No access at all, because conflicting permissions cancel each other out"
-        ],
-        "correct": 1,
-        "explain": "Table permission rights in Power Pages are cumulative: if a user is in one role granting Read and another granting Read and Write, they end up with Read and Write for any overlapping rows. There's no mechanism to reduce permissions by assigning another role."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "easy",
-        "q": "What must be true for a Power Pages table permission to actually take effect for any user?",
-        "options": [
-          "It must be marked as a system table permission",
-          "It must include a column permission for each column",
-          "It must use the Custom access type",
-          "It must be associated with at least one web role"
-        ],
-        "correct": 3,
-        "explain": "For a table permission to take effect, it must be associated with one or more web roles; users belonging to those web roles are then granted the configured privileges. A table permission with no associated web role has no effect."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "hard",
-        "q": "A Power Pages site has table permissions configured, and a maker also wants to restrict which individual columns a role can read or update through the Portals Web API. How are column permissions evaluated relative to table permissions?",
-        "options": [
-          "Column permissions and table permissions are evaluated completely independently with no interaction between the two checks",
-          "Column permissions are evaluated first, and table permissions are ignored if they conflict",
-          "Table permissions are evaluated first; if the user has table access, the table's column permissions are then applied",
-          "Column permissions replace the need for table permissions entirely"
-        ],
-        "correct": 2,
-        "explain": "When permissions are evaluated, table permissions are checked first. If the user has access to the table, its column permissions are then applied; if the user doesn't have table access, any configured column permissions are ignored. Column permissions currently apply only to the Power Pages portals Web API."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "According to Power Pages documentation, which access type is available only through the Portal Management app rather than the design studio, where you instead add a child permission to an existing table permission?",
-        "options": [
-          "Self access",
-          "Parent access",
-          "Contact access",
-          "Global access"
-        ],
-        "correct": 1,
-        "explain": "The Parent access type is available only in the Portal Management app. In the design studio, the equivalent outcome is achieved by directly adding a child permission to an existing table permission."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "What happens to a table permission's child permissions when the parent table permission is deactivated in Power Pages?",
-        "options": [
-          "The child permissions automatically become the new parent permissions and stay in effect for their assigned web roles",
-          "The child permissions remain active in status but have no effect because the parent permission is ineffective",
-          "Deactivating a parent permission has no impact on any child permissions",
-          "The child permissions are automatically deleted"
-        ],
-        "correct": 1,
-        "explain": "When a parent table permission is deactivated, its child table permissions remain active in status but don't remain in effect, since the ineffective parent permission blocks the whole chain; child permissions can also be deactivated separately."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "easy",
-        "q": "In Power Pages design studio, which workspace lets a maker add and configure pages, layout components, static content, custom CSS, lists, and forms connected to Dataverse?",
-        "options": [
-          "The Security workspace",
-          "The Data workspace",
-          "The Set up workspace",
-          "The Pages workspace"
-        ],
-        "correct": 3,
-        "explain": "The Power Pages design studio's Pages workspace is where makers design and build webpages, adding content and no-code/low-code widgets such as lists, forms, images, and Power BI reports, while the Data workspace manages business data and Set up configures identity providers and site behavior."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "Which capability is a defining feature of Power Pages multistep forms (previously called advanced forms)?",
-        "options": [
-          "They cannot be combined with lists on the same page",
-          "They can only ever contain a single Dataverse table across all steps",
-          "They break up data collection over multiple steps and can use conditions to dynamically change the flow based on user input",
-          "They completely remove the need to configure table permissions"
-        ],
-        "correct": 2,
-        "explain": "Multistep forms let a maker break data collection into multiple steps, use Condition-type steps to dynamically branch the flow based on user input, and support session tracking so users can resume where they left off."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "easy",
-        "q": "A partner organization wants a Power Pages site with prebuilt case management, knowledge article access, and self-service capabilities that are tied directly to their existing Dynamics 365 app. Which Power Pages resource is designed for this scenario?",
-        "options": [
-          "A basic single-step form with no relationships to any Dynamics 365 app",
-          "A custom page layout",
-          "A Dynamics 365 app template (such as customer self-service)",
-          "A plain web template used for an RSS feed"
-        ],
-        "correct": 2,
-        "explain": "Website templates based on Dynamics 365 apps (such as a customer self-service template) extend functionality from apps like Dynamics 365 Sales or Customer Service to internal and external audiences, offering built-in features like case lifecycle management and knowledge article access."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "In a Power Pages multistep form, which step type evaluates an expression and routes the user to one of two different next steps depending on whether the expression is true or false?",
-        "options": [
-          "Register step",
-          "Standard step",
-          "Redirect step",
-          "Condition step"
-        ],
-        "correct": 3,
-        "explain": "A Condition-type step in a multistep form evaluates an expression and displays a specified next step if the condition is true, or an alternative step if the condition evaluates to false."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "easy",
-        "q": "According to Microsoft Learn, which three types of apps and sites can be built using Power Apps?",
-        "options": [
-          "Canvas apps, model-driven apps, and Power Pages sites",
-          "Model-driven apps, flows, and solutions",
-          "Canvas apps, dashboards, and connectors",
-          "Canvas apps, business process flows, and environments"
-        ],
-        "correct": 0,
-        "explain": "Power Apps lets makers build three kinds of experiences: canvas apps (screen-based, pixel-controlled apps), model-driven apps (data-model-driven, component-based apps), and Power Pages sites (external-facing websites)."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "In a model-driven app, when does a Quick Create form typically appear to a user?",
-        "options": [
-          "Only when exporting rows to Excel",
-          "Whenever the user opens any existing record",
-          "Only when switching between different Main forms",
-          "When the user selects Create from the navigation bar, or chooses +New while creating a row from a lookup or subgrid"
-        ],
-        "correct": 3,
-        "explain": "Quick create forms appear when a user selects the Create button from the navigation bar, or chooses +New when creating a new row from a lookup or subgrid, giving a streamlined data-entry experience."
-      },
-      {
-        "domain": "Create apps by using Microsoft Power Apps",
-        "difficulty": "medium",
-        "q": "A button's OnSelect property in a canvas app is set to OrderApproval.Run(RecordId). What must be true about the OrderApproval flow for this call to work?",
-        "options": [
-          "The flow must have been added to the app through the Power Automate pane and must have a Power Apps trigger",
-          "The flow must use a Scheduled trigger rather than any other trigger type so that it runs when the button is selected",
-          "The flow must be a classic Dataverse workflow rather than a cloud flow",
-          "The flow must be incapable of accepting any input parameters"
-        ],
-        "correct": 0,
-        "explain": "To be callable as FlowName.Run(...) from a canvas app, a flow must have a Power Apps trigger and must be added to the app (either created from the Power Automate pane or added as an existing flow the maker has access to); parameters can be passed as arguments to Run()."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "easy",
-        "q": "Which Dataverse connector trigger in Power Automate would you use to start a flow whenever a user selects the Run Flow button on a step inside a business process flow?",
-        "options": [
-          "When a row is selected",
-          "When a row is added, modified or deleted",
-          "When a flow step is run from a business process flow",
-          "When an action is performed"
-        ],
-        "correct": 2,
-        "explain": "The 'When a flow step is run from a business process flow' trigger starts a flow when someone selects the Run Flow button on a business process flow step, such as a step that requests a manager's approval."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "q": "A flow uses the 'When a row is added, modified or deleted' trigger for both Create and Update changes, and needs different logic depending on which type of change occurred. Which expression retrieves the type of change that triggered the flow?",
-        "options": [
-          "actions('Compose')?['outputs']",
-          "workflow()?['name']",
-          "triggerOutputs()?['statuscode']",
-          "triggerBody()?['SdkMessage']"
-        ],
-        "correct": 3,
-        "explain": "When a flow is triggered by multiple change types, the expression triggerBody()?['SdkMessage'] returns Create, Update, or Delete, letting the flow branch its logic based on which type of change occurred."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "hard",
-        "q": "A maker configures the 'When a row is added, modified or deleted' trigger's Select columns option, listing only the columns their flow cares about. The flow's last action then updates one of those same listed columns on the triggering row. What risk does this configuration create?",
-        "options": [
-          "This has no effect since Select columns only applies to the Delete change type",
-          "Select columns is ignored whenever an update action exists later in the flow",
-          "The flow will fail to save because Select columns cannot list a column the flow later updates",
-          "The flow can enter an infinite loop, since updating a watched column re-triggers the flow"
-        ],
-        "correct": 3,
-        "explain": "Select columns filters which column changes will trigger the flow; if the flow's own update action changes one of the columns listed in Select columns, that update can re-trigger the flow, so makers should exclude any column the flow itself updates to avoid an infinite loop."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "q": "Which scope option on the Dataverse 'When a row is added, modified or deleted' trigger causes the flow to run only when the current user's own owned row is the one being modified?",
-        "options": [
-          "Organization",
-          "Business Unit",
-          "User",
-          "Parent: Child Business Unit"
-        ],
-        "correct": 2,
-        "explain": "The User scope is the most limiting option: the flow only runs if the triggering user owns the modified row. Organization is the default and least restrictive; Business Unit and Parent: Child Business Unit expand the scope to peers in the same or related business units."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "q": "A maker wants each Dataverse action inside a flow to run under the identity of whoever actually triggered the flow, rather than the flow owner. Which two things must be configured?",
-        "type": "multi",
-        "options": [
-          "Set the trigger's change type to Delete only",
-          "Enable the Cascade All behavior on the table relationship",
-          "Set the trigger's Run as option to Modifying user",
-          "Select Use invoker's connection on the relevant action's Settings tab"
-        ],
-        "correct": [
-          2,
-          3
-        ],
-        "explain": "To run Dataverse actions as the user who triggered the flow, set the trigger's Run as option to Modifying user, and also select Use invoker's connection on the Settings tab of each action that should run under that user's context; the flow owner must also hold the Act on Behalf of Another User privilege."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "easy",
-        "q": "Which security role includes the 'Act on Behalf of Another User' privilege by default, which is required to use the Run as feature on a Dataverse trigger?",
-        "options": [
-          "Read Only User",
-          "Basic User",
-          "Delegate",
-          "Environment Maker"
-        ],
-        "correct": 2,
-        "explain": "The Delegate security role includes the 'Act on Behalf of Another User' privilege by default, although the privilege can be added to any custom security role as needed."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "q": "A maker wants to filter which rows trigger a flow based on a column value, without adding an extra Condition action as the flow's first step. Which trigger option should be used, and how is the filter expressed?",
-        "options": [
-          "Delay until, using an OData-style timestamp",
-          "Select columns, using a comma-separated list of table columns such as contoso_amountoverbudget",
-          "Run as, set to Modifying user",
-          "Filter rows, using an OData expression such as contoso_amountoverbudget gt 10000"
-        ],
-        "correct": 3,
-        "explain": "The Filter rows advanced trigger option accepts an OData expression (for example, contoso_amountoverbudget gt 10000) and is more efficient than adding a separate condition check as an early flow action, since the trigger itself only fires when the expression evaluates true."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "q": "What advantage does the Dataverse trigger's Delay until option have over adding a standard Delay until action later in the flow?",
-        "options": [
-          "It supports OData filters, while the Delay action does not",
-          "It can only be used together with the Select columns option",
-          "It automatically cancels the flow run if the delay exceeds 30 days",
-          "The Dataverse trigger's Delay until property never expires, allowing the flow run to wait for very long periods"
-        ],
-        "correct": 3,
-        "explain": "A key benefit of the trigger-level Delay until property over a standalone Delay until action is that it never expires, so it can be used to have a flow wait for long periods of time without the run timing out."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "easy",
-        "q": "All Dataverse business rule logic begins with which component, which acts as a simple if...then...else expression?",
-        "options": [
-          "A trigger flow",
-          "A workflow stage",
-          "A condition",
-          "An action"
-        ],
-        "correct": 2,
-        "explain": "Every business rule starts with a condition, shown in purple in the business rule editor, that evaluates true or false; the true path runs to the right, and the false path continues beneath the condition, and further conditions can be nested to build more complex logic."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "type": "multi",
-        "q": "Which two Dataverse business rule actions are unavailable when the rule's scope is set for use with canvas apps (which requires an Entity-level scope)?",
-        "options": [
-          "Set Default Value",
-          "Set Visibility",
-          "Set Field Value",
-          "Lock/Unlock"
-        ],
-        "correct": [
-          1,
-          3
-        ],
-        "explain": "Lock/Unlock, Set Visibility, and Recommendation are model-driven-app-only actions that aren't available when a business rule's scope is configured for canvas apps; for canvas apps, the rule's scope must be set to Entity, and only actions like Set Field Value, Set Default Value, and Show Error Message remain usable."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "q": "A functional consultant wants a Dataverse business rule to prevent a row from being saved unless a specific column has a value. Which action should be used, and where does the error message appear in a model-driven app form?",
-        "options": [
-          "Show Error Message; the message is displayed within the form and prevents the row from being saved",
-          "Recommendation; the user is shown a light bulb icon they can dismiss and the row saves with the column empty",
-          "Set Default Value; the message appears in the browser console only",
-          "Set Business Required; this only changes label styling with no save restriction"
-        ],
-        "correct": 0,
-        "explain": "The Show Error Message action prevents the row from being saved; in a model-driven app form the error message is shown directly within the form, while server-side the error is passed back to the calling process."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "hard",
-        "q": "Which of the following column types is NOT supported by Dataverse business rules?",
-        "options": [
-          "Single-select Choice column",
-          "Date column",
-          "Lookup column",
-          "Choices (multi-select) column"
-        ],
-        "correct": 3,
-        "explain": "Business rules work with most column types, including text, number, single-select choice, date, lookup, owner, and image columns, but they do not work with Choices (multi-select), File, or Language columns."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "hard",
-        "q": "A maker builds a business rule to control field visibility, but notices it has no effect when a user is editing rows directly through an editable grid or a subgrid on a model-driven app form. Why?",
-        "options": [
-          "Business rules only run once per day as a background job",
-          "Business rules don't apply on editable grids, table-based view pages, or subgrids in model-driven apps",
-          "Editable grids automatically disable all business rules for the entire environment, not just for that table",
-          "The business rule needs to be converted into a classic workflow to work on grids"
-        ],
-        "correct": 1,
-        "explain": "For model-driven apps, business rules don't apply on editable grids, table-based view pages, or subgrids; they apply to the main form experience where the rule's scope is configured."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "q": "In the Configure run after setting for a Power Automate flow action, which condition is selected by default?",
-        "options": [
-          "is skipped",
-          "is successful",
-          "has timed out",
-          "has failed"
-        ],
-        "correct": 1,
-        "explain": "The default Configure run after setting is 'is successful.' To build error handling logic, a maker changes this to include settings such as 'has failed', so the subsequent action only runs if the prior step didn't succeed."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "hard",
-        "type": "order",
-        "q": "Put the following steps in order to build an error-notification pattern in Power Automate using a parallel branch after a critical action (such as Analyze Image).",
-        "items": [
-          "Select the plus sign below the critical action and add a parallel branch",
-          "Add a notification action (such as Send me an email notification) on the new branch",
-          "Open Configure run after on the notification action",
-          "Select the has failed, is skipped, and has timed out settings so the notification fires only when the critical action doesn't succeed"
-        ],
-        "explain": "Microsoft's documented pattern adds a parallel branch after the critical action, adds a notification step on that branch, opens its Configure run after settings, and selects has failed, is skipped, and has timed out so the notification only triggers when something goes wrong with the tied action."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "q": "Which Power Automate expression returns a JSON object containing details about the current flow run, such as the environment ID, flow name, flow GUID, and run ID — useful for building a direct link to a failed action?",
-        "options": [
-          "actions('Compose')",
-          "workflow()",
-          "trigger()",
-          "utcNow()"
-        ],
-        "correct": 1,
-        "explain": "Calling workflow() in Power Automate returns a JSON object with information about the flow and the current run instance, including environment GUID, flow name, flow GUID, and run ID, which can be parsed to build a direct link back to the flow run."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "easy",
-        "q": "Which statement correctly distinguishes real-time from background classic Dataverse workflows?",
-        "options": [
-          "Background workflows can only be triggered by a canvas app",
-          "Real-time workflows run immediately (synchronously), while background workflows run when the system has resource availability (asynchronously)",
-          "Real-time workflows run asynchronously, while background workflows run synchronously",
-          "Both types always run synchronously, but only background workflows can be triggered manually"
-        ],
-        "correct": 1,
-        "explain": "Real-time workflows run immediately and synchronously as part of the triggering operation, while background workflows run asynchronously, whenever the system has resource availability."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "q": "When creating a new classic Dataverse workflow, what must a maker do to configure it as a background (asynchronous) workflow rather than a real-time workflow?",
-        "options": [
-          "Set the workflow's primary entity to Organization-owned",
-          "Nothing; all new classic workflows are background workflows by default and cannot be changed",
-          "Add a Wait condition step, which automatically forces background execution",
-          "Select the 'Run this workflow in the background (recommended)' checkbox"
-        ],
-        "correct": 3,
-        "explain": "To create a background workflow, you select the 'Run this workflow in the background (recommended)' checkbox; to instead create a real-time workflow, you clear that option."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "hard",
-        "q": "A solution architect wants to convert an existing background classic workflow into a real-time workflow. Under what condition is this conversion possible?",
-        "options": [
-          "It's never possible; workflow type is fixed once created",
-          "It's possible only if the workflow's table uses many-to-many relationships",
-          "It's possible only as long as the workflow doesn't use any wait conditions, since wait conditions aren't available in real-time workflows",
-          "It's always possible with no restrictions"
-        ],
-        "correct": 2,
-        "explain": "Background workflows support wait conditions that real-time workflows don't. As long as a background workflow doesn't use wait conditions, it can be converted to a real-time workflow, and vice versa."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "q": "Approximately how long should code running inside a synchronous classic workflow or custom action's workflow extension take to complete, according to Microsoft's performance guidance?",
-        "options": [
-          "Up to 5 minutes",
-          "No more than 2 seconds",
-          "Up to 30 minutes",
-          "There is no recommended limit for synchronous execution"
-        ],
-        "correct": 1,
-        "explain": "Because the time spent running a synchronous workflow extension's code directly affects the user's experience (the user is waiting on the operation), Microsoft recommends such code complete in no more than about two seconds when used synchronously."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "easy",
-        "q": "In a Dataverse business process flow, what is the correct hierarchical relationship between stages and steps?",
-        "options": [
-          "Steps contain one or more stages",
-          "Steps and stages are entirely independent and unrelated",
-          "Stages and steps are the same concept with different names",
-          "A stage contains one or more steps that typically must be completed before moving to the next stage"
-        ],
-        "correct": 3,
-        "explain": "A business process flow is organized into stages, and each stage contains steps that define columns which typically must be completed before the user can move on to the next stage — for example, the default Opportunity business process flow has four stages: Qualify, Develop, Propose, and Close."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "q": "A table has two business process flows created for it, each intended for a different team based on their job function. How can a functional consultant control which business process flow a given user sees as available for a row?",
-        "options": [
-          "Only one business process flow can ever be activated per table, so this scenario isn't supported",
-          "Security roles can be associated with each business process flow to control which users can access which processes",
-          "Business process flow visibility is controlled solely by the user's business unit, not by any security roles on the process",
-          "Business process flows cannot be restricted by user; every user always sees every process on a table"
-        ],
-        "correct": 1,
-        "explain": "Multiple business process flows can be created for the same table, and security roles can be associated with each process, controlling which users see and can switch to which business process flow for a given row."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "hard",
-        "q": "A maker wants to add reusable, low-code business logic to Dataverse using the Power Fx expression language, directly integrated with Dataverse data and Power Platform connectors, without writing custom plug-in code. Which capability supports this, and what should the consultant know about its status?",
-        "options": [
-          "Column-level security, which can execute Power Fx expressions on save",
-          "Business process flows, which support arbitrary Power Fx code execution",
-          "Classic Dataverse workflows, which are the current recommended approach for all new automation and can run Power Fx directly on Dataverse data",
-          "Dataverse low-code plug-ins, a preview capability using Power Fx; instant low-code plug-ins specifically are being replaced by functions"
-        ],
-        "correct": 3,
-        "explain": "Dataverse low-code plug-ins let makers add business logic using Power Fx, integrating directly with Dataverse data and Power Platform connectors without writing code. As of the current documentation, this is a preview feature, and instant low-code plug-ins specifically are deprioritized in favor of the newer 'functions' capability."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "q": "What is a Dataverse 'function' (the capability replacing instant low-code plug-ins), in terms of how it's invoked and where its logic is defined?",
-        "options": [
-          "A SharePoint document library trigger",
-          "A scheduled classic workflow that runs automatically every night",
-          "Custom logic manually invoked by a user or app, using Power Fx expressions, with custom input and output parameters, stored in the Dataverse database",
-          "A canvas app screen that can be embedded in a model-driven form"
-        ],
-        "correct": 2,
-        "explain": "A Dataverse function is custom logic, defined using the Power Fx expression language, that's manually invoked (rather than purely event-triggered) and supports custom input and output parameters; functions are stored in the Dataverse database and can be used from Power Apps and Power Automate."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "easy",
-        "q": "Which Dataverse connector trigger starts a flow whenever a Dataverse table row is created, updated, or removed?",
-        "options": [
-          "When a Teams message is posted",
-          "When an HTTP request is received",
-          "When a row is added, modified or deleted",
-          "Recurrence"
-        ],
-        "correct": 2,
-        "explain": "The 'When a row is added, modified or deleted' trigger is the core Dataverse connector trigger for starting a flow based on Create, Update, or Delete events on rows in a specified table."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "type": "multi",
-        "q": "Which two of the following are triggers supported by the Dataverse connector in Power Automate? (Select two.)",
-        "options": [
-          "When an item is created (SharePoint)",
-          "When a row is selected",
-          "When an action is performed",
-          "Recurrence"
-        ],
-        "correct": [
-          1,
-          2
-        ],
-        "explain": "The Dataverse connector supports four triggers: When a row is added, modified or deleted; When an action is performed (a custom business event); When a flow step is run from a business process flow; and When a row is selected (from a model-driven app). SharePoint's 'When an item is created' and the generic Recurrence trigger belong to other connectors."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "q": "A functional consultant wants a flow to trigger from a custom business event they define, such as 'EmployeeOnboarded', rather than directly from a row being created or modified. Which Dataverse trigger supports this?",
-        "options": [
-          "When a row is selected",
-          "When a flow step is run from a business process flow",
-          "When an action is performed",
-          "When a row is added, modified or deleted"
-        ],
-        "correct": 2,
-        "explain": "The 'When an action is performed' trigger fires when a Dataverse action (which can represent a custom business event, such as an 'EmployeeOnboarded' event) completes, letting flows be triggered by custom business events rather than only by row changes."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "hard",
-        "q": "A trigger is configured with a scope of Business Unit for the Case table. A user in the Support business unit (which has no child business units) updates a case owned by a colleague in the same business unit. Will this update trigger the flow?",
-        "options": [
-          "No, because Business Unit scope requires the row to be organization-owned",
-          "Yes, but only if the table also has a many-to-many relationship configured",
-          "No, Business Unit scope only ever matches the flow owner's own records and never rows owned by a colleague in that unit",
-          "Yes, because Business Unit scope triggers the flow if anyone within the same business unit owns the modified row"
-        ],
-        "correct": 3,
-        "explain": "Business Unit scope triggers the flow if anyone within the acting user's business unit owns the modified row, not just rows the triggering user personally owns, so an update to a colleague's case in the same business unit would trigger the flow."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "easy",
-        "q": "In Power Automate, what is the basic definition of a connector?",
-        "options": [
-          "A Dataverse security role used to control flow permissions",
-          "A visual designer used only for classic Dataverse workflows",
-          "A type of business process flow stage",
-          "A proxy or wrapper around an API that lets Power Automate flows communicate with a specific service through predefined triggers and actions"
-        ],
-        "correct": 3,
-        "explain": "A connector is a proxy or wrapper around an API that exposes a service's operations as triggers (events that start a flow) and actions (steps a flow can perform), letting Power Automate communicate with that service."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "easy",
-        "q": "A flow needs to retrieve a single Dataverse row and the row's unique ID is already known. Which Dataverse connector action is the most direct choice?",
-        "options": [
-          "When a row is selected",
-          "Perform a bound action",
-          "List rows",
-          "Get a row by ID"
-        ],
-        "correct": 3,
-        "explain": "The Get a row by ID action retrieves a single row using the unique ID you provide, which is the most direct option when the row's ID is already known; List rows is used instead when you need to find rows matching filter criteria."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "q": "By default, how many rows will the Dataverse List rows action return before you enable an additional setting to retrieve more?",
-        "options": [
-          "No more than 100 rows",
-          "No more than 250 rows",
-          "No more than 5,000 rows",
-          "Unlimited rows"
-        ],
-        "correct": 2,
-        "explain": "By default, the List rows action doesn't return more than 5,000 rows. To retrieve more, you must enable Pagination on the Settings tab, which lets you specify a page size of up to 100,000 rows and requires manually handling subsequent pages."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "q": "Which OData-style expression, used in the List rows action's Filter rows property, would correctly return Contact rows whose first name contains 'John'?",
-        "options": [
-          "firstname like '%John%'",
-          "firstname eq 'John'",
-          "SELECT * WHERE firstname = 'John'",
-          "contains(firstname,'John')"
-        ],
-        "correct": 3,
-        "explain": "The contains() query function is the OData-style way to filter for rows where a text column contains a substring, e.g., contains(firstname,'John'); firstname eq 'John' would instead require an exact match."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "q": "A maker needs the List rows action to also return the full name of a related primary contact alongside each Account row, without adding a separate Get a row by ID step for each contact. Which advanced option should be used?",
-        "options": [
-          "Row count",
-          "Select columns",
-          "Sort by",
-          "Expand Query, using an OData expression like primarycontactid($select=contactid,fullname)"
-        ],
-        "correct": 3,
-        "explain": "The Expand Query advanced option lets you provide an OData-style expression, such as primarycontactid($select=contactid,fullname), to include columns from a related table in the action's output, avoiding an extra lookup step."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "hard",
-        "q": "A maker chooses to filter the List rows action using FetchXML instead of OData-style criteria. Which capability is NOT currently supported when using FetchXML criteria with the List rows action?",
-        "options": [
-          "Filtering on multiple conditions combined with AND logic",
-          "Filtering on a related table's columns via a link-entity",
-          "Aggregation queries",
-          "Sorting results by a column"
-        ],
-        "correct": 2,
-        "explain": "Aggregation queries aren't currently supported when using the List rows action with FetchXML criteria, even though FetchXML otherwise supports filtering (including on related/linked entities), sorting, and column selection."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "medium",
-        "q": "When configuring the Select columns option on a Dataverse List rows or Get a row by ID action, which form of the column name must be used?",
-        "options": [
-          "The column's logical name, found in the Advanced options section of the column's properties",
-          "The column's GUID",
-          "The column's display name as shown on the form",
-          "The column's data type"
-        ],
-        "correct": 0,
-        "explain": "Select columns requires the table column's logical name (not its display label), which can be found in the Advanced options section of the column's properties in the maker portal."
-      },
-      {
-        "domain": "Create and manage logic and process automation",
-        "difficulty": "easy",
-        "q": "While actively developing and testing a flow that queries a table with thousands of rows, which List rows property can a maker temporarily set to a small number (such as 1) to speed up test runs?",
-        "options": [
-          "Sort by",
-          "Select columns",
-          "Row count",
-          "Expand Query"
-        ],
-        "correct": 2,
-        "explain": "The Row count property indicates the maximum number of rows the List rows action should return; setting it to a small number like 1 during testing/development speeds up test runs against large tables."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "easy",
-        "q": "What is the primary purpose of the solution checker feature in Microsoft Power Platform?",
-        "options": [
-          "To reset a sandbox environment to factory settings",
-          "To generate a Word document from Dataverse data",
-          "To perform a static analysis of solution objects against best-practice rules and report issues affecting performance, stability, and reliability",
-          "To automatically deploy a solution from a development environment to production"
-        ],
-        "correct": 2,
-        "explain": "Solution checker performs a comprehensive static analysis of a solution's objects against a set of best-practice rules, quickly identifying problematic patterns and providing a report of issues, affected components, and guidance to resolve them."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "medium",
-        "q": "Which of the following solution component types are analyzed by solution checker?",
-        "type": "multi",
-        "options": [
-          "Physical network firewall rules",
-          "Power Automate flows, via the flow checker",
-          "Dataverse web resources (HTML and JavaScript)",
-          "Dataverse custom workflow activities"
-        ],
-        "correct": [
-          1,
-          2,
-          3
-        ],
-        "explain": "Solution checker analyzes Dataverse custom workflow activities, web resources (HTML/JavaScript), Dataverse configurations such as SDK message steps, Power Automate flows (via flow checker), and Power Fx expressions (via app checker). Network firewall rules aren't a solution component analyzed by solution checker."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "medium",
-        "q": "A functional consultant wants to run solution checker against a solution they've been developing. What type of solution does solution checker work with?",
-        "options": [
-          "Unmanaged solutions that can be exported from an environment",
-          "Only managed solutions that were imported from AppSource or a partner",
-          "Only solutions checked by Microsoft",
-          "Only the default (system) solution"
-        ],
-        "correct": 0,
-        "explain": "Solution checker works with unmanaged solutions that can be exported from an environment; you can run it either from Power Apps (make.powerapps.com) or by using PowerShell."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "hard",
-        "q": "In the solution checker's solution check status column, what does the state 'Checked by Microsoft' indicate?",
-        "options": [
-          "This is a Microsoft-managed solution, and solution analysis isn't permitted on it",
-          "The solution failed analysis and must be fixed before import into any other environment",
-          "The solution was analyzed and passed with zero issues",
-          "The check is still running and has not finished"
-        ],
-        "correct": 0,
-        "explain": "'Checked by Microsoft' indicates the solution is a Microsoft-managed solution, on which solution analysis by the customer isn't permitted; 'Checked by Publisher' similarly indicates a non-Microsoft managed solution where analysis currently isn't available."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "medium",
-        "q": "Which severity rating does solution checker assign to using the JavaScript eval function in a web resource, and what category does that rule fall under?",
-        "options": [
-          "High severity, Upgrade readiness category",
-          "Low severity, Accessibility category",
-          "Critical severity, Security category",
-          "Medium severity, Licensing category"
-        ],
-        "correct": 2,
-        "explain": "The solution checker rule avoid-eval, which flags use of the eval function (or its functional equivalents), carries a Critical severity and falls under the Security category, since eval can introduce serious security risks."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "easy",
-        "q": "Which statement correctly describes an unmanaged Dataverse solution?",
-        "options": [
-          "Unmanaged solutions have no restrictions on what components can be added, removed, or modified, and are used in development environments",
-          "Once imported, components in an unmanaged solution can't be removed",
-          "Unmanaged solutions can never be exported from an environment",
-          "Unmanaged solutions are always deployed directly to production environments"
-        ],
-        "correct": 0,
-        "explain": "Unmanaged solutions place no restriction on what can be added, removed, or modified; they're the format used while actively developing and customizing an application in a development environment."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "medium",
-        "q": "After a managed solution is imported into a target environment, what is true about its components?",
-        "options": [
-          "Managed solutions can never be uninstalled once imported",
-          "Components can be freely added or removed by any user with the Basic User role",
-          "Managed solution components automatically sync in real time with the source development environment whenever a maker changes them there",
-          "Components can't be added or removed, although the solution can optionally allow further customization of existing components"
-        ],
-        "correct": 3,
-        "explain": "Managed solutions are considered complete and, once imported, their components can't be added to or removed; however, the solution publisher can optionally allow further customization of the included components, depending on how the solution is configured."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "hard",
-        "q": "A team wants to convert a solution they've built as unmanaged into a managed solution for deployment to test and production. What is the correct way to accomplish this?",
-        "options": [
-          "Rename the .zip file extension from unmanaged to managed",
-          "Managed solutions can only be created by Microsoft and can't be produced from a custom unmanaged solution",
-          "Import the unmanaged solution .zip file into a Dataverse environment, then export that same solution as managed",
-          "Directly export the unmanaged solution and select 'Managed' as the export format without importing it anywhere first"
-        ],
-        "correct": 2,
-        "explain": "The only way to change a solution's type is to import the unmanaged solution .zip file into a Dataverse environment, and then export that same solution as managed from that environment; you can't export a solution that's already managed as unmanaged."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "hard",
-        "q": "In Dataverse solution layering, what happens when a maker uninstalls the most recently installed managed solution among several that are layered on the same components?",
-        "options": [
-          "All managed solutions are automatically uninstalled as well",
-          "The managed solution installed immediately below it takes effect",
-          "Nothing changes, because uninstalling a managed solution has no effect on layering",
-          "The environment becomes unusable until it's reset"
-        ],
-        "correct": 1,
-        "explain": "When multiple managed solutions are installed, they layer on top of one another (last installed on top). If you uninstall a managed solution, the managed solution below it in the layering takes effect; uninstalling all managed solutions falls back to the system solution's default behavior."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "medium",
-        "q": "How does the unmanaged layer differ from the managed layers in terms of how multiple solutions interact?",
-        "options": [
-          "Unmanaged solutions each get their own isolated layer just like managed solutions",
-          "Unmanaged layers always override managed layers regardless of install order",
-          "There is no unmanaged layer; all customizations are always managed",
-          "All imported unmanaged solutions and ad-hoc customizations share a single unmanaged layer, unlike managed solutions which each occupy their own distinct layer stacked in install order"
-        ],
-        "correct": 3,
-        "explain": "All imported unmanaged solutions and any ad-hoc customizations exist together in a single, shared unmanaged layer, whereas each managed solution occupies its own layer, stacked according to install order, with certain components (like site maps and forms) using merge behavior rather than strict 'last layer wins.'"
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "easy",
-        "q": "Which of these is a valid Power Platform environment type used to safely develop and test application changes in isolation from production, with low risk?",
-        "options": [
-          "Business unit",
-          "Access team",
-          "Basic User",
-          "Sandbox"
-        ],
-        "correct": 3,
-        "explain": "A sandbox environment is any non-production Dataverse environment, isolated from production, intended as the place to safely develop and test application changes with low risk."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "medium",
-        "q": "An administrator resets a sandbox environment to free up storage space and remove personal data from an old project. What is a consequence of this reset?",
-        "options": [
-          "The environment is temporarily suspended but can be restored at any time with full data recovery",
-          "The environment is permanently deleted and reprovisioned to factory settings, permanently deleting components such as canvas apps, flows, custom connectors, and connections",
-          "Resetting only affects security roles, not any app or flow components",
-          "Only the Dataverse tables are deleted; canvas apps and flows are preserved"
-        ],
-        "correct": 1,
-        "explain": "Resetting a sandbox environment deletes and reprovisions it to factory settings; this permanently deletes environment components such as canvas apps, flows, custom connectors, and connections, and previous data can't be recovered afterward."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "medium",
-        "q": "When a sandbox environment is placed into administration mode, who can still sign in to it?",
-        "options": [
-          "All licensed users in the tenant",
-          "Only users with the System Administrator or System Customizer security role",
-          "No one; the environment becomes completely inaccessible until the mode is turned off",
-          "Only the environment's original creator"
-        ],
-        "correct": 1,
-        "explain": "In administration mode, only users with the System Administrator or System Customizer security role can sign in to the environment, which is useful for making operational changes without impacting or being impacted by regular users."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "medium",
-        "q": "An organization wants to synchronize Dataverse email tracking as well as Outlook appointments, contacts, and tasks, using their on-premises Exchange Server. Which server-side synchronization scenario supports all of these?",
-        "options": [
-          "Connect to a POP3 or SMTP server",
-          "Connect to Microsoft Teams",
-          "Connect using the classic Email Router only",
-          "Connect to Exchange Server on-premises"
-        ],
-        "correct": 3,
-        "explain": "Server-side synchronization with Exchange Online or Exchange Server on-premises supports synchronizing Outlook email, appointments, contacts, and tasks. POP3 synchronization only supports email—appointments, contacts, and tasks cannot be synchronized through a POP3 connection."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "easy",
-        "q": "A field technician needs a standardized document, generated from a Dataverse work order record, that follows a consistent layout and branding. Which Dataverse capability directly supports this?",
-        "options": [
-          "Duplicate detection rules",
-          "Business process flows",
-          "Word templates",
-          "Column-level security"
-        ],
-        "correct": 2,
-        "explain": "Dataverse Word templates let makers create data analysis and standardized documents (such as a work order detail document) that pull in Dataverse data using Microsoft Word, ensuring consistent layout and content."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "medium",
-        "q": "Before an entity's records can participate in SharePoint document integration in Dataverse, what must first be configured on that table?",
-        "options": [
-          "The Document Management property must be enabled for the table",
-          "The table must have column-level security enabled on every column",
-          "The table must be organization-owned rather than user/team-owned",
-          "The table must be an activity table"
-        ],
-        "correct": 0,
-        "explain": "To let a table's records integrate with SharePoint for document storage, you enable the Document Management property on that table, which allows it to participate in server-based SharePoint integration."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "medium",
-        "q": "What is a key benefit of server-based SharePoint integration for document management with Dataverse, compared to storing documents only inside Dataverse itself?",
-        "options": [
-          "It removes the need for any security roles on the related table",
-          "Users who aren't using the Dataverse app can directly access the documents on the SharePoint server, since SharePoint stores and manages them there",
-          "It automatically converts all documents to PDF format",
-          "Documents can be edited only through the Dataverse mobile app"
-        ],
-        "correct": 1,
-        "explain": "Because SharePoint stores and manages documents on the SharePoint server rather than inside Dataverse, users who aren't running the Dataverse app can directly access those documents in SharePoint, in addition to the collaboration and sharing infrastructure SharePoint provides."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "medium",
-        "q": "After server-based SharePoint integration is enabled for an environment, what additional capability can be enabled to let app users create and manage private documents accessible from within Dataverse apps?",
-        "options": [
-          "Column-level security",
-          "Business process flow stages",
-          "OneDrive for Business integration",
-          "Duplicate detection"
-        ],
-        "correct": 2,
-        "explain": "Once server-based SharePoint integration is enabled, OneDrive for Business integration can also be enabled, letting app users create and manage private documents that are accessible from within Dataverse apps."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "easy",
-        "q": "Which Power Platform environment type is specifically intended for companies to develop larger, multiuser, multi-department proof-of-concept solutions without consuming paid capacity?",
-        "options": [
-          "Production",
-          "Trial",
-          "Developer",
-          "Teams"
-        ],
-        "correct": 1,
-        "explain": "Trial (including subscription-based trial) environments let organizations develop larger, multiuser, multi-department solutions and perform proof-of-concept reviews without consuming paid capacity."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "hard",
-        "q": "An organization enables solution checker enforcement in a Managed Environment. What happens to components with Critical-severity solution checker violations during import, depending on the enforcement configuration?",
-        "options": [
-          "Critical violations only appear in an email, with no effect on the import itself",
-          "Critical violations can be blocked or produce a warning, depending on how enforcement is configured for the Managed Environment",
-          "Critical violations are always silently ignored",
-          "Critical violations automatically downgrade the solution to unmanaged"
-        ],
-        "correct": 1,
-        "explain": "With solution checker enforcement enabled in a Managed Environment, Critical-severity rule violations can be configured to be blocked or to produce a warning during solution import, helping prevent known problematic patterns from reaching that environment."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "medium",
-        "q": "Which of the following best describes the app checker referenced by solution checker's analysis of Power Fx expressions?",
-        "options": [
-          "A PowerShell cmdlet for renaming environments",
-          "A tool that checks canvas app formulas (Power Fx) for errors and accessibility issues",
-          "A tool that only validates SharePoint site permissions",
-          "A tool exclusively for reviewing classic Dataverse workflow XML before a solution is exported"
-        ],
-        "correct": 1,
-        "explain": "App checker analyzes a canvas app's Power Fx formulas and controls, helping makers fix errors and improve accessibility; solution checker incorporates app checker's findings when analyzing a solution that contains a canvas app."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "medium",
-        "q": "A maker wants to run solution checker rules locally during development, before ever exporting a solution, specifically for JavaScript and TypeScript web resources. Which tool supports this?",
-        "options": [
-          "The @microsoft/eslint-plugin-power-apps NPM package",
-          "The Power Platform admin center Environments list",
-          "The Dataverse Search index",
-          "The Duplicate Detection Jobs wizard"
-        ],
-        "correct": 0,
-        "explain": "Solution checker rules for web resources (JavaScript and TypeScript) can be run locally in a development environment using the @microsoft/eslint-plugin-power-apps NPM package, letting makers catch issues earlier in development."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "medium",
-        "q": "A maker needs to change an existing production environment into a sandbox environment for testing purposes. Where is this change made?",
-        "options": [
-          "By deleting and recreating the environment from scratch, since environment type can't otherwise change",
-          "In the Dataverse table properties for the environment's default solution",
-          "In the environment's Details section in the Power Platform admin center, by editing the Type field",
-          "Inside the canvas app designer's Settings menu"
-        ],
-        "correct": 2,
-        "explain": "A production environment can be changed to sandbox from the Power Platform admin center by opening the environment's Details section, selecting Edit, and changing the Type field to Sandbox."
-      },
-      {
-        "domain": "Manage environments",
-        "difficulty": "easy",
-        "q": "Which of the following is a real, documented use case for Dataverse Word templates?",
-        "options": [
-          "Generating an insurance policy certificate for a customer from Dataverse data",
-          "Running scheduled duplicate detection jobs",
-          "Replacing the need for security roles entirely",
-          "Encrypting all outbound emails automatically"
-        ],
-        "correct": 0,
-        "explain": "Documented Word template use cases include providing work order details to a field technician, generating an insurance policy certificate for a customer, and sharing a prospect list with a colleague — all standardized documents generated from Dataverse data."
-      }
-    ]
-  },
   "MS-721": {
     "code": "MS-721",
     "cert": "Microsoft 365 Certified: Collaboration Communications Systems Engineer Associate",
@@ -89064,24 +84969,24 @@ const EXAMS = {
       }
     ]
   },
-  "PL-400": {
-    "code": "PL-400",
+  "AB-400": {
+    "code": "AB-400",
     "cert": "Microsoft Certified: Power Platform Developer Associate",
     "title": "Demonstrate how to simplify, automate, and transform business tasks and processes using Microsoft Power Platform Developer.",
     "level": "Intermediate",
     "beta": false,
     "passScore": 700,
     "certUrl": "https://learn.microsoft.com/en-us/credentials/certifications/power-platform-developer-associate/",
-    "studyGuideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-400",
+    "studyGuideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-400",
     "prereqs": [
-      "As a candidate for this certification, you design, develop, test, and troubleshoot solution components using the extension points of Microsoft Power Platform. Your expertise encompasses implementing custom user experiences and business logic, system integrations, data conversions, custom process automation, complex Power Fx logic, Power Automate workflow expressions, and AI as part of your solution logic.",
-      "You must have applied knowledge of Microsoft Power Platform services, including in-depth understanding of its capabilities, boundaries, and constraints; authentication, security, and application lifecycle management (ALM) practices for the Microsoft Power Platform; Microsoft Power Platform developer tools including Power Platform CLI as part of the developer workflow; and AI tools, including agents, to improve development and troubleshooting solutions.",
-      "As a candidate, you should have development experience that includes Microsoft Power Platform services, JavaScript, JSON, TypeScript, C#, HTML, RESTful Web APIs, Visual Studio, Visual Studio Code, and Microsoft Azure."
+      "As a candidate for this exam, you design, develop, test, and troubleshoot solution components by using the extension points of Microsoft Power Platform and generative AI.",
+      "You implement custom user experiences and business logic, system integrations, data conversions, custom process automation, Power Automate workflow expressions, and agentic AI as part of your solution logic.",
+      "You have development experience with Microsoft Power Platform services, JavaScript, JSON, TypeScript, Power Fx, C#, Python, HTML, YAML, RESTful Web APIs, Microsoft Azure, Microsoft Foundry, and Microsoft Copilot Studio."
     ],
     "resources": [
       {
-        "label": "Exam PL-400 study guide",
-        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-400"
+        "label": "Exam AB-400 study guide",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-400"
       },
       {
         "label": "Exam scoring and score reports",
