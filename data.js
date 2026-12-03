@@ -43906,6 +43906,1189 @@ const EXAMS = {
         ],
         "correct": 0,
         "explain": "Data explorer provides a real-time snapshot of where classified and labeled content resides, while Activity explorer provides a historical timeline of how that labeled content is used, based on the unified audit log."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "In Exchange, SharePoint and OneDrive, how is the priority of rules in a DLP policy set?",
+        "options": [
+          "By the order the rules were created, with the first one created ranked highest",
+          "Alphabetically by rule name",
+          "By the number of conditions in each rule, with the most specific rule ranked highest",
+          "At random each time content is evaluated"
+        ],
+        "correct": 0,
+        "explain": "For hosted service locations, each rule gets a priority in the order it's created, so the first rule created has first priority."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "hard",
+        "q": "A document matches four DLP rules: notify only; notify, restrict and allow override; notify, restrict and no override; restrict only. Which rule is enforced?",
+        "options": [
+          "The rule that notifies, restricts access and doesn't allow overrides",
+          "Every rule is enforced at the same time",
+          "The rule that only notifies users",
+          "The rule that restricts access only, because it has the fewest actions to apply"
+        ],
+        "correct": 0,
+        "explain": "When content matches multiple rules, the first rule evaluated with the most restrictive action is enforced."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "Content matches several DLP rules, but only the most restrictive one is enforced. What happens to the other matches?",
+        "options": [
+          "They're discarded and never logged",
+          "They're still recorded in the audit logs and DLP reports",
+          "They're queued until a compliance admin reviews and approves each one",
+          "They're applied after the first rule expires"
+        ],
+        "correct": 1,
+        "explain": "Matches for all rules are recorded in the audit logs and shown in DLP reports, even though only the most restrictive rule is applied."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "hard",
+        "q": "An item on a device matches several Endpoint DLP policies with different actions. Which actions are applied?",
+        "options": [
+          "Only the actions of the policy edited most recently",
+          "The least restrictive action, to avoid blocking users",
+          "The aggregate of the most restrictive actions",
+          "Only the actions of the oldest policy"
+        ],
+        "correct": 2,
+        "explain": "When matched policies differ in actions, DLP applies the aggregate, or sum, of the most restrictive actions."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "Two matched DLP policies differ only in their override option: one allows overrides and one doesn't. Which wins?",
+        "options": [
+          "Neither, the item is quarantined",
+          "Allow override",
+          "Whichever policy has more rules",
+          "No override"
+        ],
+        "correct": 3,
+        "explain": "When matched policies differ in override options, No override takes precedence over Allow override."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "hard",
+        "q": "A policy runs in simulation mode with policy tips turned off. What happens when a rule's configured action is Block?",
+        "options": [
+          "The action is applied as Block",
+          "The action is applied as Audit",
+          "The action is applied as Block with override",
+          "No activity is recorded at all"
+        ],
+        "correct": 1,
+        "explain": "In simulation mode without policy tips, Block and Block with override are applied as Audit."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "hard",
+        "q": "A policy runs in simulation mode with policy tips turned on. What does a configured Block action become at runtime?",
+        "options": [
+          "Audit",
+          "Allow",
+          "Block",
+          "Block with override"
+        ],
+        "correct": 3,
+        "explain": "With policy tips on in simulation mode, Block is applied as Block with override."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "Two matched policies have identical actions, but one is turned on and the other runs in simulation mode. Which is applied?",
+        "options": [
+          "The policy created first",
+          "The policy in simulation mode",
+          "Both equally, with duplicate alerts",
+          "The policy that's turned on"
+        ],
+        "correct": 3,
+        "explain": "Actions from policies in the Turn it on (enforce) state are applied preferentially over policies in simulation mode."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "A document matches three rules in a DLP policy. How many policy tips does the user see?",
+        "options": [
+          "One per matched rule, shown in order",
+          "One, from the most restrictive rule with the highest priority",
+          "One per matched policy, combined into a single list in the order the rules were created",
+          "None, because tips only show for single matches"
+        ],
+        "correct": 1,
+        "explain": "Only the policy tip from the most restrictive, highest-priority rule is shown, so users don't see a cascade of tips."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "hard",
+        "q": "A user overrides the most restrictive rule that matched their document. What happens to the other rules it matched?",
+        "options": [
+          "They're reported to the user's manager",
+          "They're turned off for the whole organization",
+          "They're overridden too",
+          "They're enforced separately afterward"
+        ],
+        "correct": 2,
+        "explain": "If the most restrictive rule allows overrides, overriding it also overrides any other rules the content matched."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "hard",
+        "q": "You want DLP incidents to feed Insider Risk Management. What must the rule's incident reports severity be?",
+        "options": [
+          "Any severity, as long as alerts are on",
+          "High",
+          "Medium",
+          "Low"
+        ],
+        "correct": 1,
+        "explain": "To send incident information to Insider Risk Management, the incident reports severity level must be set to High."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "Which DLP condition lets a rule act on a user's Adaptive Protection risk level?",
+        "options": [
+          "Document property is",
+          "User is a member of a priority group",
+          "Content contains sensitive info",
+          "Insider risk level for Adaptive Protection is"
+        ],
+        "correct": 3,
+        "explain": "Adaptive Protection DLP rules use the condition Insider risk level for Adaptive Protection is, for example Elevated Risk Level."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "After Adaptive Protection quick setup, how do the Endpoint DLP rules treat elevated and moderate risk users?",
+        "options": [
+          "Elevated is audited, and moderate and minor are blocked",
+          "Every risk level is blocked",
+          "Elevated is blocked, and moderate and minor are audited",
+          "Every risk level is audited only"
+        ],
+        "correct": 2,
+        "explain": "The default policies block elevated risk users and audit moderate and minor risk users. They start in simulation mode."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "hard",
+        "q": "What must be in place for Adaptive Protection to work in a Devices DLP policy?",
+        "options": [
+          "A retention label on every file",
+          "A Conditional Access policy in report-only mode that targets elevated risk users",
+          "Defender for Cloud Apps file policies",
+          "Advanced classification scanning, or a File Type is condition"
+        ],
+        "correct": 3,
+        "explain": "On devices you must enable Advanced classification scanning and protection, or select the File Type is condition when creating the policy manually."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "Which notification feature isn't currently supported for Adaptive Protection in DLP?",
+        "options": [
+          "Alerts to administrators",
+          "Incident reports",
+          "Email notifications to users",
+          "Policy tips"
+        ],
+        "correct": 3,
+        "explain": "Policy tips aren't currently supported for Adaptive Protection in DLP, although users can get email notifications."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "easy",
+        "q": "After you start Adaptive Protection quick setup, how long can it take for its policies and risk levels to be in place?",
+        "options": [
+          "Up to 30 days",
+          "Up to 72 hours",
+          "About 5 minutes",
+          "Until the next monthly service update"
+        ],
+        "correct": 1,
+        "explain": "It can take up to 72 hours for analytics, the associated policies and the risk levels to be completed and applied."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "Which role, among others, lets someone view the Adaptive protection list of DLP policies in Insider Risk Management?",
+        "options": [
+          "Communication Compliance Analyst",
+          "Records Management",
+          "eDiscovery Manager",
+          "DLP compliance management"
+        ],
+        "correct": 3,
+        "explain": "Roles that can access that view include Compliance administrator, Compliance Data administrator, DLP compliance management and View-only DLP compliance management."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "easy",
+        "q": "Which Windows versions does Endpoint DLP support?",
+        "options": [
+          "Windows 8.1 only",
+          "Windows 10 1809 and later, and Windows 11",
+          "Windows 10 Home only",
+          "Windows 7 and later"
+        ],
+        "correct": 1,
+        "explain": "Endpoint DLP supports Windows 10 1809 and later, Windows 11, and Windows Server 2019 and later."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "You onboard Windows servers to Endpoint DLP, but no server events appear in Activity explorer. What's the likely cause?",
+        "options": [
+          "Endpoint DLP isn't enabled for Windows servers by default",
+          "Activity explorer only shows macOS events",
+          "Servers only report Endpoint DLP events once a day, after the overnight sync",
+          "Servers can't be onboarded at all"
+        ],
+        "correct": 0,
+        "explain": "By default, Endpoint DLP isn't enabled for Windows servers when they're onboarded. You must enable it in the endpoint settings first."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "Which macOS versions does Endpoint DLP support?",
+        "options": [
+          "Only the latest released version",
+          "The three latest released versions",
+          "Only versions running on Intel processors",
+          "Every version since macOS 10.12"
+        ],
+        "correct": 1,
+        "explain": "Endpoint DLP supports macOS devices running any of the three latest released versions, on x64 and Apple silicon."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "hard",
+        "q": "The Service domains setting restricts uploads of sensitive files. Which browsers does it apply to?",
+        "options": [
+          "Only browsers listed as unallowed",
+          "Every installed browser on the device, with no extension needed",
+          "Edge, plus Chrome or Firefox with the Microsoft Purview extension",
+          "Only Internet Explorer mode in Edge"
+        ],
+        "correct": 2,
+        "explain": "Service domains only applies to files uploaded through Microsoft Edge, or Chrome and Firefox instances with the Microsoft Purview extension installed."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "A Windows user opens a protected file in an unallowed browser. What does DLP tell them?",
+        "options": [
+          "To sign out and sign in again",
+          "To copy the file to a USB drive first",
+          "To open the file in Microsoft Edge",
+          "To contact Microsoft Support"
+        ],
+        "correct": 2,
+        "explain": "Unallowed browsers can't access matching files, and users see a toast notification asking them to open the file through Microsoft Edge."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "hard",
+        "q": "How should you add a Windows app to the Restricted apps list?",
+        "options": [
+          "By its Microsoft Store product ID",
+          "By its full installation path, including the drive letter and folder",
+          "By its publisher's certificate thumbprint",
+          "By its executable name only, such as browser.exe"
+        ],
+        "correct": 3,
+        "explain": "For Windows devices, include only the executable name, not the path. On macOS you add the full file path."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "hard",
+        "q": "An app is on the Restricted apps list and is also in a Restricted app group. Which actions apply?",
+        "options": [
+          "The Restricted app group's actions",
+          "Neither, so the activity is allowed",
+          "The Restricted apps list's actions",
+          "The less restrictive of the two"
+        ],
+        "correct": 0,
+        "explain": "If an app on the Restricted apps list is also in a Restricted app group, the group's actions override the list's actions."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "When does the action configured for an app on the Restricted apps list apply?",
+        "options": [
+          "When the app is installed on the device",
+          "When the app tries to access a protected item",
+          "When the device first signs in each day",
+          "When the app is updated to a new version"
+        ],
+        "correct": 1,
+        "explain": "The audit, block with override or block action for restricted apps only applies when a user or the app attempts to access a protected item."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "Which activities can the Microsoft Purview extension for Firefox detect on a sensitive item?",
+        "options": [
+          "Only printing to local printers",
+          "Only uploads to cloud services",
+          "Only renaming or moving files from the browser's downloads folder",
+          "Upload to a cloud service, printing and copying to the clipboard"
+        ],
+        "correct": 3,
+        "explain": "The Firefox extension covers copying to cloud, printing, copying to clipboard, removable storage and network shares, with audit, block with override or block."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "Which role, among others, can view Endpoint DLP data in Activity explorer?",
+        "options": [
+          "Teams communications support engineer",
+          "Security reader",
+          "Exchange recipient administrator",
+          "Billing administrator"
+        ],
+        "correct": 1,
+        "explain": "Seven roles grant access to Activity explorer, including Global reader, Security reader, Compliance admin and Reports reader."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "easy",
+        "q": "How often does an adaptive scope's query run to update its membership?",
+        "options": [
+          "Once a year",
+          "Only when the policy is created",
+          "Daily",
+          "Every hour"
+        ],
+        "correct": 2,
+        "explain": "An adaptive scope uses a query that runs daily against the attributes or properties you specify."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "You need different retention settings for inactive mailboxes only. Which scope type supports that?",
+        "options": [
+          "An adaptive scope",
+          "An org-wide retention label policy",
+          "A static scope with all mailboxes",
+          "A static scope that includes a group"
+        ],
+        "correct": 0,
+        "explain": "Applying retention settings to just inactive mailboxes is possible with adaptive scopes, but not with static scopes."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "Which locations require a static scope because they don't support adaptive scopes?",
+        "options": [
+          "Teams chats and Teams channel messages, because they're stored in mailboxes",
+          "Exchange mailboxes and OneDrive accounts",
+          "SharePoint sites and Microsoft 365 groups",
+          "Skype for Business and Exchange public folders"
+        ],
+        "correct": 3,
+        "explain": "The Skype for Business and Exchange public folders locations don't support adaptive scopes, so you must use a static scope."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "hard",
+        "q": "Your policy must use Preservation Lock to restrict later changes. Which scope must it use?",
+        "options": [
+          "Either scope type",
+          "An adaptive scope",
+          "No scope, because Preservation Lock replaces scopes",
+          "A static scope"
+        ],
+        "correct": 3,
+        "explain": "Adaptive scopes don't currently support Preservation Lock for retention policies and retention label policies."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "hard",
+        "q": "You want to auto-apply a retention label by using a trainable classifier. Which scope must the policy use?",
+        "options": [
+          "Either scope type",
+          "An adaptive scope",
+          "An adaptive scope for SharePoint only",
+          "A static scope"
+        ],
+        "correct": 3,
+        "explain": "Trainable classifiers for auto-labeling can't currently be used with adaptive scopes, so use a static scope instead."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "An auto-apply retention label policy matches a document that already has a different retention label. What happens?",
+        "options": [
+          "The document is deleted immediately",
+          "The new label replaces it",
+          "The existing label stays, because auto-apply never replaces it",
+          "The document gets both labels, and the longer retention period applies"
+        ],
+        "correct": 2,
+        "explain": "An auto-apply policy never replaces an existing retention label. Content can have only one retention label at a time."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "Which condition can an auto-apply retention label policy use?",
+        "options": [
+          "Content that contains specific sensitive information types",
+          "A user's Adaptive Protection risk level at the time the item was created",
+          "The color theme of a SharePoint site",
+          "The device a user signed in from"
+        ],
+        "correct": 0,
+        "explain": "Auto-apply conditions include sensitive info types, keywords or searchable properties, trainable classifiers, and newly shared cloud attachments."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "hard",
+        "q": "You auto-apply a label to cloud attachments. How must its Start the retention period based on setting be configured?",
+        "options": [
+          "When items were last modified",
+          "At the start of the next calendar year",
+          "When items were labeled",
+          "When items were created"
+        ],
+        "correct": 2,
+        "explain": "For cloud attachments, ensure the label's Start the retention period based on setting is When items were labeled."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "hard",
+        "q": "Which limitation applies when you auto-apply retention labels with trainable classifiers?",
+        "options": [
+          "SharePoint and OneDrive items older than six months can't be labeled",
+          "Only Exchange mailboxes can be labeled",
+          "Each policy can use only one classifier, and only for Exchange mailboxes",
+          "Labels are applied once a year"
+        ],
+        "correct": 0,
+        "explain": "You can't auto-label SharePoint and OneDrive items older than six months with trainable classifiers."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "hard",
+        "q": "An email is under an org-wide policy that deletes after 10 years, and a policy scoped to specific mailboxes that deletes after 5. When is it deleted?",
+        "options": [
+          "After 10 years",
+          "After 5 years",
+          "Never, because the policies conflict",
+          "After 15 years"
+        ],
+        "correct": 1,
+        "explain": "A retention policy with a scope that includes specific instances takes precedence over an org-wide policy for the same location."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "hard",
+        "q": "An email has a retention policy that retains for 10 years, and a retention label that deletes after 7. What happens?",
+        "options": [
+          "It moves to Recoverable Items at 7 years and is deleted at 10",
+          "It's deleted at 7 years",
+          "It's kept indefinitely, because a label and a policy can't both apply to it",
+          "It's deleted at 17 years"
+        ],
+        "correct": 0,
+        "explain": "The longest retention period wins. After seven years the label moves the item to Recoverable Items, and it's permanently deleted when the 10-year period ends."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "What must exist before you can finish creating an adaptive retention label policy?",
+        "options": [
+          "At least one adaptive scope",
+          "A sensitivity label policy",
+          "An eDiscovery case",
+          "A Preservation Lock"
+        ],
+        "correct": 0,
+        "explain": "If you use an adaptive policy, you must create one or more adaptive scopes first, then select them while creating the policy."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "Which part of a retention label policy can't be changed after it's saved?",
+        "options": [
+          "Its published labels",
+          "Its description",
+          "Its name",
+          "Its locations"
+        ],
+        "correct": 2,
+        "explain": "Choose the policy name carefully, because it can't be changed after the policy is saved."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "medium",
+        "q": "You're moving policies from static to adaptive scopes. What's the recommended approach?",
+        "options": [
+          "Edit each static policy and switch its scope type",
+          "Delete the static policies first, then create adaptive ones with the same settings",
+          "Create new adaptive policies alongside the old ones, validate them, then retire the old ones",
+          "Disable retention for a week during the switch"
+        ],
+        "correct": 2,
+        "explain": "Leave existing static policies in place while you create and validate adaptive policies with the same settings, then disable or delete the old ones."
+      },
+      {
+        "domain": "Implement data loss prevention and retention",
+        "difficulty": "easy",
+        "q": "Where does SharePoint keep copies of files that are retained by a retention policy after a user deletes or edits them?",
+        "options": [
+          "The Preservation Hold library",
+          "An Exchange mailbox",
+          "The site's Recycle Bin only",
+          "The user's OneDrive"
+        ],
+        "correct": 0,
+        "explain": "SharePoint and OneDrive keep retained content in the Preservation Hold library."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "A user is in an Insider Risk Management policy but has no triggering event. What does the policy do?",
+        "options": [
+          "It scores the user's activity anyway, using the policy's default indicators",
+          "It doesn't evaluate the user unless you add them manually",
+          "It sends the user a notice",
+          "It removes the user from the policy"
+        ],
+        "correct": 1,
+        "explain": "Triggering events determine whether a user is active in a policy. Without one, the user isn't evaluated unless manually added in the Users dashboard."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "What triggers the Data theft by departing users template?",
+        "options": [
+          "A Defender for Endpoint alert that flags malware on the user's device",
+          "A high-severity DLP alert",
+          "A user visiting an AI website",
+          "A resignation or termination date, or Microsoft Entra account deletion"
+        ],
+        "correct": 3,
+        "explain": "The trigger is a resignation or termination date from the HR connector, or the deletion of the user's Microsoft Entra account."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "You use the Data theft by departing users template without an HR connector. Which triggering event should you choose?",
+        "options": [
+          "Priority user group membership",
+          "Defender for Endpoint alerts",
+          "A DLP policy with high-severity alerts",
+          "User account deleted from Microsoft Entra"
+        ],
+        "correct": 3,
+        "explain": "If you don't use the HR connector, select the option for user account deletion in Microsoft Entra when configuring trigger events."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "Which triggering event can the Data leaks template use?",
+        "options": [
+          "A resignation date from the HR connector",
+          "A DLP policy alert with High severity",
+          "A Teams meeting recording",
+          "A failed sign-in to Microsoft Entra"
+        ],
+        "correct": 1,
+        "explain": "Data leaks policies can be triggered by DLP policy activity that creates a High severity alert, or by customized triggering indicators."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "What does the Data leaks by priority users template need that the Data leaks template doesn't?",
+        "options": [
+          "An eDiscovery case for each user",
+          "An active Microsoft Defender for Endpoint subscription and device integration",
+          "A Copilot Studio agent",
+          "Priority user groups configured in insider risk settings"
+        ],
+        "correct": 3,
+        "explain": "Priority user groups must be created in insider risk settings and assigned to the policy."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "Which templates need an active Microsoft Defender for Endpoint subscription?",
+        "options": [
+          "The Security policy violations templates",
+          "The Data theft by departing users template",
+          "The Risky browser usage template",
+          "The Data leaks templates"
+        ],
+        "correct": 0,
+        "explain": "Security policy violation templates use Defender for Endpoint alerts, so they need an active subscription and the integration configured."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "What's a prerequisite for the Risky AI usage template?",
+        "options": [
+          "An eDiscovery hold",
+          "A priority user group",
+          "A Microsoft browser extension installed on users' devices",
+          "An active Defender for Endpoint subscription with device integration"
+        ],
+        "correct": 2,
+        "explain": "The template needs the Microsoft Insider risk extension in Edge, or the Microsoft Purview extension in Chrome, plus at least one browsing indicator."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "Which policy template covers Copilot Studio and Microsoft Foundry agents?",
+        "options": [
+          "Risky browser usage",
+          "Data leaks by risky users",
+          "Patient data misuse",
+          "Risky Agents"
+        ],
+        "correct": 3,
+        "explain": "The Risky Agents template applies to Copilot Studio and Microsoft Foundry agents, with triggers such as risky prompts and sensitive responses."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "easy",
+        "q": "How many policies can you create from each Insider Risk Management template?",
+        "options": [
+          "Unlimited",
+          "Up to 10",
+          "Only 1",
+          "Up to 100"
+        ],
+        "correct": 3,
+        "explain": "Insider Risk Management supports up to 100 policies for each policy template."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "An indicator is turned on in global settings but isn't in any policy. What happens to matching activity?",
+        "options": [
+          "It's sent to the user's manager",
+          "It's scored and raises an alert in the default insider risk policy",
+          "It's discarded",
+          "It's collected and visible in Activity explorer, but not scored"
+        ],
+        "correct": 3,
+        "explain": "Global settings indicators define what's collected. Without a policy covering the user, the activity isn't scored and doesn't generate an alert."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "How are users identified in Insider Risk Management by default?",
+        "options": [
+          "By full name and photo",
+          "By their device's IP address",
+          "By employee ID only",
+          "They're pseudonymized"
+        ],
+        "correct": 3,
+        "explain": "Insider Risk Management is built with privacy by design, so users are pseudonymized by default."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "The policy health page warns that the HR connector hasn't uploaded data recently. How long has it been without data?",
+        "options": [
+          "More than 1 hour",
+          "More than 90 days",
+          "More than a year",
+          "More than 7 days"
+        ],
+        "correct": 3,
+        "explain": "The warning appears when the HR connector hasn't imported data in more than 7 days."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "Policy health warns that a triggering event repeatedly occurs for over 15% of users. What should you do?",
+        "options": [
+          "Delete every alert in the queue, then rebuild the policy from scratch",
+          "Add more users to the policy",
+          "Adjust the triggering event so fewer users are brought into scope",
+          "Turn off pseudonymization"
+        ],
+        "correct": 2,
+        "explain": "The recommended fix is to adjust the triggering event to reduce how often users are brought into the policy scope."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "How do insider risk alert severity levels differ from Adaptive Protection insider risk levels?",
+        "options": [
+          "They're the same levels with different names",
+          "Risk levels apply only to devices",
+          "Alert severity is Low, Medium or High; risk levels are Elevated, Moderate or Minor",
+          "Alert severity is set by each user; risk levels are set by Microsoft Support"
+        ],
+        "correct": 2,
+        "explain": "Alert severity levels help analysts prioritize alerts. Adaptive Protection insider risk levels are based on admin-defined conditions."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "Over what period does Insider Risk Management analyze user activity for anomalies?",
+        "options": [
+          "The last 24 hours",
+          "Exactly 7 days",
+          "90 to 120 days",
+          "The user's whole employment history"
+        ],
+        "correct": 2,
+        "explain": "Insider Risk Management analyzes user activities over a period of 90 to 120 days."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "Which role lets someone see shared insider risk severity levels in Communication Compliance?",
+        "options": [
+          "Communication Compliance Analyst or Investigator",
+          "Teams communications support engineer",
+          "Exchange recipient administrator",
+          "Billing administrator"
+        ],
+        "correct": 0,
+        "explain": "For sharing with Communication Compliance, users need the Communication Compliance Analyst or Investigator role."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "What does Adaptive Protection quick setup create in Conditional Access?",
+        "options": [
+          "A report-only policy that blocks elevated risk users from Office 365 apps",
+          "An enforced policy that blocks every user",
+          "Nothing, because Conditional Access isn't involved",
+          "An enforced policy that requires MFA for every user at every risk level"
+        ],
+        "correct": 0,
+        "explain": "Quick setup creates a Conditional Access policy in report-only mode, blocking access to Office 365 apps for users at the Elevated risk level."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "After Adaptive Protection quick setup, how long is content deleted by elevated risk users preserved?",
+        "options": [
+          "Indefinitely",
+          "120 days",
+          "30 days",
+          "7 years"
+        ],
+        "correct": 1,
+        "explain": "Quick setup creates a data lifecycle management policy that preserves content deleted by elevated risk users for 120 days."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "easy",
+        "q": "How long does Audit (Standard) keep audit records generated today?",
+        "options": [
+          "90 days",
+          "30 days",
+          "10 years",
+          "180 days"
+        ],
+        "correct": 3,
+        "explain": "The default for Audit (Standard) changed from 90 to 180 days for logs generated on or after 17 October 2023."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "With Audit (Premium), how long are Microsoft Entra, Exchange, OneDrive and SharePoint records kept by default?",
+        "options": [
+          "10 years",
+          "One year",
+          "Seven years",
+          "180 days"
+        ],
+        "correct": 1,
+        "explain": "A default audit log retention policy keeps these workloads' records for one year for appropriately licensed users."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "What's needed to keep a user's audit records for 10 years?",
+        "options": [
+          "Only an E3 license",
+          "A 10-year audit log retention add-on license and a matching policy",
+          "Turning on mailbox auditing",
+          "Exporting the audit log to CSV every month and storing it in SharePoint"
+        ],
+        "correct": 1,
+        "explain": "Users need a 10-year retention add-on license on top of E5, and an audit log retention policy for 10 years."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "You create a 10-year audit log retention policy today. What happens to audit records from last year?",
+        "options": [
+          "They're also kept for 10 years, because the policy applies to all records",
+          "They're moved to an archive mailbox",
+          "They're deleted immediately",
+          "They aren't affected, because the policy isn't retroactive"
+        ],
+        "correct": 3,
+        "explain": "The 10-year policy isn't retroactive and can't retain audit logs generated before it was created."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "easy",
+        "q": "How many audit log retention policies can an organization have?",
+        "options": [
+          "Up to 50",
+          "Up to 10",
+          "Unlimited",
+          "Only 1"
+        ],
+        "correct": 0,
+        "explain": "Your organization can have up to 50 audit log retention policies."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "Which role do you need to create or change an audit log retention policy?",
+        "options": [
+          "Reports reader",
+          "Records Management",
+          "Organization Configuration",
+          "eDiscovery Manager"
+        ],
+        "correct": 2,
+        "explain": "You need the Organization Configuration role in the Microsoft Purview portal to create or modify audit retention policies."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "You create a custom policy that keeps Exchange mailbox audit records for six months. What happens to those records?",
+        "options": [
+          "They're kept for one year, because the default policy always wins",
+          "They're kept for both periods",
+          "The custom policy is ignored",
+          "They're kept for six months, because custom policies override the default"
+        ],
+        "correct": 3,
+        "explain": "All custom audit log retention policies take priority over the default policy, even when they're shorter."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "How long are audit records generated by service principals and system events kept?",
+        "options": [
+          "Until an admin deletes them",
+          "10 years by default",
+          "180 days, changeable by policy",
+          "A fixed one year that custom policies don't change"
+        ],
+        "correct": 3,
+        "explain": "Records from non-user entities are kept for a fixed one year. Custom audit log retention policies don't apply to them."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "Which is an example of an Audit (Premium) intelligent insight?",
+        "options": [
+          "The sensitivity label of mail items that were accessed",
+          "The cost of each Copilot prompt",
+          "A user's calendar free/busy status",
+          "A user's device battery level"
+        ],
+        "correct": 0,
+        "explain": "Intelligent insights include properties such as the SensitivityLabel on MailItemsAccessed events."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "What baseline request rate does every organization get for the Office 365 Management Activity API?",
+        "options": [
+          "Unlimited requests",
+          "10 requests per second",
+          "2,000 requests per minute",
+          "100 requests per day"
+        ],
+        "correct": 2,
+        "explain": "All organizations start with a baseline of 2,000 requests per minute. Audit (Premium) gets about twice the bandwidth of Audit (Standard)."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "Which cmdlet turns unified audit log ingestion off or on for an organization?",
+        "options": [
+          "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled",
+          "Set-OrganizationConfig -AuditDisabled",
+          "New-ComplianceSearch -Audit",
+          "Set-Mailbox -AuditEnabled"
+        ],
+        "correct": 0,
+        "explain": "You run Set-AdminAuditLogConfig with the UnifiedAuditLogIngestionEnabled parameter in Exchange Online PowerShell."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "How long are DLP alerts kept in the Defender portal compared with the Purview DLP alerts dashboard?",
+        "options": [
+          "One year in both",
+          "Six months in Defender, 30 days in Purview",
+          "30 days in both",
+          "Six months in Purview, 30 days in Defender"
+        ],
+        "correct": 1,
+        "explain": "DLP alerts are available in the Microsoft Defender portal for six months, and in the Purview DLP alerts dashboard for 30 days."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "Since October 2026, DLP signals don't appear in the Defender XDR incident queue. How do you get them back as alerts?",
+        "options": [
+          "Re-create every DLP policy",
+          "Turn on Audit (Premium) for every user",
+          "Turn off the built-in DLP rule under Settings > Microsoft Defender XDR > Alert tuning",
+          "Move the DLP alerts to Microsoft Sentinel and connect it to the Defender portal"
+        ],
+        "correct": 2,
+        "explain": "A built-in alert tuning rule now treats DLP signals as behaviors. Disable it under Alert tuning to see them as alerts again."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "Which advanced hunting table holds Microsoft Purview DLP audit data across SharePoint, OneDrive, Exchange and devices?",
+        "options": [
+          "DeviceLogonEvents",
+          "IdentityInfo",
+          "EmailUrlInfo",
+          "CloudAppEvents"
+        ],
+        "correct": 3,
+        "explain": "The CloudAppEvents table contains audit logs across all locations, and you need access to it for DLP advanced hunting."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "Which remediation action can you take in the Defender portal on a DLP alert for a SharePoint file?",
+        "options": [
+          "Unshare the file",
+          "Change the site's language",
+          "Reset the site's storage quota",
+          "Rename the site collection"
+        ],
+        "correct": 0,
+        "explain": "For SharePoint or OneDrive files you can apply a retention label, unshare, delete, or apply a sensitivity label."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "In the DLP alert lifecycle, which stage decides whether an alert is a true or false positive?",
+        "options": [
+          "Triage",
+          "Remediate",
+          "Tune",
+          "Trigger"
+        ],
+        "correct": 0,
+        "explain": "In the Triage stage you analyze the alert, decide if it's a true or false positive, set priority and assign an owner."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "Which stage of the DLP alert lifecycle updates policy scope, conditions and actions?",
+        "options": [
+          "Notify",
+          "Investigate",
+          "Tune",
+          "Triage"
+        ],
+        "correct": 2,
+        "explain": "The six stages are Trigger, Notify, Triage, Investigate, Remediate and Tune. Tune updates the policy as needs change."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "Which query language do eDiscovery searches use for keyword queries?",
+        "options": [
+          "T-SQL",
+          "Keyword Query Language (KeyQL)",
+          "DAX",
+          "Kusto Query Language"
+        ],
+        "correct": 1,
+        "explain": "eDiscovery searches use Keyword Query Language (KeyQL) queries, plus conditions to narrow the scope."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "A SharePoint site is locked with NoAccess. What does an eDiscovery search return for it?",
+        "options": [
+          "All items, ignoring the lock",
+          "No results",
+          "Only the site's metadata",
+          "Only items modified this week"
+        ],
+        "correct": 1,
+        "explain": "If a site's lock status is NoAccess, eDiscovery doesn't return search results for it."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "You search an archived OneDrive site in eDiscovery and the item count keeps rising. Why?",
+        "options": [
+          "The search is counting duplicates",
+          "eDiscovery reads the Recycle Bin twice",
+          "The search triggered reindexing, which is still running",
+          "Users are adding new files to the archived site while the search runs"
+        ],
+        "correct": 2,
+        "explain": "Searching an archived OneDrive site triggers reindexing, so the item count increases until reindexing completes."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "Outside 21Vianet tenants, what happened to the classic eDiscovery experiences?",
+        "options": [
+          "They were moved to Microsoft Sentinel",
+          "They were retired on 31 August 2025",
+          "They were renamed to Audit (Premium)",
+          "They became the only supported experience"
+        ],
+        "correct": 1,
+        "explain": "Classic Content Search and classic eDiscovery (Standard and Premium) were retired on 31 August 2025."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "What does DSPM for AI run automatically, with no activation needed?",
+        "options": [
+          "A continuous malware scan of OneDrive",
+          "A weekly data risk assessment of the top 100 SharePoint sites",
+          "A daily scan of every user's mailbox for sensitive information types",
+          "A monthly report of Copilot costs"
+        ],
+        "correct": 1,
+        "explain": "DSPM for AI automatically runs a weekly data risk assessment for the top 100 SharePoint sites by usage, to help find oversharing."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "easy",
+        "q": "After you activate DSPM for AI one-click policies, how long should you wait to see results?",
+        "options": [
+          "Until the next quarter",
+          "At least 30 days",
+          "At least 24 hours",
+          "About 5 minutes"
+        ],
+        "correct": 2,
+        "explain": "Allow at least 24 hours for new policies to collect data before results show in DSPM for AI."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "Your organization uses administrative units. Who can create DSPM for AI one-click policies that apply to all users?",
+        "options": [
+          "Only Microsoft Support",
+          "Any administrative unit admin",
+          "An unrestricted administrator",
+          "Any user with a Copilot license"
+        ],
+        "correct": 2,
+        "explain": "If you use administrative units, you must be an unrestricted administrator to create these organization-wide policies."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "Which role group lets you see the prompt and response text in DSPM for AI activity details?",
+        "options": [
+          "Content Explorer Content Viewer",
+          "Reports reader",
+          "Records Management",
+          "Security reader"
+        ],
+        "correct": 0,
+        "explain": "Displaying prompts and responses requires membership of the Microsoft Purview Content Explorer Content Viewer role group."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "What must be turned on for AI interaction events from Microsoft 365 Copilot to show in Activity explorer?",
+        "options": [
+          "eDiscovery holds",
+          "Auditing",
+          "Insider Risk Management analytics",
+          "Communication Compliance"
+        ],
+        "correct": 1,
+        "explain": "For Microsoft 365 Copilot and Copilot Chat, the AI interaction event requires auditing to be turned on."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "You need prompts and responses from Copilot in Fabric. What must the collection policy include?",
+        "options": [
+          "An HR connector",
+          "A priority user group",
+          "A Preservation Lock",
+          "Content capture"
+        ],
+        "correct": 3,
+        "explain": "For Copilot in Fabric, Security Copilot and non-Copilot AI apps, prompts and responses require a collection policy with content capture."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "What does the one-click policy that detects sensitive info shared with AI via the network require?",
+        "options": [
+          "A SASE or SSE integration added in DLP settings",
+          "The Microsoft Purview extension for Firefox",
+          "A Defender for Endpoint subscription",
+          "An eDiscovery case"
+        ],
+        "correct": 0,
+        "explain": "This collection policy depends on Secure Access Service Edge or Security Service Edge integrations that you add manually."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "You must retain the exact version of files referenced in Microsoft 365 Copilot interactions. What should you configure?",
+        "options": [
+          "A sensitivity label with encryption, published to every Copilot user",
+          "A DLP policy that blocks Copilot",
+          "An auto-apply retention label for cloud attachments and links, including Copilot",
+          "An audit log retention policy for 10 years"
+        ],
+        "correct": 2,
+        "explain": "Auto-apply a retention label with the option to apply it to cloud attachments and links shared in Exchange, Teams, Viva Engage and Copilot."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "hard",
+        "q": "Which Microsoft Purview capability isn't supported for Microsoft Security Copilot interactions?",
+        "options": [
+          "Data loss prevention",
+          "Insider Risk Management",
+          "eDiscovery",
+          "Auditing"
+        ],
+        "correct": 0,
+        "explain": "For Security Copilot, DLP and sensitivity labels aren't supported, while auditing, Insider Risk Management and eDiscovery are."
+      },
+      {
+        "domain": "Manage risks, alerts, and activities",
+        "difficulty": "medium",
+        "q": "Which browsers does the one-click policy for detecting sensitive info added to AI sites cover?",
+        "options": [
+          "Edge, Chrome and Firefox",
+          "Only Chrome on macOS",
+          "Only Safari",
+          "Only Microsoft Edge"
+        ],
+        "correct": 0,
+        "explain": "This policy discovers sensitive content pasted or uploaded in Edge, Chrome and Firefox to AI sites, in audit mode only."
       }
     ]
   },
