@@ -394,8 +394,12 @@ function syncUrl(replace){
 function showNotFound(code){
   const errEl = document.getElementById("errMsg");
   const entry = CATALOG.find(e => e.code === code);
+  const retired = RETIRED[code];
   if (errEl){
-    if (entry) errEl.textContent = `${code} — ${entry.title} — is on the poster but not built out yet. Ask to have it added!`;
+    if (retired) errEl.textContent = retired.replacedBy
+      ? `${code} was retired on ${retired.date}. Its certification is now earned with ${retired.replacedBy}.`
+      : `${code} was retired on ${retired.date}, so it's no longer on the certification poster.`;
+    else if (entry) errEl.textContent = `${code} — ${entry.title} — is on the poster but not built out yet. Ask to have it added!`;
     else errEl.textContent = `"${code}" isn't on the certification poster. Try a code like AZ-900 or a keyword like "security".`;
   }
 }
