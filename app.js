@@ -287,8 +287,11 @@ function renderOrder(q, quiz){
   const pickedHtml = quiz.orderPickedIdx.map((shuffledIdx, pos) => {
     const item = quiz.orderShuffled[shuffledIdx];
     let cls = "opt orderPicked";
-    if (quiz.answered) cls += (q.items[pos] === item) ? " correct" : " wrong";
-    return `<div class="${cls}"><span class="pill" style="margin-right:8px;">${pos + 1}</span>${item}</div>`;
+    if (quiz.answered){
+      cls += (q.items[pos] === item) ? " correct" : " wrong";
+      return `<div class="${cls}"><span class="pill" style="margin-right:8px;">${pos + 1}</span>${item}</div>`;
+    }
+    return `<button class="${cls} removable" data-orderpos="${pos}" title="Click to remove"><span class="pill" style="margin-right:8px;">${pos + 1}</span>${item}<span class="orderRemove" aria-hidden="true">×</span></button>`;
   }).join("");
   const remainingHtml = quiz.orderShuffled.map((item, i) => {
     if (quiz.orderPickedIdx.includes(i)) return "";
@@ -297,13 +300,13 @@ function renderOrder(q, quiz){
   const allPicked = quiz.orderPickedIdx.length === q.items.length;
   const isCorrectAnswer = allPicked && quiz.orderPickedIdx.every((shuffledIdx, pos) => quiz.orderShuffled[shuffledIdx] === q.items[pos]);
   return `
-    <div class="hint" style="margin-bottom:10px;">Click each item, in the order you think is correct.</div>
+    <div class="hint" style="margin-bottom:10px;">Click each item, in the order you think is correct. Click a placed item to remove it.</div>
     <div class="orderPickedList">${pickedHtml || '<div class="hint">Nothing picked yet — click an item below to start.</div>'}</div>
     <div class="options">${remainingHtml}</div>
     ${allPicked
       ? (quiz.answered
           ? renderExplain(isCorrectAnswer, q.explain, quiz.idx, quiz.order.length)
-          : `<div class="nextRow"><button class="btn-primary" id="submitOrderBtn">Check order</button></div>`)
+          : `<div class="nextRow"><button class="btn-ghost" id="resetOrderBtn">Reset</button><button class="btn-primary" id="submitOrderBtn">Check order</button></div>`)
       : (quiz.orderPickedIdx.length > 0 ? `<div class="nextRow"><button class="btn-ghost" id="resetOrderBtn">Reset</button></div>` : '')}
   `;
 }
@@ -540,6 +543,14 @@ function wireEvents(){
     el.addEventListener("click", () => {
       const quiz = state.quiz;
       quiz.orderPickedIdx.push(parseInt(el.getAttribute("data-orderidx"), 10));
+      render();
+    });
+  });
+
+  document.querySelectorAll("[data-orderpos]").forEach(el => {
+    el.addEventListener("click", () => {
+      if (state.quiz.answered) return;
+      state.quiz.orderPickedIdx.splice(parseInt(el.getAttribute("data-orderpos"), 10), 1);
       render();
     });
   });

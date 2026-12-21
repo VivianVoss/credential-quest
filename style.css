@@ -208,6 +208,9 @@
   .opt.selected{border-color:var(--accent);}
   .orderPickedList{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;min-height:1.2em;}
   .opt.orderPicked{display:flex;align-items:center;cursor:default;}
+  .opt.orderPicked.removable{cursor:pointer;text-align:left;width:100%;}
+  .orderRemove{margin-left:auto;padding-left:12px;opacity:.5;font-size:1.1em;line-height:1;}
+  .opt.orderPicked.removable:hover .orderRemove{opacity:1;}
   .typeTag{
     display:inline-block;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;
     color:var(--text-dim);font-weight:700;margin-left:10px;background:var(--bg-elevated);
@@ -217,7 +220,7 @@
     margin-top:18px;padding:14px 16px;background:var(--bg-elevated);border-radius:10px;
     border-left:3px solid var(--accent);font-size:.92rem;line-height:1.55;color:var(--text-dim);
   }
-  .nextRow{margin-top:20px;display:flex;justify-content:flex-end;}
+  .nextRow{margin-top:20px;display:flex;justify-content:flex-end;gap:10px;}
   .scoreScreen{text-align:center;padding:20px 0;}
   .scoreScreen .big{font-size:3rem;font-weight:800;margin:10px 0;}
   .scoreScreen .msg{font-size:1.05rem;margin-bottom:24px;color:var(--text-dim);}
