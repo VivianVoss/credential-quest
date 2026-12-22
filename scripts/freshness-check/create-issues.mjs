@@ -1,6 +1,7 @@
 // Files GitHub issues for structural findings from report/issues.json.
 // De-dupes against currently-open issues by exact title, so an unaddressed
-// finding gets left alone (not re-filed) on the next scheduled run.
+// finding gets left alone (not re-filed) on the next scheduled run. An issue
+// marked `refresh` gets its text replaced instead, so it's always current.
 // Requires GITHUB_TOKEN and GITHUB_REPOSITORY (both provided automatically
 // inside a GitHub Actions job) — no-ops outside that context.
 //
@@ -36,10 +37,21 @@ const api = (p, opts = {}) => fetch(`https://api.github.com/repos/${repo}${p}`, 
 
 const existingRes = await api('/issues?state=open&per_page=100&labels=freshness-check');
 const existing = existingRes.ok ? await existingRes.json() : [];
-const existingTitles = new Set(existing.map(i => i.title));
+const existingByTitle = new Map(existing.map(i => [i.title, i.number]));
 
 for (const issue of issues) {
-  if (existingTitles.has(issue.title)) {
+  const openNumber = existingByTitle.get(issue.title);
+  if (openNumber && issue.refresh) {
+    const res = await api(`/issues/${openNumber}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ body: issue.body }),
+    });
+    if (res.ok) console.log(`Updated issue: ${issue.title}`);
+    else console.error(`Failed to update issue "${issue.title}": ${res.status} ${await res.text()}`);
+    continue;
+  }
+  if (openNumber) {
     console.log(`Skipping (already open): ${issue.title}`);
     continue;
   }

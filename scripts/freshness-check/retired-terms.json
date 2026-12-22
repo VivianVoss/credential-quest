@@ -1,0 +1,17 @@
+[
+  {
+    "change": "Foundry visual workflows were retired on December 1, 2026. Microsoft Agent Framework replaces them",
+    "pattern": "workflow agents?\\b|Foundry workflows?\\b",
+    "ignore": []
+  },
+  {
+    "change": "Foundry content filters have four harm categories. Task adherence is a separate control",
+    "pattern": "five (harm |content |risk )?categories",
+    "ignore": []
+  },
+  {
+    "change": "Azure AI Search scores with BM25 by default, not TF/IDF",
+    "pattern": "^(?=[\\s\\S]*AI Search)(?=[\\s\\S]*TF[-/ ]?IDF)",
+    "ignore": ["AI-103 #140"]
+  }
+]
