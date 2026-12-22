@@ -23864,7 +23864,7 @@ const EXAMS = {
           "Developers can use any MCP server without restriction"
         ],
         "correct": 0,
-        "explain": "Choosing Registry only limits developers to servers defined in the configured registry; local MCP servers must also be listed in the registry with exactly matching server IDs."
+        "explain": "Choosing Registry only limits developers to servers defined in the configured registry; local MCP servers must also be listed in the registry with exactly matching server IDs. Registry only is in public preview. GitHub now recommends an allowlist in managed-settings.json for restricting MCP servers."
       },
       {
         "domain": "Implement tool use and environment interaction",
@@ -23923,13 +23923,13 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "What do custom agents NOT control, since it's enforced by the execution system instead?",
         "options": [
-          "Which files or directories they focus on (applyTo)",
+          "Which MCP servers they can use",
           "Branch creation and pull request behavior",
           "Their instructions/behavior",
           "What tools they're able to use during a task"
         ],
         "correct": 1,
-        "explain": "Custom agents define applyTo, tools, and instructions, but they don't control branch creation or PR behavior; that's always enforced by the execution context, not the custom agent itself."
+        "explain": "A custom agent's profile defines its instructions, tools, and MCP servers, but not branch creation or pull request behavior. The execution context always enforces those. The applyTo property belongs to path-specific instruction files, not to custom agents."
       },
       {
         "domain": "Implement tool use and environment interaction",
@@ -23960,15 +23960,15 @@ const EXAMS = {
       {
         "domain": "Implement tool use and environment interaction",
         "difficulty": "medium",
-        "q": "What does Copilot cloud agent do when it finishes its work?",
+        "q": "You start a Copilot cloud agent session from the agents page without asking for a pull request. What does the agent do when it finishes its work?",
         "options": [
-          "It prepares the changes for review but does not automatically create or merge a pull request; the human decides",
+          "It leaves the changes ready for review, and you decide whether to create a pull request",
           "It automatically merges the pull request once the checks pass, and the human is only notified of the result afterward",
           "It pushes directly to the production environment after creating a pull request that records what the agent changed",
           "It deletes the branch immediately"
         ],
         "correct": 0,
-        "explain": "When Copilot cloud agent finishes, it prepares changes for review but doesn't automatically create or merge a PR; the human decides whether to create a PR, review changes, request updates, or discard the work."
+        "explain": "From the agents page, Copilot cloud agent opens a pull request only if you ask for one. Otherwise, you review the changes and create it yourself. If you assign an issue to Copilot instead, it opens a pull request and requests your review. In both cases, it never merges the pull request."
       },
       {
         "domain": "Implement tool use and environment interaction",
@@ -24155,15 +24155,15 @@ const EXAMS = {
       {
         "domain": "Manage memory, state, and execution",
         "difficulty": "easy",
-        "q": "After how many days do unused Copilot Memory entries automatically expire?",
+        "q": "After how many days do Copilot Memory entries expire by default if Copilot doesn't use them?",
         "options": [
-          "28 days",
-          "14 days",
           "90 days",
+          "14 days",
+          "28 days",
           "7 days"
         ],
         "correct": 0,
-        "explain": "Unused memory entries automatically expire after 28 days, preventing stale data accumulation."
+        "explain": "By default, a memory entry expires 90 days after it was created or last confirmed as useful by Copilot, which prevents stale data from piling up. Organization and enterprise owners can set the period for repository-level facts to between 7 and 180 days."
       },
       {
         "domain": "Manage memory, state, and execution",
@@ -24410,7 +24410,7 @@ const EXAMS = {
           "A weekly newsletter"
         ],
         "correct": 2,
-        "explain": "The example CI workflow includes a security-analysis job using github/codeql-action/init@v3 and github/codeql-action/analyze@v3 to generate automated security evaluation signals as a required check."
+        "explain": "The example CI workflow includes a security-analysis job using github/codeql-action/init@v4 and github/codeql-action/analyze@v4 to generate automated security evaluation signals as a required check."
       },
       {
         "domain": "Perform evaluation, error analysis, and tuning",
@@ -24805,7 +24805,7 @@ const EXAMS = {
       {
         "domain": "Orchestrate multi-agent coordination",
         "difficulty": "medium",
-        "q": "How can teams prevent a dangerous custom agent from being auto-selected by the runtime's inference?",
+        "q": "In the Copilot SDK, how can teams prevent a dangerous custom agent from being auto-selected by the runtime's inference?",
         "options": [
           "Set infer: false so the agent is only invoked via explicit user requests",
           "Remove the agent's description, which also stops all explicit user requests",
@@ -24813,7 +24813,7 @@ const EXAMS = {
           "Delete the agent's prompt field so that the runtime has nothing to infer from"
         ],
         "correct": 0,
-        "explain": "Setting infer: false for dangerous or sensitive agents ensures they are only invoked explicitly rather than being auto-selected by the runtime's inference."
+        "explain": "Setting infer: false for dangerous or sensitive agents ensures they are only invoked explicitly rather than being auto-selected by the runtime's inference. In custom agent profile files (.agent.md), infer is retired. Use disable-model-invocation there instead."
       },
       {
         "domain": "Orchestrate multi-agent coordination",
@@ -25130,15 +25130,15 @@ const EXAMS = {
       {
         "domain": "Implement guardrails and accountability",
         "difficulty": "medium",
-        "q": "In automation-specific controls, why is work attributed to the automation creator?",
+        "q": "In automation-specific controls, why is the work of a personal automation attributed to the person who created it?",
         "options": [
           "To allow the automation to bypass all required checks",
-          "To prevent self-approval by the automation",
+          "To prevent self-approval by that person",
           "To hide the automation's actions from audit logs",
           "To increase the automation's permissions automatically"
         ],
         "correct": 1,
-        "explain": "Attributing automation work to its creator specifically prevents self-approval, a key accountability control for automated agent actions."
+        "explain": "Nobody can approve their own pull request, so attributing the work to its creator means someone else has to review it. Shared automations are attributed to Copilot instead, and by default their pull requests need one additional approval if the repository requires approvals."
       },
       {
         "domain": "Implement guardrails and accountability",
@@ -52421,7 +52421,7 @@ const EXAMS = {
           "To let developers self-service provision preconfigured, templated application infrastructure on demand for dev/test scenarios"
         ],
         "correct": 3,
-        "explain": "Azure Deployment Environments let development teams self-deploy standardized, templated infrastructure on demand, enabling consistent, governed dev/test environments without requiring central ops intervention for every request."
+        "explain": "Azure Deployment Environments let development teams self-deploy standardized, templated infrastructure on demand, enabling consistent, governed dev/test environments without requiring central ops intervention for every request. The service retires on February 22, 2027, so don't choose it for a new platform."
       },
       {
         "domain": "Design and implement build and release pipelines",
@@ -57834,13 +57834,13 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which of the following is listed as a workflow engine capable of supporting the workflow-oriented multi-agent pattern?",
         "options": [
-          "Power Automate, Logic Apps, Microsoft Foundry workflows, and Copilot Studio topics",
+          "Power Automate, Logic Apps, and Copilot Studio topics",
           "Only Copilot Studio topics — no other engine is supported for the workflow-oriented pattern",
           "Azure Monitor alert rules",
           "Microsoft Teams channels exclusively"
         ],
         "correct": 0,
-        "explain": "Workflow engines such as Power Automate, Logic Apps, Microsoft Foundry workflows, and Copilot Studio topics support the workflow-oriented pattern by modeling each step explicitly."
+        "explain": "Workflow engines such as Power Automate, Logic Apps, and Copilot Studio topics support the workflow-oriented pattern by modeling each step explicitly. Microsoft Foundry's visual workflows used to be on this list, but they were retired on December 1, 2026. Microsoft Agent Framework is the code-based replacement."
       },
       {
         "domain": "Integrate and extend agents in Copilot Studio",
@@ -57853,7 +57853,7 @@ const EXAMS = {
           "A JSON discovery document at a well-known URL path (typically /.well-known/agent.json) describing the agent's name, purpose, capabilities, and endpoint"
         ],
         "correct": 3,
-        "explain": "Agent cards are JSON discovery documents published at /.well-known/agent.json relative to the agent's endpoint. Copilot Studio retrieves this automatically when you enter an endpoint URL, to discover the agent's identity."
+        "explain": "Agent cards are JSON discovery documents published at /.well-known/agent.json relative to the agent's endpoint. Copilot Studio retrieves this automatically when you enter an endpoint URL, to discover the agent's identity. Copilot Studio documents this path, while the current A2A specification uses /.well-known/agent-card.json, so check both."
       },
       {
         "domain": "Integrate and extend agents in Copilot Studio",
@@ -57905,7 +57905,7 @@ const EXAMS = {
           "Restart the Copilot Studio browser tab and re-enter the same URL"
         ],
         "correct": 2,
-        "explain": "If auto-population fails, verify the endpoint is reachable, then navigate directly to the agent card path to confirm it exists and is valid JSON. If it's missing or malformed, the external agent's owner needs to resolve the issue."
+        "explain": "If auto-population fails, verify the endpoint is reachable, then navigate directly to the agent card path to confirm it exists and is valid JSON. If it's missing or malformed, the external agent's owner needs to resolve the issue. Copilot Studio documents this path, while the current A2A specification uses /.well-known/agent-card.json, so check both."
       },
       {
         "domain": "Integrate and extend agents in Copilot Studio",
@@ -58288,15 +58288,15 @@ const EXAMS = {
       {
         "domain": "Test and manage agents",
         "difficulty": "medium",
-        "q": "Which evaluation method uses an LLM to score a response on relevance, groundedness, completeness, and abstention, and is included by default on every new test set?",
+        "q": "Which evaluation method uses an LLM to score a response on relevance, groundedness, completeness, and abstention, and needs no configuration?",
         "options": [
           "Exact match",
-          "Text similarity",
-          "General quality",
+          "Text match",
+          "Answer quality",
           "Keyword match"
         ],
         "correct": 2,
-        "explain": "General quality is available for both single response and conversation test sets, scored out of 100%, requires no configuration, and is added by default to every new test set. A response must meet all four criteria to be scored as high quality."
+        "explain": "Answer quality (formerly General quality) is available for both single response and conversation test sets, is scored out of 100%, and requires no configuration. A response must meet all four criteria to be scored as high quality."
       },
       {
         "domain": "Test and manage agents",
@@ -58305,11 +58305,11 @@ const EXAMS = {
         "options": [
           "Tool use",
           "Exact match",
-          "Compare meaning",
-          "Text similarity"
+          "Meaning match",
+          "Text match"
         ],
         "correct": 2,
-        "explain": "Compare meaning uses intent similarity rather than exact wording, comparing the ideas behind the words. It's available only for single response test sets and has a default passing score of 50, which can be adjusted."
+        "explain": "Meaning match (formerly Compare meaning) uses intent similarity rather than exact wording, comparing the ideas behind the words. It's available only for single response test sets and has a default passing score of 50, which can be adjusted."
       },
       {
         "domain": "Test and manage agents",
@@ -58317,8 +58317,8 @@ const EXAMS = {
         "q": "Which evaluation method checks whether a test case invoked the specific tools or topics expected, returning a pass/fail result?",
         "options": [
           "Keyword match",
-          "General quality",
-          "Compare meaning",
+          "Answer quality",
+          "Meaning match",
           "Tool use"
         ],
         "correct": 3,
@@ -58327,7 +58327,7 @@ const EXAMS = {
       {
         "domain": "Test and manage agents",
         "difficulty": "hard",
-        "q": "A test case is configured with the Compare meaning evaluation method but has no expected answer added. What is the result for that test method?",
+        "q": "A test case is configured with the Meaning match evaluation method but has no expected answer added. What is the result for that test method?",
         "options": [
           "Automatic fail",
           "The test case is silently skipped and excluded from the report",
@@ -58335,7 +58335,7 @@ const EXAMS = {
           "Invalid"
         ],
         "correct": 3,
-        "explain": "Compare meaning (like tool use) requires expected answers per test case. Any test case without an expected answer produces an Invalid result for that test method, rather than a pass or fail."
+        "explain": "Meaning match (like tool use) requires expected answers per test case. Any test case without an expected answer produces an Invalid result for that test method, rather than a pass or fail."
       },
       {
         "domain": "Test and manage agents",
@@ -58353,15 +58353,15 @@ const EXAMS = {
       {
         "domain": "Test and manage agents",
         "difficulty": "medium",
-        "q": "Why does creating or running an agent evaluation require selecting a User profile / test account?",
+        "q": "An agent evaluation needs to reach knowledge sources and tools that require authentication. Which account does the run use?",
         "options": [
-          "The user profile determines which language the evaluation report is generated in",
-          "It sets the billing tier applied to the evaluation run",
-          "It controls how many test cases can be included in the set",
-          "Automated testing uses the selected account's authentication to connect to knowledge sources and tools that require specific authentication during testing"
+          "A service account that Copilot Studio creates for each environment",
+          "The account of the maker who last published the agent",
+          "No account, because evaluations only reach public knowledge sources",
+          "The account of the currently signed-in user"
         ],
         "correct": 3,
-        "explain": "The evaluation uses the selected account to connect to knowledge sources and tools during testing. If the agent has connections requiring specific authentication, the appropriate test account must be selected."
+        "explain": "The evaluation connects to knowledge sources and tools as the currently signed-in user, so review that user's connections in Manage profile and connections before the run. You can't select a different user. To test as someone else, sign out, sign in with that account, and start the evaluation again."
       },
       {
         "domain": "Test and manage agents",
@@ -58537,10 +58537,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which evaluation method is scored strictly pass/fail and checks whether the response contains all or any of a defined set of terms or phrases?",
         "options": [
-          "General quality",
+          "Answer quality",
           "Keyword match",
-          "Compare meaning",
-          "Text similarity"
+          "Meaning match",
+          "Text match"
         ],
         "correct": 1,
         "explain": "Keyword match checks whether a test case's response used all or any of the expected keywords or phrases, scored pass/fail, and is available for both single response and conversation test sets."
@@ -58551,8 +58551,8 @@ const EXAMS = {
         "q": "A maker wants an evaluation method that checks a response against organization-specific criteria not covered by the built-in methods, using custom pass/fail labels. Which method should they choose?",
         "options": [
           "Exact match",
-          "General quality",
-          "Text similarity",
+          "Answer quality",
+          "Text match",
           "Custom"
         ],
         "correct": 3,
@@ -58600,11 +58600,11 @@ const EXAMS = {
         "items": [
           "Go to the agent's Evaluation page and select New evaluation, then Single response",
           "Choose a creation method, such as Quick question set, to generate test cases",
-          "Add or configure test methods (for example, General quality and Compare meaning) and set any required pass scores",
-          "Select a user profile / test account for authentication during the run",
+          "Add or configure test methods (for example, Answer quality and Meaning match) and set any required pass scores",
+          "Review the connections of the signed-in user, whose account the run uses",
           "Run the evaluation and review results before they expire from the 89-day retention window"
         ],
-        "explain": "Evaluation setup starts at the Evaluation page, proceeds through test case generation, test method configuration, account selection, and finally running and reviewing results within the retention window."
+        "explain": "Evaluation setup starts at the Evaluation page, proceeds through test case generation, test method configuration, a review of the signed-in user's connections, and finally running and reviewing results within the retention window."
       }
     ]
   },
@@ -78260,13 +78260,13 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which Microsoft AI technology gives an organization access to advanced generative AI models for natural language and creative tasks?",
         "options": [
-          "Cognitive Services",
+          "Foundry Tools",
           "Power Platform Admin Center",
           "Azure Machine Learning",
-          "Azure OpenAI Service"
+          "Azure OpenAI"
         ],
         "correct": 3,
-        "explain": "Azure OpenAI Service provides access to advanced generative AI models for natural language and creative generation tasks, distinct from Azure Machine Learning (train/deploy custom ML models) and Cognitive Services (prebuilt vision/speech/language/decision APIs)."
+        "explain": "Azure OpenAI in Microsoft Foundry (formerly Azure OpenAI Service) provides access to advanced generative AI models for natural language and creative generation tasks. Azure Machine Learning is for training and deploying custom ML models, and Foundry Tools (formerly Cognitive Services) provide prebuilt vision, speech, and language APIs."
       },
       {
         "domain": "Plan AI-powered business solutions",
@@ -78478,7 +78478,7 @@ const EXAMS = {
       {
         "domain": "Plan AI-powered business solutions",
         "difficulty": "hard",
-        "q": "When designing connected agents in Microsoft Foundry, an architect defines a main agent and then identifies specialized connected agents by role. Which of the following is given as an example of such a role?",
+        "q": "When designing a multi-agent solution in Microsoft Foundry, an architect defines a main agent and then identifies specialized agents by role. Which of the following is an example of such a role?",
         "options": [
           "Planner",
           "Board Member",
@@ -78486,7 +78486,7 @@ const EXAMS = {
           "Auditor-General"
         ],
         "correct": 0,
-        "explain": "Example connected-agent roles given for Foundry multi-agent design include Planner, Researcher, Reviewer, and Actuator — each with a minimal instruction set, scoped permissions, and defined inputs/outputs."
+        "explain": "Example roles for specialized agents include Planner, Researcher, Reviewer, and Actuator, each with a minimal instruction set, scoped permissions, and defined inputs and outputs."
       },
       {
         "domain": "Plan AI-powered business solutions",
@@ -78627,7 +78627,7 @@ const EXAMS = {
       {
         "domain": "Plan AI-powered business solutions",
         "difficulty": "medium",
-        "q": "What is the primary purpose of Azure AI Foundry's model router feature?",
+        "q": "What is the primary purpose of the model router in Microsoft Foundry?",
         "options": [
           "To replace the need for grounding data entirely",
           "To provide a single unified endpoint that automatically selects the most suitable model for each request",
@@ -78635,77 +78635,77 @@ const EXAMS = {
           "To enforce Responsible AI principles across all agents"
         ],
         "correct": 1,
-        "explain": "The model router provides a single unified endpoint that automatically selects the best model per request based on routing rules, performance criteria, and business constraints — simplifying integration and reducing code complexity."
+        "explain": "Model router is a trained model that you deploy and call like any other chat model. For each prompt, it picks a suitable underlying model, based on the prompt and on the routing mode and model subset you choose. Applications only need one endpoint."
       },
       {
         "domain": "Plan AI-powered business solutions",
         "difficulty": "medium",
-        "q": "An architect configures a static routing rule stating 'If task = classification, use SLM.' What type of model router rule is this?",
+        "q": "A company classifies a high volume of support tickets with the model router in Microsoft Foundry. Cost matters most, and slightly lower quality is acceptable. Which routing mode fits best?",
         "options": [
-          "Fallback routing",
-          "Static rule-based routing",
-          "Weighted routing",
-          "Version-based routing"
+          "Quality",
+          "Cost",
+          "Balanced",
+          "Weighted"
         ],
         "correct": 1,
-        "explain": "This is a static rule — a fixed condition-to-model mapping such as 'if task = classification → use SLM' or 'if domain = finance → use fine-tuned model.'"
+        "explain": "Cost mode considers a wider quality band and picks the most cost-effective model within it, which suits high-volume, budget-sensitive work. Balanced, the default, stays within a smaller quality range. Quality picks the highest-quality model and ignores cost. Weighted isn't a model router mode."
       },
       {
         "domain": "Plan AI-powered business solutions",
         "difficulty": "hard",
-        "q": "An architect wants to gradually roll out a new model version to a small percentage of traffic for A/B testing before a full rollout. Which model router routing type should be used?",
+        "q": "An architect wants to send a small, fixed percentage of traffic to a new model version for A/B testing before a full rollout. Which approach fits?",
         "options": [
-          "Fallback routing",
-          "Weighted routing",
-          "Version-based routing only, without traffic distribution",
-          "Static rules"
+          "Model router in Microsoft Foundry, set to Balanced mode",
+          "A weighted backend pool in Azure API Management",
+          "Model router in Microsoft Foundry, with a model subset of one",
+          "A Dataverse table that lists the model versions"
         ],
         "correct": 1,
-        "explain": "Weighted routing distributes traffic across models, which is useful for A/B testing and gradual rollout of new model versions."
+        "explain": "A load-balanced pool in Azure API Management distributes requests by the weight you give each backend, so you control the share the new version receives. Model router chooses a model for each prompt and has no setting for a fixed traffic split."
       },
       {
         "domain": "Plan AI-powered business solutions",
         "difficulty": "hard",
         "type": "order",
-        "q": "Put the following steps for implementing a model router in Azure AI Foundry in the correct order.",
+        "q": "Put the following steps for introducing the model router in Microsoft Foundry in the correct order.",
         "items": [
-          "Define the Routing Strategy",
-          "Register Models",
-          "Configure Routing Rules",
-          "Integrate with Applications",
-          "Monitor and Optimize"
+          "Decide how to balance quality and cost for the workload",
+          "Create a model router deployment",
+          "Choose the routing mode and model subset for the deployment",
+          "Point applications at the deployment",
+          "Monitor requests by model, cost, and quality"
         ],
-        "explain": "Implementing a model router follows: Define the Routing Strategy (cost/performance/accuracy/hybrid) → Register Models → Configure Routing Rules (rule-based, weighted, fallback) → Integrate with Applications (agents, Copilot extensions, backend services) → Monitor and Optimize (latency, cost, accuracy, usage distribution)."
+        "explain": "Start with the balance between quality and cost, because it determines the routing mode. Then create the deployment, set its routing mode and model subset, connect the applications, and monitor which models answer, what they cost, and how good the results are."
       },
       {
         "domain": "Plan AI-powered business solutions",
         "difficulty": "medium",
-        "q": "Why would an architect configure fallback routing in a model router design?",
+        "q": "Why should a model subset for the model router in Microsoft Foundry contain at least two models?",
         "options": [
           "To bypass Responsible AI guardrails during outages",
-          "To automatically route to a backup model if the primary model fails",
-          "To reduce the number of registered models to exactly one primary model",
+          "To let the router fail over if a model returns a retryable error",
+          "To meet the minimum number of models that a Foundry project requires",
           "To permanently retire an older model version"
         ],
         "correct": 1,
-        "explain": "Fallback routing automatically routes requests to a backup model if the primary model fails, improving reliability."
+        "explain": "Failover is on by default and stays inside the model subset. If the selected model returns a retryable error, model router retries the request on the next-best eligible model. With only one model in the subset, there's nothing to fail over to."
       },
       {
         "domain": "Plan AI-powered business solutions",
         "difficulty": "medium",
         "type": "multi",
-        "q": "Which two of the following are routing rule types supported by Azure AI Foundry's model router? (Select two.)",
+        "q": "Which two of the following are routing modes of the model router in Microsoft Foundry? (Select two.)",
         "options": [
-          "Fallback Routing",
-          "Manual-Only Routing",
-          "Encrypted Routing",
-          "Weighted Routing"
+          "Balanced",
+          "Manual-Only",
+          "Encrypted",
+          "Cost"
         ],
         "correct": [
           0,
           3
         ],
-        "explain": "Azure AI Foundry's model router supports Static Rules, Weighted Routing, Fallback Routing, and Version-Based Routing. 'Encrypted Routing' and 'Manual-Only Routing' are not part of this model."
+        "explain": "Model router has three routing modes: Balanced (the default), Cost, and Quality. Manual-Only and Encrypted don't exist."
       },
       {
         "domain": "Plan AI-powered business solutions",
@@ -78866,7 +78866,7 @@ const EXAMS = {
           "Azure Conversational Language Understanding (CLU)"
         ],
         "correct": 3,
-        "explain": "Azure CLU is ideal when natural language varies but stays within well-defined topic boundaries, offering scalable, trainable intent recognition and entity extraction — exactly the field-service scenario described."
+        "explain": "Azure CLU is ideal when natural language varies but stays within well-defined topic boundaries, offering scalable, trainable intent recognition and entity extraction — exactly the field-service scenario described. CLU in Azure Language retires on March 31, 2029, and Microsoft points new projects to Microsoft Foundry."
       },
       {
         "domain": "Design AI-powered business solutions",
@@ -78909,7 +78909,7 @@ const EXAMS = {
           "Azure CLU"
         ],
         "correct": 3,
-        "explain": "The decision matrix marks Azure CLU as the best choice for moderate linguistic variability, while standard NLU suits structured commands and generative orchestration suits highly variable or ambiguous language."
+        "explain": "The decision matrix marks Azure CLU as the best choice for moderate linguistic variability, while standard NLU suits structured commands and generative orchestration suits highly variable or ambiguous language. CLU in Azure Language retires on March 31, 2029, and Microsoft points new projects to Microsoft Foundry."
       },
       {
         "domain": "Design AI-powered business solutions",
@@ -79076,7 +79076,7 @@ const EXAMS = {
           "Receipt and invoice extraction",
           "Model Context Protocol contract definition",
           "Multi-agent Magentic orchestration",
-          "Azure AI Foundry model router configuration"
+          "Microsoft Foundry model router configuration"
         ],
         "correct": 0,
         "explain": "AI Builder prebuilt models include document processing, object detection, category classification, sentiment analysis, payment detection, business card reading, and receipt/invoice extraction, useful for rapid prototyping or high-volume automation."
@@ -106412,7 +106412,7 @@ const EXAMS = {
           "requires_action"
         ],
         "correct": 3,
-        "explain": "requires_action pauses the run with required_action.type == \"submit_tool_outputs\". The caller must execute the tool locally and call submit_tool_outputs_and_poll() to resume the run."
+        "explain": "requires_action pauses the run with required_action.type == \"submit_tool_outputs\". The caller must execute the tool locally and call submit_tool_outputs_and_poll() to resume the run. Agents v1 (classic) is deprecated and retires on March 31, 2027, so build new agents on the Responses API."
       },
       {
         "domain": "Architect multi-agent solutions",
@@ -106425,20 +106425,20 @@ const EXAMS = {
           "Increase Automatic Cost Adjustment frequency on the thread"
         ],
         "correct": 0,
-        "explain": "context_length_exceeded requires prompt/context reduction, not a backoff retry. Proactively tracking token estimates and applying sliding-window retention, summarization, or importance-weighted pruning prevents the thread from exceeding the model's context window."
+        "explain": "context_length_exceeded requires prompt/context reduction, not a backoff retry. Proactively tracking token estimates and applying sliding-window retention, summarization, or importance-weighted pruning prevents the thread from exceeding the model's context window. Agents v1 (classic) is deprecated and retires on March 31, 2027, so build new agents on the Responses API."
       },
       {
         "domain": "Architect multi-agent solutions",
         "difficulty": "hard",
         "q": "A team is migrating a stateful agentic loop from the Foundry Agents v1 (Assistants-style) API to the Agents v2 Responses API. Which statement correctly describes how tool-call handling changes?",
         "options": [
-          "Agents v2 removes run-status polling entirely: responses.create() is synchronous and tool calls appear as typed items in response.output that the caller executes and feeds into the next responses.create() call",
+          "Agents v2 needs no run-status polling by default: responses.create() returns directly, and tool calls appear as typed items in response.output that the caller executes and feeds into the next responses.create() call",
           "Agents v2 requires strictly more status polling than v1 because it adds a ninth run status that callers must check after every tool call before they can send results back to the run",
           "Agents v2 keeps the requires_action status but renames the submit_tool_outputs_and_poll() method, so existing polling loops carry over unchanged and tool results are still submitted against the same run identifier",
           "Agents v2 removes function/tool calling support in favor of MCP-only tool access"
         ],
         "correct": 0,
-        "explain": "In v2 there is no AgentRunStatus taxonomy or requires_action to poll. responses.create() returns output items directly; tool_call items are iterated, executed locally, and their results passed as input to the next responses.create() call, chained via previous_response_id."
+        "explain": "In v2 there is no AgentRunStatus taxonomy or requires_action to poll. responses.create() returns output items directly, unless you use background mode; tool_call items are iterated, executed locally, and their results passed as input to the next responses.create() call, chained via previous_response_id. Agents v1 (classic) is deprecated and retires on March 31, 2027, so build new agents on the Responses API."
       },
       {
         "domain": "Architect multi-agent solutions",
@@ -106494,7 +106494,7 @@ const EXAMS = {
           "A new v2-only GroupChatManager object"
         ],
         "correct": 1,
-        "explain": "In v2, previous_response_id chains responses without thread message injection or run polling; the critique text is simply passed as input to the next responses.create() call referencing the prior response."
+        "explain": "In v2, previous_response_id chains responses without thread message injection or run polling; the critique text is simply passed as input to the next responses.create() call referencing the prior response. Agents v1 (classic) is deprecated and retires on March 31, 2027, so build new agents on the Responses API."
       },
       {
         "domain": "Architect multi-agent solutions",
@@ -106695,10 +106695,10 @@ const EXAMS = {
           "A hardcoded endpoint list shared via email",
           "A Key Vault secret containing its full API schema and endpoint address",
           "An Azure Function trigger with no discovery metadata attached to it",
-          "An authenticated agent card served at the agentCard/v0.3 endpoint"
+          "An authenticated agent card served at the agentCard/v1.0 endpoint"
         ],
         "correct": 3,
-        "explain": "Foundry Agent Service hosts A2A agents as independently deployable services, each advertising its capabilities through an authenticated agent card at the agentCard/v0.3 endpoint; Cosmos DB provides the central discovery registry agents publish to."
+        "explain": "Foundry Agent Service hosts A2A agents as independently deployable services, each advertising its capabilities through an authenticated agent card at the agentCard/v1.0 endpoint (agentCard/v0.3 is also available, in preview); Cosmos DB provides the central discovery registry agents publish to."
       },
       {
         "domain": "Architect multi-agent solutions",
@@ -107135,7 +107135,7 @@ const EXAMS = {
       {
         "domain": "Develop multi-agent solutions in Azure",
         "difficulty": "hard",
-        "q": "When an application uses the Foundry Responses API in stateless mode (client.agents.responses.create()) rather than server-managed Conversations, what is the application responsible for on every call?",
+        "q": "When an application uses the Foundry Responses API in stateless mode (responses.create() with store=False and no conversation or previous response) rather than server-managed Conversations, what is the application responsible for on every call?",
         "options": [
           "Nothing — the runtime automatically accumulates and injects all prior conversation history regardless of mode, so the application only sends the newest user message on each call",
           "Deleting all prior context after each call, since stateless mode disables memory features entirely",
@@ -107621,7 +107621,7 @@ const EXAMS = {
           1,
           3
         ],
-        "explain": "The three described cache levels are prompt caching (automatic, ~50% cost reduction on input tokens for a stable prefix), semantic caching (embedding-similarity matching with a tunable threshold, addressing the \"same question, different words\" problem), and result caching (exact-input-keyed storage for deterministic workloads). OS-level and DNS caching aren't part of this application-layer strategy."
+        "explain": "The three described cache levels are prompt caching (automatic reuse of a stable prompt prefix, with a discount on input tokens that depends on the model), semantic caching (embedding-similarity matching with a tunable threshold, addressing the \"same question, different words\" problem), and result caching (exact-input-keyed storage for deterministic workloads). OS-level and DNS caching aren't part of this application-layer strategy."
       },
       {
         "domain": "Evaluate, optimize, and monitor multi-agent solutions",
@@ -107905,15 +107905,15 @@ const EXAMS = {
       {
         "domain": "Secure, govern, and deploy multi-agent solutions",
         "difficulty": "hard",
-        "q": "A Fabrikam developer builds and tests an agent in a Microsoft Foundry project, where it shares the project's default agent identity along with several other in-development agents. The developer then publishes the agent as an agent application. In production, tool calls that worked fine during development start failing with authorization errors. What is the most likely cause, and what should the developer do?",
+        "q": "A Fabrikam developer has a legacy agent in a Microsoft Foundry project that uses the shared project identity. To give the agent a unique identity, the developer creates a new agent from the same definition. Tool calls that worked with the legacy agent now fail with authorization errors. What is the most likely cause, and what should the developer do?",
         "options": [
-          "Publishing creates a new, distinct agentIdentityId for the agent, but doesn't transfer RBAC permissions from the shared project identity — the developer must explicitly reassign roles on every downstream resource to the new agentIdentityId",
-          "Publishing revokes all RBAC roles by design and locks the shared project identity; the developer must file a support ticket to have Microsoft re-provision access on each downstream resource and then wait for the agent's token to be reissued by the service",
-          "Published agents can no longer use managed identity and must switch to API-key authentication",
-          "The agent's managed identity token cache expired during publishing and simply needs to be refreshed by restarting the container, after which the shared project identity's existing role assignments on every downstream resource apply again"
+          "The new agent has its own agent identity, which doesn't have the roles assigned to the shared project identity — the developer must assign the required roles on every downstream resource to the new agent identity",
+          "Creating the new agent revokes all RBAC roles by design and locks the shared project identity; the developer must file a support ticket to have Microsoft re-provision access on each downstream resource and then wait for the agent's token to be reissued by the service",
+          "New agents can no longer use Microsoft Entra authentication and must switch to API keys",
+          "The agent's token cache expired when the new agent was created and simply needs to be refreshed by restarting the container, after which the shared project identity's existing role assignments on every downstream resource apply again"
         ],
         "correct": 0,
-        "explain": "Before publishing, all in-development agents in a project share a common project identity. Publishing creates a dedicated agentIdentityId unique to that agent for isolation, but this doesn't automatically carry over RBAC role assignments — the developer must locate the new agentIdentityId (via JSON View in the Foundry portal) and explicitly reassign roles on Cosmos DB, Storage, Key Vault, and Azure OpenAI."
+        "explain": "New agents in Microsoft Foundry get a unique agent identity when they're created, while legacy agents use the shared project identity and can't be upgraded in place. Downstream resources check the role assignments of the identity that calls them, so the new agent identity needs its own roles on resources such as Azure Cosmos DB, Storage, and Key Vault."
       },
       {
         "domain": "Secure, govern, and deploy multi-agent solutions",
@@ -107931,15 +107931,15 @@ const EXAMS = {
       {
         "domain": "Secure, govern, and deploy multi-agent solutions",
         "difficulty": "easy",
-        "q": "Fabrikam wants an agent to gain temporary elevated access to non-anonymized source code only when explicitly requested and approved, never as a standing grant. Which Azure capability, and what duration range, fits this just-in-time access pattern?",
+        "q": "A Fabrikam engineer who supports an agent sometimes needs temporary access to the non-anonymized source code it works with. Access must be requested and approved each time, never a standing grant. Which approach fits this just-in-time access pattern?",
         "options": [
-          "Azure Privileged Identity Management (PIM), activating an eligible role for a limited duration of 1-4 hours after approval",
-          "A permanent Key Vault Secrets Officer role assignment on the agent's managed identity, reviewed by approvers every 1-4 hours while the agent is running",
+          "Microsoft Entra PIM, where the engineer activates an eligible role for a limited time, such as 1-4 hours, after approval",
+          "A permanent Key Vault Secrets Officer role assignment for the engineer, reviewed by approvers every 1-4 hours while the agent is running",
           "Azure API Management rate limiting with a 429 response on excess requests",
           "OAuth2 authorization code flow with a 90-day refresh token, issued after approval and renewed automatically until it's revoked"
         ],
         "correct": 0,
-        "explain": "PIM defines an eligible role assignment that isn't active by default. When the agent needs sensitive access, it requests activation; designated approvers review the request, and if approved, the role activates for a limited duration (1-4 hours) before automatically revoking, creating an audit trail even if the agent itself is fully compromised."
+        "explain": "With Microsoft Entra Privileged Identity Management (PIM), the engineer has an eligible role assignment that isn't active by default. They request activation, designated approvers review it, and the approved role expires after the set time, which leaves an audit trail. Eligible assignments work for users, but not for applications, service principals, or managed identities, because those can't perform the activation steps. An agent's own identity therefore can't use this pattern."
       },
       {
         "domain": "Secure, govern, and deploy multi-agent solutions",
