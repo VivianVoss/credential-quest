@@ -18,21 +18,24 @@ function saveProgress(code, pct){
    which questions have already been surfaced (per exam, in localStorage) so
    retries circulate through the whole pool before anything repeats. Once the
    pool is exhausted, it wraps back around. */
-function pickQuizQuestions(exam){
-  const total = exam.questions.length;
-  const take = Math.min(QUIZ_LENGTH, total);
-  const progress = loadProgress(exam.code);
-  let seen = new Set(progress.seenIdx || []);
-  if (seen.size >= total) seen = new Set();
+function hardQuestionCount(exam){
+  return exam.questions.filter(q => q.difficulty === "hard").length;
+}
 
-  let unseenIdx = [];
-  for (let i = 0; i < total; i++) if (!seen.has(i)) unseenIdx.push(i);
+function pickQuizQuestions(exam, hardOnly){
+  const pool = [];
+  exam.questions.forEach((q, i) => { if (!hardOnly || q.difficulty === "hard") pool.push(i); });
+  const take = Math.min(QUIZ_LENGTH, pool.length);
+  const progress = loadProgress(exam.code);
+  const seen = new Set(progress.seenIdx || []);
+  if (pool.every(i => seen.has(i))) pool.forEach(i => seen.delete(i));
+
+  const unseenIdx = pool.filter(i => !seen.has(i));
   let batchIdx = shuffle(unseenIdx).slice(0, take);
 
   if (batchIdx.length < take){
     const excluded = new Set(batchIdx);
-    let wrapPool = [];
-    for (let i = 0; i < total; i++) if (!excluded.has(i)) wrapPool.push(i);
+    const wrapPool = pool.filter(i => !excluded.has(i));
     batchIdx = batchIdx.concat(shuffle(wrapPool).slice(0, take - batchIdx.length));
   }
 
@@ -211,9 +214,10 @@ function shuffle(arr){
   return a;
 }
 
-function startQuiz(exam){
+function startQuiz(exam, hardOnly = false){
   state.quiz = {
-    order: pickQuizQuestions(exam),
+    hardOnly,
+    order: pickQuizQuestions(exam, hardOnly),
     idx: 0,
     score: 0,
     answered: false,
@@ -221,6 +225,7 @@ function startQuiz(exam){
     multiSelected: [],
     orderShuffled: null,
     orderPickedIdx: [],
+    codePicked: [],
     missedDomains: []
   };
 }
@@ -231,7 +236,7 @@ function esc(text){
   return String(text).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 }
 
-const TYPE_LABEL = { single: "Single choice", multi: "Select all that apply", order: "Put in order" };
+const TYPE_LABEL = { single: "Single choice", multi: "Select all that apply", order: "Put in order", code: "Complete the code" };
 const DIFF_LABEL = { easy: "🟢 Quick", medium: "🟡 Medium", hard: "🔴 Scenario" };
 
 function recordAnswer(isCorrect, domain){
@@ -317,6 +322,46 @@ function renderOrder(q, quiz){
   `;
 }
 
+/* "code" questions: q.code holds {{0}}, {{1}}... and q.blanks[n] is
+   { options, correct, why }. Every blank must be right to score. */
+function isCodeCorrect(q, quiz){
+  return q.blanks.every((b, i) => quiz.codePicked[i] === b.correct);
+}
+
+function renderCode(q, quiz){
+  const codeHtml = q.code.split(/\{\{(\d+)\}\}/).map((part, i) => {
+    if (i % 2 === 0) return esc(part);
+    const n = Number(part);
+    const blank = q.blanks[n];
+    const picked = quiz.codePicked[n];
+    const cls = !quiz.answered ? "" : picked === blank.correct ? " correct" : " wrong";
+    const opts = blank.options.map((o, j) => `<option value="${j}" ${picked === j ? "selected" : ""}>${esc(o)}</option>`).join("");
+    return `<select class="codeBlank${cls}" data-blank="${n}" aria-label="Blank ${n + 1}" ${quiz.answered ? "disabled" : ""}><option value="" ${picked === undefined ? "selected" : ""} disabled>Blank ${n + 1}</option>${opts}</select>`;
+  }).join("");
+  const ready = q.blanks.every((b, i) => quiz.codePicked[i] !== undefined);
+  const whyHtml = quiz.answered ? `<ul class="blankList">${q.blanks.map((b, i) => `
+      <li>${quiz.codePicked[i] === b.correct ? "✅" : "❌"} Blank ${i + 1}: <code>${esc(b.options[b.correct])}</code><br>${esc(b.why)}</li>`).join("")}</ul>` : "";
+  return `
+    <div class="hint" style="margin-bottom:10px;">Choose an option for each blank. All of them must be right to score.</div>
+    <pre class="codeBox" tabindex="0" aria-label="Code to complete"><code>${codeHtml}</code></pre>
+    ${whyHtml}
+    ${quiz.answered
+      ? renderExplain(isCodeCorrect(q, quiz), q.explain, quiz.idx, quiz.order.length)
+      : `<div class="nextRow"><button class="btn-primary" id="submitCodeBtn" ${ready ? "" : "disabled"}>Check answer</button></div>`}
+  `;
+}
+
+const RENDER_BODY = { single: renderSingle, multi: renderMulti, order: renderOrder, code: renderCode };
+
+/* Offered only when the hard questions fill a whole quiz, and only before the
+   first answer, since switching starts a new quiz. */
+function renderLevelSwitch(exam, quiz){
+  const hard = hardQuestionCount(exam);
+  if (hard < QUIZ_LENGTH || quiz.idx > 0 || quiz.answered) return "";
+  const btn = (hardOnly, label) => `<button class="levelBtn" data-hardonly="${hardOnly}" aria-pressed="${quiz.hardOnly === hardOnly}">${label}</button>`;
+  return `<div class="levelSwitch" role="group" aria-label="Question level">${btn(false, "All questions")}${btn(true, `🔴 Scenarios only (${hard})`)}</div>`;
+}
+
 function renderQuiz(exam){
   if (!state.quiz) startQuiz(exam);
   const quiz = state.quiz;
@@ -346,9 +391,10 @@ function renderQuiz(exam){
   const q = quiz.order[quiz.idx];
   const total = quiz.order.length;
   const type = q.type || "single";
-  const body = type === "multi" ? renderMulti(q, quiz) : type === "order" ? renderOrder(q, quiz) : renderSingle(q, quiz);
+  const body = RENDER_BODY[type](q, quiz);
 
   return `
+    ${renderLevelSwitch(exam, quiz)}
     <div class="quizTop">
       <span>Question ${quiz.idx + 1} / ${total}</span>
       <div class="progressTrack"><div class="progressFill" style="width:${(quiz.idx / total) * 100}%"></div></div>
@@ -576,6 +622,31 @@ function wireEvents(){
     render();
   });
 
+  /* No re-render on change: that would drop keyboard focus and the code box's scroll position. */
+  const submitCodeBtn = document.getElementById("submitCodeBtn");
+  document.querySelectorAll("[data-blank]").forEach(el => {
+    el.addEventListener("change", () => {
+      const quiz = state.quiz;
+      quiz.codePicked[Number(el.getAttribute("data-blank"))] = Number(el.value);
+      submitCodeBtn.disabled = !quiz.order[quiz.idx].blanks.every((b, i) => quiz.codePicked[i] !== undefined);
+    });
+  });
+  if (submitCodeBtn) submitCodeBtn.addEventListener("click", () => {
+    const quiz = state.quiz;
+    const q = quiz.order[quiz.idx];
+    recordAnswer(isCodeCorrect(q, quiz), q.domain);
+    render();
+  });
+
+  document.querySelectorAll("[data-hardonly]").forEach(el => {
+    el.addEventListener("click", () => {
+      const hardOnly = el.getAttribute("data-hardonly") === "true";
+      if (hardOnly === state.quiz.hardOnly) return;
+      startQuiz(EXAMS[state.examCode], hardOnly);
+      render();
+    });
+  });
+
   const nextBtn = document.getElementById("nextBtn");
   if (nextBtn) nextBtn.addEventListener("click", () => {
     state.quiz.idx += 1;
@@ -584,12 +655,13 @@ function wireEvents(){
     state.quiz.multiSelected = [];
     state.quiz.orderShuffled = null;
     state.quiz.orderPickedIdx = [];
+    state.quiz.codePicked = [];
     render();
   });
 
   const retryBtn = document.getElementById("retryBtn");
   if (retryBtn) retryBtn.addEventListener("click", () => {
-    startQuiz(EXAMS[state.examCode]);
+    startQuiz(EXAMS[state.examCode], state.quiz.hardOnly);
     render();
   });
   const studyAgainBtn = document.getElementById("studyAgainBtn");

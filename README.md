@@ -4,12 +4,12 @@
 
 A free, community-facing Microsoft certification study companion — every credential from Microsoft's official [certification poster](https://aka.ms/CertificationsPoster), with a Learn-grounded skills breakdown and a practice quiz for each one.
 
-**53 of 53 poster credentials are fully built out**, spanning Cloud & AI Platforms, AI Business Solutions, Security, and GitHub — roughly 7,500 original practice questions in total.
+**53 of 53 poster credentials are fully built out**, spanning Cloud & AI Platforms, AI Business Solutions, Security, and GitHub — roughly 7,600 original practice questions in total.
 
 ## What it does
 
 - Search or browse any exam on the current poster by code (`AZ-900`) or keyword (`"security fundamentals"`).
-- Each built-out exam gets a skills-measured breakdown (domains, weights, and links to the real Microsoft Learn training path for each domain) plus a 50-question practice quiz drawn from a larger question pool, rotating through unseen questions before repeating.
+- Each built-out exam gets a skills-measured breakdown (domains, weights, and links to the real Microsoft Learn training path for each domain) plus a 50-question practice quiz drawn from a larger question pool, rotating through unseen questions before repeating. Question types are single choice, multiple choice, put in order, and complete the code. Exams with 50 or more scenario questions also offer a scenarios-only quiz.
 - Progress is tracked locally in the browser (`localStorage`) — nothing is sent to a server.
 
 ## Where the content comes from

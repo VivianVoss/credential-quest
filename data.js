@@ -94607,7 +94607,7 @@ const EXAMS = {
       {
         "domain": "Plan and manage an Azure AI solution",
         "difficulty": "medium",
-        "q": "A developer needs to extract fields such as line items, totals, and dates from scanned invoices and receipts without building a custom generative AI pipeline. Which Foundry Tool is purpose-built for this?",
+        "q": "An app must read line items, totals, and dates from scanned invoices and receipts. It must run in containers on-premises, and you don't want to train a model. Which Foundry Tool should you use?",
         "options": [
           "Azure Content Understanding",
           "Azure Translator",
@@ -94615,7 +94615,7 @@ const EXAMS = {
           "Azure Language"
         ],
         "correct": 2,
-        "explain": "Azure Document Intelligence provides pre-built or custom models to extract fields from complex documents such as invoices, receipts, and forms."
+        "explain": "Azure Document Intelligence has prebuilt models for invoices and receipts, and it's the option that supports containers. Content Understanding can also read invoices, but it doesn't run on-premises."
       },
       {
         "domain": "Plan and manage an Azure AI solution",
@@ -94789,15 +94789,15 @@ const EXAMS = {
       {
         "domain": "Plan and manage an Azure AI solution",
         "difficulty": "easy",
-        "q": "In the Microsoft Foundry portal, the Estimated cost benchmark for a model combines input-token and output-token pricing using what typical ratio?",
+        "q": "You compare model costs on the Microsoft Foundry leaderboard. Your app sends very long documents and gets one-word answers. How should you use the leaderboard's cost figure?",
         "options": [
-          "10:1",
-          "1:1",
-          "1:3 (one input token per three output tokens)",
-          "3:1 (three input tokens per output token)"
+          "As the exact price per request that your app will pay",
+          "As the monthly price of a provisioned deployment",
+          "Only for models that also have the highest quality index",
+          "As a starting point, then estimate with your own token mix"
         ],
         "correct": 3,
-        "explain": "Estimated cost combines input and output costs using a typical 3:1 ratio of three input tokens for every output token, giving a single comparable number."
+        "explain": "Leaderboard costs come from benchmark workloads. Your cost depends on how many input and output tokens your own app uses, so estimate it with your own numbers."
       },
       {
         "domain": "Plan and manage an Azure AI solution",
@@ -94828,7 +94828,7 @@ const EXAMS = {
       {
         "domain": "Plan and manage an Azure AI solution",
         "difficulty": "medium",
-        "q": "Which Foundry deployment type is billed at roughly a 50% discount and is intended for large asynchronous jobs that complete within 24 hours?",
+        "q": "Which Foundry deployment type is billed at roughly a 50% discount and is intended for large asynchronous jobs with a 24-hour target turnaround?",
         "options": [
           "Global Batch",
           "Developer",
@@ -94836,7 +94836,7 @@ const EXAMS = {
           "Standard"
         ],
         "correct": 0,
-        "explain": "Global Batch deployments can use any Azure region at a 50% discount for large asynchronous jobs completed within 24 hours."
+        "explain": "Global Batch deployments can use any Azure region at a 50% discount for large asynchronous jobs. The 24-hour turnaround is a target, and jobs that take longer don't expire."
       },
       {
         "domain": "Plan and manage an Azure AI solution",
@@ -94971,7 +94971,7 @@ const EXAMS = {
       {
         "domain": "Plan and manage an Azure AI solution",
         "difficulty": "medium",
-        "q": "Which responsible AI mitigation layer in Microsoft Foundry includes guardrails such as content filters, which classify content into four severity levels across five harm categories, and prompt shields that detect systematic abuse?",
+        "q": "Which responsible AI mitigation layer in Microsoft Foundry includes guardrails such as content filters, which classify harmful content into four severity levels across four categories, and prompt shields that detect prompt attacks?",
         "options": [
           "The model layer",
           "The system message and grounding layer",
@@ -94979,13 +94979,13 @@ const EXAMS = {
           "The safety system layer"
         ],
         "correct": 3,
-        "explain": "The safety system layer includes platform-level configurations such as Foundry guardrails: content filters (four severity levels, five harm categories) and prompt shields against abuse."
+        "explain": "The safety system layer includes platform-level configurations such as Foundry guardrails: content filters (four severity levels, four harm categories) and prompt shields against attacks."
       },
       {
         "domain": "Plan and manage an Azure AI solution",
         "difficulty": "medium",
         "type": "multi",
-        "q": "Which two of the following are among the five harm categories used by Microsoft Foundry content filters? (Select two.)",
+        "q": "Which two of the following are among the four harm categories used by Microsoft Foundry content filters? (Select two.)",
         "options": [
           "Violence",
           "Token usage",
@@ -94996,7 +94996,7 @@ const EXAMS = {
           0,
           2
         ],
-        "explain": "Foundry content filters classify content into severity levels across five categories: hate and fairness, sexual, violence, self-harm, and task-adherence. Token usage and model latency are not harm categories."
+        "explain": "Foundry content filters classify harmful content into four categories: hate and fairness, sexual, violence, and self-harm. Task adherence is a separate guardrail control. Token usage and model latency are not harm categories."
       },
       {
         "domain": "Plan and manage an Azure AI solution",
@@ -95330,15 +95330,15 @@ const EXAMS = {
       {
         "domain": "Implement generative AI and agentic solutions",
         "difficulty": "medium",
-        "q": "You need the most accurate retrieval for a RAG application and want to combine keyword matching, semantic meaning, and vector similarity in a single query. Which Azure AI Search technique should you configure?",
+        "q": "You need the most relevant retrieval for a RAG application. Each query must match both keywords and vectors, and the merged results must then be reordered by meaning. What should you configure in Azure AI Search?",
         "options": [
-          "Vector search only",
-          "Hybrid search",
-          "Semantic search only",
-          "Keyword search"
+          "Vector search with a larger k",
+          "Hybrid search with semantic ranking",
+          "Keyword search with semantic ranking",
+          "Keyword search with a scoring profile"
         ],
         "correct": 1,
-        "explain": "Hybrid search combines keyword, semantic, and vector search for the most accurate results and is recommended for generative AI applications."
+        "explain": "Hybrid search runs keyword and vector queries together and merges the results. Semantic ranking is a separate, optional step that reorders them by meaning. Microsoft's benchmarks show significant gains in relevance when both are used."
       },
       {
         "domain": "Implement generative AI and agentic solutions",
@@ -95434,15 +95434,15 @@ const EXAMS = {
       {
         "domain": "Implement generative AI and agentic solutions",
         "difficulty": "easy",
-        "q": "Which Microsoft Foundry declarative agent type is defined using YAML and can orchestrate multiple agents collaborating together, rather than being a single prompt-based configuration?",
+        "q": "A team coordinated several agents with a visual workflow in Microsoft Foundry. Foundry retired these workflows on December 1, 2026. What does Microsoft recommend for building new workflows?",
         "options": [
-          "Prompt-based agent",
-          "Hosted agent",
-          "Workflow agent",
-          "Function agent"
+          "Foundry model router",
+          "Azure AI Search skillsets",
+          "Microsoft Agent Framework",
+          "Content Understanding analyzers"
         ],
         "correct": 2,
-        "explain": "Workflow agents are a form of declarative agent defined in YAML that enable multi-agent orchestrations where several agents collaborate to complete tasks."
+        "explain": "Microsoft recommends Microsoft Agent Framework for new workflows. It supports the same kinds of orchestration in code, such as sequential, group chat, and human-in-the-loop steps."
       },
       {
         "domain": "Implement generative AI and agentic solutions",
@@ -95494,7 +95494,7 @@ const EXAMS = {
           "Model selection"
         ],
         "correct": 2,
-        "explain": "Automatic tool calling means the service handles the entire tool-calling lifecycle, including running the model, invoking tools, and returning results, eliminating complex integration code."
+        "explain": "With built-in tools, the service runs the model, invokes the tool, and returns the results for you. Custom functions are different: your own app must run them and send the result back."
       },
       {
         "domain": "Implement generative AI and agentic solutions",
@@ -95512,7 +95512,7 @@ const EXAMS = {
       {
         "domain": "Implement generative AI and agentic solutions",
         "difficulty": "medium",
-        "q": "Which Foundry Agent Service custom tool option provides a low-code/no-code way to add workflows that connect apps, data, and services to an agent?",
+        "q": "An agent needs to start low-code workflows that connect apps, data, and services. Which Azure service should you build the workflows in?",
         "options": [
           "Azure Logic Apps",
           "Custom function",
@@ -95520,7 +95520,7 @@ const EXAMS = {
           "Azure Functions"
         ],
         "correct": 0,
-        "explain": "Azure Logic Apps provides low-code/no-code workflows to connect apps, data, and services as a custom tool for an agent."
+        "explain": "Azure Logic Apps provides low-code/no-code workflows that connect apps, data, and services. The other options require you to write code or describe an existing API."
       },
       {
         "domain": "Implement generative AI and agentic solutions",
@@ -95577,7 +95577,7 @@ const EXAMS = {
       {
         "domain": "Implement generative AI and agentic solutions",
         "difficulty": "medium",
-        "q": "A workflow node in Microsoft Foundry must send the same customer request to three specialized agents simultaneously so each can analyze it independently. Which type of edge should connect them?",
+        "q": "A Microsoft Agent Framework workflow must send the same customer request to three specialized agents simultaneously so each can analyze it independently. Which type of edge should connect them?",
         "options": [
           "Direct edge",
           "Conditional edge",
@@ -95590,7 +95590,7 @@ const EXAMS = {
       {
         "domain": "Implement generative AI and agentic solutions",
         "difficulty": "medium",
-        "q": "After three independent agents each return part of a travel itinerary in a Foundry workflow, you need a single node to combine their outputs into one summary. Which type of edge accomplishes this?",
+        "q": "After three independent agents each return part of a travel itinerary in a Microsoft Agent Framework workflow, you need a single node to combine their outputs into one summary. Which type of edge accomplishes this?",
         "options": [
           "Conditional edge",
           "Fan-in edge",
@@ -95603,7 +95603,7 @@ const EXAMS = {
       {
         "domain": "Implement generative AI and agentic solutions",
         "difficulty": "medium",
-        "q": "Which Microsoft Foundry workflow edge type routes a message to one of several executors based on predefined conditions, such as routing VIP customers to a premium-service executor and everyone else to the standard process?",
+        "q": "Which Microsoft Agent Framework workflow edge type routes a message to one of several executors based on predefined conditions, such as routing VIP customers to a premium-service executor and everyone else to the standard process?",
         "options": [
           "Fan-in edge",
           "Direct edge",
@@ -95719,7 +95719,7 @@ const EXAMS = {
           0,
           3
         ],
-        "explain": "Foundry Agent Service supports custom function calling, Azure Functions, OpenAPI specification tools, and Azure Logic Apps as custom tool options. DPO is a fine-tuning technique, and cosine similarity is a vector-search measure, not agent tool options."
+        "explain": "Foundry Agent Service supports function calling, Azure Functions, OpenAPI tools, and MCP servers for connecting an agent to external logic. DPO is a fine-tuning technique, and cosine similarity is a vector-search measure, not agent tool options."
       },
       {
         "domain": "Implement generative AI and agentic solutions",
@@ -95738,14 +95738,14 @@ const EXAMS = {
         "domain": "Implement generative AI and agentic solutions",
         "difficulty": "hard",
         "type": "order",
-        "q": "Put the following steps of the Microsoft Agent Framework's unified multi-agent orchestration workflow in the correct order.",
+        "q": "Put the following steps for a multi-agent orchestration in Microsoft Agent Framework in the correct order.",
         "items": [
-          "Define your agents and describe their capabilities",
-          "Select and create an orchestration pattern, optionally adding a manager agent",
-          "Start a runtime to manage execution",
-          "Invoke the orchestration with your task and retrieve results"
+          "Define your agents and their instructions",
+          "Create the builder for the orchestration pattern, with the agents as participants",
+          "Build the workflow",
+          "Run the workflow with your task and read the outputs"
         ],
-        "explain": "Regardless of which orchestration pattern is chosen, the typical flow is: define agents and their capabilities, select and create an orchestration pattern, start a runtime, then invoke the orchestration and retrieve results asynchronously."
+        "explain": "Agents come first because the builder needs them as participants. Calling build() turns the builder into a workflow, which you then run with your task to get the outputs."
       },
       {
         "domain": "Implement computer vision solutions",
@@ -95807,10 +95807,10 @@ const EXAMS = {
           "text-embedding-3-large and GPT-4.1",
           "Whisper and Sora-2",
           "Phi-4-multimodal-instruct only",
-          "The OpenAI gpt-image-1 series and the Black Forest Labs FLUX series"
+          "The OpenAI GPT-image series and the Black Forest Labs FLUX series"
         ],
         "correct": 3,
-        "explain": "Microsoft Foundry supports multiple image-generation models, including the OpenAI gpt-image-1 series and the Black Forest Labs FLUX series, among others; you can filter the model catalog by the text-to-image inference task."
+        "explain": "Microsoft Foundry supports multiple image-generation models, including the OpenAI GPT-image series and the Black Forest Labs FLUX series. Models are replaced often, so check the model catalog and the retirement schedule before you choose a version."
       },
       {
         "domain": "Implement computer vision solutions",
@@ -95932,7 +95932,7 @@ const EXAMS = {
       {
         "domain": "Implement computer vision solutions",
         "difficulty": "easy",
-        "q": "A field extracted by a Content Understanding analyzer is returned with a confidence score of 0.65. Based on Microsoft's guidance on interpreting confidence scores, what should you do?",
+        "q": "A Content Understanding document analyzer returns an invoice total with a confidence score of 0.65. A wrong total would be costly. What should you do?",
         "options": [
           "Trust the value for fully automated processing without review",
           "Automatically round the score up to 1.0",
@@ -95940,7 +95940,7 @@ const EXAMS = {
           "Route it for human review, since it falls below the high-confidence threshold"
         ],
         "correct": 3,
-        "explain": "Scores of 0.9 or above can typically be trusted for automated processing, 0.7-0.9 may warrant review for critical applications, and scores below 0.7 (such as 0.65) are recommended for manual verification."
+        "explain": "Microsoft's best practices suggest a high threshold, such as 0.90, for critical fields like totals. The values are examples, so test which thresholds suit your own use case."
       },
       {
         "domain": "Implement computer vision solutions",
@@ -95949,7 +95949,7 @@ const EXAMS = {
         "q": "Which two of the following are included in the results returned by a Content Understanding analysis of an image? (Select two.)",
         "options": [
           "Automatic translation of the image caption into 40 languages",
-          "Confidence scores for each extracted field",
+          "Values for the fields defined in the analyzer's schema",
           "A Markdown text representation of the image content",
           "A rendered 3D model of the scene"
         ],
@@ -95957,7 +95957,7 @@ const EXAMS = {
           1,
           2
         ],
-        "explain": "Content Understanding results include a 'markdown' text representation (useful for search/RAG) and per-field confidence scores along with grounding information; it does not produce 3D models or automatic multi-language caption translation."
+        "explain": "Image results include a Markdown representation (useful for search and RAG) and the fields you defined in the schema. Confidence scores are currently supported only by document analyzers."
       },
       {
         "domain": "Implement computer vision solutions",
@@ -95988,15 +95988,15 @@ const EXAMS = {
       {
         "domain": "Implement text analysis solutions",
         "difficulty": "medium",
-        "q": "You submit text with character-encoding problems to the Azure Language detect_language operation, and the service can't parse recognizable language content. What does the API return for the language name and score?",
+        "q": "You submit a text string that consists only of numbers to the Azure Language detect_language operation, and the service can't identify a language. What does the API return for the language name and score?",
         "options": [
           "The most common language in the collection and a score of 0.5",
-          "The language name '(unknown)' and a score of 0",
+          "The language name '(Unknown)' and a score of 0",
           "The result from the previous document in the batch",
           "An HTTP 400 Bad Request error"
         ],
         "correct": 1,
-        "explain": "When there's ambiguity the analyzer can't resolve (for example due to character-encoding issues), the response returns the language name and ISO code as '(unknown)' with a score of 0."
+        "explain": "If the analyzer can't parse the input, such as a string of only numbers, it returns '(Unknown)' as the language name and ISO code, with a score of 0."
       },
       {
         "domain": "Implement text analysis solutions",
@@ -96342,7 +96342,7 @@ const EXAMS = {
           1,
           2
         ],
-        "explain": "Built-in skills draw on Foundry Tools capabilities such as OCR (extracting text from images) and key phrase extraction; provisioning or scaling the search service itself is an infrastructure operation, not an enrichment skill."
+        "explain": "OCR (extracting text from images) and key phrase extraction are built-in skills. Provisioning or scaling the search service is an infrastructure operation, not an enrichment skill. Azure Language is retiring key phrase extraction on March 31, 2029, so consider alternatives for new projects."
       },
       {
         "domain": "Implement information extraction solutions",
@@ -96373,7 +96373,7 @@ const EXAMS = {
       {
         "domain": "Implement information extraction solutions",
         "difficulty": "medium",
-        "q": "Which stage of Azure AI Search query processing assigns each matching document a relevance value using a term frequency/inverse document frequency (TF/IDF) style calculation?",
+        "q": "Which stage of Azure AI Search full-text query processing assigns each matching document a relevance value, using the BM25 algorithm by default?",
         "options": [
           "Scoring",
           "Query parsing",
@@ -96381,7 +96381,7 @@ const EXAMS = {
           "Lexical analysis"
         ],
         "correct": 0,
-        "explain": "Query processing consists of query parsing, lexical analysis, document retrieval, and finally scoring, where a relevance score is assigned based on a TF/IDF calculation."
+        "explain": "Query processing consists of query parsing, lexical analysis, document retrieval, and finally scoring. BM25 is the default scoring algorithm and builds on term frequency and inverse document frequency (TF/IDF)."
       },
       {
         "domain": "Implement information extraction solutions",
@@ -96421,6 +96421,1396 @@ const EXAMS = {
           "Parse the returned JSON payload to retrieve extracted field values"
         ],
         "explain": "Because analysis is asynchronous, the client first submits the analyze request, receives an operation ID/Operation-Location for tracking, polls the analyzerResults endpoint until the operation succeeds, and then parses the final JSON payload for the extracted fields."
+      },
+      {
+        "domain": "Implement information extraction solutions",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "You index long PDF manuals. Each manual must be split into overlapping chunks, every chunk needs its own vector, and each chunk must become its own search document. Complete the skillset.",
+        "code": "\"skills\": [\n  { \"@odata.type\": \"#Microsoft.Skills.Text.SplitSkill\",\n    \"context\": \"/document\",\n    \"textSplitMode\": \"pages\",\n    \"maximumPageLength\": 2000,\n    {{0}}: 500,\n    \"inputs\":  [{ \"name\": \"text\", \"source\": \"/document/content\" }],\n    \"outputs\": [{ \"name\": \"textItems\", \"targetName\": \"pages\" }] },\n  { \"@odata.type\": \"#Microsoft.Skills.Text.AzureOpenAIEmbeddingSkill\",\n    \"context\": {{1}},\n    \"deploymentId\": \"embed-large\",\n    \"modelName\": \"text-embedding-3-large\",\n    \"inputs\":  [{ \"name\": \"text\", \"source\": \"/document/pages/*\" }],\n    \"outputs\": [{ \"name\": \"embedding\", \"targetName\": \"vector\" }] }\n],\n{{2}}: {\n  \"selectors\": [{\n    \"targetIndexName\": \"manuals\",\n    \"parentKeyFieldName\": \"parent_id\",\n    \"sourceContext\": \"/document/pages/*\",\n    \"mappings\": [\n      { \"name\": \"chunk\",  \"source\": \"/document/pages/*\" },\n      { \"name\": \"vector\", \"source\": {{3}} }\n    ] }]\n}",
+        "blanks": [
+          {
+            "options": [
+              "\"maximumPagesToTake\"",
+              "\"pageOverlapLength\"",
+              "\"defaultLanguageCode\""
+            ],
+            "correct": 1,
+            "why": "pageOverlapLength repeats the end of one chunk at the start of the next, so a sentence that crosses the boundary isn't lost."
+          },
+          {
+            "options": [
+              "\"/document/pages/*\"",
+              "\"/document\"",
+              "\"/document/content\""
+            ],
+            "correct": 0,
+            "why": "The context decides how often a skill runs. Ending it in /* runs the embedding skill once per chunk."
+          },
+          {
+            "options": [
+              "\"knowledgeStore\"",
+              "\"outputFieldMappings\"",
+              "\"indexProjections\""
+            ],
+            "correct": 2,
+            "why": "Index projections write one search document per chunk. Output field mappings would fill fields on a single parent document instead."
+          },
+          {
+            "options": [
+              "\"/document/vector\"",
+              "\"/document/pages/*/vector\"",
+              "\"/document/pages/vector\""
+            ],
+            "correct": 1,
+            "why": "The embedding skill ran in the context of each chunk, so its output sits underneath that chunk."
+          }
+        ],
+        "explain": "Follow the path: the Split skill creates /document/pages, the embedding skill runs on each item in it, and the index projection turns each item into a search document."
+      },
+      {
+        "domain": "Implement information extraction solutions",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "Employees search an HR index. The vector field already has a vectorizer, so the app must not call an embedding model itself. Results must come only from the employee's own country, and that filter is very selective. Complete the query.",
+        "code": "results = search_client.search(\n    search_text=question,\n    vector_queries=[{{0}}(\n        {{1}}=question,\n        k_nearest_neighbors=50,\n        fields=\"contentVector\",\n    )],\n    {{2}}=\"country eq 'DK'\",\n    vector_filter_mode={{3}},\n    top=5,\n)",
+        "blanks": [
+          {
+            "options": [
+              "VectorSearchProfile",
+              "VectorizedQuery",
+              "VectorizableTextQuery"
+            ],
+            "correct": 2,
+            "why": "VectorizableTextQuery sends plain text and lets the search service create the vector. VectorizedQuery expects a vector you have already made."
+          },
+          {
+            "options": [
+              "text",
+              "vector",
+              "query"
+            ],
+            "correct": 0,
+            "why": "The query carries the text itself, because the index's vectorizer does the conversion."
+          },
+          {
+            "options": [
+              "filter",
+              "search_fields",
+              "select"
+            ],
+            "correct": 0,
+            "why": "filter takes an OData expression. select only chooses which fields are returned, and search_fields only which text fields are searched."
+          },
+          {
+            "options": [
+              "\"strictPostFilter\"",
+              "\"postFilter\"",
+              "\"preFilter\""
+            ],
+            "correct": 2,
+            "why": "Filtering first keeps the 50 nearest matches inside the right country. Filtering afterwards can remove most of the matches and leave too few results."
+          }
+        ],
+        "explain": "A vectorizer in the index lets you query with text. With a selective filter, apply the filter before the vector search so good matches aren't thrown away."
+      },
+      {
+        "domain": "Implement information extraction solutions",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "Search results must include only documents that one of the user's groups may read. Each document stores its permitted group IDs. Complete the index field and the query.",
+        "code": "fields = [\n    SimpleField(name=\"id\", type=SearchFieldDataType.String, key=True),\n    SearchField(\n        name=\"group_ids\",\n        type=SearchFieldDataType.Collection(SearchFieldDataType.String),\n        {{0}}=True,\n    ),\n]\n\ngroups = \",\".join(user_group_ids)\nresults = search_client.search(\n    search_text=question,\n    filter=f\"group_ids/{{1}}(g: {{2}}(g, '{groups}'))\",\n)",
+        "blanks": [
+          {
+            "options": [
+              "facetable",
+              "filterable",
+              "searchable"
+            ],
+            "correct": 1,
+            "why": "Only filterable fields can be used in a filter expression."
+          },
+          {
+            "options": [
+              "any",
+              "all",
+              "in"
+            ],
+            "correct": 0,
+            "why": "any is true when at least one of the document's groups matches. all would demand that every group on the document belongs to the user."
+          },
+          {
+            "options": [
+              "search.ismatch",
+              "geo.distance",
+              "search.in"
+            ],
+            "correct": 2,
+            "why": "search.in compares a value with a delimited list and stays fast with many values. search.ismatch runs a full-text search."
+          }
+        ],
+        "explain": "This is security trimming: store the permitted groups on each document, make the field filterable, and filter on the user's groups in every query."
+      },
+      {
+        "domain": "Implement information extraction solutions",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "One uploaded PDF can hold several invoices, several receipts and unrelated letters. Each invoice and receipt must go to its own analyzer, and letters must be labelled but not processed. Complete the Content Understanding analyzer.",
+        "code": "{\n  \"baseAnalyzerId\": \"prebuilt-document\",\n  \"config\": {\n    {{0}}: true,\n    {{1}}: {\n      \"invoice\": {\n        \"description\": \"A supplier invoice with line items and a total\",\n        \"analyzerId\": \"prebuilt-invoice\"\n      },\n      \"receipt\": {\n        \"description\": \"A till or card receipt\",\n        \"analyzerId\": \"prebuilt-receipt\"\n      },\n      {{2}}: { \"description\": \"Any content that is not listed above\" }\n    }\n  }\n}",
+        "blanks": [
+          {
+            "options": [
+              "\"segmentPerPage\"",
+              "\"enableSegment\"",
+              "\"omitContent\""
+            ],
+            "correct": 1,
+            "why": "enableSegment splits one file into logical parts. segmentPerPage would force one part per page, which breaks invoices that run over several pages."
+          },
+          {
+            "options": [
+              "\"fieldSchema\"",
+              "\"knowledgeSources\"",
+              "\"contentCategories\""
+            ],
+            "correct": 2,
+            "why": "contentCategories lists the document types, and each description helps the model decide where a part belongs."
+          },
+          {
+            "options": [
+              "\"other\"",
+              "\"prebuilt-layout\"",
+              "\"letter_invoice\""
+            ],
+            "correct": 0,
+            "why": "Without an other category, the letters would be forced into invoice or receipt. Leaving out analyzerId means they're labelled but not processed."
+          }
+        ],
+        "explain": "Segmentation splits the file, categories classify each part, and analyzerId sends it to the right analyzer. An other category catches the rest."
+      },
+      {
+        "domain": "Implement information extraction solutions",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "An app reads supplier invoices with Document Intelligence. Totals with low confidence must go to a person. Complete the code.",
+        "code": "client = DocumentIntelligenceClient(\n    endpoint=endpoint, credential=DefaultAzureCredential())\n\npoller = client.{{0}}(\n    {{1}},\n    AnalyzeDocumentRequest(url_source=invoice_url),\n)\nresult = poller.{{2}}()\n\nfor document in result.documents:\n    total = document.fields.get(\"InvoiceTotal\")\n    if total is None or total.get({{3}}) < 0.85:\n        send_to_review(document)",
+        "blanks": [
+          {
+            "options": [
+              "begin_classify_document",
+              "begin_analyze_document",
+              "analyze_document_sync"
+            ],
+            "correct": 1,
+            "why": "Analysis is a long-running operation, so the method starts with begin_ and returns a poller. Classification only names the document type."
+          },
+          {
+            "options": [
+              "\"prebuilt-read\"",
+              "\"prebuilt-layout\"",
+              "\"prebuilt-invoice\""
+            ],
+            "correct": 2,
+            "why": "The invoice model returns named fields such as InvoiceTotal. Read and layout return text and structure, not invoice fields."
+          },
+          {
+            "options": [
+              "result",
+              "done",
+              "status"
+            ],
+            "correct": 0,
+            "why": "result() waits for the operation to finish and returns the analysis."
+          },
+          {
+            "options": [
+              "\"valueCurrency\"",
+              "\"confidence\"",
+              "\"content\""
+            ],
+            "correct": 1,
+            "why": "Each field has a confidence between 0 and 1. valueCurrency holds the amount itself."
+          }
+        ],
+        "explain": "Start the operation, wait for the poller, then use the confidence of each field to decide what a person must check."
+      },
+      {
+        "domain": "Implement information extraction solutions",
+        "difficulty": "hard",
+        "q": "Support engineers search a parts catalogue. Questions in plain language work well, but searching for an exact part number such as KX-4471-B often returns similar parts and not the right one. The app runs a vector query only. What should you change?",
+        "options": [
+          "Raise k_nearest_neighbors from 50 to 200 on the vector query",
+          "Move to an embedding model with more dimensions and reindex",
+          "Send the search text along with the vector in the same query",
+          "Lower the chunk size so that each part number has its own vector"
+        ],
+        "correct": 2,
+        "explain": "Vectors capture meaning, so nearly identical codes look alike. Sending text as well makes the query hybrid, and keyword matching finds the exact code."
+      },
+      {
+        "domain": "Implement information extraction solutions",
+        "difficulty": "hard",
+        "q": "A RAG app retrieves 50 results with a hybrid query and passes the top 5 to the model. Tests show that the best passage is usually among the 50, but often around position 20. What is the best fix?",
+        "options": [
+          "Replace the hybrid query with keyword search",
+          "Pass all 50 results to the model",
+          "Rebuild the index with smaller chunks",
+          "Add semantic ranking to the hybrid query"
+        ],
+        "correct": 3,
+        "explain": "The right passage is found but ranked too low, so reranking is the fix. The semantic ranker rescores the top 50 by meaning. Passing all 50 costs more tokens and adds noise."
+      },
+      {
+        "domain": "Implement information extraction solutions",
+        "difficulty": "hard",
+        "q": "An index was built with text-embedding-ada-002. A developer changes the app to create query vectors with text-embedding-3-small, which also has 1,536 dimensions. No errors appear, but results are now irrelevant. What should you do?",
+        "options": [
+          "Add a semantic configuration that covers the vector field",
+          "Reindex the content with the model that the app now uses for queries",
+          "Set the dimensions parameter to 512 on the query embeddings only",
+          "Switch the vector field from HNSW to an exhaustive search"
+        ],
+        "correct": 1,
+        "explain": "Vectors from different models can't be compared, even when they have the same length. Documents and queries must use the same embedding model."
+      },
+      {
+        "domain": "Implement information extraction solutions",
+        "difficulty": "hard",
+        "q": "Technical manuals are split every 512 tokens. Answers often mix the end of one procedure with the start of the next. The PDFs have clear headings. What should you do?",
+        "options": [
+          "Use the Document Layout skill to split the text by heading",
+          "Turn on semantic ranking and return fewer results",
+          "Increase the overlap between chunks to 50 percent",
+          "Use the OCR skill and merge its text into the content"
+        ],
+        "correct": 0,
+        "explain": "The chunks ignore the structure of the document. The Document Layout skill returns sections based on headings, so one procedure stays together. More overlap would mix neighbouring procedures even more."
+      },
+      {
+        "domain": "Implement information extraction solutions",
+        "difficulty": "hard",
+        "q": "A Foundry agent uses a knowledge base in Azure AI Search with keyless authentication. Every retrieval fails with 403. The agent only needs to read. What should you assign?",
+        "options": [
+          "Search Service Contributor to the project's managed identity",
+          "Search Index Data Reader to the project's managed identity",
+          "Search Index Data Reader to the developer who built the agent",
+          "Foundry User to the managed identity of the search service"
+        ],
+        "correct": 1,
+        "explain": "The project's managed identity makes the call, so that identity needs the role. Search Index Data Reader allows reading index data. Search Service Contributor manages the service and is more than the agent needs."
+      },
+      {
+        "domain": "Implement information extraction solutions",
+        "difficulty": "hard",
+        "q": "A knowledge base answers short, single-topic lookups in a live chat. Speed matters most, and your own model writes the final answer from the retrieved text. Which retrieval settings fit best?",
+        "options": [
+          "Low reasoning effort with answer synthesis",
+          "Medium reasoning effort with answer synthesis",
+          "Minimal reasoning effort with extractive data",
+          "Medium reasoning effort with extractive data"
+        ],
+        "correct": 2,
+        "explain": "Minimal effort skips model-based query planning, which is the fastest choice for simple questions. Extractive data returns the source text, because your own model writes the answer."
+      },
+      {
+        "domain": "Implement information extraction solutions",
+        "difficulty": "hard",
+        "q": "An insurer receives claims as photos, recorded calls and PDF forms. All three must produce the same kind of JSON, with some values read directly and others inferred. The team wants one service. What should you use?",
+        "options": [
+          "Content Understanding with custom analyzers",
+          "Azure Speech with an Azure Language pipeline",
+          "Document Intelligence with a composed model",
+          "Azure AI Search with a skillset for each file type"
+        ],
+        "correct": 0,
+        "explain": "Content Understanding handles documents, images, audio and video, and can both extract and generate fields. Document Intelligence handles only documents and images of documents."
+      },
+      {
+        "domain": "Implement generative AI and agentic solutions",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "Your app must turn customer emails into typed Python objects. Every reply must match the schema exactly. Complete the code.",
+        "code": "class Ticket(BaseModel):\n    product: str\n    severity: Literal[\"low\", \"medium\", \"high\"]\n    summary: str\n\nresponse = openai.responses.{{0}}(\n    model=\"gpt-5-mini\",\n    input=email_body,\n    {{1}}=Ticket,\n)\n\nticket = response.{{2}}\nprint(ticket.severity)",
+        "blanks": [
+          {
+            "options": [
+              "parse",
+              "create",
+              "stream"
+            ],
+            "correct": 0,
+            "why": "parse() builds the schema from the Pydantic class and turns the reply back into an object. create() returns plain text."
+          },
+          {
+            "options": [
+              "output_schema",
+              "text_format",
+              "response_format"
+            ],
+            "correct": 1,
+            "why": "The Responses API uses text_format here. response_format belongs to the Chat Completions API."
+          },
+          {
+            "options": [
+              "output_text",
+              "choices[0].message",
+              "output_parsed"
+            ],
+            "correct": 2,
+            "why": "output_parsed is a Ticket object. output_text is a string, so ticket.severity would fail."
+          }
+        ],
+        "explain": "Structured outputs guarantee the schema. The last line reads an attribute, which tells you that the code needs the parsed object and not the text."
+      },
+      {
+        "domain": "Implement generative AI and agentic solutions",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "A chat app must answer from uploaded product sheets and remember earlier turns without resending them. Complete the code.",
+        "code": "store = client.vector_stores.create(name=\"product-sheets\")\nclient.vector_stores.file_batches.{{0}}(\n    vector_store_id=store.id, files=file_streams)\n\nlast_id = None\nwhile question := input(\"> \"):\n    response = client.responses.create(\n        model=deployment,\n        input=question,\n        {{1}}=last_id,\n        tools=[{\n            \"type\": {{2}},\n            {{3}}: [store.id],\n        }],\n    )\n    print(response.output_text)\n    last_id = {{4}}",
+        "blanks": [
+          {
+            "options": [
+              "create",
+              "upload_and_poll",
+              "retrieve"
+            ],
+            "correct": 1,
+            "why": "upload_and_poll uploads the files and waits until they're indexed. Without waiting, the first question could run against an empty store."
+          },
+          {
+            "options": [
+              "previous_response_id",
+              "parent_message",
+              "conversation_id"
+            ],
+            "correct": 0,
+            "why": "This links the new turn to the last response, so the service supplies the history."
+          },
+          {
+            "options": [
+              "\"web_search\"",
+              "\"code_interpreter\"",
+              "\"file_search\""
+            ],
+            "correct": 2,
+            "why": "File search retrieves passages from a vector store. Code interpreter runs Python on files."
+          },
+          {
+            "options": [
+              "\"index_name\"",
+              "\"vector_store_ids\"",
+              "\"file_ids\""
+            ],
+            "correct": 1,
+            "why": "The tool takes a list of vector stores, not separate files or a search index."
+          },
+          {
+            "options": [
+              "store.id",
+              "response.output_text",
+              "response.id"
+            ],
+            "correct": 2,
+            "why": "The next turn needs the ID of the response that has just arrived."
+          }
+        ],
+        "explain": "File search needs a vector store with indexed files. Chaining responses by ID keeps the conversation without resending it."
+      },
+      {
+        "domain": "Implement generative AI and agentic solutions",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "An agent must use an existing Foundry IQ knowledge base through its MCP endpoint. Searches are read-only and must not wait for a person. Complete the tool.",
+        "code": "kb_tool = {{0}}(\n    server_label=\"policies\",\n    server_url=knowledge_base_mcp_endpoint,\n    require_approval={{1}},\n    allowed_tools=[{{2}}],\n    {{3}}=connection_name,\n)\n\nagent = project.agents.create_version(\n    agent_name=\"policy-agent\",\n    definition=PromptAgentDefinition(\n        model=deployment,\n        instructions=\"Answer only from the knowledge base. \"\n                     \"Say you don't know if it has no answer.\",\n        tools=[kb_tool],\n    ),\n)",
+        "blanks": [
+          {
+            "options": [
+              "MCPTool",
+              "AzureAISearchTool",
+              "FunctionTool"
+            ],
+            "correct": 0,
+            "why": "A knowledge base is offered to agents as an MCP server. AzureAISearchTool connects to a single index instead."
+          },
+          {
+            "options": [
+              "\"never\"",
+              "\"auto\"",
+              "\"always\""
+            ],
+            "correct": 0,
+            "why": "Approval would pause every question. never is reasonable here because the tool only reads."
+          },
+          {
+            "options": [
+              "\"azure_ai_search\"",
+              "\"knowledge_base_retrieve\"",
+              "\"file_search\""
+            ],
+            "correct": 1,
+            "why": "This is the tool that a knowledge base exposes to agents."
+          },
+          {
+            "options": [
+              "azure_ad_token",
+              "agent_reference",
+              "project_connection_id"
+            ],
+            "correct": 2,
+            "why": "The project connection supplies the authentication, so no key appears in the code."
+          }
+        ],
+        "explain": "Knowledge bases reach agents through MCP. Turn approval off only for tools that read, and list the tools that the agent may use."
+      },
+      {
+        "domain": "Implement generative AI and agentic solutions",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "A web app must send a user's message to an existing prompt agent and keep the conversation. Complete the code.",
+        "code": "project = AIProjectClient(\n    endpoint=project_endpoint, credential=DefaultAzureCredential())\nopenai = project.{{0}}()\n\nconversation = openai.{{1}}.create()\n\nresponse = openai.responses.create(\n    {{2}}=conversation.id,\n    input=message,\n    extra_body={ {{3}}: {\n        \"name\": \"travel-agent\",\n        \"type\": \"agent_reference\",\n    } },\n)\nprint(response.output_text)",
+        "blanks": [
+          {
+            "options": [
+              "inference_client",
+              "get_openai_client",
+              "agents.get"
+            ],
+            "correct": 1,
+            "why": "The project client returns an OpenAI client that is already signed in to the project."
+          },
+          {
+            "options": [
+              "sessions",
+              "threads",
+              "conversations"
+            ],
+            "correct": 2,
+            "why": "The current API uses conversations. Threads belong to the older Assistants style."
+          },
+          {
+            "options": [
+              "conversation",
+              "previous_response_id",
+              "thread_id"
+            ],
+            "correct": 0,
+            "why": "Passing the conversation adds each turn to the same history. previous_response_id takes a response ID, not a conversation ID."
+          },
+          {
+            "options": [
+              "\"assistant_id\"",
+              "\"agent_reference\"",
+              "\"tool_choice\""
+            ],
+            "correct": 1,
+            "why": "agent_reference tells the Responses API which agent should answer."
+          }
+        ],
+        "explain": "Agents are called through the Responses API: get the OpenAI client, create a conversation, and name the agent in agent_reference."
+      },
+      {
+        "domain": "Implement generative AI and agentic solutions",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "You give an agent a function that books meeting rooms. The arguments must always match the schema exactly, with no missing or extra properties. Complete the definition.",
+        "code": "book_room = FunctionTool(\n    name=\"book_room\",\n    {{0}}=\"Books a meeting room. Use only after the user confirms.\",\n    parameters={\n        \"type\": {{1}},\n        \"properties\": {\n            \"room\":  {\"type\": \"string\"},\n            \"start\": {\"type\": \"string\", \"description\": \"ISO 8601\"},\n        },\n        {{2}}: [\"room\", \"start\"],\n        \"additionalProperties\": {{3}},\n    },\n    {{4}}=True,\n)",
+        "blanks": [
+          {
+            "options": [
+              "summary",
+              "instructions",
+              "description"
+            ],
+            "correct": 2,
+            "why": "The model reads the description to decide when to call the function, so it should say when to use it."
+          },
+          {
+            "options": [
+              "\"object\"",
+              "\"function\"",
+              "\"array\""
+            ],
+            "correct": 0,
+            "why": "Function parameters are described as one JSON object with named properties."
+          },
+          {
+            "options": [
+              "\"enum\"",
+              "\"required\"",
+              "\"mandatory\""
+            ],
+            "correct": 1,
+            "why": "Strict mode needs every property to be listed as required."
+          },
+          {
+            "options": [
+              "False",
+              "True",
+              "None"
+            ],
+            "correct": 0,
+            "why": "Strict mode also needs extra properties to be turned off."
+          },
+          {
+            "options": [
+              "require_approval",
+              "parallel_tool_calls",
+              "strict"
+            ],
+            "correct": 2,
+            "why": "strict makes the model follow the schema exactly instead of making its best effort."
+          }
+        ],
+        "explain": "A strict function schema needs three things: strict set to true, every property listed as required, and additionalProperties set to false."
+      },
+      {
+        "domain": "Implement generative AI and agentic solutions",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "A contract must be reviewed by a legal, a finance and a security agent. The reviews don't depend on each other, and the total time must be as short as possible. Complete the Agent Framework code.",
+        "code": "legal = chat_client.{{0}}(name=\"legal\", instructions=legal_text)\nfinance = chat_client.as_agent(name=\"finance\", instructions=finance_text)\nsecurity = chat_client.as_agent(name=\"security\", instructions=security_text)\n\nworkflow = {{1}}(\n    {{2}}=[legal, finance, security],\n).build()\n\nresult = {{3}} workflow.run(contract_text)\noutputs = result.get_outputs()",
+        "blanks": [
+          {
+            "options": [
+              "create_version",
+              "as_agent",
+              "get_openai_client"
+            ],
+            "correct": 1,
+            "why": "as_agent creates an agent from the chat client. create_version stores a prompt agent in the Foundry service."
+          },
+          {
+            "options": [
+              "ConcurrentBuilder",
+              "HandoffBuilder",
+              "SequentialBuilder"
+            ],
+            "correct": 0,
+            "why": "The reviews are independent, so they can run at the same time. Sequential would pass each result to the next agent and take longer."
+          },
+          {
+            "options": [
+              "outputs",
+              "tools",
+              "participants"
+            ],
+            "correct": 2,
+            "why": "participants lists the agents that take part in the orchestration."
+          },
+          {
+            "options": [
+              "yield",
+              "return",
+              "await"
+            ],
+            "correct": 2,
+            "why": "The workflow runs asynchronously, so the result must be awaited."
+          }
+        ],
+        "explain": "Independent work and a short total time point to concurrent orchestration. Choose sequential when each step needs the result of the one before it."
+      },
+      {
+        "domain": "Implement generative AI and agentic solutions",
+        "difficulty": "hard",
+        "q": "An agent uses an MCP server with 12 tools. It may look up orders freely, a person must approve refunds, and it must never be able to delete customers. How should you configure the MCP tool?",
+        "options": [
+          "Allow all tools, and tell the agent in its instructions not to delete",
+          "Leave refunds and delete out of allowed_tools, and turn approval off",
+          "Allow all tools, and require approval for refunds and for deletions",
+          "Leave delete out of allowed_tools, and skip approval only for the lookup tool"
+        ],
+        "correct": 3,
+        "explain": "allowed_tools decides what the agent can call at all, so leaving delete out makes it impossible. Approval then covers refunds. Instructions are guidance, not a security control."
+      },
+      {
+        "domain": "Implement generative AI and agentic solutions",
+        "difficulty": "hard",
+        "q": "An agent calls a function that starts a report. The report takes about 25 minutes, and the run fails before the function returns. What is the best solution?",
+        "options": [
+          "Raise max_output_tokens so that the run has time to finish",
+          "Set tool_choice to required so that the run waits for the function",
+          "Return a job ID at once, and add a second function that checks the status",
+          "Split the report function into several parallel function calls"
+        ],
+        "correct": 2,
+        "explain": "A run expires 10 minutes after it's created, so the function must answer quickly. Return a status immediately and check the job separately."
+      },
+      {
+        "domain": "Implement generative AI and agentic solutions",
+        "difficulty": "hard",
+        "q": "An app asks a model for JSON. The replies are always valid JSON, but sometimes a field is missing or has another name. What should you do?",
+        "options": [
+          "Add the text 'return valid JSON' to the prompt",
+          "Use structured outputs with a strict JSON schema",
+          "Fine-tune the model on 50 correct examples",
+          "Set the temperature to 0 and keep JSON mode"
+        ],
+        "correct": 1,
+        "explain": "JSON mode guarantees valid JSON, but not your fields. Structured outputs make the reply follow the schema itself."
+      },
+      {
+        "domain": "Implement generative AI and agentic solutions",
+        "difficulty": "hard",
+        "q": "A reasoning model returns an empty answer for hard questions. The response status is incomplete, and max_output_tokens is set to 800. What is the most likely cause?",
+        "options": [
+          "Reasoning tokens used up the output limit",
+          "The prompt is larger than the context window",
+          "The content filter removed the answer",
+          "The temperature is too low for a reasoning model"
+        ],
+        "correct": 0,
+        "explain": "Reasoning tokens count towards max_output_tokens. The model can use the whole limit on thinking before it writes anything. Raise the limit or lower the reasoning effort."
+      },
+      {
+        "domain": "Implement generative AI and agentic solutions",
+        "difficulty": "hard",
+        "q": "A shopping agent must remember each customer's sizes and favourite brands when they return weeks later in a new conversation. One customer's details must never appear for another. What should you use?",
+        "options": [
+          "previous_response_id saved in the browser",
+          "A vector store that contains all chat logs",
+          "One long conversation shared by all customers",
+          "Agent memory with a separate scope for each user"
+        ],
+        "correct": 3,
+        "explain": "Agent memory keeps long-term facts across conversations, and the scope separates users. A conversation or a response ID only continues the same chat."
+      },
+      {
+        "domain": "Implement generative AI and agentic solutions",
+        "difficulty": "hard",
+        "q": "A writer agent drafts product text and a reviewer agent criticises it. They must go back and forth until the reviewer approves, and an editor may join in. Which orchestration fits best?",
+        "options": [
+          "Group chat",
+          "Sequential",
+          "Handoff",
+          "Concurrent"
+        ],
+        "correct": 0,
+        "explain": "In a group chat, a manager chooses who speaks next, so agents can repeat rounds and a person can join. Sequential runs each agent once, in a fixed order."
+      },
+      {
+        "domain": "Implement generative AI and agentic solutions",
+        "difficulty": "hard",
+        "q": "A team has a working agent written in LangGraph with its own Python libraries. They want Foundry to provide the endpoint, scaling and identity, and they don't want to rewrite the agent. What should they create?",
+        "options": [
+          "A prompt agent",
+          "A Foundry workflow",
+          "A hosted agent",
+          "A custom MCP server"
+        ],
+        "correct": 2,
+        "explain": "A hosted agent runs your own code and framework, while Foundry provides the endpoint, scaling and identity. A prompt agent is configuration only, so the code would have to be replaced."
+      },
+      {
+        "domain": "Implement generative AI and agentic solutions",
+        "difficulty": "hard",
+        "q": "Users upload two or three PDFs in a chat and ask questions about them. The files are not needed after the chat, and the team doesn't want to manage a search index. What should you use?",
+        "options": [
+          "A Foundry IQ knowledge base for each user",
+          "An Azure AI Search index with an indexer",
+          "Fine-tuning on the files that users upload",
+          "File search with a vector store that expires"
+        ],
+        "correct": 3,
+        "explain": "File search does the chunking, embedding and retrieval for you, and an expiry policy cleans up the store. A search index suits large, shared or permission-controlled content."
+      },
+      {
+        "domain": "Implement generative AI and agentic solutions",
+        "type": "order",
+        "difficulty": "hard",
+        "q": "A model needs data from your own API. Put the steps of the function-calling loop in the correct order.",
+        "items": [
+          "Send the user's message together with the function definitions",
+          "Receive a function_call item with arguments and a call_id",
+          "Run the function in your own code",
+          "Send a function_call_output item with the same call_id",
+          "Receive the model's final answer"
+        ],
+        "explain": "The model never runs your function. It asks for a call, your code runs it, and you return the result with the same call_id so the model can finish its answer."
+      },
+      {
+        "domain": "Plan and manage an Azure AI solution",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "You must trace an agent app. Traces go to the Application Insights resource that is connected to the project. Prompts contain personal data and must not be stored in the traces. Complete the code.",
+        "code": "os.environ[\"OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT\"] = {{0}}\n\nconnection_string = (\n    project.{{1}}.get_application_insights_connection_string())\n{{2}}(connection_string=connection_string)\n\ntracer = trace.get_tracer(__name__)\nwith tracer.{{3}}(\"answer-question\") as span:\n    span.{{4}}(\"app.channel\", \"web\")\n    response = ask_agent(question)",
+        "blanks": [
+          {
+            "options": [
+              "\"false\"",
+              "\"redacted\"",
+              "\"true\""
+            ],
+            "correct": 0,
+            "why": "This setting controls whether prompts and answers are recorded. Timing and token counts are still traced when it's off."
+          },
+          {
+            "options": [
+              "evaluations",
+              "telemetry",
+              "connections"
+            ],
+            "correct": 1,
+            "why": "The project's telemetry operations return the connection string of the connected resource."
+          },
+          {
+            "options": [
+              "get_openai_client",
+              "configure_azure_monitor",
+              "set_tracer_provider"
+            ],
+            "correct": 1,
+            "why": "This function from the Azure Monitor OpenTelemetry package starts sending traces to Application Insights."
+          },
+          {
+            "options": [
+              "create_event",
+              "get_current_span",
+              "start_as_current_span"
+            ],
+            "correct": 2,
+            "why": "This opens a new span and makes later calls children of it."
+          },
+          {
+            "options": [
+              "set_attribute",
+              "add_link",
+              "update_name"
+            ],
+            "correct": 0,
+            "why": "Attributes are key and value pairs that you can filter on later."
+          }
+        ],
+        "explain": "Tracing uses OpenTelemetry and stores its data in Application Insights. Message content is a separate choice, so turn it off when prompts contain personal data."
+      },
+      {
+        "domain": "Plan and manage an Azure AI solution",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "An app in Azure must call a model in Foundry without any stored keys. Complete the code.",
+        "code": "token_provider = {{0}}(\n    {{1}}(),\n    \"https://ai.azure.com/.default\",\n)\n\nclient = OpenAI(\n    {{2}}=azure_openai_endpoint,\n    api_key={{3}},\n)\n\nresponse = client.responses.create(\n    model={{4}},\n    input=\"Hello\",\n)",
+        "blanks": [
+          {
+            "options": [
+              "get_secret",
+              "get_bearer_token_provider",
+              "AzureKeyCredential"
+            ],
+            "correct": 1,
+            "why": "This returns a function that fetches and refreshes Microsoft Entra tokens."
+          },
+          {
+            "options": [
+              "AzureKeyCredential",
+              "InteractiveBrowserCredential",
+              "DefaultAzureCredential"
+            ],
+            "correct": 2,
+            "why": "In Azure it uses the managed identity, and on a laptop it uses the developer's sign-in. An interactive browser can't work on a server."
+          },
+          {
+            "options": [
+              "base_url",
+              "azure_region",
+              "api_version"
+            ],
+            "correct": 0,
+            "why": "The OpenAI client reaches Azure through its base URL."
+          },
+          {
+            "options": [
+              "os.environ[\"API_KEY\"]",
+              "token_provider",
+              "None"
+            ],
+            "correct": 1,
+            "why": "Passing the provider instead of a key lets the client request a fresh token when it needs one."
+          },
+          {
+            "options": [
+              "deployment_name",
+              "\"OpenAI\"",
+              "resource_name"
+            ],
+            "correct": 0,
+            "why": "Azure expects the name of your deployment, which can differ from the name of the model."
+          }
+        ],
+        "explain": "Keyless access combines a credential, a token provider and a role on the Foundry resource. The model parameter is the deployment name."
+      },
+      {
+        "domain": "Plan and manage an Azure AI solution",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "A Bicep file deploys a model. Data must stay in the EU data zone with pay-per-token billing, a custom guardrail must apply, and the model version must never change by itself. Complete the file.",
+        "code": "resource chat 'Microsoft.CognitiveServices/accounts/{{0}}@2025-06-01' = {\n  parent: foundry\n  name: 'chat'\n  sku: {\n    name: {{1}}\n    capacity: 100\n  }\n  properties: {\n    model: {\n      format: 'OpenAI'\n      name: modelName\n      version: modelVersion\n    }\n    {{2}}: 'strict-guardrail'\n    versionUpgradeOption: {{3}}\n  }\n}",
+        "blanks": [
+          {
+            "options": [
+              "projects",
+              "connections",
+              "deployments"
+            ],
+            "correct": 2,
+            "why": "A model deployment is a child resource of the Foundry account."
+          },
+          {
+            "options": [
+              "'DataZoneStandard'",
+              "'DataZoneProvisionedManaged'",
+              "'GlobalStandard'"
+            ],
+            "correct": 0,
+            "why": "DataZoneStandard stays in the data zone and bills per token. The provisioned type reserves capacity instead."
+          },
+          {
+            "options": [
+              "guardrailMode",
+              "contentFilterId",
+              "raiPolicyName"
+            ],
+            "correct": 2,
+            "why": "raiPolicyName links the deployment to a guardrail by name."
+          },
+          {
+            "options": [
+              "'OnceNewDefaultVersionAvailable'",
+              "'NoAutoUpgrade'",
+              "'OnceCurrentVersionExpired'"
+            ],
+            "correct": 1,
+            "why": "NoAutoUpgrade pins the version. You must then upgrade it yourself before it retires."
+          }
+        ],
+        "explain": "The SKU name holds two decisions: where data is processed and how you pay. The guardrail and the upgrade policy are properties of the deployment."
+      },
+      {
+        "domain": "Plan and manage an Azure AI solution",
+        "difficulty": "hard",
+        "q": "You must classify 3 million archived documents. Results are needed within a few days, processing must stay in the EU, and cost must be as low as possible. Which deployment type should you choose?",
+        "options": [
+          "Global Batch",
+          "Data Zone Batch",
+          "Data Zone Provisioned",
+          "Data Zone Standard"
+        ],
+        "correct": 1,
+        "explain": "Batch costs about 50 percent less and suits work that nobody is waiting for. Data Zone keeps processing in the EU, which rules out Global Batch."
+      },
+      {
+        "domain": "Plan and manage an Azure AI solution",
+        "difficulty": "hard",
+        "q": "Developers must build agents and call models that are already deployed in a project. They must not deploy models or assign roles. Which role gives the least privilege?",
+        "options": [
+          "Foundry User",
+          "Azure AI Developer",
+          "Foundry Account Owner",
+          "Foundry Project Manager"
+        ],
+        "correct": 0,
+        "explain": "Foundry User allows building in the project but not deploying models or assigning roles. Foundry Project Manager can also assign a role. Azure AI Developer isn't meant for Foundry projects."
+      },
+      {
+        "domain": "Plan and manage an Azure AI solution",
+        "difficulty": "hard",
+        "q": "A web app only sends messages to one existing agent. It never creates or changes agents. Which role should its managed identity have?",
+        "options": [
+          "Foundry User",
+          "Foundry Agent Consumer",
+          "Reader",
+          "Foundry Owner"
+        ],
+        "correct": 1,
+        "explain": "Foundry Agent Consumer is made for apps that only talk to agents. Foundry User would also let the app build and change them, and Reader doesn't allow calls to the agent."
+      },
+      {
+        "domain": "Plan and manage an Azure AI solution",
+        "difficulty": "hard",
+        "q": "A hospital app has its Violence control set to Medium. Normal descriptions of injuries are blocked because they're classed as medium severity. Graphic, high-severity content must still be blocked. What should you do?",
+        "options": [
+          "Remove the Violence control",
+          "Set the blocking level to High",
+          "Set the action to annotate only",
+          "Set the blocking level to Low"
+        ],
+        "correct": 3,
+        "explain": "The level names are easy to misread. Low blocks only high-severity content, Medium also blocks medium severity, and High blocks low severity too. Annotating only would block nothing."
+      },
+      {
+        "domain": "Plan and manage an Azure AI solution",
+        "difficulty": "hard",
+        "q": "A model deployment has a guardrail that blocks violence at the High level. A prompt agent uses that model but has its own guardrail, with violence set to Low. What happens when a user sends medium-severity violent text to the agent?",
+        "options": [
+          "It's blocked, because the model's guardrail runs first",
+          "It's blocked, because the stricter guardrail always applies",
+          "It's allowed, because the agent's guardrail replaces the model's",
+          "It's allowed, but only if the user approves the message"
+        ],
+        "correct": 2,
+        "explain": "For a prompt agent, its own guardrail fully replaces the guardrail of the model. Low blocks only high-severity content, so medium severity passes."
+      },
+      {
+        "domain": "Plan and manage an Azure AI solution",
+        "difficulty": "hard",
+        "q": "An app gets 429 errors at busy times. The deployment is limited to 50,000 tokens per minute, and the subscription has plenty of unused quota for this model. You need the smallest change that removes the cause. What should you do?",
+        "options": [
+          "Buy provisioned throughput units for a year",
+          "Move the app to a Global Batch deployment",
+          "Raise max_output_tokens on every request",
+          "Raise the deployment's token-per-minute limit"
+        ],
+        "correct": 3,
+        "explain": "The deployment is short of capacity, but the subscription isn't. Give the deployment more of the unused quota. Retries with backoff are still good practice, but they don't remove the cause. A higher max_output_tokens can make it worse."
+      },
+      {
+        "domain": "Plan and manage an Azure AI solution",
+        "difficulty": "hard",
+        "q": "A Foundry resource must be reachable only from one virtual network. You have created a private endpoint, but the resource can still be reached from the internet. What is missing?",
+        "options": [
+          "The managed identity needs the Network Contributor role",
+          "Public network access must be disabled",
+          "The resource needs a second private endpoint",
+          "The model needs a regional deployment type"
+        ],
+        "correct": 1,
+        "explain": "A private endpoint adds a private route, but it doesn't close the public one. Disable public network access to do that."
+      },
+      {
+        "domain": "Plan and manage an Azure AI solution",
+        "difficulty": "hard",
+        "q": "A developer has the Foundry User role and can run agents, but gets an authorisation error when opening the agents' traces. What should you assign?",
+        "options": [
+          "Log Analytics Reader on the connected Application Insights resource",
+          "Search Index Data Reader on the search service",
+          "Monitoring Contributor on the subscription",
+          "Foundry Owner on the Foundry resource"
+        ],
+        "correct": 0,
+        "explain": "Traces are stored in Application Insights, not in the Foundry project, so access is granted there. Reading them needs only a reader role."
+      },
+      {
+        "domain": "Plan and manage an Azure AI solution",
+        "difficulty": "hard",
+        "q": "An agent always chooses the right tool, but it often sends a wrong date format or leaves out a parameter. You want an evaluator that measures exactly this. Which one should you use?",
+        "options": [
+          "Tool Selection",
+          "Intent Resolution",
+          "Tool Input Accuracy",
+          "Task Adherence"
+        ],
+        "correct": 2,
+        "explain": "Tool Input Accuracy checks whether the parameters are correct. Tool Selection checks only the choice of tool, which is already right. Task Adherence is about following instructions."
+      },
+      {
+        "domain": "Plan and manage an Azure AI solution",
+        "difficulty": "hard",
+        "q": "An app sends every request to an expensive model. Most requests are simple, but some need the strongest model. You want lower cost without writing your own routing code. What should you do?",
+        "options": [
+          "Fine-tune the expensive model on simple requests",
+          "Send all requests to a batch deployment",
+          "Move all requests to a small language model",
+          "Deploy model router and point the app at it"
+        ],
+        "correct": 3,
+        "explain": "Model router judges each request and sends it to a suitable model through one deployment. A small model for everything would fail on the difficult requests."
+      },
+      {
+        "domain": "Implement computer vision solutions",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "An app sends a local photo and a question to a vision model through the Responses API. Complete the code.",
+        "code": "with open(\"meter.jpg\", \"rb\") as f:\n    encoded = base64.{{0}}(f.read()).decode(\"utf-8\")\n\nresponse = client.responses.create(\n    model=deployment,\n    input=[{\n        \"role\": \"user\",\n        \"content\": [\n            {\"type\": {{1}}, \"text\": \"What is the reading?\"},\n            {\"type\": {{2}},\n             \"image_url\": {{3}}},\n        ],\n    }],\n)",
+        "blanks": [
+          {
+            "options": [
+              "b64decode",
+              "b64encode",
+              "urlsafe_b64decode"
+            ],
+            "correct": 1,
+            "why": "The image bytes must be encoded as text to fit in the request. Decoding is for images you receive."
+          },
+          {
+            "options": [
+              "\"input_text\"",
+              "\"text\"",
+              "\"output_text\""
+            ],
+            "correct": 0,
+            "why": "The Responses API uses input_text. Chat Completions uses text."
+          },
+          {
+            "options": [
+              "\"image_url\"",
+              "\"image_file\"",
+              "\"input_image\""
+            ],
+            "correct": 2,
+            "why": "In the Responses API the type is input_image. Chat Completions uses the type image_url."
+          },
+          {
+            "options": [
+              "f\"data:image/jpeg;base64,{encoded}\"",
+              "\"meter.jpg\"",
+              "encoded"
+            ],
+            "correct": 0,
+            "why": "Local images are sent as a data URL with the media type. The service can't open a path on your computer."
+          }
+        ],
+        "explain": "The two APIs use different type names for the same content. The call to responses.create tells you to use the names that start with input_."
+      },
+      {
+        "domain": "Implement computer vision solutions",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "A shop must replace the background in a product photo without changing the product. The mask is a PNG file with the same size as the photo. Complete the code.",
+        "code": "# In mask.png, the {{0}} area is fully transparent.\nwith open(\"shoe.png\", \"rb\") as photo, open(\"mask.png\", \"rb\") as mask:\n    result = client.images.{{1}}(\n        model=image_deployment,\n        image=photo,\n        mask=mask,\n        prompt=\"A running shoe on a sunny beach\",\n    )\n\nimage_bytes = base64.{{2}}(result.data[0].{{3}})\nwith open(\"shoe-beach.png\", \"wb\") as f:\n    f.write(image_bytes)",
+        "blanks": [
+          {
+            "options": [
+              "whole",
+              "background",
+              "product"
+            ],
+            "correct": 1,
+            "why": "Transparent pixels mark what the model may change. The product must therefore stay opaque in the mask."
+          },
+          {
+            "options": [
+              "generate",
+              "create",
+              "edit"
+            ],
+            "correct": 2,
+            "why": "edit changes an existing image. generate starts from the prompt alone and would create a different shoe."
+          },
+          {
+            "options": [
+              "b64encode",
+              "encodebytes",
+              "b64decode"
+            ],
+            "correct": 2,
+            "why": "The service returns the image as Base64 text, which must be decoded into bytes before it's saved."
+          },
+          {
+            "options": [
+              "b64_json",
+              "output_text",
+              "url"
+            ],
+            "correct": 0,
+            "why": "GPT image models return Base64 data and not a URL."
+          }
+        ],
+        "explain": "Transparent means 'change this'. Many people get that the wrong way round, and the product is replaced instead of the background."
+      },
+      {
+        "domain": "Implement computer vision solutions",
+        "difficulty": "hard",
+        "q": "An app reads serial numbers from photos of machines. The model describes the machines correctly but often misreads the small characters. The requests set detail to low. What should you try first?",
+        "options": [
+          "Shrink the photos before sending them",
+          "Set detail to high",
+          "Fine-tune the model on serial numbers",
+          "Raise the temperature"
+        ],
+        "correct": 1,
+        "explain": "With low detail, the model sees only a small version of the photo. High detail also examines larger segments, so small text becomes readable. It uses more tokens."
+      },
+      {
+        "domain": "Implement computer vision solutions",
+        "difficulty": "hard",
+        "q": "A company has 400 hours of training videos. Staff must be able to search what is said and shown, and jump to the right part. The team wants to write as little code as possible. What should you use?",
+        "options": [
+          "Azure Vision image analysis on key frames",
+          "A vision model that receives every frame",
+          "Content Understanding with a video analyzer",
+          "Batch transcription with a search index"
+        ],
+        "correct": 2,
+        "explain": "A Content Understanding video analyzer returns a transcript, key frames and described segments in one result. Transcription alone misses what is shown, and the other options need a lot of code."
+      },
+      {
+        "domain": "Implement computer vision solutions",
+        "difficulty": "hard",
+        "q": "A news site must be able to show readers that an image was created with an Azure OpenAI image model. What should it use?",
+        "options": [
+          "The Content Credentials attached to the image",
+          "The prompt that is stored in the app's own database",
+          "A vision model that judges if the image looks artificial",
+          "The severity scores returned by the content filter"
+        ],
+        "correct": 0,
+        "explain": "Images from Azure OpenAI image models carry Content Credentials, a signed record of where the image came from. A model's guess isn't proof."
+      },
+      {
+        "domain": "Implement text analysis solutions",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "A recorded meeting must be turned into text that shows which person said what. Complete the code.",
+        "code": "def on_transcribed(evt):\n    print(f\"{evt.result.{{0}}}: {evt.result.text}\")\n\nspeech_config = speechsdk.SpeechConfig(\n    subscription=key, endpoint=endpoint)\nspeech_config.speech_recognition_language = \"en-US\"\naudio_config = speechsdk.audio.AudioConfig({{1}}=\"meeting.wav\")\n\ntranscriber = speechsdk.transcription.{{2}}(\n    speech_config=speech_config, audio_config=audio_config)\n\ndone = threading.Event()\ntranscriber.transcribed.{{3}}(on_transcribed)\ntranscriber.session_stopped.connect(lambda evt: done.set())\ntranscriber.canceled.connect(lambda evt: done.set())\n\ntranscriber.start_transcribing_async().get()\ndone.wait()\ntranscriber.stop_transcribing_async().get()",
+        "blanks": [
+          {
+            "options": [
+              "channel",
+              "speaker_id",
+              "voice_name"
+            ],
+            "correct": 1,
+            "why": "Each result carries a speaker ID, such as Guest-1."
+          },
+          {
+            "options": [
+              "device_name",
+              "filename",
+              "use_default_microphone"
+            ],
+            "correct": 1,
+            "why": "The meeting is a recording, so the audio comes from a file."
+          },
+          {
+            "options": [
+              "SpeechSynthesizer",
+              "SpeechRecognizer",
+              "ConversationTranscriber"
+            ],
+            "correct": 2,
+            "why": "ConversationTranscriber separates speakers. SpeechRecognizer returns the text without saying who spoke."
+          },
+          {
+            "options": [
+              "connect",
+              "get",
+              "start"
+            ],
+            "correct": 0,
+            "why": "The Speech SDK uses events, and connect attaches your function to one."
+          }
+        ],
+        "explain": "Telling speakers apart is called diarization. It needs ConversationTranscriber, which reports its results through events."
+      },
+      {
+        "domain": "Implement text analysis solutions",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "A phone line must read messages aloud in a friendly tone that is clearly stronger than normal. Complete the code.",
+        "code": "ssml = \"\"\"\n<speak version=\"1.0\" xml:lang=\"en-US\"\n       xmlns=\"http://www.w3.org/2001/10/synthesis\"\n       xmlns:mstts=\"https://www.w3.org/2001/mstts\">\n  <{{0}} name=\"en-US-JennyNeural\">\n    <mstts:{{1}} style=\"friendly\" {{2}}=\"1.8\">\n      Your appointment has moved to Monday.\n    </mstts:express-as>\n  </voice>\n</speak>\"\"\"\n\nresult = synthesizer.{{3}}(ssml).get()\nif result.reason == speechsdk.ResultReason.{{4}}:\n    print(\"Done\")",
+        "blanks": [
+          {
+            "options": [
+              "voice",
+              "speaker",
+              "audio"
+            ],
+            "correct": 0,
+            "why": "The voice element chooses the voice, and the closing tag further down confirms it."
+          },
+          {
+            "options": [
+              "viseme",
+              "express-as",
+              "silence"
+            ],
+            "correct": 1,
+            "why": "express-as sets the speaking style of the text inside it."
+          },
+          {
+            "options": [
+              "volume",
+              "rate",
+              "styledegree"
+            ],
+            "correct": 2,
+            "why": "styledegree sets how strong the style is. The default is 1."
+          },
+          {
+            "options": [
+              "speak_ssml_async",
+              "recognize_once_async",
+              "speak_text_async"
+            ],
+            "correct": 0,
+            "why": "speak_text_async would read the tags aloud as ordinary text."
+          },
+          {
+            "options": [
+              "RecognizedSpeech",
+              "SynthesizingAudioCompleted",
+              "TranslatedSpeech"
+            ],
+            "correct": 1,
+            "why": "RecognizedSpeech belongs to speech to text."
+          }
+        ],
+        "explain": "Styles need SSML, and SSML needs speak_ssml_async. In fill-in questions like this, closing tags and result types are useful clues."
+      },
+      {
+        "domain": "Implement text analysis solutions",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "A Voice Live agent answers calls from noisy streets. It must not cut people off when they pause to think, and it must not react to its own voice coming through the loudspeaker. Complete the session settings.",
+        "code": "{\n  \"type\": {{0}},\n  \"session\": {\n    \"turn_detection\": {\n      \"type\": {{1}},\n      \"silence_duration_ms\": 500\n    },\n    {{2}}: { \"type\": \"azure_deep_noise_suppression\" },\n    {{3}}: { \"type\": \"server_echo_cancellation\" },\n    \"voice\": {\n      \"name\": \"en-US-Ava:DragonHDLatestNeural\",\n      \"type\": \"azure-standard\"\n    }\n  }\n}",
+        "blanks": [
+          {
+            "options": [
+              "\"session.updated\"",
+              "\"response.create\"",
+              "\"session.update\""
+            ],
+            "correct": 2,
+            "why": "The client sends session.update. The service answers with session.updated."
+          },
+          {
+            "options": [
+              "\"azure_semantic_vad\"",
+              "\"server_vad\"",
+              "\"none\""
+            ],
+            "correct": 0,
+            "why": "Semantic detection uses meaning to judge whether the caller has finished. server_vad relies on sound level and silence."
+          },
+          {
+            "options": [
+              "\"output_audio_format\"",
+              "\"input_audio_transcription\"",
+              "\"input_audio_noise_reduction\""
+            ],
+            "correct": 2,
+            "why": "This removes background noise, such as traffic, from the caller's audio."
+          },
+          {
+            "options": [
+              "\"interrupt_response\"",
+              "\"input_audio_echo_cancellation\"",
+              "\"remove_filler_words\""
+            ],
+            "correct": 1,
+            "why": "This removes the agent's own voice from the microphone signal, so the agent doesn't answer itself."
+          }
+        ],
+        "explain": "Match each requirement to a setting: pauses to turn detection, street noise to noise reduction, and the agent's own voice to echo cancellation."
+      },
+      {
+        "domain": "Implement text analysis solutions",
+        "type": "code",
+        "difficulty": "hard",
+        "q": "Customer messages arrive in different languages. Before they're stored, personal data must be masked, using the language of each message. Complete the code.",
+        "code": "client = TextAnalyticsClient(\n    endpoint=endpoint, credential=DefaultAzureCredential())\n\ndetected = client.{{0}}(documents=[message])[0]\nlanguage = detected.{{1}}.iso6391_name\n\nresult = client.{{2}}(\n    documents=[message], language=language)[0]\n\nif not result.{{3}}:\n    save(result.{{4}})",
+        "blanks": [
+          {
+            "options": [
+              "detect_language",
+              "extract_key_phrases",
+              "recognize_entities"
+            ],
+            "correct": 0,
+            "why": "The language must be known first, because the next call uses it."
+          },
+          {
+            "options": [
+              "language_code",
+              "detected_languages",
+              "primary_language"
+            ],
+            "correct": 2,
+            "why": "primary_language holds the name, the ISO code and a confidence score."
+          },
+          {
+            "options": [
+              "recognize_linked_entities",
+              "recognize_pii_entities",
+              "recognize_entities"
+            ],
+            "correct": 1,
+            "why": "Only the PII operation returns a masked version of the text."
+          },
+          {
+            "options": [
+              "is_error",
+              "warnings",
+              "entities"
+            ],
+            "correct": 0,
+            "why": "Each document in a batch can fail on its own, so check it before you use the result."
+          },
+          {
+            "options": [
+              "entities",
+              "redacted_text",
+              "text"
+            ],
+            "correct": 1,
+            "why": "redacted_text is the original message with personal data masked."
+          }
+        ],
+        "explain": "Detect the language, find the personal data, check for errors, and store only the redacted text."
+      },
+      {
+        "domain": "Implement text analysis solutions",
+        "difficulty": "hard",
+        "q": "In a live meeting, people switch between Danish, German and English without warning. Everyone must hear the discussion in their own language with little delay. Nobody should have to choose an input language. What should you use?",
+        "options": [
+          "Live Interpreter",
+          "Batch transcription and Azure Translator",
+          "Voice Live with a prompt agent",
+          "SpeechRecognizer with a fixed language"
+        ],
+        "correct": 0,
+        "explain": "Live Interpreter identifies the spoken language continuously and translates speech with low delay. A fixed language fails when people switch, and Voice Live is for talking to an agent."
+      },
+      {
+        "domain": "Implement text analysis solutions",
+        "difficulty": "hard",
+        "q": "You must translate 600 Word documents into four languages. The layout must be kept, and nobody is waiting for the results. What should you use?",
+        "options": [
+          "Synchronous document translation, one file at a time",
+          "Text translation after extracting the text from each file",
+          "A generative model that receives the text of each file",
+          "Asynchronous document translation with Blob Storage"
+        ],
+        "correct": 3,
+        "explain": "Asynchronous translation processes many files in one job and keeps the layout. It needs source and target containers in Blob Storage. The other ways lose the layout or need far more calls."
+      },
+      {
+        "domain": "Implement text analysis solutions",
+        "difficulty": "hard",
+        "q": "Chat logs are used for analysis. Personal data must be removed, but analysts still need to see that a name or a phone number was there. Which redaction policy should you use?",
+        "options": [
+          "noMask",
+          "syntheticReplacement",
+          "entityMask",
+          "characterMask"
+        ],
+        "correct": 2,
+        "explain": "entityMask replaces each value with its type, such as [PERSON_1]. characterMask shows only symbols, and syntheticReplacement inserts invented values that look real."
+      },
+      {
+        "domain": "Implement text analysis solutions",
+        "difficulty": "hard",
+        "q": "A speech app misrecognises 40 new product names. The launch is tomorrow, and you have no recordings to train with. What should you do?",
+        "options": [
+          "Train a custom speech model",
+          "Add the names to a phrase list",
+          "Switch to batch transcription",
+          "Write the names in SSML phonemes"
+        ],
+        "correct": 1,
+        "explain": "A phrase list improves recognition of specific words at once, without any training. Custom speech needs data and time, and SSML controls speech output, not recognition."
+      },
+      {
+        "domain": "Implement text analysis solutions",
+        "difficulty": "hard",
+        "q": "A user uploads a 20-minute interview and waits on the page for the transcript. The text should be ready as soon as possible, and live audio isn't needed. Which option fits best?",
+        "options": [
+          "Real-time transcription",
+          "Fast transcription",
+          "Batch transcription",
+          "Voice Live API"
+        ],
+        "correct": 1,
+        "explain": "Fast transcription returns the text of a file directly, and faster than the audio would take to play. Batch jobs wait in a queue, and real-time transcription follows the speed of the audio."
       }
     ]
   },
