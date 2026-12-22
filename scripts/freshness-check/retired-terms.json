@@ -2,7 +2,9 @@
   {
     "change": "Foundry visual workflows were retired on December 1, 2026. Microsoft Agent Framework replaces them",
     "pattern": "workflow agents?\\b|Foundry workflows?\\b",
-    "ignore": []
+    "ignore": [
+      "AB-620 #85"
+    ]
   },
   {
     "change": "Foundry content filters have four harm categories. Task adherence is a separate control",
@@ -12,6 +14,46 @@
   {
     "change": "Azure AI Search scores with BM25 by default, not TF/IDF",
     "pattern": "^(?=[\\s\\S]*AI Search)(?=[\\s\\S]*TF[-/ ]?IDF)",
-    "ignore": ["AI-103 #140"]
+    "ignore": [
+      "AI-103 #140"
+    ]
+  },
+  {
+    "change": "Copilot Studio renamed evaluation methods. General quality is now Answer quality, Compare meaning is Meaning match, and Text similarity is Text match",
+    "pattern": "\\b(General quality|Compare meaning)\\b",
+    "ignore": [
+      "AB-620 #119",
+      "AB-620 #120"
+    ]
+  },
+  {
+    "change": "The model router in Microsoft Foundry has three routing modes (Balanced, Cost, Quality) and automatic failover. It has no static, weighted, fallback or version rules",
+    "pattern": "^(?=[\\s\\S]*model router)(?=[\\s\\S]*(static rul|weighted|fallback rout|version-based))",
+    "ignore": [
+      "AB-100 #31",
+      "AB-100 #32"
+    ]
+  },
+  {
+    "change": "Foundry Agents v1 (classic) is deprecated and retires on March 31, 2027. New agents use the Responses API",
+    "pattern": "\\bAgents v1\\b|\\brequires_action\\b|submit_tool_outputs",
+    "ignore": [
+      "AI-500 #0",
+      "AI-500 #1",
+      "AI-500 #2",
+      "AI-500 #6"
+    ]
+  },
+  {
+    "change": "PIM eligible role assignments work for users, not for applications, service principals or managed identities",
+    "pattern": "^(?=[\\s\\S]*(\\bPIM\\b|Privileged Identity Management))(?=[\\s\\S]*(managed identit|service principal))",
+    "ignore": [
+      "AI-500 #113"
+    ]
+  },
+  {
+    "change": "Unused Copilot Memory entries expire after 90 days by default, not 28",
+    "pattern": "^(?=[\\s\\S]*Copilot Memory)(?=[\\s\\S]*\\b28 days)",
+    "ignore": []
   }
 ]
