@@ -2,7 +2,7 @@
 //
 // Writes two artifacts for the GitHub Actions workflow to act on:
 //   report/patch-summary.md  – human-readable body for the auto-PR (empty file if no patches)
-//   report/issues.json       – array of {title, body} for structural findings (empty array if none)
+//   report/issues.json       – array of {title, body, refresh?} for findings (empty array if none)
 //   report/deferred.json     – array of strings for outline changes not in effect yet
 // Exit code is always 0 (a "nothing to do" run is a success, not a failure) —
 // the workflow decides what to do based on the artifact contents, not the exit code.
@@ -18,6 +18,7 @@ import { chromium } from 'playwright';
 import { checkPoster } from './check-poster.mjs';
 import { scrapeExam, diffExam } from './lib.mjs';
 import { applyPatches, updateLastChecked } from './apply-patches.mjs';
+import { checkQuestions, formatIssue, REVIEW_ISSUE_TITLE } from './questions.mjs';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -144,6 +145,16 @@ async function main() {
   }
 
   await browser.close();
+
+  // ---- Problem C: questions that may be out of date ----
+  if (!onlyCodes) {
+    try {
+      const { EXAMS } = await loadData(DATA_JS_PATH, await fs.readFile(DATA_JS_PATH, 'utf8'));
+      allIssues.push({ title: REVIEW_ISSUE_TITLE, body: formatIssue(await checkQuestions(EXAMS)), refresh: true });
+    } catch (e) {
+      allIssues.push({ title: 'Freshness check: the question check failed', body: e.message });
+    }
+  }
 
   // Only a full run that could read the poster counts as a check.
   if (!onlyCodes && !posterResult.error) {
