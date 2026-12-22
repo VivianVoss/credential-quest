@@ -225,6 +225,12 @@ function startQuiz(exam){
   };
 }
 
+/* Question text can contain literal markup (SSML, HTML, <placeholders>), so it
+   must be escaped or the browser swallows it as real tags. */
+function esc(text){
+  return String(text).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+
 const TYPE_LABEL = { single: "Single choice", multi: "Select all that apply", order: "Put in order" };
 const DIFF_LABEL = { easy: "🟢 Quick", medium: "🟡 Medium", hard: "🔴 Scenario" };
 
@@ -237,7 +243,7 @@ function recordAnswer(isCorrect, domain){
 
 function renderExplain(isCorrect, explain, idx, total){
   return `
-    <div class="explainBox">${isCorrect ? "✅ " : "💡 "}${explain}</div>
+    <div class="explainBox">${isCorrect ? "✅ " : "💡 "}${esc(explain)}</div>
     <div class="nextRow"><button class="btn-primary" id="nextBtn">${idx + 1 === total ? "See results" : "Next question →"}</button></div>
   `;
 }
@@ -249,7 +255,7 @@ function renderSingle(q, quiz){
       if (i === q.correct) cls += " correct";
       else if (i === quiz.selected) cls += " wrong";
     }
-    return `<button class="${cls}" data-opt="${i}" ${quiz.answered ? "disabled" : ""}>${opt}</button>`;
+    return `<button class="${cls}" data-opt="${i}" ${quiz.answered ? "disabled" : ""}>${esc(opt)}</button>`;
   }).join("");
   return `
     <div class="options">${optsHtml}</div>
@@ -270,7 +276,7 @@ function renderMulti(q, quiz){
       cls += " selected";
     }
     const mark = quiz.answered ? "" : (isSelected ? "☑ " : "☐ ");
-    return `<button class="${cls}" data-multiopt="${i}" ${quiz.answered ? "disabled" : ""}>${mark}${opt}</button>`;
+    return `<button class="${cls}" data-multiopt="${i}" ${quiz.answered ? "disabled" : ""}>${mark}${esc(opt)}</button>`;
   }).join("");
   const isCorrectAnswer = quiz.multiSelected.length === q.correct.length && quiz.multiSelected.every(i => q.correct.includes(i));
   return `
@@ -289,13 +295,13 @@ function renderOrder(q, quiz){
     let cls = "opt orderPicked";
     if (quiz.answered){
       cls += (q.items[pos] === item) ? " correct" : " wrong";
-      return `<div class="${cls}"><span class="pill" style="margin-right:8px;">${pos + 1}</span>${item}</div>`;
+      return `<div class="${cls}"><span class="pill" style="margin-right:8px;">${pos + 1}</span>${esc(item)}</div>`;
     }
-    return `<button class="${cls} removable" data-orderpos="${pos}" title="Click to remove"><span class="pill" style="margin-right:8px;">${pos + 1}</span>${item}<span class="orderRemove" aria-hidden="true">×</span></button>`;
+    return `<button class="${cls} removable" data-orderpos="${pos}" title="Click to remove"><span class="pill" style="margin-right:8px;">${pos + 1}</span>${esc(item)}<span class="orderRemove" aria-hidden="true">×</span></button>`;
   }).join("");
   const remainingHtml = quiz.orderShuffled.map((item, i) => {
     if (quiz.orderPickedIdx.includes(i)) return "";
-    return `<button class="opt" data-orderidx="${i}" ${quiz.answered ? "disabled" : ""}>${item}</button>`;
+    return `<button class="opt" data-orderidx="${i}" ${quiz.answered ? "disabled" : ""}>${esc(item)}</button>`;
   }).join("");
   const allPicked = quiz.orderPickedIdx.length === q.items.length;
   const isCorrectAnswer = allPicked && quiz.orderPickedIdx.every((shuffledIdx, pos) => quiz.orderShuffled[shuffledIdx] === q.items[pos]);
@@ -349,7 +355,7 @@ function renderQuiz(exam){
       <span>Score: ${quiz.score}</span>
     </div>
     <div class="domainTag">${q.domain}<span class="typeTag">${TYPE_LABEL[type]}</span>${q.difficulty ? `<span class="typeTag">${DIFF_LABEL[q.difficulty]}</span>` : ''}</div>
-    <div class="qText">${q.q}</div>
+    <div class="qText">${esc(q.q)}</div>
     ${body}
   `;
 }
