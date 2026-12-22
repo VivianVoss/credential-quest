@@ -94607,7 +94607,7 @@ const EXAMS = {
       {
         "domain": "Plan and manage an Azure AI solution",
         "difficulty": "medium",
-        "q": "A developer needs to extract fields such as line items, totals, and dates from scanned invoices and receipts without building a custom generative AI pipeline. Which Foundry Tool is purpose-built for this?",
+        "q": "An app must read line items, totals, and dates from scanned invoices and receipts. It must run in containers on-premises, and you don't want to train a model. Which Foundry Tool should you use?",
         "options": [
           "Azure Content Understanding",
           "Azure Translator",
@@ -94615,7 +94615,7 @@ const EXAMS = {
           "Azure Language"
         ],
         "correct": 2,
-        "explain": "Azure Document Intelligence provides pre-built or custom models to extract fields from complex documents such as invoices, receipts, and forms."
+        "explain": "Azure Document Intelligence has prebuilt models for invoices and receipts, and it's the option that supports containers. Content Understanding can also read invoices, but it doesn't run on-premises."
       },
       {
         "domain": "Plan and manage an Azure AI solution",
@@ -94789,15 +94789,15 @@ const EXAMS = {
       {
         "domain": "Plan and manage an Azure AI solution",
         "difficulty": "easy",
-        "q": "In the Microsoft Foundry portal, the Estimated cost benchmark for a model combines input-token and output-token pricing using what typical ratio?",
+        "q": "You compare model costs on the Microsoft Foundry leaderboard. Your app sends very long documents and gets one-word answers. How should you use the leaderboard's cost figure?",
         "options": [
-          "10:1",
-          "1:1",
-          "1:3 (one input token per three output tokens)",
-          "3:1 (three input tokens per output token)"
+          "As the exact price per request that your app will pay",
+          "As the monthly price of a provisioned deployment",
+          "Only for models that also have the highest quality index",
+          "As a starting point, then estimate with your own token mix"
         ],
         "correct": 3,
-        "explain": "Estimated cost combines input and output costs using a typical 3:1 ratio of three input tokens for every output token, giving a single comparable number."
+        "explain": "Leaderboard costs come from benchmark workloads. Your cost depends on how many input and output tokens your own app uses, so estimate it with your own numbers."
       },
       {
         "domain": "Plan and manage an Azure AI solution",
@@ -94828,7 +94828,7 @@ const EXAMS = {
       {
         "domain": "Plan and manage an Azure AI solution",
         "difficulty": "medium",
-        "q": "Which Foundry deployment type is billed at roughly a 50% discount and is intended for large asynchronous jobs that complete within 24 hours?",
+        "q": "Which Foundry deployment type is billed at roughly a 50% discount and is intended for large asynchronous jobs with a 24-hour target turnaround?",
         "options": [
           "Global Batch",
           "Developer",
@@ -94836,7 +94836,7 @@ const EXAMS = {
           "Standard"
         ],
         "correct": 0,
-        "explain": "Global Batch deployments can use any Azure region at a 50% discount for large asynchronous jobs completed within 24 hours."
+        "explain": "Global Batch deployments can use any Azure region at a 50% discount for large asynchronous jobs. The 24-hour turnaround is a target, and jobs that take longer don't expire."
       },
       {
         "domain": "Plan and manage an Azure AI solution",
@@ -94971,7 +94971,7 @@ const EXAMS = {
       {
         "domain": "Plan and manage an Azure AI solution",
         "difficulty": "medium",
-        "q": "Which responsible AI mitigation layer in Microsoft Foundry includes guardrails such as content filters, which classify content into four severity levels across five harm categories, and prompt shields that detect systematic abuse?",
+        "q": "Which responsible AI mitigation layer in Microsoft Foundry includes guardrails such as content filters, which classify harmful content into four severity levels across four categories, and prompt shields that detect prompt attacks?",
         "options": [
           "The model layer",
           "The system message and grounding layer",
@@ -94979,13 +94979,13 @@ const EXAMS = {
           "The safety system layer"
         ],
         "correct": 3,
-        "explain": "The safety system layer includes platform-level configurations such as Foundry guardrails: content filters (four severity levels, five harm categories) and prompt shields against abuse."
+        "explain": "The safety system layer includes platform-level configurations such as Foundry guardrails: content filters (four severity levels, four harm categories) and prompt shields against attacks."
       },
       {
         "domain": "Plan and manage an Azure AI solution",
         "difficulty": "medium",
         "type": "multi",
-        "q": "Which two of the following are among the five harm categories used by Microsoft Foundry content filters? (Select two.)",
+        "q": "Which two of the following are among the four harm categories used by Microsoft Foundry content filters? (Select two.)",
         "options": [
           "Violence",
           "Token usage",
@@ -94996,7 +94996,7 @@ const EXAMS = {
           0,
           2
         ],
-        "explain": "Foundry content filters classify content into severity levels across five categories: hate and fairness, sexual, violence, self-harm, and task-adherence. Token usage and model latency are not harm categories."
+        "explain": "Foundry content filters classify harmful content into four categories: hate and fairness, sexual, violence, and self-harm. Task adherence is a separate guardrail control. Token usage and model latency are not harm categories."
       },
       {
         "domain": "Plan and manage an Azure AI solution",
@@ -95330,15 +95330,15 @@ const EXAMS = {
       {
         "domain": "Implement generative AI and agentic solutions",
         "difficulty": "medium",
-        "q": "You need the most accurate retrieval for a RAG application and want to combine keyword matching, semantic meaning, and vector similarity in a single query. Which Azure AI Search technique should you configure?",
+        "q": "You need the most relevant retrieval for a RAG application. Each query must match both keywords and vectors, and the merged results must then be reordered by meaning. What should you configure in Azure AI Search?",
         "options": [
-          "Vector search only",
-          "Hybrid search",
-          "Semantic search only",
-          "Keyword search"
+          "Vector search with a larger k",
+          "Hybrid search with semantic ranking",
+          "Keyword search with semantic ranking",
+          "Keyword search with a scoring profile"
         ],
         "correct": 1,
-        "explain": "Hybrid search combines keyword, semantic, and vector search for the most accurate results and is recommended for generative AI applications."
+        "explain": "Hybrid search runs keyword and vector queries together and merges the results. Semantic ranking is a separate, optional step that reorders them by meaning. Microsoft's benchmarks show significant gains in relevance when both are used."
       },
       {
         "domain": "Implement generative AI and agentic solutions",
@@ -95434,15 +95434,15 @@ const EXAMS = {
       {
         "domain": "Implement generative AI and agentic solutions",
         "difficulty": "easy",
-        "q": "Which Microsoft Foundry declarative agent type is defined using YAML and can orchestrate multiple agents collaborating together, rather than being a single prompt-based configuration?",
+        "q": "A team coordinated several agents with a visual workflow in Microsoft Foundry. Foundry retired these workflows on December 1, 2026. What does Microsoft recommend for building new workflows?",
         "options": [
-          "Prompt-based agent",
-          "Hosted agent",
-          "Workflow agent",
-          "Function agent"
+          "Foundry model router",
+          "Azure AI Search skillsets",
+          "Microsoft Agent Framework",
+          "Content Understanding analyzers"
         ],
         "correct": 2,
-        "explain": "Workflow agents are a form of declarative agent defined in YAML that enable multi-agent orchestrations where several agents collaborate to complete tasks."
+        "explain": "Microsoft recommends Microsoft Agent Framework for new workflows. It supports the same kinds of orchestration in code, such as sequential, group chat, and human-in-the-loop steps."
       },
       {
         "domain": "Implement generative AI and agentic solutions",
@@ -95494,7 +95494,7 @@ const EXAMS = {
           "Model selection"
         ],
         "correct": 2,
-        "explain": "Automatic tool calling means the service handles the entire tool-calling lifecycle, including running the model, invoking tools, and returning results, eliminating complex integration code."
+        "explain": "With built-in tools, the service runs the model, invokes the tool, and returns the results for you. Custom functions are different: your own app must run them and send the result back."
       },
       {
         "domain": "Implement generative AI and agentic solutions",
@@ -95512,7 +95512,7 @@ const EXAMS = {
       {
         "domain": "Implement generative AI and agentic solutions",
         "difficulty": "medium",
-        "q": "Which Foundry Agent Service custom tool option provides a low-code/no-code way to add workflows that connect apps, data, and services to an agent?",
+        "q": "An agent needs to start low-code workflows that connect apps, data, and services. Which Azure service should you build the workflows in?",
         "options": [
           "Azure Logic Apps",
           "Custom function",
@@ -95520,7 +95520,7 @@ const EXAMS = {
           "Azure Functions"
         ],
         "correct": 0,
-        "explain": "Azure Logic Apps provides low-code/no-code workflows to connect apps, data, and services as a custom tool for an agent."
+        "explain": "Azure Logic Apps provides low-code/no-code workflows that connect apps, data, and services. The other options require you to write code or describe an existing API."
       },
       {
         "domain": "Implement generative AI and agentic solutions",
@@ -95577,7 +95577,7 @@ const EXAMS = {
       {
         "domain": "Implement generative AI and agentic solutions",
         "difficulty": "medium",
-        "q": "A workflow node in Microsoft Foundry must send the same customer request to three specialized agents simultaneously so each can analyze it independently. Which type of edge should connect them?",
+        "q": "A Microsoft Agent Framework workflow must send the same customer request to three specialized agents simultaneously so each can analyze it independently. Which type of edge should connect them?",
         "options": [
           "Direct edge",
           "Conditional edge",
@@ -95590,7 +95590,7 @@ const EXAMS = {
       {
         "domain": "Implement generative AI and agentic solutions",
         "difficulty": "medium",
-        "q": "After three independent agents each return part of a travel itinerary in a Foundry workflow, you need a single node to combine their outputs into one summary. Which type of edge accomplishes this?",
+        "q": "After three independent agents each return part of a travel itinerary in a Microsoft Agent Framework workflow, you need a single node to combine their outputs into one summary. Which type of edge accomplishes this?",
         "options": [
           "Conditional edge",
           "Fan-in edge",
@@ -95603,7 +95603,7 @@ const EXAMS = {
       {
         "domain": "Implement generative AI and agentic solutions",
         "difficulty": "medium",
-        "q": "Which Microsoft Foundry workflow edge type routes a message to one of several executors based on predefined conditions, such as routing VIP customers to a premium-service executor and everyone else to the standard process?",
+        "q": "Which Microsoft Agent Framework workflow edge type routes a message to one of several executors based on predefined conditions, such as routing VIP customers to a premium-service executor and everyone else to the standard process?",
         "options": [
           "Fan-in edge",
           "Direct edge",
@@ -95719,7 +95719,7 @@ const EXAMS = {
           0,
           3
         ],
-        "explain": "Foundry Agent Service supports custom function calling, Azure Functions, OpenAPI specification tools, and Azure Logic Apps as custom tool options. DPO is a fine-tuning technique, and cosine similarity is a vector-search measure, not agent tool options."
+        "explain": "Foundry Agent Service supports function calling, Azure Functions, OpenAPI tools, and MCP servers for connecting an agent to external logic. DPO is a fine-tuning technique, and cosine similarity is a vector-search measure, not agent tool options."
       },
       {
         "domain": "Implement generative AI and agentic solutions",
@@ -95738,14 +95738,14 @@ const EXAMS = {
         "domain": "Implement generative AI and agentic solutions",
         "difficulty": "hard",
         "type": "order",
-        "q": "Put the following steps of the Microsoft Agent Framework's unified multi-agent orchestration workflow in the correct order.",
+        "q": "Put the following steps for a multi-agent orchestration in Microsoft Agent Framework in the correct order.",
         "items": [
-          "Define your agents and describe their capabilities",
-          "Select and create an orchestration pattern, optionally adding a manager agent",
-          "Start a runtime to manage execution",
-          "Invoke the orchestration with your task and retrieve results"
+          "Define your agents and their instructions",
+          "Create the builder for the orchestration pattern, with the agents as participants",
+          "Build the workflow",
+          "Run the workflow with your task and read the outputs"
         ],
-        "explain": "Regardless of which orchestration pattern is chosen, the typical flow is: define agents and their capabilities, select and create an orchestration pattern, start a runtime, then invoke the orchestration and retrieve results asynchronously."
+        "explain": "Agents come first because the builder needs them as participants. Calling build() turns the builder into a workflow, which you then run with your task to get the outputs."
       },
       {
         "domain": "Implement computer vision solutions",
@@ -95807,10 +95807,10 @@ const EXAMS = {
           "text-embedding-3-large and GPT-4.1",
           "Whisper and Sora-2",
           "Phi-4-multimodal-instruct only",
-          "The OpenAI gpt-image-1 series and the Black Forest Labs FLUX series"
+          "The OpenAI GPT-image series and the Black Forest Labs FLUX series"
         ],
         "correct": 3,
-        "explain": "Microsoft Foundry supports multiple image-generation models, including the OpenAI gpt-image-1 series and the Black Forest Labs FLUX series, among others; you can filter the model catalog by the text-to-image inference task."
+        "explain": "Microsoft Foundry supports multiple image-generation models, including the OpenAI GPT-image series and the Black Forest Labs FLUX series. Models are replaced often, so check the model catalog and the retirement schedule before you choose a version."
       },
       {
         "domain": "Implement computer vision solutions",
@@ -95932,7 +95932,7 @@ const EXAMS = {
       {
         "domain": "Implement computer vision solutions",
         "difficulty": "easy",
-        "q": "A field extracted by a Content Understanding analyzer is returned with a confidence score of 0.65. Based on Microsoft's guidance on interpreting confidence scores, what should you do?",
+        "q": "A Content Understanding document analyzer returns an invoice total with a confidence score of 0.65. A wrong total would be costly. What should you do?",
         "options": [
           "Trust the value for fully automated processing without review",
           "Automatically round the score up to 1.0",
@@ -95940,7 +95940,7 @@ const EXAMS = {
           "Route it for human review, since it falls below the high-confidence threshold"
         ],
         "correct": 3,
-        "explain": "Scores of 0.9 or above can typically be trusted for automated processing, 0.7-0.9 may warrant review for critical applications, and scores below 0.7 (such as 0.65) are recommended for manual verification."
+        "explain": "Microsoft's best practices suggest a high threshold, such as 0.90, for critical fields like totals. The values are examples, so test which thresholds suit your own use case."
       },
       {
         "domain": "Implement computer vision solutions",
@@ -95949,7 +95949,7 @@ const EXAMS = {
         "q": "Which two of the following are included in the results returned by a Content Understanding analysis of an image? (Select two.)",
         "options": [
           "Automatic translation of the image caption into 40 languages",
-          "Confidence scores for each extracted field",
+          "Values for the fields defined in the analyzer's schema",
           "A Markdown text representation of the image content",
           "A rendered 3D model of the scene"
         ],
@@ -95957,7 +95957,7 @@ const EXAMS = {
           1,
           2
         ],
-        "explain": "Content Understanding results include a 'markdown' text representation (useful for search/RAG) and per-field confidence scores along with grounding information; it does not produce 3D models or automatic multi-language caption translation."
+        "explain": "Image results include a Markdown representation (useful for search and RAG) and the fields you defined in the schema. Confidence scores are currently supported only by document analyzers."
       },
       {
         "domain": "Implement computer vision solutions",
@@ -95988,15 +95988,15 @@ const EXAMS = {
       {
         "domain": "Implement text analysis solutions",
         "difficulty": "medium",
-        "q": "You submit text with character-encoding problems to the Azure Language detect_language operation, and the service can't parse recognizable language content. What does the API return for the language name and score?",
+        "q": "You submit a text string that consists only of numbers to the Azure Language detect_language operation, and the service can't identify a language. What does the API return for the language name and score?",
         "options": [
           "The most common language in the collection and a score of 0.5",
-          "The language name '(unknown)' and a score of 0",
+          "The language name '(Unknown)' and a score of 0",
           "The result from the previous document in the batch",
           "An HTTP 400 Bad Request error"
         ],
         "correct": 1,
-        "explain": "When there's ambiguity the analyzer can't resolve (for example due to character-encoding issues), the response returns the language name and ISO code as '(unknown)' with a score of 0."
+        "explain": "If the analyzer can't parse the input, such as a string of only numbers, it returns '(Unknown)' as the language name and ISO code, with a score of 0."
       },
       {
         "domain": "Implement text analysis solutions",
@@ -96342,7 +96342,7 @@ const EXAMS = {
           1,
           2
         ],
-        "explain": "Built-in skills draw on Foundry Tools capabilities such as OCR (extracting text from images) and key phrase extraction; provisioning or scaling the search service itself is an infrastructure operation, not an enrichment skill."
+        "explain": "OCR (extracting text from images) and key phrase extraction are built-in skills. Provisioning or scaling the search service is an infrastructure operation, not an enrichment skill. Azure Language is retiring key phrase extraction on March 31, 2029, so consider alternatives for new projects."
       },
       {
         "domain": "Implement information extraction solutions",
@@ -96373,7 +96373,7 @@ const EXAMS = {
       {
         "domain": "Implement information extraction solutions",
         "difficulty": "medium",
-        "q": "Which stage of Azure AI Search query processing assigns each matching document a relevance value using a term frequency/inverse document frequency (TF/IDF) style calculation?",
+        "q": "Which stage of Azure AI Search full-text query processing assigns each matching document a relevance value, using the BM25 algorithm by default?",
         "options": [
           "Scoring",
           "Query parsing",
@@ -96381,7 +96381,7 @@ const EXAMS = {
           "Lexical analysis"
         ],
         "correct": 0,
-        "explain": "Query processing consists of query parsing, lexical analysis, document retrieval, and finally scoring, where a relevance score is assigned based on a TF/IDF calculation."
+        "explain": "Query processing consists of query parsing, lexical analysis, document retrieval, and finally scoring. BM25 is the default scoring algorithm and builds on term frequency and inverse document frequency (TF/IDF)."
       },
       {
         "domain": "Implement information extraction solutions",
