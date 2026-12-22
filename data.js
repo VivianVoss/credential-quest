@@ -97465,7 +97465,7 @@ const EXAMS = {
         "type": "code",
         "difficulty": "hard",
         "q": "A shop must replace the background in a product photo without changing the product. The mask is a PNG file with the same size as the photo. Complete the code.",
-        "code": "# In mask.png, the {{0}} area is fully transparent.\nresult = client.images.{{1}}(\n    model=image_deployment,\n    image=open(\"shoe.png\", \"rb\"),\n    mask=open(\"mask.png\", \"rb\"),\n    prompt=\"A running shoe on a sunny beach\",\n)\n\nimage_bytes = base64.{{2}}(result.data[0].{{3}})\nwith open(\"shoe-beach.png\", \"wb\") as f:\n    f.write(image_bytes)",
+        "code": "# In mask.png, the {{0}} area is fully transparent.\nwith open(\"shoe.png\", \"rb\") as photo, open(\"mask.png\", \"rb\") as mask:\n    result = client.images.{{1}}(\n        model=image_deployment,\n        image=photo,\n        mask=mask,\n        prompt=\"A running shoe on a sunny beach\",\n    )\n\nimage_bytes = base64.{{2}}(result.data[0].{{3}})\nwith open(\"shoe-beach.png\", \"wb\") as f:\n    f.write(image_bytes)",
         "blanks": [
           {
             "options": [
@@ -97550,7 +97550,7 @@ const EXAMS = {
         "type": "code",
         "difficulty": "hard",
         "q": "A recorded meeting must be turned into text that shows which person said what. Complete the code.",
-        "code": "def on_transcribed(evt):\n    print(f\"{evt.result.{{0}}}: {evt.result.text}\")\n\nspeech_config = speechsdk.SpeechConfig(\n    subscription=key, endpoint=endpoint)\nspeech_config.speech_recognition_language = \"en-US\"\naudio_config = speechsdk.audio.AudioConfig({{1}}=\"meeting.wav\")\n\ntranscriber = speechsdk.transcription.{{2}}(\n    speech_config=speech_config, audio_config=audio_config)\n\ntranscriber.transcribed.{{3}}(on_transcribed)\ntranscriber.start_transcribing_async()",
+        "code": "def on_transcribed(evt):\n    print(f\"{evt.result.{{0}}}: {evt.result.text}\")\n\nspeech_config = speechsdk.SpeechConfig(\n    subscription=key, endpoint=endpoint)\nspeech_config.speech_recognition_language = \"en-US\"\naudio_config = speechsdk.audio.AudioConfig({{1}}=\"meeting.wav\")\n\ntranscriber = speechsdk.transcription.{{2}}(\n    speech_config=speech_config, audio_config=audio_config)\n\ndone = threading.Event()\ntranscriber.transcribed.{{3}}(on_transcribed)\ntranscriber.session_stopped.connect(lambda evt: done.set())\ntranscriber.canceled.connect(lambda evt: done.set())\n\ntranscriber.start_transcribing_async().get()\ndone.wait()\ntranscriber.stop_transcribing_async().get()",
         "blanks": [
           {
             "options": [
