@@ -226,7 +226,7 @@ function startQuiz(exam, hardOnly = false){
     orderShuffled: null,
     orderPickedIdx: [],
     codePicked: [],
-    missedDomains: []
+    results: []
   };
 }
 
@@ -239,11 +239,17 @@ function esc(text){
 const TYPE_LABEL = { single: "Single choice", multi: "Select all that apply", order: "Put in order", code: "Complete the code" };
 const DIFF_LABEL = { easy: "🟢 Quick", medium: "🟡 Medium", hard: "🔴 Scenario" };
 
-function recordAnswer(isCorrect, domain){
+function recordAnswer(isCorrect, q){
   const quiz = state.quiz;
   quiz.answered = true;
+  const type = q.type || "single";
+  const result = { domain: q.domain, type, isCorrect };
+  if (type === "code"){
+    result.blanks = q.blanks.length;
+    result.blanksRight = q.blanks.filter((b, i) => quiz.codePicked[i] === b.correct).length;
+  }
+  quiz.results.push(result);
   if (isCorrect){ quiz.score += 1; burstConfetti(); }
-  else { quiz.missedDomains.push(domain); }
 }
 
 function renderExplain(isCorrect, explain, idx, total){
@@ -362,6 +368,36 @@ function renderLevelSwitch(exam, quiz){
   return `<div class="levelSwitch" role="group" aria-label="Question level">${btn(false, "All questions")}${btn(true, `🔴 Scenarios only (${hard})`)}</div>`;
 }
 
+/* Groups the answers by domain or question type, weakest group first. */
+function scoreBy(results, key){
+  const groups = new Map();
+  results.forEach(r => {
+    const g = groups.get(r[key]) || { name: r[key], right: 0, total: 0 };
+    g.total += 1;
+    if (r.isCorrect) g.right += 1;
+    groups.set(r[key], g);
+  });
+  return [...groups.values()].sort((a, b) => a.right / a.total - b.right / b.total || b.total - a.total);
+}
+
+function renderBreakdown(results){
+  const section = (title, rows) => `
+    <h3>${title}</h3>
+    <ul>${rows.map(r => {
+      const pct = Math.round((r.right / r.total) * 100);
+      return `<li><span>${esc(r.name)}</span><strong>${r.right} of ${r.total} (${pct}%)</strong>
+        <div class="progressTrack" aria-hidden="true"><div class="progressFill" style="width:${pct}%"></div></div></li>`;
+    }).join("")}</ul>`;
+  const types = scoreBy(results, "type").map(r => ({ ...r, name: TYPE_LABEL[r.name] }));
+  const code = results.filter(r => r.type === "code");
+  const sum = key => code.reduce((n, r) => n + r[key], 0);
+  return `<div class="breakdown">
+    ${section("By topic, weakest first", scoreBy(results, "domain"))}
+    ${types.length > 1 ? section("By question type", types) : ""}
+    ${code.length ? `<p>In the code questions, you filled in ${sum("blanksRight")} of ${sum("blanks")} blanks correctly. A question only scores if every blank is right.</p>` : ""}
+  </div>`;
+}
+
 function renderQuiz(exam){
   if (!state.quiz) startQuiz(exam);
   const quiz = state.quiz;
@@ -370,16 +406,15 @@ function renderQuiz(exam){
     const pct = Math.round((quiz.score / quiz.order.length) * 100);
     saveProgress(exam.code, pct);
     let msg = pct === 100 ? "Flawless. You're exam-ready. 🏆"
-      : pct >= 80 ? "So close — polish the domains below and you're set. 💪"
-      : pct >= 50 ? "Solid start. Give the flagged domains another pass. 📘"
+      : pct >= 80 ? "So close — polish the weakest topics below and you're set. 💪"
+      : pct >= 50 ? "Solid start. Give the weakest topics another pass. 📘"
       : "Good foundation to build on — revisit the study guide and try again. 🌱";
-    const missed = [...new Set(quiz.missedDomains)];
     return `
       <div class="scoreScreen">
         <div class="hint">You scored</div>
         <div class="big">${pct}%</div>
         <div class="msg">${msg}</div>
-        ${missed.length ? `<div class="missedList"><strong>Domains to revisit:</strong><ul>${missed.map(m=>`<li>${m}</li>`).join("")}</ul></div>` : ''}
+        ${renderBreakdown(quiz.results)}
         <div class="actions">
           <button class="btn-primary" id="retryBtn">Retry quiz</button>
           <button class="btn-ghost" id="studyAgainBtn">Back to study guide</button>
@@ -567,7 +602,7 @@ function wireEvents(){
       const i = parseInt(el.getAttribute("data-opt"), 10);
       const q = quiz.order[quiz.idx];
       quiz.selected = i;
-      recordAnswer(i === q.correct, q.domain);
+      recordAnswer(i === q.correct, q);
       render();
     });
   });
@@ -587,7 +622,7 @@ function wireEvents(){
     const quiz = state.quiz;
     const q = quiz.order[quiz.idx];
     const isCorrect = quiz.multiSelected.length === q.correct.length && quiz.multiSelected.every(i => q.correct.includes(i));
-    recordAnswer(isCorrect, q.domain);
+    recordAnswer(isCorrect, q);
     render();
   });
 
@@ -618,7 +653,7 @@ function wireEvents(){
     const quiz = state.quiz;
     const q = quiz.order[quiz.idx];
     const isCorrect = quiz.orderPickedIdx.every((shuffledIdx, pos) => quiz.orderShuffled[shuffledIdx] === q.items[pos]);
-    recordAnswer(isCorrect, q.domain);
+    recordAnswer(isCorrect, q);
     render();
   });
 
@@ -634,7 +669,7 @@ function wireEvents(){
   if (submitCodeBtn) submitCodeBtn.addEventListener("click", () => {
     const quiz = state.quiz;
     const q = quiz.order[quiz.idx];
-    recordAnswer(isCodeCorrect(q, quiz), q.domain);
+    recordAnswer(isCodeCorrect(q, quiz), q);
     render();
   });
 
