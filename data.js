@@ -65066,6 +65066,127 @@ const EXAMS = {
           "Realizing"
         ],
         "explain": "Microsoft's Secure AI Readiness Assessment maps organizations along the stages Exploring, Planning, Implementing, Scaling, and Realizing."
+      },
+      {
+        "domain": "Identify an implementation and adoption strategy for Microsoft's AI apps and services",
+        "difficulty": "easy",
+        "q": "A company is forming a team to lead its Copilot adoption. In Microsoft's adoption guidance, which role communicates the high-level vision and connects the rollout to the company's core mission?",
+        "options": [
+          "Training lead",
+          "Executive sponsor",
+          "IT specialist",
+          "Community manager"
+        ],
+        "correct": 1,
+        "explain": "The executive sponsor is a senior leader who communicates the vision and ties the rollout to company priorities. Sponsors also have the most influence on company culture. Training leads handle learning content, IT specialists handle the technical work, and community managers run day-to-day community activity."
+      },
+      {
+        "domain": "Identify an implementation and adoption strategy for Microsoft's AI apps and services",
+        "difficulty": "medium",
+        "q": "Scenario: Copilot is deployed and technically stable, and employees have been trained. Six months later, nobody can say whether the rollout met its business goals, because no one was accountable for them. Which adoption team role was missing?",
+        "options": [
+          "Communication lead",
+          "IT specialist",
+          "Training lead",
+          "Success owner"
+        ],
+        "correct": 3,
+        "explain": "The success owner makes sure the business goals of the rollout are realized. The role can come from any department. A communication lead oversees company-wide messages, an IT specialist covers technical implementation, and a training lead manages learning content."
+      },
+      {
+        "domain": "Identify an implementation and adoption strategy for Microsoft's AI apps and services",
+        "difficulty": "hard",
+        "type": "multi",
+        "q": "Scenario: An adoption team is made up entirely of IT staff and reports the number of support tickets closed. The executive who funds the program has never used Copilot, and teams are slow to start. Which two changes best address these problems? (Select two.)",
+        "options": [
+          "Add business stakeholders and run the program as change management",
+          "Give the IT team more licenses to assign so that every department is covered sooner",
+          "Have the executive use and demonstrate Copilot in their own work",
+          "Report the number of licenses assigned instead of the number of tickets closed"
+        ],
+        "correct": [
+          0,
+          2
+        ],
+        "explain": "Microsoft warns against running adoption as an IT project: IT supplies the platform, and the business drives the habit. It also calls leaders modeling the behavior the strongest adoption lever. More licenses don't change behavior, and counting seats shows what was bought, not the value gained."
+      },
+      {
+        "domain": "Identify an implementation and adoption strategy for Microsoft's AI apps and services",
+        "difficulty": "easy",
+        "q": "Which employee best fits Microsoft's description of an AI champion?",
+        "options": [
+          "Someone who enjoys helping coworkers learn new ways of working",
+          "Someone who tests new software mainly because they like the technology itself",
+          "The administrator who assigns licenses and resolves support tickets",
+          "The senior leader who approves the program's budget and sets its overall direction"
+        ],
+        "correct": 0,
+        "explain": "Champions are motivated mainly by helping others, and they coach peers and share what they learn. Microsoft separates them from people who simply enjoy testing technology. Managing licenses is an admin task, and funding and direction belong to the executive sponsor."
+      },
+      {
+        "domain": "Identify an implementation and adoption strategy for Microsoft's AI apps and services",
+        "difficulty": "medium",
+        "q": "Scenario: A company recruited 30 AI champions, but most went quiet within two months. They never met, and weren't sure what was expected of them. Which change best follows Microsoft's guidance for running a champions program?",
+        "options": [
+          "Replace the volunteers with external consultants who train every department once",
+          "Make participation anonymous so that champions don't feel any pressure to contribute",
+          "Appoint a program leader, set clear expectations, and hold regular meetings",
+          "Recruit more champions until enough of them stay active without any support"
+        ],
+        "correct": 2,
+        "explain": "Microsoft recommends a program leader, clear requirements for taking part, and regular meetings, at least monthly. Champions also need formal training and recognition for their work. Recruiting more people into the same unstructured program repeats the problem."
+      },
+      {
+        "domain": "Identify an implementation and adoption strategy for Microsoft's AI apps and services",
+        "difficulty": "hard",
+        "q": "Scenario: Two enthusiastic champions drove strong Copilot use in the sales department. After one left and the other changed roles, usage dropped and each team now follows its own practices. What should leadership have put in place to avoid this?",
+        "options": [
+          "A larger bonus to keep the two champions in the sales department for longer",
+          "Documented standards and a structured enablement program",
+          "A rule that only the IT department may train employees on Copilot",
+          "A pause on adoption until every department had named a champion"
+        ],
+        "correct": 1,
+        "explain": "Microsoft calls this pattern champion dependency: early wins hide the lack of a structured operating model, so adoption stalls when champions leave. The remedy is to formalize how adoption works, document standards, and build enablement that doesn't rely on particular people. Champions still matter, but they can't be the whole plan."
+      },
+      {
+        "domain": "Identify an implementation and adoption strategy for Microsoft's AI apps and services",
+        "difficulty": "medium",
+        "q": "Scenario: A company assigned Copilot licenses to every employee and ran one launch webinar. Usage rose briefly, then stalled within weeks. Which barrier to adoption does this best illustrate, and what should the company do?",
+        "options": [
+          "Insufficient licensing: buy a higher license tier for all employees",
+          "Weak infrastructure: move the company's files to a new storage platform",
+          "Excessive training: cut back on learning so that employees can explore alone",
+          "Lack of ongoing enablement: add role-based prompts, champions, and continuous learning"
+        ],
+        "correct": 3,
+        "explain": "Assigning licenses is the start of adoption, not the finish. Microsoft recommends continuous enablement, such as onboarding, role-based prompts, champions, and community, because skills and confidence fade after a single training session. Everyone already had a license, so licensing wasn't the obstacle."
+      },
+      {
+        "domain": "Identify an implementation and adoption strategy for Microsoft's AI apps and services",
+        "difficulty": "medium",
+        "q": "Scenario: Employees in a claims department resist a new AI assistant because they fear for their jobs. According to Microsoft's guidance on managing resistance, what should the adoption team do first?",
+        "options": [
+          "Make daily use mandatory and report anyone who doesn't comply to their manager",
+          "Leave the department out of all further communication until the rollout is finished",
+          "Listen to the objections to find out what's causing the resistance",
+          "Send a detailed technical overview of how the AI model was trained"
+        ],
+        "correct": 2,
+        "explain": "Microsoft describes resistance as something to uncover rather than overcome. Listening to objections builds trust and shows the root cause, and the team can then respond with clear choices and real examples of the benefits. Strong critics who feel heard can even become advocates."
+      },
+      {
+        "domain": "Identify an implementation and adoption strategy for Microsoft's AI apps and services",
+        "difficulty": "hard",
+        "q": "Scenario: A company wants employees to use an AI assistant that drafts emails and summarizes documents, and a person checks all output. Every new use must pass a review board designed for AI that acts on its own, so most teams give up. What should the company change?",
+        "options": [
+          "Match governance to risk, with light central guardrails and a clear acceptable-use policy",
+          "Remove all governance, because a drafting assistant can't expose any company data",
+          "Keep the review board, and add more members so that it can process requests faster",
+          "Let each department write its own rules and choose its own AI tools without coordination"
+        ],
+        "correct": 0,
+        "explain": "Too much control over a simple assistant is a barrier in itself. Microsoft advises matching governance to risk: light, centralized guardrails for an assistant that drafts, and stricter controls for AI that takes action. Removing governance or splitting it by department would invite data exposure and shadow AI."
       }
     ]
   },
