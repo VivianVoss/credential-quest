@@ -55,5 +55,10 @@
     "change": "Unused Copilot Memory entries expire after 90 days by default, not 28",
     "pattern": "^(?=[\\s\\S]*Copilot Memory)(?=[\\s\\S]*\\b28 days)",
     "ignore": []
+  },
+  {
+    "change": "GitHub Copilot usage is billed in AI credits. Premium requests only remain on some existing annual plans",
+    "pattern": "\\bpremium requests?\\b|\\bPRUs?\\b",
+    "ignore": []
   }
 ]
