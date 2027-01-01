@@ -17420,15 +17420,15 @@ const EXAMS = {
       {
         "domain": "Use GitHub Copilot features",
         "difficulty": "easy",
-        "q": "How many monthly code completions does the GitHub Copilot Free plan include, according to Microsoft Learn training?",
+        "q": "What monthly usage does the GitHub Copilot Free plan include?",
         "options": [
-          "2,000 completions and 50 chat messages",
-          "500 completions and 5 chat messages",
-          "Unlimited completions but no chat",
-          "10,000 completions and 200 chat messages"
+          "2,000 code completions and an allowance of AI credits",
+          "500 code completions and 5 premium model requests",
+          "Unlimited code completions but no access to chat",
+          "10,000 code completions and unlimited chat with every model"
         ],
         "correct": 0,
-        "explain": "GitHub Copilot Free offers a limited free tier described as including 2,000 code autocompletes and 50 chat messages per month."
+        "explain": "Copilot Free includes 2,000 code completions per month plus a monthly allowance of AI credits. Copilot picks the model through auto model selection."
       },
       {
         "domain": "Use GitHub Copilot features",
@@ -17459,15 +17459,15 @@ const EXAMS = {
       {
         "domain": "Use GitHub Copilot features",
         "difficulty": "medium",
-        "q": "Which feature is exclusive to GitHub Copilot Enterprise, not available on Business?",
+        "q": "What does GitHub Copilot Enterprise add on top of everything in Copilot Business?",
         "options": [
-          "Tailoring chat conversations to your private codebase and attaching knowledge bases",
-          "The public code filter",
-          "SAML SSO authentication",
-          "Content exclusions"
+          "More AI credits per user, and priority access to new models and features",
+          "The public code filter for all members of the organization",
+          "SAML SSO authentication, centralized user management, and usage metrics",
+          "Content exclusions for repositories and organizations"
         ],
         "correct": 0,
-        "explain": "The customization features table shows that tailoring chat to your private codebase and attaching knowledge bases for organizational context are available only on Enterprise, not Business."
+        "explain": "Copilot Enterprise includes everything in Copilot Business, plus more AI credits per user and priority access to new models and features. The public code filter, SAML SSO, user management and content exclusions are in both plans."
       },
       {
         "domain": "Use GitHub Copilot features",
@@ -17485,15 +17485,15 @@ const EXAMS = {
       {
         "domain": "Use GitHub Copilot features",
         "difficulty": "easy",
-        "q": "Which of these capabilities is NOT included in GitHub Copilot Business, but IS included in Enterprise?",
+        "q": "How do the standard monthly AI credits per user compare between Copilot Business and Copilot Enterprise?",
         "options": [
-          "Personalized code suggestions based on internal/private code and codebase indexing",
-          "IP indemnity",
-          "Centralized management and policy controls",
-          "Security vulnerability filtering"
+          "Enterprise includes 3,900 per user and Business includes 1,900",
+          "Both plans include the same 1,900 credits for each user",
+          "Business includes 3,900 per user and Enterprise includes 1,900",
+          "Neither plan includes credits, so all usage is billed separately"
         ],
         "correct": 0,
-        "explain": "GitHub Copilot Enterprise adds personalization such as indexing an organization's codebase for deeper understanding and personalized suggestions, on top of everything included in Business."
+        "explain": "Copilot Enterprise includes 3,900 AI credits per user a month, compared with 1,900 for Copilot Business. Plan allowances can change, so check the GitHub Copilot plans page for current figures."
       },
       {
         "domain": "Use GitHub Copilot features",
@@ -17514,12 +17514,12 @@ const EXAMS = {
         "q": "In GitHub Copilot's inline suggestion experience in the editor, which key is used to accept a suggestion?",
         "options": [
           "F5",
-          "The Tab key or the right-arrow key",
+          "The Tab key",
           "The Backspace key",
           "Ctrl+Z"
         ],
         "correct": 1,
-        "explain": "Inline suggestions appear as grayed-out text; pressing Tab or the right-arrow key accepts the suggestion, while continuing to type or pressing Esc rejects it."
+        "explain": "Inline suggestions appear as grayed-out text. Press Tab to accept the whole suggestion, or Ctrl+Right arrow (Cmd+Right arrow on Mac) to accept only the next word. Keep typing or press Esc to reject it."
       },
       {
         "domain": "Use GitHub Copilot features",
@@ -17537,7 +17537,7 @@ const EXAMS = {
       {
         "domain": "Use GitHub Copilot features",
         "difficulty": "medium",
-        "q": "Which slash command, used within Copilot's inline chat, generates unit tests for the selected function or class?",
+        "q": "Which slash command in Copilot Chat in VS Code generates unit tests for the selected code?",
         "options": [
           "/suggest",
           "/tests",
@@ -17545,7 +17545,7 @@ const EXAMS = {
           "/explain"
         ],
         "correct": 1,
-        "explain": "The /tests slash command generates unit tests for the selected function or class, while /explain provides an explanation and /comment converts comments into code."
+        "explain": "The /tests slash command generates unit tests for the selected code, while /explain explains how code works. Available commands vary by IDE and session, so type / in the chat box to see the current list."
       },
       {
         "domain": "Use GitHub Copilot features",
@@ -17554,24 +17554,24 @@ const EXAMS = {
         "options": [
           "Multiple suggestions are not supported",
           "By disabling and re-enabling the extension each time a new suggestion is needed",
-          "By selecting the light bulb icon or using Alt+] (Option+] on Mac)",
+          "By using the controls on the suggestion toolbar or pressing Alt+] (Option+] on Mac)",
           "By restarting VS Code"
         ],
         "correct": 2,
-        "explain": "When Copilot offers multiple alternatives, developers can select the light bulb icon or use Alt+] on Windows/Linux (Option+] on Mac) to cycle through them."
+        "explain": "When Copilot offers multiple alternatives, hover over the suggestion and use the next and previous controls on the toolbar, or press Alt+] on Windows/Linux (Option+] on Mac)."
       },
       {
         "domain": "Use GitHub Copilot features",
         "difficulty": "easy",
         "q": "Which feature lets a developer select a block of code and get an explanation of what it does?",
         "options": [
-          "The 'Explain This' feature accessed via the right-click context menu",
+          "The Explain action on the right-click shortcut menu",
           "Copilot Spaces attachments",
           "Automated test generation",
           "The command palette's Diagnostics command, which explains the selected code block"
         ],
         "correct": 0,
-        "explain": "Selecting a code block and choosing 'Copilot: Explain This' from the right-click context menu provides an explanation of the selected code, useful for learning or reviewing unfamiliar code."
+        "explain": "Select a block of code, right-click it, and select Explain on the shortcut menu. Copilot explains the selected code, and you can ask follow-up questions in chat."
       },
       {
         "domain": "Use GitHub Copilot features",
@@ -17580,24 +17580,24 @@ const EXAMS = {
         "options": [
           "By emailing GitHub support with no other troubleshooting steps, then waiting for them to send you the diagnostics to review",
           "By reinstalling the operating system",
-          "By opening the command palette, entering 'Diagnostics', and selecting 'GitHub Copilot: Collect Diagnostics'",
+          "By opening the command palette, entering 'Diagnostics', and selecting 'Developer: Chat Diagnostics'",
           "Only in the GitHub web UI"
         ],
         "correct": 2,
-        "explain": "To troubleshoot connection issues, developers can open the VS Code command palette, type 'Diagnostics', and select 'GitHub Copilot: Collect Diagnostics' to gather relevant information."
+        "explain": "To troubleshoot connection problems, open the VS Code command palette, enter 'Diagnostics', and select 'Developer: Chat Diagnostics'. It opens an editor with information you can inspect or share with support."
       },
       {
         "domain": "Use GitHub Copilot features",
         "difficulty": "easy",
-        "q": "When disabling GitHub Copilot in VS Code, what two scope options are offered?",
+        "q": "When turning off Copilot's ghost text suggestions from the VS Code Status Bar menu, what two scopes are offered?",
         "options": [
-          "Disable completions globally, or disable completions for the current file's language only",
+          "All languages, or only the language of the active editor",
           "Disable for weekdays only, or disable for weekends only",
-          "Disable for the current file only, or disable permanently and uninstall the extension from VS Code",
-          "There is no scope option; disabling always applies to the whole machine"
+          "The current file only, or a permanent change that also uninstalls Copilot from VS Code",
+          "There is no scope choice; the change always applies to the whole machine"
         ],
         "correct": 0,
-        "explain": "VS Code asks whether to disable Copilot completions globally or only for the language of the file currently being edited when a user chooses to disable it."
+        "explain": "Under Inline Suggestions in the Copilot menu, one checkbox controls ghost text suggestions overall and a language-specific checkbox controls them for the active editor's language."
       },
       {
         "domain": "Use GitHub Copilot features",
@@ -17607,10 +17607,10 @@ const EXAMS = {
           "It only formats code, without generating any logic",
           "It disables all inline suggestions permanently",
           "It replaces the need for a GitHub account",
-          "It functions as an autonomous peer programmer that analyzes the entire workspace and iterates on its own output"
+          "It works through multi-step tasks, using workspace context and tools and iterating on its own output"
         ],
         "correct": 3,
-        "explain": "Unlike traditional autocomplete, Agent Mode functions as an autonomous peer programmer that understands the entire workspace, processes tasks dynamically, and iterates on its own output to improve solutions."
+        "explain": "Unlike code completion, which gives static suggestions, Agent Mode works in iterative cycles. It uses relevant workspace context and available tools to make changes across files and refines its output. Developers still review and test the result."
       },
       {
         "domain": "Use GitHub Copilot features",
@@ -17623,20 +17623,20 @@ const EXAMS = {
           "It determines relevant files/dependencies, suggests and executes changes, runs terminal commands, and refines its output iteratively"
         ],
         "correct": 3,
-        "explain": "Agent Mode determines relevant files and dependencies, suggests and executes code changes, runs terminal commands such as installing dependencies or running tests, and iterates to refine its output."
+        "explain": "Agent Mode determines relevant files and dependencies, suggests and can apply code changes, runs terminal commands as needed, and iterates to refine its output. What it can run depends on the available tools and permissions."
       },
       {
         "domain": "Use GitHub Copilot features",
         "difficulty": "hard",
-        "q": "In the Agent Mode 'self-healing' example where generated unit tests initially fail due to a syntax error, what does Agent Mode do?",
+        "q": "In the Agent Mode example where generated unit tests initially fail due to a syntax error, what does Agent Mode do?",
         "options": [
           "It stops and requires the developer to fix the error manually",
-          "It autonomously detects the cause of failure, applies a corrective solution, and re-runs the tests until they pass",
-          "It reverts the entire codebase to the last commit",
+          "It analyzes the failure output, proposes a correction, and re-runs the tests if it has permission",
+          "It reverts the entire codebase to the last commit, then asks the developer to write the tests by hand",
           "It deletes the failing tests permanently"
         ],
         "correct": 1,
-        "explain": "Agent Mode's iterative problem-solving capability lets it autonomously detect the cause of a failure, apply a corrective solution, and re-run tests until they pass, minimizing manual debugging."
+        "explain": "Agent Mode analyzes the failure output, proposes a correction, and runs the tests again if it has permission and the required tools. Passing tests are useful evidence, but they don't prove that a change is correct."
       },
       {
         "domain": "Use GitHub Copilot features",
@@ -17706,15 +17706,15 @@ const EXAMS = {
       {
         "domain": "Use GitHub Copilot features",
         "difficulty": "hard",
-        "q": "When setting up a local GitHub MCP Server using Docker for advanced control, which authentication method is required (since OAuth is not supported in this local setup)?",
+        "q": "You run the GitHub MCP Server locally with Docker, which supports both OAuth and a Personal Access Token (PAT). Which one is used if a PAT is configured?",
         "options": [
-          "A biometric fingerprint scan",
-          "A Personal Access Token (PAT)",
-          "Single sign-on only",
-          "No authentication is required"
+          "OAuth, because the server ignores a PAT when it runs in Docker",
+          "The PAT, because it takes precedence over OAuth",
+          "Neither, because the server refuses to start",
+          "Both, because every request needs two credentials"
         ],
         "correct": 1,
-        "explain": "For local MCP Server setup with Docker, the module states that OAuth isn't supported; the server requires Docker and authentication with a Personal Access Token (PAT) instead."
+        "explain": "The local Docker server supports OAuth sign-in on first use or a PAT. If GITHUB_PERSONAL_ACCESS_TOKEN is set, the PAT takes precedence over OAuth, so leave it unset when you want to sign in with OAuth."
       },
       {
         "domain": "Use GitHub Copilot features",
@@ -17750,23 +17750,23 @@ const EXAMS = {
           "Renaming the default branch",
           "Enabling GitHub Pages",
           "Disabling issue templates",
-          "Branch rulesets with 'Request pull request review from Copilot' enabled"
+          "Branch rulesets with 'Automatically request Copilot code review' enabled"
         ],
         "correct": 3,
-        "explain": "Repository admins can create a branch ruleset, require a pull request before merging, and select 'Request pull request review from Copilot' so every PR targeting the chosen branches is automatically reviewed."
+        "explain": "Repository admins can create a branch ruleset, choose the target branches, and select 'Automatically request Copilot code review' under Branch rules. Every pull request targeting those branches then gets a Copilot review."
       },
       {
         "domain": "Use GitHub Copilot features",
         "difficulty": "hard",
         "q": "The 'Automatic Copilot code review' toggle in a developer's personal Copilot settings (which reviews every PR they open) is available on which plans?",
         "options": [
-          "Business plan only",
+          "Copilot Business and Copilot Enterprise only",
           "All plans, including Free",
-          "Copilot Pro or Copilot Pro+",
-          "Free plan only"
+          "Copilot Pro, Pro+, Max, Business, and Enterprise",
+          "Copilot Free and Copilot Student only"
         ],
         "correct": 2,
-        "explain": "The per-account automatic review option, which reviews every pull request a developer opens, is only available if the developer is on the Copilot Pro or Copilot Pro+ plan."
+        "explain": "Automatic review of the pull requests you open is available on the Copilot Pro, Pro+, and Max plans, and with a Copilot Business or Enterprise license. It isn't available for managed user accounts."
       },
       {
         "domain": "Use GitHub Copilot features",
@@ -17787,12 +17787,12 @@ const EXAMS = {
         "q": "When creating a Copilot Space, what are the two types of context that can be added to it?",
         "options": [
           "Branches and Tags only",
-          "Instructions and Attachments",
+          "Instructions and Sources",
           "Themes and Fonts",
           "Billing and Licensing"
         ],
         "correct": 1,
-        "explain": "A Space accepts Instructions (free text describing what Copilot should focus on) and Attachments (files, folders, linked issues/PRs, uploads, or free text) to ground its responses."
+        "explain": "A Space accepts Instructions (free text describing what Copilot should focus on) and Sources (repositories, files, folders, linked issues and pull requests, uploads, or text content) to ground its responses."
       },
       {
         "domain": "Use GitHub Copilot features",
@@ -17812,13 +17812,13 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "How is GitHub Copilot CLI most commonly installed on macOS or Linux, according to Microsoft Learn training?",
         "options": [
-          "Via Homebrew (brew install copilot-cli) or the official install script",
+          "Via Homebrew (brew install --cask copilot-cli) or the official install script",
           "It cannot be installed on macOS or Linux",
           "By compiling it manually from source every time a new release is published",
           "Only through the Microsoft Store"
         ],
         "correct": 0,
-        "explain": "GitHub Copilot CLI can be installed via Homebrew using 'brew install copilot-cli' or through the official install script (curl -fsSL https://gh.io/copilot-install | bash)."
+        "explain": "GitHub Copilot CLI can be installed via Homebrew using 'brew install --cask copilot-cli' or through the official install script (curl -fsSL https://gh.io/copilot-install | bash)."
       },
       {
         "domain": "Use GitHub Copilot features",
@@ -17932,15 +17932,15 @@ const EXAMS = {
           "Content exclusions",
           "The Copilot status bar icon",
           "The public code filter",
-          "Copilot Cloud Agent"
+          "Copilot in the cloud"
         ],
         "correct": 3,
-        "explain": "The Copilot Cloud Agent performs multi-step coding tasks based on developer instructions, such as generating multiple related files, implementing a feature set, or building scaffolding from a specification."
+        "explain": "Copilot in the cloud, which includes what was called the Copilot cloud agent, performs multi-step coding tasks based on your instructions, such as generating multiple related files, implementing a feature set, or building scaffolding from a specification."
       },
       {
         "domain": "Use GitHub Copilot features",
         "difficulty": "easy",
-        "q": "What is the purpose of the command palette's Copilot commands, such as 'Explain This' or 'Generate Unit Tests', in VS Code?",
+        "q": "What is the purpose of the Copilot and chat commands in the VS Code command palette, such as 'Chat: Open Chat'?",
         "options": [
           "To change the developer's GitHub username",
           "To permanently uninstall the Copilot extension",
@@ -17948,7 +17948,7 @@ const EXAMS = {
           "To disable the internet connection"
         ],
         "correct": 2,
-        "explain": "The command palette provides quick access to Copilot's various functions, letting a developer perform complex tasks like 'Explain This' or 'Generate Unit Tests' with only a few keystrokes."
+        "explain": "The command palette provides quick access to Copilot and chat commands, such as opening the Chat view or starting inline chat, so you can perform tasks with only a few keystrokes."
       },
       {
         "domain": "Use GitHub Copilot features",
@@ -18021,12 +18021,12 @@ const EXAMS = {
         "q": "After context is gathered, where does the built prompt go before reaching the LLM?",
         "options": [
           "To a third-party ad network",
-          "To a proxy server hosted in a GitHub-owned Microsoft Azure tenant, which filters traffic",
+          "To a proxy server in GitHub's Azure tenant or at another model provider, which filters traffic",
           "Directly to a public GitHub repository",
           "Nowhere; it goes straight to the user's local disk, which filters traffic before the LLM reads it"
         ],
         "correct": 1,
-        "explain": "Once the prompt is built, it passes securely to a proxy server hosted in a GitHub-owned Microsoft Azure tenant, which filters traffic and blocks attempts to hack the prompt or manipulate the system."
+        "explain": "Once the prompt is built, it passes securely to a proxy server in GitHub's Azure tenant or at another model provider. The proxy filters traffic and blocks attempts to hack the prompt or manipulate the system."
       },
       {
         "domain": "Understand GitHub Copilot data and architecture",
@@ -18086,77 +18086,77 @@ const EXAMS = {
         "q": "What happens after a suggestion passes all of Copilot's filters and is delivered to the user?",
         "options": [
           "The user's account is suspended",
-          "A feedback loop begins, where Copilot learns from accepted suggestions and from modifications or rejections",
+          "A feedback loop begins, based on how the user modifies or rejects suggestions",
           "Nothing further happens",
-          "The suggestion is permanently locked and cannot be changed"
+          "The suggestion is permanently locked, so the user can't edit it or ask for another version"
         ],
         "correct": 1,
-        "explain": "Once delivered, Copilot initiates a feedback loop based on the developer's actions, growing its understanding from accepted suggestions and learning from modifications or rejections."
+        "explain": "Once a suggestion is delivered, Copilot starts a feedback loop based on your actions, to learn and improve through modifications and rejections of its suggestions."
       },
       {
         "domain": "Understand GitHub Copilot data and architecture",
         "difficulty": "easy",
-        "q": "Does GitHub Copilot in the code editor retain prompts (such as code context) to train its foundational models?",
+        "q": "Can GitHub use Copilot interaction data, such as prompts and suggestions, to train AI models?",
         "options": [
-          "Retention depends solely on the developer's operating system",
-          "No, it discards prompts once a suggestion is returned; it does not retain them for training",
-          "Yes, all prompts are permanently stored and used for training by default, once a suggestion has been returned to the editor",
-          "Only prompts written in English are retained"
+          "No, GitHub never uses interaction data from any Copilot plan to train AI models",
+          "Yes on Free, Pro, Pro+, and Max unless the user opts out, but not on Business or Enterprise",
+          "Yes on every plan, including Business and Enterprise, and there is no way for anyone to opt out",
+          "Yes on Business and Enterprise only, because those plans share data across the organization"
         ],
         "correct": 1,
-        "explain": "GitHub Copilot in the code editor does not retain prompts like code or other context used to provide suggestions for training the foundational models; it discards the prompt once a suggestion is returned."
+        "explain": "GitHub can use interaction data from Copilot Free, Pro, Pro+, and Max to train AI models unless the user turns the setting off. GitHub doesn't use Copilot Business or Copilot Enterprise data to train AI models."
       },
       {
         "domain": "Understand GitHub Copilot data and architecture",
         "difficulty": "medium",
-        "q": "Can GitHub Copilot Individual subscribers control whether their prompts are used to fine-tune GitHub's foundational model?",
+        "q": "How can a Copilot Pro subscriber stop GitHub from using their interaction data to train AI models?",
         "options": [
-          "Only Enterprise admins can opt out on behalf of individuals, by changing a setting for the whole team",
-          "This setting only affects the CLI, not the IDE",
-          "Yes, Individual subscribers can opt out of sharing their prompts for fine-tuning",
-          "No, Individual subscribers have no such control"
+          "Only an Enterprise admin can opt out on their behalf, by changing a policy for the whole team",
+          "By adding a content exclusion for each of their repositories",
+          "By disabling 'Allow GitHub to use my data for AI model training' in their Copilot settings",
+          "They can't, because individual subscribers have no such control"
         ],
         "correct": 2,
-        "explain": "GitHub Copilot Individual subscribers can opt out of sharing their prompts with GitHub, which would otherwise be used to fine-tune GitHub's foundational model."
+        "explain": "Subscribers on Copilot Free, Pro, Pro+, and Max can opt out by setting 'Allow GitHub to use my data for AI model training' to Disabled in their Copilot settings. The setting isn't shown for Business and Enterprise, whose data isn't used for training."
       },
       {
         "domain": "Understand GitHub Copilot data and architecture",
         "difficulty": "easy",
-        "q": "For Copilot Chat used outside the code editor, how long does GitHub typically retain prompts, suggestions, and supporting context?",
+        "q": "How long does GitHub keep Copilot Chat inputs and outputs?",
         "options": [
-          "28 days",
-          "24 hours",
-          "Indefinitely, with no retention limit",
-          "5 minutes"
+          "It depends on your plan, your settings, and where you use Copilot",
+          "Always 24 hours, on every plan and in every tool that has Copilot Chat",
+          "Always indefinitely, with no way to change it",
+          "Always 5 minutes, after which everything is deleted"
         ],
         "correct": 0,
-        "explain": "For Copilot Chat used outside the code editor, GitHub typically retains prompts, suggestions, and supporting context for 28 days; retention policies within the code editor itself may vary."
+        "explain": "Chat retention depends on your Copilot plan, your settings, and where you use Copilot, such as the code editor, Copilot CLI, or GitHub.com. Periods can change, so check the GitHub Copilot Trust Center for current details."
       },
       {
         "domain": "Understand GitHub Copilot data and architecture",
         "difficulty": "medium",
-        "q": "Approximately what is GitHub Copilot's typical context window size, as described in the 'GitHub Copilot data' unit?",
+        "q": "How large is the context window that GitHub Copilot Chat works with?",
         "options": [
           "Unlimited, spanning the entire GitHub organization's code and every repository in it",
-          "Approximately 200-500 lines of code or up to a few thousand tokens",
-          "Exactly 1 million tokens with no limit",
+          "It varies, because each model has its own context window and sizes change",
+          "Exactly 4,000 tokens for every model and every plan",
           "A single line of code only"
         ],
         "correct": 1,
-        "explain": "The unit states that GitHub Copilot's context window typically ranges from approximately 200-500 lines of code or up to a few thousand tokens, which can vary by implementation."
+        "explain": "The context window is the amount of surrounding code and text the model can process at once. Each model has its own context window, and the sizes change as models change."
       },
       {
         "domain": "Understand GitHub Copilot data and architecture",
         "difficulty": "hard",
-        "q": "According to the module, what token context window does Copilot Chat operate with, offering a broader scope than standard code completion?",
+        "q": "What does the module recommend to work within Copilot Chat's context window limits?",
         "options": [
-          "16 tokens",
-          "512 tokens",
-          "1 million tokens",
-          "4k tokens"
+          "Paste the whole repository into each prompt",
+          "Turn off chat and use only code completions",
+          "Repeat the full conversation in every prompt so nothing is lost",
+          "Break complex problems into smaller, focused queries"
         ],
         "correct": 3,
-        "explain": "The module states that Copilot Chat currently operates with a context window of 4k tokens, providing broader scope for understanding and responding to user queries than standard completion."
+        "explain": "Breaking complex problems into smaller, more focused queries, or providing only the relevant code snippets, helps the model give accurate responses within its context window."
       },
       {
         "domain": "Understand GitHub Copilot data and architecture",
@@ -18213,15 +18213,15 @@ const EXAMS = {
       {
         "domain": "Understand GitHub Copilot data and architecture",
         "difficulty": "hard",
-        "q": "Which system did Microsoft originally develop GitHub Copilot in collaboration with, as described in the 'AI pair programmer' unit?",
+        "q": "Which statement describes the AI models that GitHub Copilot supports?",
         "options": [
-          "A proprietary in-house Microsoft model with no external partners",
-          "An open-source community model with no corporate backing",
-          "OpenAI, using the OpenAI Codex system",
-          "Google's Bard system"
+          "It supports only one proprietary in-house Microsoft model with no external partners",
+          "It supports only open-source community models with no corporate backing",
+          "It supports multiple models from providers such as OpenAI, Anthropic, and Google",
+          "It supports only the original OpenAI Codex model from its launch"
         ],
         "correct": 2,
-        "explain": "The Introduction to GitHub Copilot module states that Microsoft developed GitHub Copilot in collaboration with OpenAI, powered by the OpenAI Codex system, which was trained on a large concentration of public source code."
+        "explain": "GitHub Copilot supports multiple models from providers such as OpenAI, Anthropic, Google, and others. The models available to you depend on your plan, where you use Copilot, and your organization's policies."
       },
       {
         "domain": "Understand GitHub Copilot data and architecture",
@@ -18373,11 +18373,11 @@ const EXAMS = {
         "options": [
           "Because resetting the conversation deletes the developer's GitHub account unless it's done before the history grows too long",
           "Because Copilot Chat has a hard limit of exactly 5 messages per day",
-          "Because long prompts with full conversation history can consume more Premium Request Units (PRUs) per turn",
+          "Because longer conversations consume more AI credits and become inefficient to process",
           "Because long conversations are automatically made public"
         ],
         "correct": 2,
-        "explain": "The module notes that long prompts with full conversation history can consume 2-3 PRUs per turn, while summarizing context or resetting the conversation can keep it closer to 1 PRU per request."
+        "explain": "Longer conversations consume more AI credits, and usage depends on the model and tokens used. Summarizing context, or resetting and starting with focused context, keeps each turn smaller."
       },
       {
         "domain": "Apply prompt engineering and context crafting",
@@ -18399,7 +18399,7 @@ const EXAMS = {
         "options": [
           "Providing well-crafted examples helps Copilot understand patterns quickly, leading to more accurate suggestions with fewer revision cycles",
           "Examples only work for documentation generation, never for code",
-          "Providing examples always increases the number of PRUs consumed to an unlimited degree, so they should be saved for the final revision cycle only",
+          "Providing examples always increases the number of AI credits consumed to an unlimited degree, so they should be saved for the final revision cycle only",
           "Examples should never be included because they confuse the model"
         ],
         "correct": 0,
@@ -18451,11 +18451,11 @@ const EXAMS = {
         "options": [
           "Copilot forgets the entire conversation after exactly two turns, with no way to extend it, so each new request must restate the whole authentication function from the start",
           "Each new turn automatically deletes the previous code",
-          "Maintaining long conversation histories can become inefficient and costly in terms of processing/PRUs as each turn adds to the growing context",
+          "Maintaining long conversation histories can become inefficient and consume more AI credits as each turn adds to the growing context",
           "Chat history is shared publicly with all GitHub users by default"
         ],
         "correct": 2,
-        "explain": "The module warns that while detailed context helps Copilot understand requirements, maintaining long conversation histories becomes inefficient and can consume more PRUs as the full history grows with each turn."
+        "explain": "The module warns that while detailed context helps Copilot understand requirements, maintaining long conversation histories becomes inefficient and consumes more AI credits as the history grows with each turn."
       },
       {
         "domain": "Apply prompt engineering and context crafting",
@@ -18525,15 +18525,15 @@ const EXAMS = {
       {
         "domain": "Improve developer productivity with GitHub Copilot",
         "difficulty": "medium",
-        "q": "Which feature can a developer use to better understand unfamiliar code generated by Copilot while learning a new language like Go?",
+        "q": "How can a developer better understand unfamiliar code generated by Copilot while learning a new language like Go?",
         "options": [
-          "The 'Explain this' option in the context menu",
-          "The GitHub billing dashboard",
-          "The Copilot content exclusion settings in the context menu",
-          "A network firewall rule"
+          "Select the code and ask Copilot Chat to explain it",
+          "Open the GitHub billing dashboard",
+          "Change the Copilot content exclusion settings for the repository",
+          "Add a network firewall rule"
         ],
         "correct": 0,
-        "explain": "For an unfamiliar language such as Go, a developer can use the 'Explain this' option in the context menu to have Copilot explain what generated code does, accelerating learning."
+        "explain": "For an unfamiliar language such as Go, a developer can select the generated code and ask Copilot Chat to explain it, for example 'Explain how this code works'."
       },
       {
         "domain": "Improve developer productivity with GitHub Copilot",
@@ -18681,15 +18681,15 @@ const EXAMS = {
       {
         "domain": "Improve developer productivity with GitHub Copilot",
         "difficulty": "hard",
-        "q": "Which REST API endpoint would provide a daily breakdown of aggregated GitHub Copilot usage metrics across all users in an enterprise?",
+        "q": "Which REST API endpoint returns an enterprise's GitHub Copilot usage metrics report for a single day?",
         "options": [
           "POST /repos/{owner}/{repo}/issues",
           "GET /users/{username}/starred",
           "DELETE /orgs/{org}/copilot/billing",
-          "GET /enterprises/{enterprise}/GitHub Copilot/usage"
+          "GET /enterprises/{enterprise}/copilot/metrics/reports/enterprise-1-day?day=YYYY-MM-DD"
         ],
         "correct": 3,
-        "explain": "The 'Understand limitations and measure impact' unit lists GET /enterprises/{enterprise}/GitHub Copilot/usage as the endpoint that provides a daily breakdown of aggregated Copilot usage metrics across an enterprise's users."
+        "explain": "The enterprise-1-day endpoint returns download links to the enterprise report for the day you specify. For the latest 28 days, use GET /enterprises/{enterprise}/copilot/metrics/reports/enterprise-28-day/latest."
       },
       {
         "domain": "Improve developer productivity with GitHub Copilot",
@@ -18762,12 +18762,12 @@ const EXAMS = {
         "q": "Where in a repository's settings can an admin configure content exclusions to prevent Copilot from using certain files?",
         "options": [
           "The commit message editor",
-          "Settings > Copilot, under 'Repositories and paths to exclude'",
+          "Settings > Copilot > Content exclusion, under 'Paths to exclude in this repository'",
           "The repository's Issues tab",
           "The GitHub mobile app only"
         ],
         "correct": 1,
-        "explain": "Repository administrators configure content exclusions under the repository's Settings, in the Copilot section, specifying files or directories under 'Repositories and paths to exclude'."
+        "explain": "Repository administrators open the repository's Settings, select Copilot and then Content exclusion, and enter paths under 'Paths to exclude in this repository'."
       },
       {
         "domain": "Configure privacy, content exclusions, and safeguards",
@@ -18806,7 +18806,7 @@ const EXAMS = {
           "Code completion is no longer available in that file"
         ],
         "correct": 3,
-        "explain": "When content is excluded, code completion is no longer available in the affected files, and that content won't inform suggestions in other files or Copilot Chat responses."
+        "explain": "When content is excluded, code completion is no longer available in the affected files, and that content won't inform suggestions in other files or Copilot's responses."
       },
       {
         "domain": "Configure privacy, content exclusions, and safeguards",
@@ -18824,15 +18824,15 @@ const EXAMS = {
       {
         "domain": "Configure privacy, content exclusions, and safeguards",
         "difficulty": "hard",
-        "q": "In VS Code and Visual Studio, which specific Copilot Chat interaction is noted as NOT respecting content exclusions?",
+        "q": "In which IDEs does content exclusion apply only to inline suggestions, and not to chat or agents?",
         "options": [
-          "The Explain This command run from the VS Code command palette",
-          "Using the @github chat participant in a question",
-          "Automated test generation only",
-          "Standard inline code completions only"
+          "Visual Studio and Visual Studio Code",
+          "Xcode and Eclipse",
+          "JetBrains IDEs and Visual Studio",
+          "Every IDE that supports GitHub Copilot"
         ],
         "correct": 1,
-        "explain": "The module notes that in Visual Studio Code and Visual Studio, content exclusions are not applied when you use the @github chat participant in your question, an IDE limitation to be aware of."
+        "explain": "Xcode and Eclipse support content exclusion only for inline suggestions. Visual Studio, Visual Studio Code, and JetBrains IDEs support it for inline suggestions, chat, and agents."
       },
       {
         "domain": "Configure privacy, content exclusions, and safeguards",
@@ -18855,10 +18855,10 @@ const EXAMS = {
           "Content exclusions only work for public repositories",
           "Content exclusions apply to all GitHub users worldwide automatically",
           "Yes, content exclusions are enforced globally for anyone who can view the repository, regardless of which organization they belong to",
-          "No; content exclusion settings apply only to members of the organization that configured them, not to anyone else with file access"
+          "No; an organization's exclusions affect only users who get their Copilot seat through that organization"
         ],
         "correct": 3,
-        "explain": "Content exclusion settings apply only to members of the organization in which the exclusion is configured; anyone else who can access the specified files can still see completions and Chat responses referencing them."
+        "explain": "An organization's exclusions affect users who get a Copilot seat through that organization. Anyone else who can access the specified files can still see completions and Chat responses referencing them."
       },
       {
         "domain": "Configure privacy, content exclusions, and safeguards",
@@ -18871,20 +18871,20 @@ const EXAMS = {
           "Any plan, since it's a universal setting with no admin control"
         ],
         "correct": 2,
-        "explain": "For organizations on Business or Enterprise plans, admins can control whether Copilot blocks suggestions matching public code for all members, which is important for compliance and IP indemnity."
+        "explain": "On Business and Enterprise plans, organization admins can block suggestions matching public code for all members. The policy is optional and can help with compliance and code originality."
       },
       {
         "domain": "Configure privacy, content exclusions, and safeguards",
         "difficulty": "medium",
-        "q": "What setting must an organization block in order for GitHub's IP indemnity to apply to Copilot suggestions?",
+        "q": "Must an organization block suggestions matching public code to be covered by the Microsoft Customer Copyright Commitment for GitHub Copilot?",
         "options": [
-          "The 'Matching public code' / 'Suggestions matching public code' setting must be blocked",
-          "The Copilot Free plan's usage limit",
-          "The organization's two-factor authentication requirement must be blocked for all of its members",
-          "The repository's default branch protection rule"
+          "No, blocking them hasn't been required since April 3, 2026",
+          "Yes, and every repository must also be private",
+          "Yes, and each member must also turn on the block in their own settings",
+          "Yes, but only on the Copilot Free plan"
         ],
         "correct": 0,
-        "explain": "For GitHub to assume legal responsibility under IP indemnity, the 'Matching public code' setting must be blocked, which filters out suggestions that closely resemble existing public code."
+        "explain": "As of April 3, 2026, blocking suggestions that match public code is no longer required for coverage under the Microsoft Customer Copyright Commitment. IP indemnity terms depend on your agreement."
       },
       {
         "domain": "Configure privacy, content exclusions, and safeguards",
@@ -18917,13 +18917,13 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What does GitHub Copilot's IP indemnity, available on Business and Enterprise plans, provide?",
         "options": [
-          "A discount on the Enterprise plan's price",
-          "Legal protection where GitHub assumes responsibility if a Copilot suggestion is challenged as infringing third-party IP rights",
+          "A discount on the Enterprise plan's price for organizations that report an intellectual property claim",
+          "Legal protection against intellectual property claims related to the use of Copilot suggestions",
           "A guarantee that all suggestions are bug-free",
           "Free legal representation for any lawsuit unrelated to Copilot"
         ],
         "correct": 1,
-        "explain": "IP indemnity on Business and Enterprise plans provides legal protection: if a Copilot suggestion is challenged as infringing on third-party IP rights, GitHub assumes legal responsibility, provided the public code filter is blocked."
+        "explain": "The Copilot Business and Enterprise plans include IP indemnity, which provides legal protection against intellectual property claims related to the use of Copilot suggestions. The terms depend on your agreement."
       },
       {
         "domain": "Configure privacy, content exclusions, and safeguards",
@@ -18982,13 +18982,13 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "If GitHub Copilot suggestions are missing entirely in the editor, which of these is a recommended first troubleshooting step?",
         "options": [
-          "Check the internet connection and confirm the Copilot extension is up to date",
+          "Check the internet connection and confirm that VS Code or your IDE's Copilot extension is up to date",
           "Immediately uninstall and reinstall the entire operating system, then the Copilot extension",
           "Delete the whole repository and start a new one",
           "Switch to a completely different programming language"
         ],
         "correct": 0,
-        "explain": "For missing suggestions, the troubleshooting unit recommends checking the internet connection, updating the Copilot extension, verifying IDE compatibility, and reviewing content exclusion settings."
+        "explain": "For missing suggestions, check the internet connection, update VS Code (Copilot is built in) or the Copilot extension in other IDEs, verify IDE compatibility, and review content exclusion settings."
       },
       {
         "domain": "Configure privacy, content exclusions, and safeguards",
@@ -19006,7 +19006,7 @@ const EXAMS = {
       {
         "domain": "Configure privacy, content exclusions, and safeguards",
         "difficulty": "hard",
-        "q": "In Visual Studio Code, what keyboard shortcut can be used to explicitly trigger a Copilot suggestion when troubleshooting unsatisfactory results?",
+        "q": "In Visual Studio Code on Windows or Linux, which default keyboard shortcut opens additional Copilot suggestions in a separate pane?",
         "options": [
           "Ctrl+Enter",
           "Ctrl+Shift+Delete",
@@ -19014,7 +19014,7 @@ const EXAMS = {
           "Alt+F4"
         ],
         "correct": 0,
-        "explain": "The troubleshooting unit notes that in some IDEs, such as Visual Studio Code, you can use the Ctrl+Enter shortcut to trigger GitHub Copilot for additional suggestions."
+        "explain": "Ctrl+Enter opens additional Copilot suggestions in a separate pane, which helps when the first suggestion isn't what you want. Alt+\\ triggers an inline suggestion."
       }
     ]
   },
