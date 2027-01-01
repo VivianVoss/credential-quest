@@ -28,6 +28,15 @@ const RETIRED = {
   "PL-400": { date: "30 October 2026", replacedBy: "AB-400" },
 };
 
+// Exams that Microsoft will retire soon. They stay available, with a notice.
+const RETIRING = {
+  "AZ-400": {
+    date: "1 February 2027", iso: "2027-02-01",
+    replacedBy: "AZ-401", replacedByName: "Agentic DevOps Engineer Expert",
+    replacedByUrl: "https://learn.microsoft.com/en-us/credentials/certifications/agentic-devops-engineer-expert/",
+  },
+};
+
 const CATALOG = [
   // Cloud & AI Platforms — Fundamentals
   { code:"AZ-900", title:"Azure Fundamentals", category:"Cloud & AI Platforms", tier:"Fundamentals" },
@@ -11567,7 +11576,7 @@ const EXAMS = {
         "q": "Which Microsoft Purview capability scans content for predefined patterns such as credit card numbers, and can block risky sharing actions or notify users and administrators when sensitive data is at risk of leaving the organization?",
         "options": [
           "Data Loss Prevention (DLP)",
-          "DSPM for AI",
+          "Data Security Posture Management",
           "Communication Compliance",
           "Data Lifecycle Management"
         ],
@@ -11594,7 +11603,7 @@ const EXAMS = {
         "options": [
           "Insider Risk Management",
           "Communication Compliance",
-          "DSPM for AI",
+          "Data Security Posture Management",
           "Data Lifecycle Management"
         ],
         "correct": 1,
@@ -11607,11 +11616,11 @@ const EXAMS = {
         "options": [
           "Data Lifecycle Management",
           "Compliance Manager",
-          "DSPM for AI (Data Security Posture Management)",
+          "Data Security Posture Management (DSPM)",
           "Information Protection"
         ],
         "correct": 2,
-        "explain": "DSPM for AI assesses risks and enforces policies specifically for AI-related data flows, helping ensure AI initiatives remain compliant with data protection requirements."
+        "explain": "Microsoft Purview Data Security Posture Management (DSPM) shows risks to sensitive data, including data that AI apps and agents use, and helps you act on them with policies. It replaces the classic DSPM for AI."
       },
       {
         "domain": "Understand data protection and governance tasks for Microsoft 365 and Copilot",
@@ -11619,7 +11628,7 @@ const EXAMS = {
         "q": "Which Microsoft Purview capability automates the retention, archiving, and deletion of data based on business, legal, or regulatory requirements?",
         "options": [
           "Communication Compliance",
-          "DSPM for AI",
+          "Data Security Posture Management",
           "Insider Risk Management",
           "Data Lifecycle Management (DLM)"
         ],
@@ -11690,7 +11699,7 @@ const EXAMS = {
           "Activity Explorer",
           "Compliance Manager",
           "Data Explorer",
-          "DSPM for AI"
+          "Data Security Posture Management"
         ],
         "correct": 1,
         "explain": "Compliance Manager provides structured, regulation-specific assessments made up of controls, and calculates a Compliance Score that quantifies how well an organization meets regulatory requirements."
@@ -12021,7 +12030,7 @@ const EXAMS = {
         "q": "Which SharePoint Advanced Management (SAM) capability allows admins to require MFA or block access to a site based on device compliance or location?",
         "options": [
           "Restricted site access",
-          "DSPM for AI",
+          "Data Security Posture Management",
           "Sharing reports",
           "Integration with conditional access policies"
         ],
@@ -12178,7 +12187,7 @@ const EXAMS = {
           "Communication Compliance",
           "SharePoint Advanced Management",
           "Content search",
-          "DSPM for AI"
+          "Data Security Posture Management"
         ],
         "correct": 2,
         "explain": "Content search within eDiscovery is used to search for specific files and emails to support legal holds and investigations, whereas Data Explorer is used more broadly to discover where sensitive information types are stored across the organization."
@@ -12203,7 +12212,7 @@ const EXAMS = {
         "options": [
           "SharePoint Advanced Management",
           "Work IQ",
-          "DSPM for AI",
+          "Data Security Posture Management",
           "Identity Secure Score"
         ],
         "correct": 1,
@@ -42053,10 +42062,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "When defining a pattern for a custom sensitive information type in the Microsoft Purview portal, which of the following can be used as the Primary element?",
         "options": [
-          "A regular expression, keyword list, keyword dictionary, or function",
-          "A retention label",
-          "Only a regular expression",
-          "Only a built-in sensitive information type, such as a credit card number"
+          "A regular expression, keyword list, keyword dictionary or function",
+          "A retention label, sensitivity label, or sublabel",
+          "A trainable classifier, document fingerprint or file extension",
+          "A file name, document property, site address or file owner"
         ],
         "correct": 0,
         "explain": "The Purview portal's pattern editor lets you choose a regular expression, keyword list, keyword dictionary, or one of the predefined functions as the Primary element when creating a custom sensitive information type."
@@ -42079,26 +42088,26 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In a custom sensitive information type pattern, what does 'proximity' define?",
         "options": [
-          "The physical distance between scanner servers",
-          "The number of days before the SIT expires",
-          "The maximum allowed character distance between the primary element and supporting evidence for a match",
-          "The minimum file size the SIT can scan"
+          "The minimum number of matches that an item must contain",
+          "The confidence level that a match must reach to count",
+          "The maximum distance between the primary element and its supporting evidence",
+          "The maximum number of keywords that supporting evidence can contain"
         ],
         "correct": 2,
-        "explain": "Proximity defines how close the primary pattern (like an ID number format) must be to supporting keywords for the match to count, reducing false positives by requiring related elements to appear near each other."
+        "explain": "Proximity defines how close supporting evidence, such as a keyword, must be to the primary element for the match to count. It reduces false positives."
       },
       {
         "domain": "Implement information protection",
         "difficulty": "hard",
         "q": "According to Microsoft Purview guidance, why should you avoid using positional regex anchors like ^ and $ in custom sensitive information types?",
         "options": [
-          "They increase the character proximity limit automatically",
-          "They cause the SIT to only match encrypted content",
-          "They are deprecated and will be removed in a future release",
-          "There are no guarantees about where in the content the starting and ending anchors correspond, so the SIT is unlikely to behave as intended"
+          "They count toward the character proximity limit",
+          "They make the pattern match encrypted content only",
+          "They turn off the supporting elements of the pattern",
+          "They don't reliably mark the start and end of the content"
         ],
         "correct": 3,
-        "explain": "Purview documentation specifically warns against using positional anchors such as ^ and $ in custom SIT regex because the SIT is unlikely to behave as intended -- there's no guarantee where in the scanned content the anchors will correspond."
+        "explain": "There's no guarantee where in the scanned content the ^ and $ anchors apply, so the sensitive information type is unlikely to work as you intend."
       },
       {
         "domain": "Implement information protection",
@@ -42157,13 +42166,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which permission is required before an administrator can begin creating EDM-based sensitive information types?",
         "options": [
-          "Global Admin, Compliance Admin, or Exchange Admin",
-          "SharePoint Site Collection Auditor",
-          "Data Classification Content Viewer only",
-          "Teams Administrator"
+          "Global, Compliance or Exchange Administrator",
+          "SharePoint, Teams or User Administrator",
+          "Global, Security or Reports Reader",
+          "Billing, License or Helpdesk Administrator"
         ],
         "correct": 0,
-        "explain": "Before creating EDM SITs, an administrator needs Global Admin, Compliance Admin, or Exchange Admin permissions, and must also confirm the tenant's data residency supports EDM, which is only available in specific regions."
+        "explain": "You must be a Global Administrator, Compliance Administrator or Exchange Administrator to create EDM-based types. Also check that EDM is supported in your tenant's region."
       },
       {
         "domain": "Implement information protection",
@@ -42183,13 +42192,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What does document fingerprinting actually store when you create a fingerprint-based sensitive information type from a template?",
         "options": [
-          "A screenshot of the document's first page",
-          "A small Unicode XML file containing a hash value derived from the document's word patterns -- the original document itself is not stored",
-          "Only the document's file extension and size",
-          "A full encrypted copy of the original document"
+          "A read-only copy of the document without its metadata",
+          "A Unicode XML file with a hash of the document's word pattern",
+          "A list of the keywords that occur most often in the document",
+          "An encrypted copy of the original document"
         ],
         "correct": 1,
-        "explain": "Document fingerprinting analyzes the unique word patterns in an uploaded template and generates a fingerprint as a small Unicode XML file containing a hash value; the original document content itself isn't stored."
+        "explain": "Purview converts the word pattern of the template into a small Unicode XML file with a hash value. The original document isn't stored."
       },
       {
         "domain": "Implement information protection",
@@ -42222,39 +42231,39 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In document fingerprinting partial matching, what is the tradeoff of setting a high confidence level?",
         "options": [
-          "It returns the fewest false positives but risks more false negatives (missed documents)",
-          "It automatically applies OCR to all matched files",
-          "It disables exact matching completely",
-          "It returns the most false positives but eliminates false negatives entirely (no missed documents)"
+          "Fewer false positives, but more false negatives",
+          "Fewer false negatives, but more false positives",
+          "Fewer false positives and fewer false negatives",
+          "More false positives and more false negatives"
         ],
         "correct": 0,
-        "explain": "A high confidence level in fingerprint partial matching detects only near-exact matches, minimizing false positives but risking missing sensitive documents (false negatives); low or medium confidence catches more documents at the cost of more false positives."
+        "explain": "High confidence returns the fewest false positives but can miss sensitive documents. Low or medium confidence catches more documents, with more false positives."
       },
       {
         "domain": "Implement information protection",
         "difficulty": "medium",
-        "q": "Which file type is explicitly NOT supported for document fingerprinting templates, even though most other text-based mail flow rule file types are?",
+        "q": "In which file can't document fingerprinting detect sensitive information?",
         "options": [
-          ".docx",
-          ".dotx (Word template files)",
-          ".pdf",
-          ".txt"
+          "A Word document that was made from the template",
+          "A password-protected Word document",
+          "A PDF file with text in several languages",
+          "A text file that's smaller than 1 MB"
         ],
         "correct": 1,
-        "explain": "Document fingerprinting supports most text-based file types allowed in mail flow rules, such as .docx, .pdf, and .txt, but template file types like .dotx are not supported."
+        "explain": "Document fingerprinting doesn't detect password-protected files, files that contain only images, or files larger than 4 MB."
       },
       {
         "domain": "Implement information protection",
         "difficulty": "easy",
-        "q": "What is the maximum size of a custom keyword dictionary used with Microsoft Purview sensitive information types?",
+        "q": "What's the maximum combined size of all custom keyword dictionaries in a tenant, after compression?",
         "options": [
-          "300 KB of compressed terms",
-          "1 MB of compressed terms",
-          "100 MB of compressed terms",
-          "10 KB of compressed terms"
+          "300 KB",
+          "1 MB",
+          "100 MB",
+          "10 KB"
         ],
         "correct": 1,
-        "explain": "Keyword dictionaries can support up to 1 MB of compressed terms, making them suitable for large-scale keyword lists such as industry-specific medical terminology or legal jargon."
+        "explain": "All keyword dictionaries in a tenant share a limit of 1 MB after compression, which is close to one million characters."
       },
       {
         "domain": "Implement information protection",
@@ -42272,28 +42281,28 @@ const EXAMS = {
       {
         "domain": "Implement information protection",
         "difficulty": "hard",
-        "q": "What is required in a tenant to use built-in credential scanning sensitive information types that detect API keys, connection strings, and tokens?",
+        "q": "You want to use built-in credential scanning sensitive information types in an endpoint DLP policy. What must you turn on first?",
         "options": [
-          "An E5 license and Advanced classification scanning and protection enabled",
-          "A retention label with a 7-year retention period",
-          "A Microsoft Defender for Cloud Apps license only",
-          "A custom trainable classifier configured for source code in the tenant's repositories"
+          "Advanced classification scanning and protection",
+          "Microsoft Purview Customer Key for devices",
+          "The Microsoft Purview Information Protection scanner",
+          "A custom trainable classifier for source code"
         ],
         "correct": 0,
-        "explain": "Credential scanning SITs are built-in, bundled sensitive information types that detect exposed secrets like API keys and passwords, but they require an E5 license and advanced classification scanning to be enabled."
+        "explain": "Credential scanning types detect secrets such as API keys and connection strings. Advanced classification scanning and protection must be on when you use them in an endpoint DLP policy."
       },
       {
         "domain": "Implement information protection",
         "difficulty": "easy",
         "q": "How do trainable classifiers primarily differ from sensitive information types (SITs) in Microsoft Purview?",
         "options": [
-          "Trainable classifiers use AI to analyze content based on meaning and context for unstructured data, while SITs use pattern-based detection for structured data",
-          "Trainable classifiers only work in Microsoft Teams, while SITs only work in Exchange",
-          "Trainable classifiers detect encrypted content, while SITs cannot",
-          "Trainable classifiers require no configuration, while SITs must always be custom-built"
+          "They learn from content and recognize meaning, instead of matching patterns",
+          "They scan only Teams messages, instead of files and email",
+          "They read encrypted files, instead of unencrypted files",
+          "They match regular expressions and keywords, instead of learning from examples"
         ],
         "correct": 0,
-        "explain": "SITs detect structured data like credit card numbers using regex, keywords, or functions, while trainable classifiers use AI/machine learning to analyze content based on meaning and context, making them better suited to unstructured data like contracts or resumes."
+        "explain": "Sensitive information types match patterns in structured data, such as credit card numbers. Trainable classifiers use AI to recognize content by meaning and context, such as contracts or resumes."
       },
       {
         "domain": "Implement information protection",
@@ -42326,65 +42335,65 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Before publishing a custom trainable classifier for production use, what is the recommended minimum number of test items an administrator should review?",
         "options": [
-          "At least 200 test items, including at least 50 positive and 150 negative examples",
-          "At least 5,000 test items",
-          "At least 10 test items",
-          "Testing is optional and not recommended"
+          "200 items, with at least 50 positive and 150 negative",
+          "5,000 items, with at least 2,500 positive and 2,500 negative",
+          "20 items, with at least 10 positive and 10 negative",
+          "100 items, with at least 90 positive and 10 negative"
         ],
         "correct": 0,
-        "explain": "Best practice is to review at least 200 test items (at least 50 positive and 150 negative) and confirm whether each prediction is correct, incorrect, or uncertain before selecting Publish for use."
+        "explain": "Review at least 200 test items, with at least 50 positive and 150 negative ones, and confirm whether each prediction is right before you publish the classifier."
       },
       {
         "domain": "Implement information protection",
         "difficulty": "easy",
         "q": "In Microsoft Purview, what is the purpose of a sensitivity sublabel?",
         "options": [
-          "To group related, more specific protection options under a parent label, such as different confidentiality levels per department",
-          "To replace the need for a label policy",
-          "To define retention periods only",
-          "To automatically encrypt all content in a tenant"
+          "To organize related labels under one name in the label list",
+          "To publish the same label in several label policies",
+          "To add retention settings to a sensitivity label",
+          "To show a label's name in the language of each user"
         ],
         "correct": 0,
-        "explain": "A parent label defines the main protection settings, while sublabels group related protection options underneath it, giving users more detailed choices such as different confidentiality levels for different departments."
+        "explain": "Sublabels appear together under one name, so users can find the more specific option. Label groups are replacing parent labels for this, and you publish only the labels inside a group."
       },
       {
         "domain": "Implement information protection",
         "difficulty": "medium",
-        "q": "Which built-in role is NOT one of the roles a Global Administrator can assign specifically for administering sensitivity labels?",
+        "q": "Which role group lets someone manage sensitivity labels, but isn't specific to Microsoft Purview Information Protection?",
         "options": [
-          "Information Protection Reader",
-          "Information Protection Admin",
+          "Information Protection Readers",
+          "Information Protection Admins",
           "Compliance Data Administrator",
-          "Information Protection Analyst"
+          "Information Protection Analysts"
         ],
         "correct": 2,
-        "explain": "The roles specific to administering sensitivity labels are Information Protection Admin, Information Protection Analyst, Information Protection Investigator, and Information Protection Reader; Compliance Data Administrator is a broader compliance role, not one of these four."
+        "explain": "Information Protection Admins, Analysts, Investigators and Readers are the role groups for this solution. Compliance Data Administrator is broader, but its members can also work with sensitivity labels."
       },
       {
         "domain": "Implement information protection",
         "difficulty": "easy",
-        "q": "After an administrator edits a sensitivity label's settings and saves the change, how long can it take for the update to fully sync across all apps and services?",
+        "q": "You edit a published sensitivity label. How long should you allow for the change to replicate to all apps and services?",
         "options": [
-          "Up to 6 months",
-          "Immediately, with no delay",
-          "Up to 48 hours",
+          "Up to 1 hour",
+          "Up to 7 days",
+          "Up to 24 hours",
           "Up to 30 days"
         ],
         "correct": 2,
-        "explain": "Saving edits to a sensitivity label starts the update process immediately, and most changes appear for users within 24 hours, but depending on network conditions or directory updates it can take up to 48 hours to fully sync."
+        "explain": "Allow up to 24 hours for label changes to replicate. Some changes show up faster, and some can take longer, for example when they depend on group membership."
       },
       {
         "domain": "Implement information protection",
         "difficulty": "medium",
-        "q": "What is the difference between removing a sensitivity label from a label policy versus deleting the label entirely?",
+        "q": "How does removing a sensitivity label from a label policy differ from deleting the label?",
         "options": [
-          "Removing from a policy makes the label unavailable for new use without affecting existing labeled content, while deleting permanently removes the label and may affect protection on existing content",
-          "Deleting a label only affects Exchange, not SharePoint",
-          "Removing from a policy deletes all previously labeled content",
-          "They have identical effects on existing content"
+          "Removing it only stops new use, while deleting it also affects labeled content",
+          "Removing it also strips it from labeled content, while deleting it doesn't",
+          "Removing it decrypts labeled content, while deleting it keeps the encryption",
+          "Removing it can't be undone, while a deleted label can be restored"
         ],
         "correct": 0,
-        "explain": "Removing a label from a policy is useful for gradually retiring or replacing a label without affecting already-labeled content, while deleting a label permanently removes it from the system -- existing content retains the label name but may lose protection settings."
+        "explain": "A label that you remove from a policy stays on content and can be added back later. After you delete a label, users no longer see its name on labeled files. Encryption can also be removed from files in SharePoint and OneDrive, while it stays on files stored elsewhere and on emails."
       },
       {
         "domain": "Implement information protection",
@@ -42392,9 +42401,9 @@ const EXAMS = {
         "q": "When assigning a sensitivity label policy to users, what does Microsoft recommend to simplify management?",
         "options": [
           "Assigning the policy to groups rather than individual users",
-          "Disabling default labels entirely",
-          "Applying the policy only to guest accounts",
-          "Assigning the policy to every user individually for granular control"
+          "Assigning the policy to individual users rather than groups",
+          "Assigning a separate policy for each label that you publish",
+          "Assigning the policy to administrators, who then share the labels"
         ],
         "correct": 0,
         "explain": "When publishing a label policy and choosing who it applies to, it's recommended to use groups rather than individual users for easier long-term management."
@@ -42417,13 +42426,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "When configuring encryption on a sensitivity label, what is the difference between 'Assign permissions now' and 'Let users assign permissions'?",
         "options": [
-          "'Let users assign permissions' disables encryption entirely",
-          "'Assign permissions now' defines user access at label creation time; 'Let users assign permissions' gives users flexibility to configure access when they apply the label",
-          "There is no functional difference between the two options",
-          "'Assign permissions now' only works for emails, never for files"
+          "The first sets access when users apply the label, and the second when you create it",
+          "The first sets access when you create the label, and the second when users apply it",
+          "The first encrypts the content, and the second only adds a watermark",
+          "The first works only for email, and the second works only for files"
         ],
         "correct": 1,
-        "explain": "Administrators can choose 'Assign permissions now' to define user access when the label is created (useful for a fixed project team), or 'Let users assign permissions' to let end users configure access themselves when applying the label."
+        "explain": "With 'Assign permissions now' you decide who gets access when you configure the label. With 'Let users assign permissions' people choose the access themselves when they apply it."
       },
       {
         "domain": "Implement information protection",
@@ -42456,13 +42465,13 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is the key difference between client-side and service-side auto-labeling in Microsoft Purview?",
         "options": [
-          "There is no difference; both terms describe the same feature",
-          "Client-side labeling applies labels in Office apps as users create or edit content; service-side labeling applies labels automatically to stored content in SharePoint, OneDrive, and Exchange Online without user interaction",
-          "Client-side labeling only works on mobile devices",
-          "Service-side labeling requires manual approval for every file"
+          "Client-side runs on mobile devices, while service-side runs on desktop devices",
+          "Client-side runs in Office apps as people work, while service-side labels content in Microsoft 365",
+          "Client-side labels email only, while service-side labels files in SharePoint only",
+          "Client-side applies labels without asking, while service-side needs approval for each file"
         ],
         "correct": 1,
-        "explain": "Client-side auto-labeling lets Office apps recommend or automatically apply labels while a user works in Word, Excel, PowerPoint, or Outlook, while service-side auto-labeling classifies data at rest in SharePoint, OneDrive, and Exchange without any user interaction."
+        "explain": "Client-side labeling recommends or applies a label while someone works in an Office app. Service-side labeling applies labels to content in SharePoint, OneDrive and Exchange without user interaction."
       },
       {
         "domain": "Implement information protection",
@@ -42480,15 +42489,15 @@ const EXAMS = {
       {
         "domain": "Implement information protection",
         "difficulty": "hard",
-        "q": "Approximately how many items can a single run of an auto-labeling policy's simulation mode analyze, and how long does a simulation typically take to complete?",
+        "q": "How many matched files does simulation mode support for an auto-labeling policy, and how long can a simulation take?",
         "options": [
-          "Up to 1,000 items, typically completing within 5 minutes",
-          "Up to 100 items, typically completing instantly",
-          "There is no item limit, but simulations take 30 days to complete",
-          "Up to 1 million items, typically completing within 12 hours"
+          "Up to 1,000 files, and about 5 minutes",
+          "Up to 100,000 files, and about one hour",
+          "Up to 1 million files, and about 30 days",
+          "Up to 20 million files, and about 12 hours"
         ],
         "correct": 3,
-        "explain": "Simulation mode lets you test a service-side auto-labeling policy against your content without making permanent changes; a simulation can analyze up to 1 million items per run and typically completes within 12 hours."
+        "explain": "Simulation mode supports up to 20 million matched files and can take 12 hours to complete. If more files match, you must narrow the policy before you can turn it on."
       },
       {
         "domain": "Implement information protection",
@@ -42506,28 +42515,28 @@ const EXAMS = {
       {
         "domain": "Implement information protection",
         "difficulty": "medium",
-        "q": "In Microsoft Purview's Data explorer, what is the difference between the 'Content Explorer List Viewer' and 'Content Explorer Content Viewer' roles (which also govern Data explorer access)?",
+        "q": "In Microsoft Purview, what's the difference between the Data Explorer List viewer and Data Explorer Content viewer role groups?",
         "options": [
-          "List Viewer is for Exchange only; Content Viewer is for SharePoint only",
-          "List Viewer can edit labels on items; Content Viewer can only view them, and neither role can see item names or locations",
-          "They grant identical access with different naming for legacy reasons",
-          "List Viewer sees item names and locations only; Content Viewer can additionally view the contents of labeled items"
+          "List viewer covers Exchange items, while Content viewer covers SharePoint items",
+          "List viewer can change labels on items, while Content viewer can only see the labels",
+          "List viewer sees all items, while Content viewer sees only items without a label",
+          "List viewer sees items and their locations, while Content viewer can open their contents"
         ],
         "correct": 3,
-        "explain": "Access to Data explorer is restricted: the List Viewer role lets you see item names and locations, while the Content Viewer role additionally lets you open and view the contents of labeled items -- both are typically needed for full analysis."
+        "explain": "List viewer shows each item and its location, and Content viewer lets you view the contents. Content viewer is also needed to see item names, and the two permissions aren't cumulative."
       },
       {
         "domain": "Implement information protection",
         "difficulty": "hard",
-        "q": "After a file is newly labeled in SharePoint, roughly how long can it take before that item appears in Data explorer?",
+        "q": "You label a file in SharePoint. How long can it take before Data explorer shows the change?",
         "options": [
-          "Up to 14 days for SharePoint files (up to 7 days generally for other sources)",
-          "It appears within seconds",
-          "It never appears until a manual export is triggered from Data explorer by an administrator",
-          "Exactly 24 hours in all cases"
+          "Up to 14 days",
+          "Up to 24 hours",
+          "Up to 48 hours",
+          "Up to 60 days"
         ],
         "correct": 0,
-        "explain": "It can take up to 7 days for new or updated items to appear in Data explorer generally, and for SharePoint files specifically, updates can take up to 14 days to be reflected."
+        "explain": "Counts in Data explorer can take up to 7 days to update, and up to 14 days for files in SharePoint."
       },
       {
         "domain": "Implement information protection",
@@ -42560,26 +42569,26 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What does a sensitivity label applied to a container such as a Microsoft Teams team or SharePoint site actually protect, compared to a label applied to a file?",
         "options": [
-          "It protects the workspace itself, such as privacy, external sharing, and Conditional Access settings, rather than encrypting the files inside it",
-          "It has no functional effect and is purely cosmetic",
-          "It only restricts who can rename the container",
-          "It automatically encrypts every file inside the container"
+          "It protects the workspace, such as its privacy and sharing settings, not the files",
+          "It encrypts every file that's stored in the workspace, but not the workspace",
+          "It adds the same label to each new file, but leaves older files as they are",
+          "It limits which sensitivity labels members can apply to files in the workspace"
         ],
         "correct": 0,
-        "explain": "Sensitivity labels for containers (Teams, SharePoint sites, Microsoft 365 Groups) protect the workspace itself -- for example enforcing external sharing rules or guest access -- which is a different decision from labeling and encrypting an individual document."
+        "explain": "A container label controls settings such as privacy, external sharing and access for the team, group or site. It doesn't label or encrypt the files in it."
       },
       {
         "domain": "Implement information protection",
         "difficulty": "medium",
         "q": "When a user applies a sensitivity label while creating a new team in the Teams client, what else does that label apply to?",
         "options": [
-          "Only the organizer's OneDrive",
-          "Nothing beyond the team object itself",
-          "The team's SharePoint site and any private channel SharePoint sites",
-          "Only the Teams chat, not any files"
+          "The OneDrive accounts of the team's members",
+          "The files that members upload to the team's channels",
+          "The team's SharePoint site and its private channel sites",
+          "The meetings that the team's members organize"
         ],
         "correct": 2,
-        "explain": "The sensitivity label selected when creating a team applies to the team, its SharePoint site, and any private channel SharePoint sites, extending the container-level protection consistently."
+        "explain": "The label applies to the team and its SharePoint site. Private channels inherit it, including on their own SharePoint sites."
       },
       {
         "domain": "Implement information protection",
@@ -42597,12 +42606,12 @@ const EXAMS = {
       {
         "domain": "Implement information protection",
         "difficulty": "easy",
-        "q": "What license is required for a user to apply sensitivity labels to their own Power BI reports and dashboards (outside of 'My workspace')?",
+        "q": "What does a user need to apply sensitivity labels to Power BI reports outside of My workspace?",
         "options": [
-          "Microsoft 365 E3 with no additional Power BI license, since labels come with the Microsoft 365 plan",
-          "Only a Fabric administrator can apply labels in Power BI",
-          "A Power BI Free license is sufficient for any workspace",
-          "A Power BI Pro or Premium Per User (PPU) license, plus Edit permission on the content"
+          "A Microsoft 365 E3 license, plus Edit permission on the content",
+          "A Power BI Free license, plus the Fabric administrator role",
+          "A Power BI Free license, plus Edit permission on the content",
+          "A Power BI Pro or PPU license, plus Edit permission on the content"
         ],
         "correct": 3,
         "explain": "Applying sensitivity labels in Power BI requires a Power BI Pro or Premium Per User (PPU) license and Edit permission on the content; users with a Free license can only label items in their own My workspace."
@@ -42612,13 +42621,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In Power BI, what is the difference between 'user consent mode' and 'fully automated mode' for downstream label inheritance?",
         "options": [
-          "There is no such distinction; downstream inheritance is always automatic",
-          "Fully automated mode requires a Fabric admin to manually approve every propagation",
-          "User consent mode presents a checkbox asking whether to also apply the label downstream, while fully automated mode propagates labels without user input",
-          "User consent mode only applies to dashboards, never to reports"
+          "The first applies labels to reports, and the second applies them to dashboards",
+          "The first asks the downstream owner, and the second asks a Fabric admin",
+          "The first shows a checkbox, and the second applies the label without asking",
+          "The first can lower an existing label, and the second can only raise it"
         ],
         "correct": 2,
-        "explain": "Downstream label inheritance operates in two modes controlled by a tenant setting: the default user consent mode shows a checkbox letting users opt out of applying the label downstream, while fully automated mode propagates labels without user input. Neither mode ever downgrades or overwrites a manually applied label."
+        "explain": "User consent mode is the default and shows a checkbox that lets people choose whether to label downstream content. In fully automated mode the label is applied downstream without a checkbox."
       },
       {
         "domain": "Implement information protection",
@@ -42677,13 +42686,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What three components does the Microsoft Purview Information Protection scanner architecture connect to?",
         "options": [
-          "Only Azure Key Vault and Microsoft Entra ID",
-          "Microsoft Purview (for labels/DLP policies), on-premises file shares/SharePoint Server over SMB, and a SQL Server database for configuration",
-          "Only Microsoft Defender for Cloud Apps",
-          "Only Exchange Online and Teams"
+          "Microsoft Entra ID, Azure Key Vault and Exchange Online",
+          "Microsoft Purview, on-premises repositories and a SQL Server database",
+          "Defender for Cloud Apps, SharePoint Online and OneDrive",
+          "Microsoft Sentinel, Azure Storage and an Azure Cosmos DB database"
         ],
         "correct": 1,
-        "explain": "The scanner connects to Microsoft Purview to retrieve label and DLP policies, scans local file shares and SharePoint Server content over SMB, and stores its configuration data in a SQL Server database."
+        "explain": "The scanner gets its policies from Microsoft Purview, scans network shares and SharePoint Server libraries, and stores its configuration in a SQL Server database."
       },
       {
         "domain": "Implement information protection",
@@ -42717,12 +42726,12 @@ const EXAMS = {
         "q": "Which PowerShell command switches a Purview Information Protection scanner content scan job from manual/discovery to continuous enforcement?",
         "options": [
           "Set-ScannerContentScan -Schedule Always -Enforce On",
-          "Start-Scan -Mode Enforce",
-          "Install-Scanner -Enforce On",
-          "New-DlpComplianceRule -Enforce $true"
+          "Set-ScannerContentScan -Schedule Manual -Enforce Off",
+          "Install-Scanner -SqlServerInstance SQL1 -Cluster Europe",
+          "Set-ScannerConfiguration -OnlineConfiguration On"
         ],
         "correct": 0,
-        "explain": "Running Set-ScannerContentScan -Schedule Always -Enforce On changes the scan job from manual to continuous and turns on policy enforcement so the scanner applies classification and protection to scanned files."
+        "explain": "The Schedule parameter switches the job from manual to continuous, and Enforce turns on policy enforcement, so the scanner applies labels and protection."
       },
       {
         "domain": "Implement information protection",
@@ -42730,12 +42739,12 @@ const EXAMS = {
         "q": "What special role must the Purview Information Protection scanner's service account be granted to label or remove protection from files that are already encrypted?",
         "options": [
           "Exchange Organization Administrator",
-          "Azure Information Protection super user",
+          "Azure Rights Management super user",
           "SharePoint Farm Administrator",
           "Global Administrator"
         ],
         "correct": 1,
-        "explain": "To label or remove protection from encrypted files (and access content under onboarding controls), the scanner service account must be made an Azure Information Protection super user."
+        "explain": "To always have access to encrypted files, the scanner's service account must be a super user for the Azure Rights Management service, and the super user feature must be enabled."
       },
       {
         "domain": "Implement information protection",
@@ -42768,13 +42777,13 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which Microsoft 365 licenses include Microsoft Purview Advanced Message Encryption by default?",
         "options": [
-          "Advanced Message Encryption requires no license",
-          "Any license that includes Exchange Online Plan 1, with no compliance add-on",
-          "Microsoft 365 Business Basic only",
-          "Microsoft 365 E5, Office 365 E5, and Office 365 Education A5"
+          "Microsoft 365 Business Basic and Business Standard",
+          "Office 365 E1, Office 365 E3 and Exchange Online Plan 1",
+          "Microsoft 365 F1, Microsoft 365 F3 and Microsoft 365 E3",
+          "Microsoft 365 E5, Office 365 E5 and Office 365 Education A5"
         ],
         "correct": 3,
-        "explain": "Advanced Message Encryption is included with Microsoft 365 E5, Office 365 E5, and Office 365 Education A5; E3 customers can add it via the Microsoft 365 E5 Compliance add-on or another eligible compliance SKU."
+        "explain": "Advanced Message Encryption is included in E5 and A5 plans. Customers with E3 can add it, for example with Microsoft Purview Suite, formerly Microsoft 365 E5 Compliance."
       },
       {
         "domain": "Implement information protection",
@@ -42792,67 +42801,67 @@ const EXAMS = {
       {
         "domain": "Implement information protection",
         "difficulty": "medium",
-        "q": "Under what condition can a sent encrypted email message be revoked using Advanced Message Encryption?",
+        "q": "When can you revoke an encrypted email by using Advanced Message Encryption?",
         "options": [
-          "Revocation is only available for messages under 25 MB",
-          "Only if the recipient viewed the message through the encrypted message portal",
-          "Any encrypted message can be revoked regardless of how it was viewed by the recipient",
-          "Only messages sent to internal recipients can be revoked"
+          "Only if the message is smaller than 25 MB",
+          "Only if the recipient got a link-based, branded message",
+          "Only if the recipient opened it inline in Outlook",
+          "Only if the recipient is in your own organization"
         ],
         "correct": 1,
-        "explain": "Revocation with Advanced Message Encryption is only supported for messages that the recipient accessed through the encrypted message portal; the sender can select 'Remove external access' from Sent Items, or an admin can use Set-OMEMessageRevocation."
+        "explain": "You can revoke a message that the recipient gets as a link to the encrypted message portal. If the recipient got the native inline experience in Outlook, you can't revoke it."
       },
       {
         "domain": "Implement information protection",
         "difficulty": "medium",
         "q": "In Microsoft 365's data-at-rest encryption model, what key directly encrypts the disk sectors, and what protects that key?",
         "options": [
-          "The Full Volume Encryption Key (FVEK) encrypts the disk sectors and is itself encrypted by the Volume Master Key (VMK), which is bound to the TPM",
-          "The Volume Master Key encrypts disk sectors directly with no other keys involved",
-          "Data-at-rest in Microsoft 365 is not encrypted at the disk level",
-          "Azure Key Vault encrypts disk sectors directly, bypassing BitLocker"
+          "The Full Volume Encryption Key, protected by the Volume Master Key",
+          "The Volume Master Key, protected by the Full Volume Encryption Key",
+          "The customer's root key, protected by Azure Key Vault",
+          "The tenant root key, protected by the Azure Rights Management service"
         ],
         "correct": 0,
-        "explain": "BitLocker encrypts disk sectors using AES-256 with a Full Volume Encryption Key (FVEK), which is itself encrypted by the Volume Master Key (VMK); the VMK is bound to the server's Trusted Platform Module (TPM), forming a chain of trust."
+        "explain": "BitLocker encrypts disk sectors with the Full Volume Encryption Key (FVEK). The Volume Master Key (VMK) encrypts the FVEK and is bound to the server's Trusted Platform Module (TPM)."
       },
       {
         "domain": "Implement information protection",
         "difficulty": "medium",
         "q": "What is the primary purpose of Customer Key in Microsoft 365, compared to the default Microsoft Managed Keys option?",
         "options": [
-          "It is required before any Microsoft 365 service can be used",
-          "It lets customers use and control their own root keys (via Azure Key Vault) to encrypt their data, including the ability to revoke keys and purge data",
-          "It replaces BitLocker volume-level encryption entirely",
-          "It only applies to Microsoft Teams meeting recordings"
+          "To replace the BitLocker encryption of Microsoft's disks",
+          "To let customers control the root keys that encrypt their data",
+          "To encrypt email that users send to external recipients",
+          "To protect files with a second key that's held on-premises"
         ],
         "correct": 1,
-        "explain": "Customer Key lets customers upload or generate their own root keys in Azure Key Vault to encrypt data in Exchange Online, SharePoint Online, and OneDrive for Business, giving them control over Microsoft's ability to decrypt and process their data -- including revoking keys and purging data on exit."
+        "explain": "With Customer Key you provide and control the root keys in Azure Key Vault for data in Exchange, SharePoint, OneDrive, Teams and Windows 365 Cloud PCs. You can also revoke the keys when you leave the service."
       },
       {
         "domain": "Implement information protection",
         "difficulty": "hard",
         "q": "What is the purpose of the 'availability key' when an organization uses Customer Key for service encryption?",
         "options": [
-          "It provides a Microsoft-managed recovery path if the customer loses control of their own root keys, and can also maintain Exchange Online availability during transient outages",
-          "It replaces the need for Azure Key Vault entirely",
-          "It is the primary key customers use daily to encrypt new content",
-          "It is a temporary key that expires after 24 hours"
+          "To recover data if the customer loses control of its root keys",
+          "To replace Azure Key Vault for customers without a subscription",
+          "To encrypt new content until the customer creates a policy",
+          "To sign the audit records when a customer revokes its keys"
         ],
         "correct": 0,
-        "explain": "The availability key is a Microsoft-provisioned root key, functionally equivalent to customer-supplied root keys, used for recovery if a customer loses their own keys; for Exchange Online specifically it can also be used to maintain service availability during transient outages, though only the customer can authorize disabling or destroying it."
+        "explain": "Microsoft protects the availability key, which can recover data if the customer's root keys are lost. For Exchange and multi-workload policies it also covers short Azure Key Vault outages."
       },
       {
         "domain": "Implement information protection",
         "difficulty": "easy",
-        "q": "Which two Purview explorer tools are most commonly used together to first find where labeled content lives, and then track how users interact with it over time?",
+        "q": "Which two Microsoft Purview tools do you combine to first find where labeled content lives, and then see how people use it over time?",
         "options": [
-          "Data explorer (to find labeled content) and Activity explorer (to track usage/activity)",
-          "Content Search and Audit Premium",
+          "Data explorer and Activity explorer",
+          "eDiscovery and Audit (Premium)",
           "Insider Risk Management and Adaptive Protection",
-          "eDiscovery and Communication Compliance"
+          "Compliance Manager and Communication Compliance"
         ],
         "correct": 0,
-        "explain": "Data explorer provides a real-time snapshot of where classified and labeled content resides, while Activity explorer provides a historical timeline of how that labeled content is used, based on the unified audit log."
+        "explain": "Data explorer shows a snapshot of where labeled and classified content is, with counts that can take days to update. Activity explorer shows what people did with that content over time."
       },
       {
         "domain": "Implement data loss prevention and retention",
@@ -42873,9 +42882,9 @@ const EXAMS = {
         "q": "A document matches four DLP rules: notify only; notify, restrict and allow override; notify, restrict and no override; restrict only. Which rule is enforced?",
         "options": [
           "The rule that notifies, restricts access and doesn't allow overrides",
-          "Every rule is enforced at the same time",
+          "The rule that notifies, restricts access and allows overrides",
           "The rule that only notifies users",
-          "The rule that restricts access only, because it has the fewest actions to apply"
+          "The rule that only restricts access"
         ],
         "correct": 0,
         "explain": "When content matches multiple rules, the first rule evaluated with the most restrictive action is enforced."
@@ -43080,10 +43089,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which Windows versions does Endpoint DLP support?",
         "options": [
-          "Windows 8.1 only",
+          "Windows 11 only",
           "Windows 10 1809 and later, and Windows 11",
-          "Windows 10 Home only",
-          "Windows 7 and later"
+          "Windows 10 1809 and later, but not Windows 11",
+          "Windows 8.1 and later"
         ],
         "correct": 1,
         "explain": "Endpoint DLP supports Windows 10 1809 and later, Windows 11, and Windows Server 2019 and later."
@@ -43094,9 +43103,9 @@ const EXAMS = {
         "q": "You onboard Windows servers to Endpoint DLP, but no server events appear in Activity explorer. What's the likely cause?",
         "options": [
           "Endpoint DLP isn't enabled for Windows servers by default",
-          "Activity explorer only shows macOS events",
-          "Servers only report Endpoint DLP events once a day, after the overnight sync",
-          "Servers can't be onboarded at all"
+          "Activity explorer shows endpoint events only from macOS devices",
+          "Servers send their events to Activity explorer once a month",
+          "Servers report events only for files on network shares"
         ],
         "correct": 0,
         "explain": "By default, Endpoint DLP isn't enabled for Windows servers when they're onboarded. You must enable it in the endpoint settings first."
@@ -43108,7 +43117,7 @@ const EXAMS = {
         "options": [
           "Only the latest released version",
           "The three latest released versions",
-          "Only versions running on Intel processors",
+          "The five latest released versions",
           "Every version since macOS 10.12"
         ],
         "correct": 1,
@@ -43119,10 +43128,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "The Service domains setting restricts uploads of sensitive files. Which browsers does it apply to?",
         "options": [
-          "Only browsers listed as unallowed",
-          "Every installed browser on the device, with no extension needed",
+          "Only browsers on the unallowed browsers list",
+          "Every browser on the device, with no extension",
           "Edge, plus Chrome or Firefox with the Microsoft Purview extension",
-          "Only Internet Explorer mode in Edge"
+          "Edge and Chrome with the Microsoft Purview extension, but not Firefox"
         ],
         "correct": 2,
         "explain": "Service domains only applies to files uploaded through Microsoft Edge, or Chrome and Firefox instances with the Microsoft Purview extension installed."
@@ -43184,13 +43193,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which activities can the Microsoft Purview extension for Firefox detect on a sensitive item?",
         "options": [
-          "Only printing to local printers",
-          "Only uploads to cloud services",
-          "Only renaming or moving files from the browser's downloads folder",
-          "Upload to a cloud service, printing and copying to the clipboard"
+          "Printing, but not uploads or copying to the clipboard",
+          "Uploads, but not printing or copying to the clipboard",
+          "Renaming, moving and deleting downloaded files",
+          "Uploads, printing and copying to the clipboard"
         ],
         "correct": 3,
-        "explain": "The Firefox extension covers copying to cloud, printing, copying to clipboard, removable storage and network shares, with audit, block with override or block."
+        "explain": "The Firefox extension covers uploads to the cloud, printing, and copying to the clipboard, removable storage and network shares. You can audit, block with override or block them."
       },
       {
         "domain": "Implement data loss prevention and retention",
@@ -43601,9 +43610,9 @@ const EXAMS = {
         "q": "Which role lets someone see shared insider risk severity levels in Communication Compliance?",
         "options": [
           "Communication Compliance Analyst or Investigator",
-          "Teams communications support engineer",
-          "Exchange recipient administrator",
-          "Billing administrator"
+          "Exchange Administrator or Exchange Recipient Administrator",
+          "Records Management or Compliance Data Administrator",
+          "Reports Reader or Global Reader"
         ],
         "correct": 0,
         "explain": "For sharing with Communication Compliance, users need the Communication Compliance Analyst or Investigator role."
@@ -43645,7 +43654,7 @@ const EXAMS = {
           "180 days"
         ],
         "correct": 3,
-        "explain": "The default for Audit (Standard) changed from 90 to 180 days for logs generated on or after 17 October 2023."
+        "explain": "The default for Audit (Standard) changed from 90 to 180 days for logs generated on or after October 17, 2023."
       },
       {
         "domain": "Manage risks, alerts, and activities",
@@ -43665,10 +43674,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What's needed to keep a user's audit records for 10 years?",
         "options": [
-          "Only an E3 license",
-          "A 10-year audit log retention add-on license and a matching policy",
-          "Turning on mailbox auditing",
-          "Exporting the audit log to CSV every month and storing it in SharePoint"
+          "An E3 license and mailbox auditing for the user",
+          "A 10-year retention add-on license and a matching policy",
+          "An E5 license and a 10-year retention label on the mailbox",
+          "A monthly export of the audit log to a SharePoint site"
         ],
         "correct": 1,
         "explain": "Users need a 10-year retention add-on license on top of E5, and an audit log retention policy for 10 years."
@@ -43730,10 +43739,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "How long are audit records generated by service principals and system events kept?",
         "options": [
-          "Until an admin deletes them",
-          "10 years by default",
-          "180 days, changeable by policy",
-          "A fixed one year that custom policies don't change"
+          "180 days, unless a custom policy extends it",
+          "10 years, unless a custom policy shortens it",
+          "90 days, unless an admin exports them first",
+          "One year, and custom policies don't change that"
         ],
         "correct": 3,
         "explain": "Records from non-user entities are kept for a fixed one year. Custom audit log retention policies don't apply to them."
@@ -43743,10 +43752,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which is an example of an Audit (Premium) intelligent insight?",
         "options": [
-          "The sensitivity label of mail items that were accessed",
-          "The cost of each Copilot prompt",
-          "A user's calendar free/busy status",
-          "A user's device battery level"
+          "The sensitivity label of a mail item that was accessed",
+          "The cost of a Copilot prompt that a user sent",
+          "The free/busy status in a user's calendar",
+          "The compliance state of a user's device"
         ],
         "correct": 0,
         "explain": "Intelligent insights include properties such as the SensitivityLabel on MailItemsAccessed events."
@@ -43771,11 +43780,11 @@ const EXAMS = {
         "options": [
           "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled",
           "Set-OrganizationConfig -AuditDisabled",
-          "New-ComplianceSearch -Audit",
+          "Set-MailboxAuditBypassAssociation -AuditBypassEnabled",
           "Set-Mailbox -AuditEnabled"
         ],
         "correct": 0,
-        "explain": "You run Set-AdminAuditLogConfig with the UnifiedAuditLogIngestionEnabled parameter in Exchange Online PowerShell."
+        "explain": "Set-AdminAuditLogConfig with the UnifiedAuditLogIngestionEnabled parameter turns unified auditing on or off. The other cmdlets control mailbox auditing only. You run it in Exchange Online PowerShell."
       },
       {
         "domain": "Manage risks, alerts, and activities",
@@ -43795,13 +43804,13 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "Since October 2026, DLP signals don't appear in the Defender XDR incident queue. How do you get them back as alerts?",
         "options": [
-          "Re-create every DLP policy",
-          "Turn on Audit (Premium) for every user",
-          "Turn off the built-in DLP rule under Settings > Microsoft Defender XDR > Alert tuning",
-          "Move the DLP alerts to Microsoft Sentinel and connect it to the Defender portal"
+          "Re-create the DLP policies with High severity alerts",
+          "Turn on Audit (Premium) for the affected users",
+          "Turn off the built-in DLP rule under Alert tuning",
+          "Connect Microsoft Sentinel to the Defender portal"
         ],
         "correct": 2,
-        "explain": "A built-in alert tuning rule now treats DLP signals as behaviors. Disable it under Alert tuning to see them as alerts again."
+        "explain": "A built-in alert tuning rule now treats DLP signals as behaviors. Turn it off under Settings > Microsoft Defender XDR > Alert tuning to see them as alerts again."
       },
       {
         "domain": "Manage risks, alerts, and activities",
@@ -43860,10 +43869,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which query language do eDiscovery searches use for keyword queries?",
         "options": [
-          "T-SQL",
+          "Transact-SQL (T-SQL)",
           "Keyword Query Language (KeyQL)",
-          "DAX",
-          "Kusto Query Language"
+          "Data Analysis Expressions (DAX)",
+          "Kusto Query Language (KQL)"
         ],
         "correct": 1,
         "explain": "eDiscovery searches use Keyword Query Language (KeyQL) queries, plus conditions to narrow the scope."
@@ -43900,17 +43909,17 @@ const EXAMS = {
         "q": "Outside 21Vianet tenants, what happened to the classic eDiscovery experiences?",
         "options": [
           "They were moved to Microsoft Sentinel",
-          "They were retired on 31 August 2025",
+          "They were retired on August 31, 2025",
           "They were renamed to Audit (Premium)",
           "They became the only supported experience"
         ],
         "correct": 1,
-        "explain": "Classic Content Search and classic eDiscovery (Standard and Premium) were retired on 31 August 2025."
+        "explain": "Classic Content Search and classic eDiscovery (Standard and Premium) were retired on August 31, 2025. Only organizations hosted by 21Vianet still use them."
       },
       {
         "domain": "Manage risks, alerts, and activities",
         "difficulty": "medium",
-        "q": "What does DSPM for AI run automatically, with no activation needed?",
+        "q": "What does Microsoft Purview Data Security Posture Management (DSPM) run automatically, with no activation needed?",
         "options": [
           "A continuous malware scan of OneDrive",
           "A weekly data risk assessment of the top 100 SharePoint sites",
@@ -43918,12 +43927,12 @@ const EXAMS = {
           "A monthly report of Copilot costs"
         ],
         "correct": 1,
-        "explain": "DSPM for AI automatically runs a weekly data risk assessment for the top 100 SharePoint sites by usage, to help find oversharing."
+        "explain": "DSPM automatically runs a weekly data risk assessment for the top 100 SharePoint sites by usage, to help you find oversharing."
       },
       {
         "domain": "Manage risks, alerts, and activities",
         "difficulty": "easy",
-        "q": "After you activate DSPM for AI one-click policies, how long should you wait to see results?",
+        "q": "You activate one-click policies in Microsoft Purview Data Security Posture Management (DSPM). How long should you wait to see results?",
         "options": [
           "Until the next quarter",
           "At least 30 days",
@@ -43931,25 +43940,25 @@ const EXAMS = {
           "About 5 minutes"
         ],
         "correct": 2,
-        "explain": "Allow at least 24 hours for new policies to collect data before results show in DSPM for AI."
+        "explain": "Allow at least 24 hours for new policies to collect data before the results show up in DSPM."
       },
       {
         "domain": "Manage risks, alerts, and activities",
         "difficulty": "hard",
-        "q": "Your organization uses administrative units. Who can create DSPM for AI one-click policies that apply to all users?",
+        "q": "Your organization uses administrative units. Who can create one-click policies in Microsoft Purview Data Security Posture Management (DSPM)?",
         "options": [
-          "Only Microsoft Support",
-          "Any administrative unit admin",
+          "A restricted administrator of one unit",
+          "A restricted administrator of every unit",
           "An unrestricted administrator",
-          "Any user with a Copilot license"
+          "A Global Reader in Microsoft Entra ID"
         ],
         "correct": 2,
-        "explain": "If you use administrative units, you must be an unrestricted administrator to create these organization-wide policies."
+        "explain": "One-click policies apply to all users, so an administrator who's restricted to administrative units can't create them."
       },
       {
         "domain": "Manage risks, alerts, and activities",
         "difficulty": "hard",
-        "q": "Which role group lets you see the prompt and response text in DSPM for AI activity details?",
+        "q": "Which role group lets you see the text of prompts and responses in AI interaction events in Microsoft Purview Data Security Posture Management (DSPM)?",
         "options": [
           "Content Explorer Content Viewer",
           "Reports reader",
@@ -43957,7 +43966,7 @@ const EXAMS = {
           "Security reader"
         ],
         "correct": 0,
-        "explain": "Displaying prompts and responses requires membership of the Microsoft Purview Content Explorer Content Viewer role group."
+        "explain": "To view prompts and responses in AI interaction events, you need Content Explorer Content Viewer or the Microsoft Purview Data Security AI Content Viewer role."
       },
       {
         "domain": "Manage risks, alerts, and activities",
@@ -44003,13 +44012,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "You must retain the exact version of files referenced in Microsoft 365 Copilot interactions. What should you configure?",
         "options": [
-          "A sensitivity label with encryption, published to every Copilot user",
-          "A DLP policy that blocks Copilot",
-          "An auto-apply retention label for cloud attachments and links, including Copilot",
-          "An audit log retention policy for 10 years"
+          "A sensitivity label with encryption for all Copilot users",
+          "A DLP policy that blocks Copilot from labeled files",
+          "A retention label that auto-applies to cloud attachments",
+          "An audit log retention policy that lasts 10 years"
         ],
         "correct": 2,
-        "explain": "Auto-apply a retention label with the option to apply it to cloud attachments and links shared in Exchange, Teams, Viva Engage and Copilot."
+        "explain": "Auto-apply a retention label with the option for cloud attachments and links shared in Exchange, Teams, Viva Engage and Copilot. It keeps the version of the file that was referenced."
       },
       {
         "domain": "Manage risks, alerts, and activities",
@@ -44030,9 +44039,9 @@ const EXAMS = {
         "q": "Which browsers does the one-click policy for detecting sensitive info added to AI sites cover?",
         "options": [
           "Edge, Chrome and Firefox",
-          "Only Chrome on macOS",
-          "Only Safari",
-          "Only Microsoft Edge"
+          "Edge and Chrome, but not Firefox",
+          "Chrome and Safari, but not Edge",
+          "Edge, but not Chrome or Firefox"
         ],
         "correct": 0,
         "explain": "This policy discovers sensitive content pasted or uploaded in Edge, Chrome and Firefox to AI sites, in audit mode only."
@@ -57109,15 +57118,15 @@ const EXAMS = {
       {
         "domain": "Plan and configure agent solutions",
         "difficulty": "medium",
-        "q": "Which knowledge source options for the generative answers node require selecting \"Classic data\" to access, rather than appearing in the standard panel?",
+        "q": "Which data sources for the generative answers node do you configure under Classic data, because they aren't supported as standard knowledge sources?",
         "options": [
-          "Dataverse tables",
-          "SharePoint and Documents",
-          "Azure OpenAI on your data, Bing Web Search, Bing Custom Search, and Custom data",
-          "AI general knowledge only"
+          "Dataverse tables and uploaded documents",
+          "SharePoint sites and public websites",
+          "Bing Custom Search and Custom data",
+          "Dataverse tables and SharePoint sites"
         ],
         "correct": 2,
-        "explain": "Azure OpenAI on your data, Bing Web Search, Bing Custom Search, and Custom data aren't available from the standard knowledge sources panel — the maker must select Classic data to access them."
+        "explain": "Bing Custom Search and Custom data aren't supported as knowledge sources in the node, so you set them up under Classic data. SharePoint, Dataverse, documents and public websites are standard knowledge sources."
       },
       {
         "domain": "Plan and configure agent solutions",
@@ -57330,19 +57339,19 @@ const EXAMS = {
       {
         "domain": "Plan and configure agent solutions",
         "difficulty": "medium",
-        "q": "type: multi — Which two of the following knowledge source types for the generative answers node require selecting \"Classic data\" before they can be configured? (Select two.)",
+        "q": "Which two of the following data sources for the generative answers node do you configure under Classic data? (Select two.)",
         "type": "multi",
         "options": [
-          "AI general knowledge",
+          "Dataverse",
           "SharePoint",
           "Custom data",
-          "Bing Web Search"
+          "Bing Custom Search"
         ],
         "correct": [
           2,
           3
         ],
-        "explain": "Bing Web Search and Custom data (along with Azure OpenAI on your data and Bing Custom Search) require selecting Classic data. SharePoint and AI general knowledge are available directly in the standard panel."
+        "explain": "Custom data and Bing Custom Search aren't supported as standard knowledge sources in the node, so you configure them under Classic data. SharePoint and Dataverse are standard knowledge sources."
       },
       {
         "domain": "Plan and configure agent solutions",
@@ -67407,59 +67416,59 @@ const EXAMS = {
       {
         "domain": "Design Business Central solutions",
         "difficulty": "hard",
-        "q": "A module in the System Application must perform an operation that is unsafe to run directly in a cloud (SaaS) environment. According to Business Central's module architecture rules, what should the developer do?",
+        "q": "A System Application module needs platform functionality that's restricted for cloud apps. What should the developer do?",
         "options": [
-          "Set Access = Internal on the module's facade codeunit",
-          "Set the module's Target property to OnPrem and wrap the unsafe operation with safe APIs",
-          "Disable the Extensibility property on the module's tables",
-          "Move the operation into the Base Application layer instead, leaving the module's Target set to Cloud"
+          "Set Access to Internal on the module's facade codeunit, and call the functionality from there",
+          "Wrap it in an AL API that validates inputs and exposes only the intended operations",
+          "Set Extensible to false on the module's tables, and call the functionality from a page",
+          "Move the functionality to the Base Application, and leave it open to every app"
         ],
         "correct": 1,
-        "explain": "Every module must initially target the most restrictive environment (Cloud). If unsafe operations are required, they should result in a System Application module where the unsafe operations are wrapped with safe APIs, achieved by setting Target to OnPrem for that module."
+        "explain": "Restricted functionality should sit behind an AL API that checks its inputs and offers only the operations that other apps are meant to use."
       },
       {
         "domain": "Design Business Central solutions",
         "difficulty": "medium",
-        "q": "Under Business Central's module architecture rules for the System Application, what is required of a module's facade codeunit?",
+        "q": "According to the module architecture guidance for the System Application, how should you design a module's facade codeunit?",
         "options": [
-          "It can be referenced from any layer, including extensions",
-          "It must contain all of the module's implementation logic for easier testing",
-          "Its Access property must be explicitly set to Public, and it can't contain logic or local functions",
-          "Its Access property must be set explicitly to Internal so that nothing outside the module can call its methods"
+          "Set Access to Public, and write the business logic in the facade's own procedures",
+          "Leave Access unset, and keep the business logic in the facade's local procedures",
+          "Set Access to Public explicitly, and delegate the logic to implementation codeunits",
+          "Set Access to Internal, and let other apps call the implementation codeunits directly"
         ],
         "correct": 2,
-        "explain": "A module facade must have Access = Public (set explicitly), expose all external methods, and can't contain logic or local functions. Internal implementation details, such as *Impl codeunits, are marked Access = Internal instead."
+        "explain": "The facade is the module's public surface, so set Access to Public explicitly and keep it thin. The business logic belongs in implementation codeunits, which are marked Internal."
       },
       {
         "domain": "Design Business Central solutions",
         "difficulty": "easy",
         "q": "Which statement correctly distinguishes a Connect app from an Add-on app in Business Central?",
         "options": [
-          "A Connect app establishes a point-to-point connection using standard REST APIs, while an Add-on app is built using AL and Extensions v2.0 to extend the Business Central experience",
-          "A Connect app requires an object ID range, while an Add-on app does not",
-          "A Connect app is developed in AL with Visual Studio Code, while an Add-on app is built purely against REST APIs",
-          "A Connect app can only run on-premises, while an Add-on app is cloud-only"
+          "A Connect app uses standard REST APIs for a point-to-point connection, while an Add-on app is an AL extension",
+          "A Connect app needs its own object ID range, while an Add-on app uses only the IDs of the base application",
+          "A Connect app is developed in AL with Visual Studio Code, while an Add-on app is built only on REST APIs",
+          "A Connect app runs only in on-premises deployments, while an Add-on app runs only in online environments"
         ],
         "correct": 0,
-        "explain": "Connect apps use Business Central's ready-to-use REST APIs to create a point-to-point connection with an external service, and can be written in any language capable of calling REST APIs. Add-on apps are built with AL and Extensions v2.0 in Visual Studio Code and integrate into the Business Central user experience."
+        "explain": "Connect apps use ready-to-use REST APIs to connect an external service, and can be written in any language that can call REST APIs. Add-on apps are AL extensions that become part of the Business Central experience."
       },
       {
         "domain": "Design Business Central solutions",
         "difficulty": "medium",
-        "q": "Approximately how many standard 'ready-to-use' APIs does Business Central expose that a Connect app can call immediately, according to Microsoft's application-types training content?",
+        "q": "Which APIs can a Connect app start calling right away, without any AL development?",
         "options": [
-          "12",
-          "44",
-          "100",
-          "300"
+          "Custom API pages that the partner designs",
+          "The standard REST APIs (v2.0)",
+          "Codeunits that the partner exposes as web services",
+          "Custom API queries that the partner designs"
         ],
         "correct": 1,
-        "explain": "The training content states that Business Central currently offers 44 standard APIs that a Connect app can call from within its preferred coding language, with more planned over time."
+        "explain": "Business Central has a set of standard REST APIs (v2.0) that are ready to call from any language. Custom API pages, API queries and codeunits need AL development first."
       },
       {
         "domain": "Design Business Central solutions",
         "difficulty": "medium",
-        "q": "A publisher wants to share common licensing and registration code across several AppSource apps, without that shared code appearing as its own listing on AppSource. Which app type should the publisher create?",
+        "q": "A publisher wants to share common licensing and registration code across several Microsoft Marketplace apps, without giving that code its own offer. Which app type should the publisher create?",
         "options": [
           "A Connect app",
           "A dependency app",
@@ -67467,33 +67476,33 @@ const EXAMS = {
           "A per-tenant extension"
         ],
         "correct": 2,
-        "explain": "A library app contains common code that other apps depend on, but it does not appear on AppSource itself — the service installs it behind the scenes when a customer installs an app that depends on it."
+        "explain": "A library app holds common code that other apps depend on, and it can be distributed as a dependency without its own Marketplace offer. It's installed together with the app that needs it."
       },
       {
         "domain": "Design Business Central solutions",
         "difficulty": "medium",
-        "q": "How does a dependency app differ from a library app in Business Central's AppSource app model?",
+        "q": "How does a dependency app typically differ from a library app for Microsoft Marketplace?",
         "options": [
-          "A dependency app must be written as a Connect app",
-          "A dependency app can never be auto-installed, while a library app always can be auto-installed",
-          "A dependency app has its own offer/listing on AppSource, while a library app does not",
-          "A dependency app is only supported on-premises"
+          "A dependency app is built as a Connect app, while a library app is an Add-on app",
+          "A dependency app is never installed automatically, while a library app always is",
+          "A dependency app has its own offer, while a library app can ship without one",
+          "A dependency app runs only on-premises, while a library app runs only online"
         ],
         "correct": 2,
-        "explain": "Unlike a library app, a dependency app does have its own offer listed on AppSource. Behind the scenes, both library and dependency apps behave the same way when Business Central walks the dependency chain and auto-installs what a top-level app depends on."
+        "explain": "A dependency app is a Marketplace app in its own right, while a library app can be distributed without its own offer. Both are installed automatically when an app that depends on them is installed."
       },
       {
         "domain": "Design Business Central solutions",
         "difficulty": "hard",
-        "q": "A customer installs an AppSource app that depends on two library apps. Later, the customer updates the AppSource app to a newer version. What currently happens to the library apps?",
+        "q": "A customer updates a Marketplace app that depends on a library app. When does that update require a newer version of the library?",
         "options": [
-          "The AppSource app update fails until the library apps are removed",
-          "Library apps are versionless, so no update is ever needed",
-          "They must be manually uninstalled and reinstalled, because updating currently does not walk the library dependency chain",
-          "They update automatically together with the AppSource app"
+          "Always, because each update reinstalls every dependency of the app",
+          "Never, because libraries are uninstalled and reinstalled by hand",
+          "When the app's manifest raises the library's minimum version",
+          "When the library has its own separate offer in Marketplace"
         ],
         "correct": 2,
-        "explain": "According to the application-types training, updating of apps does not currently handle the library dependency chain, so library dependency apps must be uninstalled and reinstalled manually to get the latest version."
+        "explain": "Updating the main app doesn't necessarily update a dependency if the installed version already meets the minimum version in app.json. Raise that minimum version to require a newer library."
       },
       {
         "domain": "Design Business Central solutions",
@@ -67511,28 +67520,28 @@ const EXAMS = {
       {
         "domain": "Design Business Central solutions",
         "difficulty": "medium",
-        "q": "To register an object prefix or suffix for objects that will be submitted to AppSource, what does Microsoft's guidance require?",
+        "q": "You want to register an object prefix or suffix for an app that you'll submit to Microsoft Marketplace. What does Microsoft require?",
         "options": [
-          "The prefix must be at least three characters, and the publisher must supply at least five three-character suggestions when contacting Microsoft",
-          "Any prefix length is acceptable as long as it is unique within the extension",
-          "The prefix must exactly match the publisher's legal company name",
-          "Prefixes are optional for AppSource submissions but mandatory for per-tenant extensions"
+          "Exactly three characters, and at least five suggestions to choose from",
+          "At least three characters, and one suggestion that you've already used",
+          "Up to five characters, and a match with the publisher name in app.json",
+          "Exactly five characters, and a separate suggestion for each object type"
         ],
         "correct": 0,
-        "explain": "To meet AppSource technical validation, a publisher must have a registered three-letter prefix/suffix and must provide at least five three-character suggestions (prefixes/suffixes aren't case-sensitive) when requesting one from Microsoft."
+        "explain": "An affix must be exactly three characters, and you provide at least five suggestions when you ask Microsoft to register one."
       },
       {
         "domain": "Design Business Central solutions",
         "difficulty": "easy",
-        "q": "For a per-tenant extension that will not be published on AppSource, what does Microsoft recommend regarding object prefixes or suffixes?",
+        "q": "For a per-tenant extension that won't be published on Microsoft Marketplace, what does Microsoft recommend for object prefixes or suffixes?",
         "options": [
-          "They are required in exactly the same way as for AppSource apps",
-          "They are not required, but strongly recommended (for example, using 'pte') to avoid naming conflicts",
-          "They must be registered with Microsoft before the per-tenant extension can be published to an environment",
-          "They are strictly forbidden"
+          "They're required in the same way as for Marketplace apps",
+          "They aren't required, but they're strongly recommended to avoid naming conflicts",
+          "They must be registered with Microsoft before you can publish the extension",
+          "They aren't allowed, because they're reserved for Marketplace apps"
         ],
         "correct": 1,
-        "explain": "Per-tenant extensions aren't required to use a prefix or suffix, but Microsoft strongly recommends doing so — for example using 'pte' — to avoid conflicts with AppSource apps or base objects."
+        "explain": "Per-tenant extensions don't need a prefix or suffix, but Microsoft strongly recommends one, for example 'pte'. It avoids conflicts with Marketplace apps and base objects."
       },
       {
         "domain": "Design Business Central solutions",
@@ -67550,15 +67559,15 @@ const EXAMS = {
       {
         "domain": "Design Business Central solutions",
         "difficulty": "medium",
-        "q": "Which step is part of bringing a Business Central app to AppSource?",
+        "q": "Which step is part of bringing a Business Central app to Microsoft Marketplace?",
         "options": [
-          "Passing the technical and marketing validation required before it can be published",
-          "Configuring SQL Server clustered indexes for on-premises deployments before an app can be published to AppSource",
-          "Configuring Azure Active Directory conditional access policies",
-          "Designing RDLC report layouts"
+          "Passing the technical validation and preparing the marketing content",
+          "Tuning the SQL Server indexes of an on-premises deployment",
+          "Setting up Microsoft Entra Conditional Access policies",
+          "Designing an RDLC layout for each report in the app"
         ],
         "correct": 0,
-        "explain": "The AppSource submission process module explains what is required from a technical and marketing point of view for an app to be validated for publication on AppSource."
+        "explain": "An app goes through technical validation and needs marketing content for its offer before it can be published on Microsoft Marketplace."
       },
       {
         "domain": "Design Business Central solutions",
@@ -67577,18 +67586,18 @@ const EXAMS = {
         "domain": "Design Business Central solutions",
         "difficulty": "hard",
         "type": "multi",
-        "q": "Which two of the following statements about the Extensibility property in Business Central's module architecture are correct? (Select two.)",
+        "q": "Which two of the following statements about extensibility in Business Central's module architecture are correct? (Select two.)",
         "options": [
-          "Setting Extensibility = False on a table, page, or enum prevents that object from being extended",
-          "Every module in the System Application must always allow full extensibility",
-          "Extensibility only applies to codeunit objects, never to tables, pages, or enums",
-          "Extensibility must be considered as part of the internal implementation design of every module"
+          "Setting Extensible to false on a table, page or enum prevents other apps from extending that object",
+          "Every module in the System Application must leave all of its objects open to extension",
+          "The Extensible property applies only to codeunits, and not to tables, pages or enums",
+          "Extensibility should be considered when you design the implementation of each module"
         ],
         "correct": [
           0,
           3
         ],
-        "explain": "If a module shouldn't be extensible, the Extensibility property on its tables, pages, and enums must be set to False. Designing for (or against) extensibility is described as something that must be thought into every module's internal implementation."
+        "explain": "Set the Extensible property to false on tables, pages, reports or enums that shouldn't be extended. Deciding what to open or close is part of designing each module."
       },
       {
         "domain": "Design Business Central solutions",
@@ -67596,16 +67605,16 @@ const EXAMS = {
         "type": "multi",
         "q": "Which two of the following correctly describe how Add-on apps are built and distributed? (Select two.)",
         "options": [
-          "Add-on apps can be published through Microsoft AppSource as configurable pre-built apps",
+          "Add-on apps can be published on Microsoft Marketplace as prebuilt apps",
           "Add-on apps can only be installed on-premises, never online",
           "Add-on apps must be written in C# and compiled as .NET assemblies",
-          "Add-on apps are developed using the AL language in Visual Studio Code"
+          "Add-on apps are developed in AL with Visual Studio Code"
         ],
         "correct": [
           0,
           3
         ],
-        "explain": "Add-on apps are created with the AL language in Visual Studio Code (Extensions v2.0) and can be published through Microsoft AppSource as configurable pre-built apps applied to individual customer environments."
+        "explain": "Add-on apps are AL extensions that you create in Visual Studio Code. You can publish them on Microsoft Marketplace so that customers can install them in their environments."
       },
       {
         "domain": "Install, develop, and deploy for Business Central",
@@ -67638,13 +67647,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which statement about AL namespaces is correct?",
         "options": [
-          "A single AL object can belong to more than one namespace at the same time, as long as each namespace is declared in its own AL file",
-          "Declaring a namespace removes the need for object prefixes or suffixes on AppSource apps",
-          "Renaming a namespace never affects apps that depend on it",
-          "The same namespace can be used across multiple AL files and objects, but a given object belongs to exactly one namespace"
+          "A single AL object can belong to several namespaces at the same time",
+          "A namespace can be declared in only one AL file of an app",
+          "Renaming a namespace never affects the apps that depend on it",
+          "Many AL files can share a namespace, but each object belongs to only one"
         ],
         "correct": 3,
-        "explain": "An object can only belong to one namespace, but the same namespace declaration can be reused across many AL files, objects, and even modules."
+        "explain": "An object belongs to exactly one namespace, while the same namespace can be declared in many AL files. Renaming a namespace is a breaking change for dependent apps."
       },
       {
         "domain": "Install, develop, and deploy for Business Central",
@@ -67716,13 +67725,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the primary purpose of the Business Central Performance Toolkit (BCPT) extension?",
         "options": [
-          "To simulate realistic workloads so ISVs and VARs can compare performance between builds of their solution",
-          "To automatically translate UI captions into other languages",
-          "To automatically generate permission sets for new AL objects",
-          "To validate marketing text before an AppSource submission"
+          "To simulate workloads, so you can compare performance between builds",
+          "To translate the UI captions of an app into other languages",
+          "To generate permission sets automatically for new AL objects",
+          "To validate an app before you submit it to Microsoft Marketplace"
         ],
         "correct": 0,
-        "explain": "The Performance Toolkit lets developers simulate workloads in realistic scenarios to compare performance between builds of their solution, and is built for ISVs and VARs who customize Business Central."
+        "explain": "The Performance Toolkit simulates realistic workloads, so ISVs and VARs can compare performance between builds of their solution."
       },
       {
         "domain": "Install, develop, and deploy for Business Central",
@@ -67740,7 +67749,7 @@ const EXAMS = {
       {
         "domain": "Install, develop, and deploy for Business Central",
         "difficulty": "medium",
-        "q": "Which AL code analyzer specifically enforces rules that must be respected by extensions intended for publication on Microsoft AppSource?",
+        "q": "Which AL code analyzer enforces the rules for extensions that will be published on Microsoft Marketplace?",
         "options": [
           "AppSourceCop",
           "UICop",
@@ -67748,7 +67757,7 @@ const EXAMS = {
           "CodeCop"
         ],
         "correct": 0,
-        "explain": "AppSourceCop enforces the rules that AppSource-bound extensions must respect, including prefix/suffix requirements. CodeCop enforces general AL coding guidelines, PerTenantExtensionCop applies to per-tenant extensions, and UICop enforces rules for extensions that customize the Web Client."
+        "explain": "AppSourceCop enforces the rules for Marketplace extensions and kept its name when the store was renamed. CodeCop covers general AL guidelines, PerTenantExtensionCop covers per-tenant extensions, and UICop covers extensions that customize the web client."
       },
       {
         "domain": "Install, develop, and deploy for Business Central",
@@ -67766,7 +67775,7 @@ const EXAMS = {
       {
         "domain": "Install, develop, and deploy for Business Central",
         "difficulty": "medium",
-        "q": "Which app.json feature flag must be set so that an extension generates the XLIFF translation files required for AppSource submission?",
+        "q": "Which app.json feature flag must be set so that an extension generates the XLIFF translation files required for a Microsoft Marketplace submission?",
         "options": [
           "\"GenerateCaptions\"",
           "\"TranslationRequired\"",
@@ -67774,7 +67783,7 @@ const EXAMS = {
           "\"TranslationFile\""
         ],
         "correct": 3,
-        "explain": "Adding \"features\": [\"TranslationFile\"] to app.json enables generation of the .xlf translation file (in the Translations folder) when the project is built, and this is required to submit an app to AppSource."
+        "explain": "Adding \"features\": [\"TranslationFile\"] to app.json generates an .xlf file in the Translations folder when you build the project. Marketplace apps need it."
       },
       {
         "domain": "Install, develop, and deploy for Business Central",
@@ -67852,7 +67861,7 @@ const EXAMS = {
       {
         "domain": "Develop objects by using AL",
         "difficulty": "medium",
-        "q": "Which type of table only exists in the memory of a client, keeps an image or copy of another database table, and has no persisted data of its own?",
+        "q": "Which type of table is held only in memory, typically copies the structure of a database table, and never stores its data in the database?",
         "options": [
           "System table",
           "Temporary table",
@@ -67860,7 +67869,7 @@ const EXAMS = {
           "Virtual table"
         ],
         "correct": 1,
-        "explain": "A temporary table only exists in client memory, keeps a copy of another database table's structure, has no data of its own, and is frequently used in posting routines and document reports."
+        "explain": "A temporary table's data is held in memory on the Business Central Server until the table is closed. It's often used in posting routines and document reports."
       },
       {
         "domain": "Develop objects by using AL",
@@ -67917,15 +67926,15 @@ const EXAMS = {
       {
         "domain": "Develop objects by using AL",
         "difficulty": "medium",
-        "q": "What is the maximum number of keys you can define on a single Business Central table, and the maximum number of fields per key?",
+        "q": "What's the maximum number of distinct fields per key in a Business Central table?",
         "options": [
-          "Up to 10 keys, up to 5 fields per key",
-          "Up to 40 keys, up to 20 fields per key",
-          "Up to 100 keys, no field limit",
-          "Up to 16 keys, up to 16 fields per key"
+          "8",
+          "16",
+          "20",
+          "40"
         ],
         "correct": 1,
-        "explain": "A table can have up to 40 keys, and each key can consist of a maximum of 20 fields."
+        "explain": "A key can have up to 16 distinct fields, which is a SQL Server limit. AL technically lets you list up to 20 fields in a primary key, but only the first 16 are used."
       },
       {
         "domain": "Develop objects by using AL",
@@ -68060,28 +68069,28 @@ const EXAMS = {
       {
         "domain": "Develop objects by using AL",
         "difficulty": "hard",
-        "q": "For a table extension object (as opposed to a table object), which statement about defining keys is correct as of Business Central 2021 release wave 1 and later?",
+        "q": "Which statement about the keys of a table extension is correct in runtime 18.0 and later?",
         "options": [
-          "A single key in a table extension can include fields from the base table object or the table extension object, but not both in the same key",
-          "Keys in a table extension can include fields from both the base table object and the table extension object together within the same single key",
-          "Table extensions can never define new keys at all",
-          "Any key defined in a table extension automatically becomes the new primary key"
+          "One key can include fields from both the base table and the table extension",
+          "One key can include fields that another table extension added to the base table",
+          "A key can include only the fields that the table extension adds itself",
+          "The first key in a table extension replaces the primary key of the base table"
         ],
         "correct": 0,
-        "explain": "As of 2021 release wave 1, keys in table extension objects can include fields from either the base table object or the table extension object, but a single key can't mix fields from both — and any key defined in a table extension is always considered a secondary key."
+        "explain": "From runtime 18.0, a key in a table extension can mix base table fields with its own fields, but not with fields from another table extension. Keys in a table extension are always secondary keys."
       },
       {
         "domain": "Develop objects by using AL",
         "difficulty": "easy",
-        "q": "Which module in the 'Discover the foundation of customizing Microsoft Dynamics 365 Business Central' learning path specifically covers adding fields to, or removing fields from, an existing table without modifying its source code?",
+        "q": "Which object lets you add fields to a standard table without changing its source code?",
         "options": [
-          "Debug and deploy your extension",
-          "Work with tables",
-          "Extend and modify an existing table (table extensions)",
-          "Introduction to the development environment"
+          "A page extension",
+          "A report extension",
+          "A table extension",
+          "An enum extension"
         ],
         "correct": 2,
-        "explain": "The 'Extend and modify an existing table' module explains how to add extra fields to an existing table using table extension objects, since the source code of built-in objects can't be changed directly."
+        "explain": "A table extension adds fields, keys and triggers to an existing table. You can't change the source code of a standard table directly."
       },
       {
         "domain": "Develop objects by using AL",
@@ -68099,15 +68108,15 @@ const EXAMS = {
       {
         "domain": "Develop objects by using AL",
         "difficulty": "medium",
-        "q": "To build a report's dataset from a Query object instead of directly from tables, what must the report's data item definition include?",
+        "q": "You want to build a report's dataset from a query object. How should you set up the report?",
         "options": [
-          "The report must be marked ProcessingOnly = true",
-          "A DataItemLink property pointing directly at the query's name, with no global variable or other trigger setup required",
-          "A global variable pointing to the query object, an Integer data item, and OnPreDataItem/OnAfterGetRecord triggers",
-          "A separate XMLport that wraps the query results"
+          "Use the query as the data item's source table, and bind the columns to it",
+          "Set the DataItemLink property to the query, so its rows are joined",
+          "Use an Integer data item, and read a query variable in its triggers",
+          "Export the query with an XMLport, and use that file as the data item"
         ],
         "correct": 2,
-        "explain": "To use a query in a report's dataset definition, you add a global variable that points to the query object, define the data item as an Integer, and add OnPreDataItem and OnAfterGetRecord triggers."
+        "explain": "A query can't be the source of a data item. Declare a query variable, use an Integer data item, and open and read the query in the triggers."
       },
       {
         "domain": "Develop objects by using AL",
@@ -68166,13 +68175,13 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A query groups and totals revenue by year using a Date method on a DateTime field, and the Business Central environment uses a non-UTC time zone. What issue can occur?",
         "options": [
-          "Queries cannot use date methods at all — only reports can",
-          "The query automatically converts the result back to local time with no risk of discrepancy, since SQL Server uses the environment's time zone",
-          "The day/month/year returned can differ from the actual calendar date, because SQL Server calculates it from the UTC-converted value",
-          "The date method will always throw a compile error on DateTime fields"
+          "The query returns no rows, because date methods skip DateTime fields",
+          "The totals are wrong, because the revenue is converted to another currency",
+          "The date can differ from the local one, because SQL Server uses the UTC value",
+          "The query doesn't compile, because date methods accept only Date fields"
         ],
         "correct": 2,
-        "explain": "SQL Server processes date/time using UTC. If a solution uses a non-UTC time zone and applies a date method to a DateTime field, the corresponding UTC date can fall on the next or previous day, causing a difference between the returned value and the actual local day/month/year. Using the date method on a Date field instead avoids this."
+        "explain": "SQL Server processes date and time values in UTC, so the UTC date of a DateTime field can fall on the next or previous day. Using the date method on a Date field avoids this."
       },
       {
         "domain": "Develop objects by using AL",
@@ -68192,13 +68201,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the primary purpose of the 'this' keyword introduced for codeunits in AL?",
         "options": [
-          "It is required on every AL procedure declaration",
-          "It converts a codeunit into a Single Instance codeunit",
-          "It allows a codeunit to pass a reference to the current object as an argument to another method and improves readability of global vs. local scope",
-          "It replaces the need to declare local variables entirely"
+          "It refers to the record that the codeunit's OnRun trigger receives",
+          "It keeps one instance of the codeunit alive for the whole session",
+          "It refers to the current codeunit, for example to pass it as an argument",
+          "It refers to the object that called the current procedure"
         ],
         "correct": 2,
-        "explain": "The 'this' keyword lets a codeunit pass a reference to itself as a method argument and improves readability by clearly indicating that a symbol is a member of the object itself, similar to 'this' in C# or JavaScript."
+        "explain": "The 'this' keyword refers to the object itself, so a codeunit can pass a reference to itself as an argument. It also shows clearly that a symbol is a member of the object."
       },
       {
         "domain": "Develop objects by using AL",
@@ -68207,11 +68216,11 @@ const EXAMS = {
         "options": [
           "PermissionSetExtension",
           "PermissionSet",
-          "EntitlementObject",
-          "Codeunit User Permissions"
+          "Entitlement",
+          "Profile"
         ],
         "correct": 2,
-        "explain": "The entitlement object describes which objects a customer is entitled to use according to their license or Microsoft Entra ID role. An entitlement can only include permission set objects that reference objects within the same app."
+        "explain": "An entitlement describes which objects a customer can use, based on their license or Microsoft Entra role. It can include only permission sets that reference objects in the same app."
       },
       {
         "domain": "Develop objects by using AL",
@@ -68255,7 +68264,7 @@ const EXAMS = {
       {
         "domain": "Develop objects by using AL",
         "difficulty": "easy",
-        "q": "Which permission set scope describes a permission set that end users can copy to create their own editable version, but cannot edit directly, because it was included with Microsoft or an AppSource app?",
+        "q": "Which permission set scope describes a permission set that came with Microsoft's apps or a Marketplace app, and that users can copy but can't edit directly?",
         "options": [
           "Non-assignable",
           "User-Defined",
@@ -68263,7 +68272,7 @@ const EXAMS = {
           "Assignable"
         ],
         "correct": 2,
-        "explain": "Permission sets included with Microsoft or AppSource apps, defined as AL objects, are of type System. End users can't edit them directly but can copy them to create editable User-Defined permission sets."
+        "explain": "Permission sets that are defined as AL objects in Microsoft's apps or Marketplace apps are of type System. Users can't edit them directly, but can copy them to create editable User-Defined permission sets."
       },
       {
         "domain": "Develop objects by using AL",
@@ -68320,7 +68329,7 @@ const EXAMS = {
         "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "type": "multi",
-        "q": "Which two of the following are valid page types in Business Central, according to Microsoft's page-types training content? (Select two.)",
+        "q": "Which two of the following are valid page types in Business Central? (Select two.)",
         "options": [
           "HeadlinePart",
           "GridPart",
@@ -68331,7 +68340,7 @@ const EXAMS = {
           0,
           3
         ],
-        "explain": "CardPart and HeadlinePart are among the documented Business Central page types (along with Card, List, ListPart, Document, RoleCenter, Worksheet, ConfirmationDialog, StandardDialog, ListPlus, Navigate, and API). 'TablePart' and 'GridPart' are not Business Central page types."
+        "explain": "CardPart and HeadlinePart are page types, along with others such as Card, List, ListPart, Document, RoleCenter, Worksheet and API. TablePart and GridPart don't exist."
       },
       {
         "domain": "Develop objects by using AL",
@@ -68354,14 +68363,14 @@ const EXAMS = {
         "domain": "Develop objects by using AL",
         "difficulty": "medium",
         "type": "order",
-        "q": "Put the following steps for building a table's structure in Visual Studio Code, using the concepts covered in Business Central's 'Work with tables' training, in a logical order.",
+        "q": "Put the steps for building a new table in Visual Studio Code in a logical order.",
         "items": [
           "Identify the appropriate table type (technical and functional) for the new table",
           "Create the table object and configure its table-level properties",
           "Define fields and set the FieldClass property (Normal, FlowField, or FlowFilter) on each",
           "Define the primary key (first key in the object) and any secondary keys"
         ],
-        "explain": "Table design starts with choosing the right type of table, then creating the table object and its properties, then defining fields (including whether each is Normal, FlowField, or FlowFilter), and finally defining keys — where the first key defined becomes the primary key."
+        "explain": "Start by choosing the right type of table, then create the table object and its properties, and then define the fields. Keys come last, because they refer to fields that must already exist, and the first key that you define is the primary key."
       },
       {
         "domain": "Develop objects by using AL",
@@ -68405,28 +68414,28 @@ const EXAMS = {
       {
         "domain": "Develop objects by using AL",
         "difficulty": "medium",
-        "q": "Which module in the 'Discover the foundation of customizing' learning path teaches how to add or remove fields from an existing page's layout without modifying the base object's source code?",
+        "q": "Which object lets you add fields to a standard page, or hide existing ones, without changing its source code?",
         "options": [
-          "Work with pages",
-          "Extend and modify an existing page (page extensions)",
-          "Work with entitlements and permission sets",
-          "Debug and deploy your extension"
+          "A table extension",
+          "A page extension",
+          "A report extension",
+          "An enum extension"
         ],
         "correct": 1,
-        "explain": "The 'Extend and modify an existing page' module explains how to add or remove fields from an existing page using page extension objects, and how the Page Designer can be used to change a page's layout."
+        "explain": "A page extension changes the layout and actions of an existing page, for example by adding or hiding fields. You can't change the source code of a standard page directly."
       },
       {
         "domain": "Develop objects by using AL",
         "difficulty": "easy",
         "q": "Within a report object's dataset, which of these can serve as a column?",
         "options": [
-          "Only fields marked as part of the primary key",
-          "Only calculated FlowFields",
-          "A field in a table, a variable, an expression, or a caption unrelated to any specific table",
-          "Only fields that exist directly in the underlying table"
+          "A table field or a FlowField, but not a variable",
+          "A table field or a caption, but not an expression",
+          "A table field, a variable, an expression or a caption",
+          "A table field or a variable, but not a caption"
         ],
         "correct": 2,
-        "explain": "A report column can be a field in a table, a variable, an expression, or even a caption that isn't related to a specific table — not just table fields."
+        "explain": "A report column can be a field in a table, a variable, an expression, or a caption that isn't related to a specific table."
       },
       {
         "domain": "Develop objects by using AL",
@@ -68485,13 +68494,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In AL, what is the key limitation of the Option data type compared to an Enum object?",
         "options": [
-          "Option values are stored as text, while Enum values are stored as GUIDs",
-          "Option variables cannot be converted to integers, while Enum values can",
-          "An Option's value list must be redefined in every object that reuses it, and Options in a table field aren't extendable via table extension",
-          "Options can only be used as page controls, never as table fields"
+          "Its values are stored as text, so they can't be compared as numbers",
+          "Its values can't be converted to integers, so you can't calculate with them",
+          "Its values must be redefined wherever you reuse them, and can't be extended",
+          "Its values can be used only in variables, so a table field can't store them"
         ],
         "correct": 2,
-        "explain": "An Option is a zero-based enumerator whose values are stored as integers, but if you want to reuse the same list elsewhere you must redefine every value, and Options on a table field aren't extendable with a table extension — this is why Enum objects, which are separate reusable and extensible objects, are preferred."
+        "explain": "An Option stores its values as integers, but you must redefine the list everywhere you reuse it, and a table extension can't extend it. An enum is a separate object that's reusable and can be extensible."
       },
       {
         "domain": "Develop user experiences and logic by using AL",
@@ -68524,13 +68533,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What problem can occur if an enum value's Caption contains a comma, such as Caption = 'Diamond Level, with bonus'?",
         "options": [
-          "The enum automatically becomes non-extensible",
-          "The AL compiler refuses to build the project",
-          "Nothing; commas in captions are fully supported with no side effects",
-          "The caption can display across multiple lines in the UI, and the value selected in the UI may not correspond to the value saved in the database"
+          "The enum can't be extended by other apps until you remove the comma",
+          "The AL compiler reports an error, and the project doesn't build",
+          "The caption is cut off at the comma, but the right value is saved",
+          "The caption can span several lines, and the wrong value can be saved"
         ],
         "correct": 3,
-        "explain": "Having a comma in an enum value's caption can cause it to display over multiple lines in the UI, and the value the user appears to select may not correspond to what's actually saved — which is why AppSourceCop warns if .xlf files contain commas in enum captions."
+        "explain": "A comma in an enum caption can make it display over several lines, and the value that the user selects might not be the one that's saved. AppSourceCop warns about commas in the enum captions of .xlf files."
       },
       {
         "domain": "Develop user experiences and logic by using AL",
@@ -68563,18 +68572,18 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "AL procedures can now specify a complex return type directly in the signature, for example: procedure GetCustomerByName(Name: Text): record Customer. What is the main benefit of this over the older pattern of passing a var Customer parameter?",
         "options": [
-          "It allows the procedure to run faster at the database engine level",
-          "It is required for all AL procedures since Business Central 2023",
-          "It simplifies code and lets you call members directly on the returned value in expressions, e.g. inside an IF statement",
-          "It removes the need to declare any local variables at all"
+          "The database reads the record faster than with a var parameter",
+          "The procedure can return several records of different types at once",
+          "You can use the returned value directly in an expression, such as an if condition",
+          "The returned record is saved to the database when the procedure ends"
         ],
         "correct": 2,
-        "explain": "Returning a complex type (like a Record) directly from a procedure simplifies the code and lets you access members of the returned value directly in expressions, such as calling a field on the result inside an IF statement."
+        "explain": "When a procedure returns a complex type such as a record, you can use its members directly in an expression, for example in an if statement."
       },
       {
         "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
-        "q": "Which three participants are involved in AL's event-based architecture, according to Microsoft's training content?",
+        "q": "Which three participants are involved in AL's event-based architecture?",
         "options": [
           "The codeunit, the table, and the page",
           "The trigger, the handler, and the event listener",
@@ -68582,20 +68591,20 @@ const EXAMS = {
           "The sender, the receiver, and the broker"
         ],
         "correct": 2,
-        "explain": "The three participants in AL's event-based architecture are the event (a declaration of an occurrence of change), the publisher (the object containing the event publisher function), and the subscriber (the function that listens for and handles the event)."
+        "explain": "The event declares an occurrence or change, the publisher is the object that contains the event, and the subscriber is the method that listens for the event and handles it."
       },
       {
         "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "q": "What is the key difference between a Business event and an Integration event in AL?",
         "options": [
-          "Integration events can only be subscribed to once per app, while Business events can be subscribed to unlimited times, which is the formal contract that Business events promise to subscribing ISVs",
-          "Business events cannot include sender information, while Integration events always do",
-          "Business events carry a formal contract that promises the event signature will not change in future releases; Integration events don't carry that same promise and can change over time",
-          "Business events are only raised on tables, while Integration events are only raised on pages, and that placement is what decides how each event can change over time"
+          "Integration events accept one subscriber, while business events accept any number of subscribers",
+          "Business events can't include the sender, while integration events always include the sender",
+          "Business events promise a signature that won't change, while integration events can change over time",
+          "Business events are raised only from tables, while integration events are raised only from pages"
         ],
         "correct": 2,
-        "explain": "Business events are custom events, published by ISVs including Microsoft, that define a formal contract promising their signature won't change in future releases. Integration events don't carry that same promise and can change over time."
+        "explain": "A business event is a formal contract that its signature won't change in future releases. An integration event doesn't carry that promise and can change over time."
       },
       {
         "domain": "Develop user experiences and logic by using AL",
@@ -68615,26 +68624,26 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In the [IntegrationEvent(IncludeSender, GlobalVarAccess)] attribute, what does setting the first parameter (IncludeSender) to true allow?",
         "options": [
-          "It disables the event for per-tenant extensions",
-          "It allows subscribers to access the publishing object instance and its other functions",
-          "It automatically makes the event a Business event instead of an Integration event for all subscribers",
-          "It allows the event to run twice for redundancy"
+          "Subscribers can change the global variables of the publishing object",
+          "Subscribers can use a sender parameter that references the publishing object",
+          "Subscribers can raise the same event again from their own code",
+          "Subscribers can run in a separate transaction from the publishing object"
         ],
         "correct": 1,
-        "explain": "If IncludeSender is set to true on an IntegrationEvent, subscribers can access the publishing object, and therefore call other functions on that same instance. The second parameter, GlobalVarAccess, is deprecated and should always be false."
+        "explain": "With IncludeSender set to true, a subscriber can declare a sender parameter and call methods on the publishing object. Avoid the second parameter, GlobalVarAccess, and pass values as event parameters instead."
       },
       {
         "domain": "Develop user experiences and logic by using AL",
         "difficulty": "hard",
         "q": "An event is declared as an isolated event using [InternalEvent(false, true)]. If one of several subscribers to that event throws an error, what happens?",
         "options": [
-          "Isolated events cannot throw errors by design",
-          "The entire operation fails and every subscriber's database changes are rolled back",
-          "The publisher itself is rolled back but subscribers are unaffected",
-          "Only that subscriber's own transaction (and its database changes) are rolled back; execution continues to the next subscriber or back to the caller"
+          "The error is ignored, and that subscriber's changes are saved",
+          "The whole operation fails, and every subscriber's changes are rolled back",
+          "The publisher's changes are rolled back, and the subscribers' changes are saved",
+          "That subscriber's changes are rolled back, and execution continues"
         ],
         "correct": 3,
-        "explain": "Isolated events separate each subscriber into its own transaction. If a subscriber's code errors, only that subscriber's transaction (and its database Modify/Delete/Insert changes) roll back, and execution continues to the next subscriber or is handed back to the caller — the publisher's code keeps running."
+        "explain": "Each subscriber to an isolated event runs in its own transaction. If one fails, only its changes roll back, and execution continues with the next subscriber or returns to the publisher."
       },
       {
         "domain": "Develop user experiences and logic by using AL",
@@ -68654,13 +68663,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In AL, what is the purpose of the interface object type?",
         "options": [
-          "It replaces the need for permission sets",
-          "It automatically generates a REST API from a codeunit",
-          "It defines a syntactical contract of method signatures that a nonabstract codeunit or extensible enum must implement, without containing any code itself",
-          "It is a special kind of table used only for temporary data"
+          "It groups permission sets, so you can assign them to users together",
+          "It publishes the procedures of a codeunit as REST API endpoints",
+          "It defines a contract of methods for codeunits or enums to implement",
+          "It holds temporary records that several codeunits can share"
         ],
         "correct": 2,
-        "explain": "An AL interface declares an interface name along with method signatures only (no code); codeunits (or extensible enums) that implement the interface must use the implements keyword and provide the actual logic."
+        "explain": "An interface defines which methods an implementer offers, and codeunits or enums use the implements keyword to implement it. A method can have a default implementation, but methods without a body must be implemented."
       },
       {
         "domain": "Develop user experiences and logic by using AL",
@@ -68719,13 +68728,13 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "Which statement about try methods (TryFunction) in AL is correct?",
         "options": [
-          "Any database write transactions performed inside a try method are automatically rolled back if the try method fails, so the default server configuration allows them in try methods",
-          "Try methods can return any user-defined data type",
-          "Try methods always throw the error, even when their return value is used in an if-statement",
-          "Database write transactions inside a try method are NOT rolled back, and by default the server configuration even prevents including a write transaction in a try method"
+          "Database changes in a try method are rolled back automatically if it fails",
+          "A try method can have any return type that you declare, such as a record",
+          "A try method always stops the calling code when an error occurs",
+          "Database changes in a try method aren't rolled back if it fails"
         ],
         "correct": 3,
-        "explain": "Changes made to the database by a try method are not rolled back, and by default Business Central server configuration prevents including database write transactions inside a try method (doing so causes a runtime error). Try methods can't have a user-defined return type — only the Boolean try-success value."
+        "explain": "Changes that a try method makes to the database aren't rolled back when it fails. Business Central online allows write transactions in try methods, while on-premises servers block them by default."
       },
       {
         "domain": "Develop user experiences and logic by using AL",
@@ -68771,13 +68780,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which statement about SetRange versus SetFilter in AL is correct?",
         "options": [
-          "SetFilter can only be used on primary key fields",
-          "SetFilter accepts a string of filter conditions (such as >, <, .., &, |), while SetRange only accepts a From/To value pair for equality-based ranges",
-          "SetRange can express 'greater than' or 'less than' conditions, but SetFilter cannot",
-          "SetRange and SetFilter are exact synonyms with no functional difference"
+          "SetFilter works only on primary key fields, while SetRange works on any field",
+          "SetFilter accepts filter expressions, while SetRange takes a value or a range",
+          "SetFilter takes only exact values, while SetRange accepts operators such as <",
+          "SetFilter sorts the records in the table, while SetRange limits which are read"
         ],
         "correct": 1,
-        "explain": "SetRange lets you specify a From/To value for a field but can't express greater-than/less-than conditions. SetFilter accepts a string with operators like >, <, <>, .., &, and | for more complex filter expressions."
+        "explain": "SetRange sets a single value or a from/to range. SetFilter accepts an expression with operators such as >, <, <>, .., & and |."
       },
       {
         "domain": "Develop user experiences and logic by using AL",
@@ -68800,7 +68809,7 @@ const EXAMS = {
         "domain": "Develop user experiences and logic by using AL",
         "difficulty": "medium",
         "type": "multi",
-        "q": "Which two of the following are among the three types of events described in Business Central's event-based architecture training? (Select two.)",
+        "q": "Which two of the following are types of events in Business Central's event-based architecture? (Select two.)",
         "options": [
           "Trigger events",
           "Business events",
@@ -68811,7 +68820,7 @@ const EXAMS = {
           0,
           1
         ],
-        "explain": "The training describes three types of events: Business, Integration, and Trigger events. 'Scheduled events' and 'Webhook events' are not part of this AL event taxonomy."
+        "explain": "AL events include business, integration and trigger events. Webhook events and scheduled events aren't AL event types."
       },
       {
         "domain": "Develop user experiences and logic by using AL",
@@ -68848,65 +68857,65 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which statement about local versus global procedures in AL is correct?",
         "options": [
-          "Local procedures can be called from other AL objects, while global procedures cannot",
-          "Local procedures must always return a Boolean value",
-          "Global procedures (declared without the local keyword) can be called from other objects; local procedures can only be called from within the same object",
-          "There is no difference; 'local' is purely a naming convention with no functional effect"
+          "Local procedures can be called from other objects, while global ones can't",
+          "Local procedures can't have parameters, while global ones can",
+          "Global procedures can be called from other objects, while local ones can't",
+          "Global procedures run on the server, while local ones run on the client"
         ],
         "correct": 2,
-        "explain": "A procedure declared without the local keyword is global and can be called from other AL objects; a procedure declared as local can only be called from within the object where it's defined."
+        "explain": "A procedure without the local keyword is global, so other objects can call it. A local procedure can be called only from the object that defines it."
       },
       {
         "domain": "Develop user experiences and logic by using AL",
         "difficulty": "easy",
         "q": "Which built-in AL method retrieves the text of the most recent error raised by Business Central, typically used after a try-method call returns false?",
         "options": [
-          "TestField()",
-          "Error()",
+          "ClearLastError()",
+          "GetLastErrorCallStack()",
           "GetLastErrorText()",
-          "Confirm()"
+          "GetLastErrorCode()"
         ],
         "correct": 2,
-        "explain": "GetLastErrorText() retrieves the text of the last error generated by Business Central, commonly used to display a friendlier message after a try method call returns false."
+        "explain": "GetLastErrorText() returns the text of the last error, for example to show a friendlier message after a try method returns false. The other methods clear the error, or return its call stack or code."
       },
       {
         "domain": "Test and monitor AL code",
         "difficulty": "medium",
-        "q": "According to Microsoft's app-testing guidance, why should a developer avoid testing an AppSource-bound extension only in an on-premises deployment before submission?",
+        "q": "Why shouldn't you test a Microsoft Marketplace app only in an on-premises deployment before you submit it?",
         "options": [
-          "On-premises deployments don't support the AL debugger",
-          "AppSource apps can only be installed on-premises, so online testing is irrelevant",
-          "On-premises testing is slower and has no bearing on the result",
-          "Testing only on-premises might miss errors that would show up when running online, which is the environment Microsoft validates against"
+          "On-premises deployments can't install apps that use an affix",
+          "On-premises deployments can't assign an app's permission sets",
+          "On-premises deployments can't be debugged from Visual Studio Code",
+          "On-premises tests might miss errors that appear when the app runs online"
         ],
         "correct": 3,
-        "explain": "The guidance states you should always test in a Business Central online environment, because testing only on-premises might miss errors that would surface online — and Microsoft validates apps online using Docker-based builds matching the current production version."
+        "explain": "Always test in a Business Central online environment, because tests that run only on-premises might miss errors that show up online."
       },
       {
         "domain": "Test and monitor AL code",
         "difficulty": "medium",
-        "q": "When testing an extension before AppSource submission, why is it recommended NOT to test using a user assigned the SUPER permission set?",
+        "q": "Before a Microsoft Marketplace submission, why shouldn't you test your extension as a user with the SUPER permission set?",
         "options": [
-          "A SUPER user can do everything without restriction, so permission-related bugs in the extension won't be caught",
-          "SUPER users can't access the AL debugger",
-          "SUPER users are disabled by default in sandbox environments",
-          "SUPER is only valid for on-premises deployments"
+          "SUPER has no restrictions, so missing permissions go unnoticed",
+          "SUPER can't be used to debug an extension from Visual Studio Code",
+          "SUPER hides the pages and actions that an extension adds",
+          "SUPER is turned off by default in sandbox environments"
         ],
         "correct": 0,
-        "explain": "A SUPER user can do everything without issue, so testing with that permission set won't catch true app bugs related to missing permissions. Instead, testing should use a user with only BUS FULL ACCESS, LOCAL, and the extension's own permission sets."
+        "explain": "A user with SUPER can do everything, so you won't notice missing permissions. Test with a user who has only BUS FULL ACCESS, LOCAL and the extension's own permission sets."
       },
       {
         "domain": "Test and monitor AL code",
         "difficulty": "medium",
         "q": "What is the primary purpose of the in-client page scripting tool in the Business Central web client?",
         "options": [
-          "To profile SQL query performance for a page",
-          "To generate AL code automatically from a page layout",
-          "To record UI interactions and replay them automatically for user acceptance testing (UAT), reporting whether each step succeeds or fails",
-          "To translate captions on a page into another language"
+          "To measure how long SQL queries take when a page opens",
+          "To generate AL code for a page from the recorded steps",
+          "To record and replay UI steps, for example for acceptance testing",
+          "To translate a page's captions into another language"
         ],
         "correct": 2,
-        "explain": "The page scripting tool records interactions with the UI (opening pages, selecting actions, filling fields) and can replay them to automatically repeat the same actions, giving real-time success/failure feedback per step — commonly used for user acceptance testing (UAT)."
+        "explain": "The tool records actions in the web client and replays them, and shows whether each step succeeds or fails. It's often used for user acceptance testing (UAT)."
       },
       {
         "domain": "Test and monitor AL code",
@@ -68926,26 +68935,26 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "What is a documented limitation of the Business Central page scripting tool?",
         "options": [
-          "It requires a paid Azure DevOps subscription to function",
-          "It cannot record any actions performed through standard AL-driven pages",
-          "It focuses on capturing actions coming from executing AL code and can't automate things like control add-ins, embedded Power BI reports, or anything outside the web client experience",
-          "It only works with the Windows client, not the web client"
+          "It can't record values that users enter in page fields",
+          "It can't replay a recording more than once",
+          "It can't automate control add-ins or embedded Power BI reports",
+          "It can't run in the Business Central web client"
         ],
         "correct": 2,
-        "explain": "The page scripting tool focuses on capturing actions from executing AL code — it is not a generic HTML automation tool, so it can't automate control add-ins, embedded Power BI reports, or anything outside the Business Central web client experience."
+        "explain": "The tool captures actions that come from running AL code. It isn't a general HTML automation tool, so control add-ins, embedded Power BI reports and anything outside the web client are out of reach."
       },
       {
         "domain": "Test and monitor AL code",
         "difficulty": "medium",
-        "q": "In Business Central, telemetry can be enabled at which two levels (pick the description that correctly reflects both)?",
+        "q": "At which levels can you enable telemetry in Business Central?",
         "options": [
-          "Only for on-premises deployments, not for Business Central online",
-          "Only inside the AL debugger session, not persisted anywhere",
-          "At the environment level and at the app/extension level, each sending data to an Azure Application Insights resource",
-          "Only at the environment level; per-extension telemetry doesn't exist"
+          "Only for a whole environment, not for a single app",
+          "Only for a single app, not for a whole environment",
+          "For a whole environment, and for an individual app",
+          "For an individual company, and for an individual user"
         ],
         "correct": 2,
-        "explain": "Telemetry in Business Central can be enabled at the environment level and separately at the app/extension level (via an Application Insights connection string in app.json), and both online and on-premises deployments can emit telemetry to Azure Application Insights."
+        "explain": "You can enable telemetry for an environment, and separately for an app with a connection string in app.json. Both send data to Azure Application Insights."
       },
       {
         "domain": "Test and monitor AL code",
@@ -68965,18 +68974,18 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "In Application Insights, Business Central telemetry is stored as traces in Azure Monitor Logs. Which query language is used to write log queries against this data?",
         "options": [
-          "DAX",
+          "Data Analysis Expressions (DAX)",
           "Kusto Query Language (KQL)",
-          "GraphQL",
-          "T-SQL"
+          "Graph Query Language (GraphQL)",
+          "Transact-SQL (T-SQL)"
         ],
         "correct": 1,
-        "explain": "Telemetry from Business Central is stored in Azure Monitor Logs in the traces table, and log queries against it are written in the Kusto Query Language (KQL) — for example, 'traces | take 100 | sort by timestamp desc'."
+        "explain": "Business Central telemetry is stored in the traces table, and you query it with the Kusto Query Language (KQL), for example 'traces | take 100 | sort by timestamp desc'."
       },
       {
         "domain": "Test and monitor AL code",
         "difficulty": "medium",
-        "q": "Which of the following is NOT one of the operation categories Business Central currently offers telemetry on, according to Microsoft's training content?",
+        "q": "Which of the following is NOT an operation category that Business Central offers telemetry on?",
         "options": [
           "Long running operation (slow SQL queries)",
           "Report generation",
@@ -68984,33 +68993,33 @@ const EXAMS = {
           "Client-side JavaScript rendering time"
         ],
         "correct": 3,
-        "explain": "Documented telemetry operation categories include Authorization, Company lifecycle, Long running operation (SQL query), Report generation, and Web service requests. 'Client-side JavaScript rendering time' is not one of them."
+        "explain": "Telemetry covers areas such as authorization, company lifecycle, long running SQL queries, report generation and web service requests. It doesn't measure client-side JavaScript rendering time."
       },
       {
         "domain": "Test and monitor AL code",
         "difficulty": "medium",
-        "q": "To send Business Central telemetry to a specific Azure Application Insights resource, what must be entered on the Application Insights Key page in the Business Central administration center?",
+        "q": "You want a Business Central environment to send telemetry to an Azure Application Insights resource. What do you enter in the Business Central administration center?",
         "options": [
-          "The SQL Server connection string",
-          "The Azure subscription ID",
-          "The resource's connection string or instrumentation key",
-          "The tenant's Microsoft Entra ID application client secret"
+          "The resource's subscription ID",
+          "The resource's region and group",
+          "The resource's connection string",
+          "The resource's instrumentation key"
         ],
         "correct": 2,
-        "explain": "After creating an Application Insights resource in Azure, you enter its connection string or instrumentation key for the environment in the Business Central administration center, which triggers a required environment restart. Microsoft recommends the connection string, because support for instrumentation key ingestion ended on March 31, 2025."
+        "explain": "In the Logging telemetry pane, turn on Enable telemetry and enter the resource's connection string. Current versions no longer use the instrumentation key, and saving triggers a restart of the environment."
       },
       {
         "domain": "Test and monitor AL code",
         "difficulty": "medium",
         "q": "How is Azure Application Insights typically billed?",
         "options": [
-          "Per AL object deployed",
-          "Based on the volume of telemetry data ingested and how long the data is retained",
-          "A flat monthly fee regardless of usage",
-          "Per Business Central user license"
+          "By the number of AL objects that send telemetry",
+          "By the volume of data ingested and how long it's kept",
+          "By a flat monthly fee for each environment",
+          "By the number of licensed Business Central users"
         ],
         "correct": 1,
-        "explain": "Azure Application Insights is billed based on the volume of telemetry data sent (data ingestion) and how long you want the data retained (data retention)."
+        "explain": "Application Insights billing is based on how much telemetry you send and how long you keep it."
       },
       {
         "domain": "Test and monitor AL code",
@@ -69049,13 +69058,13 @@ const EXAMS = {
           "PerTenantExtensionCop"
         ],
         "correct": 1,
-        "explain": "UICop enforces rules for extensions meant to customize the Web Client experience, distinct from CodeCop (general coding guidelines), AppSourceCop (AppSource submission rules), and PerTenantExtensionCop (per-tenant extension rules)."
+        "explain": "UICop enforces rules for extensions meant to customize the Web Client experience, distinct from CodeCop (general coding guidelines), AppSourceCop (Microsoft Marketplace submission rules), and PerTenantExtensionCop (per-tenant extension rules)."
       },
       {
         "domain": "Test and monitor AL code",
         "difficulty": "medium",
         "type": "multi",
-        "q": "Which two of the following recommendations are part of Microsoft's guidance for testing an extension before submitting it to AppSource? (Select two.)",
+        "q": "Which two of the following are recommended when you test an extension before you submit it to Microsoft Marketplace? (Select two.)",
         "options": [
           "Test 100% of the app's functionality yourself; Microsoft will not test all of it for you",
           "Always test using a SUPER user so you can see every possible feature",
@@ -69066,37 +69075,37 @@ const EXAMS = {
           0,
           3
         ],
-        "explain": "Guidance calls for testing 100% of the app's functionality (Microsoft won't test it all for you) and confirming the extension can be installed/published/uninstalled/republished cleanly. Testing should avoid SUPER users and should be done online, not only on-premises."
+        "explain": "Test all of the app's functionality yourself, and check that it can be installed, published, uninstalled and republished without errors. Test online, and don't use a SUPER user."
       },
       {
         "domain": "Test and monitor AL code",
         "difficulty": "medium",
         "type": "multi",
-        "q": "Which two of the following are true about Business Central telemetry, per Microsoft's Application Insights training content? (Select two.)",
+        "q": "Which two of the following are true about Business Central telemetry? (Select two.)",
         "options": [
-          "App/extension-level telemetry is enabled by setting an Application Insights connection string in the app's app.json manifest",
-          "Enabling the environment-level Application Insights key never requires a restart",
-          "Telemetry data is stored as traces and queried using the Kusto Query Language (KQL)",
-          "Telemetry is only available for Business Central online, never for on-premises deployments"
+          "Telemetry for an app is enabled with an Application Insights connection string in the app.json file",
+          "Turning on telemetry for an environment doesn't require a restart of the environment",
+          "Telemetry data is stored as traces and queried with the Kusto Query Language (KQL)",
+          "Telemetry is available only for Business Central online, and not for on-premises deployments"
         ],
         "correct": [
           0,
           2
         ],
-        "explain": "Per-extension telemetry is enabled via a connection string in app.json, and telemetry data is queried as traces using KQL. Both online and on-premises environments can emit telemetry, and setting the Application Insights key does trigger a required environment restart."
+        "explain": "An app gets its own telemetry through a connection string in app.json, and you query the traces with KQL. Telemetry works online and on-premises, and turning it on for an online environment triggers a restart."
       },
       {
         "domain": "Test and monitor AL code",
         "difficulty": "medium",
         "type": "order",
-        "q": "Put the following steps for enabling environment-level Application Insights telemetry for a Business Central environment in the correct order.",
+        "q": "Put the steps for enabling telemetry for a Business Central online environment in the correct order.",
         "items": [
-          "Create an Application Insights resource in Azure and note its instrumentation key",
-          "In the Business Central administration center, open the target environment and select Application Insights Key",
-          "Enter the instrumentation key in the Instrumentation Key field and select Save",
-          "Allow the environment to restart, which is triggered automatically after saving"
+          "Create an Application Insights resource in Azure and copy its connection string",
+          "In the Business Central administration center, open the environment and select Define for telemetry",
+          "Turn on Enable telemetry, enter the connection string and save",
+          "Let the environment restart, which is triggered automatically"
         ],
-        "explain": "You first provision the Application Insights resource in Azure to get an instrumentation key, then navigate to the environment in the Business Central administration center, enter the key and save, which automatically triggers the required environment restart."
+        "explain": "You need the Application Insights resource first, because its connection string goes into the environment's telemetry settings. Saving the change triggers a restart."
       },
       {
         "domain": "Test and monitor AL code",
@@ -69114,15 +69123,15 @@ const EXAMS = {
       {
         "domain": "Integrate Business Central with other applications",
         "difficulty": "medium",
-        "q": "In the sandbox environment for a Business Central tenant, what is the documented maximum number of API requests allowed per minute?",
+        "q": "How many Business Central API requests can each user or service principal submit within a five-minute sliding window?",
         "options": [
-          "1000",
-          "300",
-          "100",
-          "600"
+          "Up to 600",
+          "Up to 6,000",
+          "Up to 10,000",
+          "Up to 60,000"
         ],
         "correct": 1,
-        "explain": "The sandbox environment allows a maximum of 300 requests per minute, while the production environment allows up to 600 requests per minute."
+        "explain": "The limit applies to each user or service principal: 6,000 requests in a five-minute sliding window. A client that goes over it gets an HTTP 429 response and should retry later."
       },
       {
         "domain": "Integrate Business Central with other applications",
@@ -69179,15 +69188,15 @@ const EXAMS = {
       {
         "domain": "Integrate Business Central with other applications",
         "difficulty": "medium",
-        "q": "What is a 'deep insert' in the context of the Business Central API, and why is it recommended?",
+        "q": "What's a deep insert in the Business Central API?",
         "options": [
-          "A database-level bulk insert bypassing business logic entirely",
-          "A batch of 20,000 unrelated records inserted at once",
-          "An insert performed directly against SQL Server rather than through the API",
-          "A single POST request that creates a parent entity along with its related child entities (e.g., a sales order with its sales lines) in one call"
+          "A bulk insert that writes records without running business logic",
+          "A batch request that inserts many unrelated records at once",
+          "An insert that runs on SQL Server instead of through the API",
+          "A single POST request that creates a parent and its child entities"
         ],
         "correct": 3,
-        "explain": "A deep insert lets you send a parent entity together with related child entities — such as a new sales order along with all of its sales lines — in a single POST request, reducing round trips."
+        "explain": "A deep insert creates a parent entity together with its child entities in one POST request, such as a sales order with its lines. It reduces the number of round trips."
       },
       {
         "domain": "Integrate Business Central with other applications",
@@ -69205,67 +69214,67 @@ const EXAMS = {
       {
         "domain": "Integrate Business Central with other applications",
         "difficulty": "medium",
-        "q": "Which module in the 'Interface with Microsoft Dynamics 365 Business Central' learning path specifically explains the terminology and differences between SOAP and OData web services and how to configure them?",
+        "q": "Which object can you publish as an OData web service, but not as a SOAP web service?",
         "options": [
-          "Work with the API",
-          "Use Azure Functions with Business Central",
-          "Work with web services",
-          "Access REST services from within Business Central"
+          "A codeunit",
+          "A page",
+          "A query",
+          "A table"
         ],
         "correct": 2,
-        "explain": "The 'Work with web services' module explains the terminology and differences between SOAP and OData, and how to configure these services in Business Central — distinct from the dedicated API module."
+        "explain": "Queries can be published as OData web services but don't support SOAP. Codeunits and your own pages can use both, but SOAP is deprecated and Microsoft's UI pages can't be published as SOAP web services from version 29.0. A table can't be published as a web service directly."
       },
       {
         "domain": "Integrate Business Central with other applications",
         "difficulty": "medium",
-        "q": "Which module in the interface-with-Business-Central learning path teaches how to build and integrate JavaScript-based UI extensions on a page, and how to connect them with Azure Functions?",
+        "q": "Which AL object lets you add a custom JavaScript-based UI to a Business Central page?",
         "options": [
-          "Use AL-controlled barcode scanning",
-          "Build control add-in objects",
-          "Work with the API",
-          "Access REST services from within Business Central"
+          "A page extension",
+          "A control add-in",
+          "A page customization",
+          "A profile"
         ],
         "correct": 1,
-        "explain": "The 'Build control add-in objects' module covers building control add-ins with JavaScript in AL, applying the Business Central look and feel, and connecting a control add-in with an Azure function."
+        "explain": "A control add-in references JavaScript and style sheet files and shows a custom control on a page. It exchanges data with AL through procedures and events."
       },
       {
         "domain": "Integrate Business Central with other applications",
         "difficulty": "medium",
-        "q": "According to the Azure Functions training content, which prior skill is listed as a prerequisite alongside AL, given that Azure Functions used with Business Central are typically written in that language?",
+        "q": "You want to move logic from a .NET class library to an Azure Function that Business Central calls. Which language lets you reuse the .NET code directly?",
         "options": [
           "C#",
           "JavaScript",
-          "PowerShell",
+          "Java",
           "Python"
         ],
         "correct": 0,
-        "explain": "The 'Use Azure Functions with Dynamics 365 Business Central' module lists a basic understanding of AL and C# programming languages as prerequisites, since the Azure Functions covered are built in C#."
+        "explain": "C# functions run on .NET, so they can reference and reuse existing .NET code. Business Central then calls the function over HTTP from AL."
       },
       {
         "domain": "Integrate Business Central with other applications",
         "difficulty": "easy",
-        "q": "What capability does the 'Use AL-controlled barcode scanning' module (part of the Interface-with-Business-Central path) add to Business Central?",
+        "q": "Where does Business Central offer native support for barcode scanning?",
         "options": [
-          "It configures SQL Server full-text search",
-          "It is used exclusively for report layout barcodes",
-          "It replaces the need for XMLports when importing data",
-          "It explains barcode scanning capabilities available in the mobile application and in the AL language"
+          "In the administration center, for each environment",
+          "In report layouts, through barcode fonts",
+          "In XMLports, when they import scanned data",
+          "In the mobile app, and through the AL language"
         ],
         "correct": 3,
-        "explain": "This module explains how Business Central provides barcode scanning capabilities in the mobile application and through the AL language, as part of the broader set of ways to interface with Business Central."
+        "explain": "The mobile app can scan barcodes with the device's camera or a built-in scanner, and AL code can start a scan and handle the result."
       },
       {
         "domain": "Integrate Business Central with other applications",
         "difficulty": "hard",
         "q": "Which statement correctly reflects a difference between regular OData web services and the Business Central API?",
         "options": [
-          "The API can only be used for read operations, never for create or update",
-          "The API and OData web services are functionally identical with no meaningful differences, so either one can be swapped for the other in any integration",
-          "OData supports OAuth authentication while the API only supports Basic authentication",
-          "API pages are versioned and built for integration, while OData services can expose UI pages that change between updates"
+          "The API only reads data, while OData services can also create and update records",
+          "The API needs SOAP clients, while OData services accept any REST client",
+          "The API supports only Basic authentication, while OData services support OAuth",
+          "The API uses versioned pages for integration, while OData can expose UI pages that change"
         ],
         "correct": 3,
-        "explain": "API pages are versioned, webhook-supported REST services built for reliable integration, and they're the preferred way to integrate with Business Central. OData web services can expose UI pages, whose fields can change between updates."
+        "explain": "API pages are versioned, support webhooks and are the preferred way to integrate. OData web services can expose UI pages, whose fields can change between updates."
       },
       {
         "domain": "Integrate Business Central with other applications",
@@ -69273,16 +69282,16 @@ const EXAMS = {
         "type": "multi",
         "q": "Which two of the following are documented Business Central API limits? (Select two.)",
         "options": [
-          "A maximum of 50 requests per minute in production",
+          "A maximum of 600 requests per user in five minutes",
           "A maximum of 20,000 entities per page",
-          "Unlimited run time for any single request",
-          "A maximum of 100 simultaneous requests"
+          "A maximum run time of 30 minutes per request",
+          "A maximum of 100 active or queued connections per user"
         ],
         "correct": [
           1,
           3
         ],
-        "explain": "Documented limits include a maximum of 100 simultaneous requests and 20,000 entities per page. Production actually allows up to 600 requests per minute (not 50), and requests time out after 10 minutes of run time."
+        "explain": "A response can hold up to 20,000 entities per page, and each user can have up to 100 active or queued connections. Each user can send 6,000 requests in five minutes, and an OData request times out after 8 minutes."
       },
       {
         "domain": "Integrate Business Central with other applications",
@@ -69305,27 +69314,27 @@ const EXAMS = {
         "domain": "Integrate Business Central with other applications",
         "difficulty": "medium",
         "type": "order",
-        "q": "Put the following steps for connecting a Business Central control add-in to an Azure Function in the correct order, based on the 'Build control add-in objects' training content.",
+        "q": "You're building a control add-in that gets its data from an Azure Function. Put the development steps in a logical order.",
         "items": [
-          "Build the control add-in's HTML/JavaScript resources and apply the Business Central look and feel",
-          "Create the control add-in object in AL and reference the JavaScript resources",
-          "Handle asynchronous considerations between the control add-in and AL code",
-          "Connect the control add-in with an Azure Function to call external logic"
+          "Create the JavaScript and style sheet files for the control",
+          "Declare a controladdin object that references the files and declares its events",
+          "Add the control to a page as a usercontrol",
+          "Handle the control's event in AL, and call the Azure Function with HttpClient"
         ],
-        "explain": "The module sequence covers first applying the Business Central look and feel to the control add-in's front-end resources, then building/wiring the AL control add-in object, then handling the asynchronous nature of the JavaScript-to-AL communication, and finally connecting the control add-in with an Azure Function."
+        "explain": "The controladdin object needs the script files, and the page needs the controladdin object. Once the control is on the page, its event triggers can run AL code that calls the function."
       },
       {
         "domain": "Integrate Business Central with other applications",
         "difficulty": "medium",
         "q": "In Business Central, which class of built-in AL data types is used to read and construct JSON payloads when calling or receiving data from an external REST service?",
         "options": [
-          "Dictionary / List",
-          "XmlDocument / XmlNode",
-          "TextBuilder / BigText",
-          "JsonObject / JsonArray / JsonToken"
+          "Dictionary and List",
+          "XmlDocument and XmlNode",
+          "TextBuilder and BigText",
+          "JsonObject and JsonArray"
         ],
         "correct": 3,
-        "explain": "The JsonObject, JsonArray, and JsonToken data types are used to read and construct JSON data in AL when working with REST services, as covered in the 'Use and read JSON in Business Central' unit."
+        "explain": "JsonObject and JsonArray, together with JsonToken and JsonValue, read and build JSON in AL when you work with REST services."
       },
       {
         "domain": "Integrate Business Central with other applications",
@@ -69465,7 +69474,7 @@ const EXAMS = {
           "Preview or generally available",
           "Free or billed",
           "Sandbox or production",
-          "Internal or AppSource"
+          "Internal or Marketplace"
         ],
         "correct": 0,
         "explain": "The Copilot Availability enum has two values: in preview, or generally available."

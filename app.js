@@ -62,7 +62,20 @@ function badgesFor(entry){
   if (entry.beta) out.push(`<span class="miniBadge mb-beta">Beta</span>`);
   if (entry.isNew) out.push(`<span class="miniBadge mb-new">New</span>`);
   if (entry.expert) out.push(`<span class="miniBadge mb-expert">Expert</span>`);
+  if (RETIRING[entry.code]) out.push(`<span class="miniBadge mb-beta">Retiring</span>`);
   return out.join("");
+}
+
+function retirementNotice(code){
+  const r = RETIRING[code];
+  if (!r) return "";
+  const over = new Date() >= new Date(`${r.iso}T00:00:00`);
+  const advice = over
+    ? `To earn a current certification, look at`
+    : `Only keep studying for it if you can take the exam before then. Otherwise, look at`;
+  return `
+      <div class="retireNotice" role="note"><strong>${code} ${over ? "retired" : "retires"} on ${r.date}.</strong>
+        ${advice} its successor, <a href="${r.replacedByUrl}" target="_blank" rel="noopener">${r.replacedBy}: ${r.replacedByName}</a>.</div>`;
 }
 
 function renderHome(){
@@ -193,6 +206,7 @@ function renderExam(code){
       <div class="code">${exam.code}</div>
       <h2>${exam.cert}</h2>
       <div class="hint">${exam.title}</div>
+      ${retirementNotice(exam.code)}
       ${progress.attempts > 0 ? `<div class="hint" style="margin-top:6px;">Best score: <strong>${progress.best}%</strong> · ${progress.attempts} attempt${progress.attempts>1?'s':''}</div>` : ''}
     </div>
     <div class="tabs">

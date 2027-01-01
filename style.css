@@ -167,6 +167,8 @@
   .examHeader{margin-bottom:20px;}
   .examHeader .code{font-size:.95rem;color:var(--accent);font-weight:700;letter-spacing:.03em;}
   .examHeader h2{margin:4px 0 8px;font-size:1.6rem;}
+  .retireNotice{margin-top:14px;padding:12px 16px;border:1px solid var(--border);border-left:4px solid var(--warn);border-radius:10px;background:var(--bg-elevated);font-size:.92rem;line-height:1.5;}
+  .retireNotice a{color:inherit;text-decoration:underline;}
   .metaRow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;}
   .pill{font-size:.78rem;background:var(--bg-elevated);border:1px solid var(--border);border-radius:20px;padding:4px 12px;color:var(--text-dim);}
   .linkRow{margin-top:10px;font-size:.88rem;display:flex;gap:16px;flex-wrap:wrap;}
