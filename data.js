@@ -11236,7 +11236,7 @@ const EXAMS = {
       {
         "domain": "Identify the core features and objects of Microsoft 365 services",
         "difficulty": "easy",
-        "q": "Which built-in security analytics tool in Microsoft Entra ID measures and tracks an organization's identity security posture, providing prioritized recommendations and benchmarking against similar organizations?",
+        "q": "Which built-in security analytics tool in Microsoft Entra ID measures and tracks an organization's identity security posture and provides prioritized recommendations?",
         "options": [
           "Data Explorer",
           "Identity Secure Score",
@@ -11244,7 +11244,7 @@ const EXAMS = {
           "Compliance Manager"
         ],
         "correct": 1,
-        "explain": "Identity Secure Score is the built-in analytics tool that measures identity security posture within Microsoft Entra ID and provides prioritized improvement actions and peer benchmarking."
+        "explain": "Identity Secure Score shows, as a percentage, how closely an organization follows Microsoft's identity security recommendations. It's recalculated every 24 hours and comes with prioritized improvement actions."
       },
       {
         "domain": "Identify the core features and objects of Microsoft 365 services",
@@ -11275,7 +11275,7 @@ const EXAMS = {
       {
         "domain": "Identify the core features and objects of Microsoft 365 services",
         "difficulty": "hard",
-        "q": "A user reports being blocked from signing in due to a phishing-resistant MFA policy that requires FIDO2 keys or Microsoft Authenticator with number matching. What should an administrator check first, according to the recommended troubleshooting steps?",
+        "q": "A user reports being blocked from signing in due to a phishing-resistant MFA policy that requires FIDO2 security keys or other passkeys. What should an administrator check first, according to the recommended troubleshooting steps?",
         "options": [
           "The sign-in logs to confirm the failed attempts and which policy triggered the block",
           "Immediately disable the Conditional Access policy tenant-wide so the user can sign in again",
@@ -11283,7 +11283,7 @@ const EXAMS = {
           "The user's SharePoint site permissions"
         ],
         "correct": 0,
-        "explain": "The recommended first step is checking sign-in logs to confirm the failed attempts and identify which specific policy is triggering the block, before determining whether the user's registered MFA methods need to be reset."
+        "explain": "The recommended first step is checking sign-in logs to confirm the failed attempts and identify which policy is triggering the block. After that, check whether the user has registered a method the policy accepts. Authenticator push notifications with number matching don't meet the built-in phishing-resistant MFA strength."
       },
       {
         "domain": "Identify the core features and objects of Microsoft 365 services",
@@ -11340,7 +11340,7 @@ const EXAMS = {
       {
         "domain": "Identify the core features and objects of Microsoft 365 services",
         "difficulty": "medium",
-        "q": "Which Microsoft 365 license tier described in the training adds advanced capabilities such as Microsoft Defender for Office 365, eDiscovery, and compliance analytics beyond the core productivity tools?",
+        "q": "Which Microsoft 365 license tier adds full Microsoft Defender XDR, Microsoft Entra ID P2, and advanced Microsoft Purview capabilities beyond the core productivity tools?",
         "options": [
           "Microsoft 365 Copilot Chat (free)",
           "Microsoft 365 E5",
@@ -11348,7 +11348,7 @@ const EXAMS = {
           "Microsoft 365 F3"
         ],
         "correct": 1,
-        "explain": "E5 licenses unlock advanced capabilities such as Defender for Office 365, eDiscovery, and compliance analytics, while E3 licenses provide the core productivity tools like Exchange Online, SharePoint Online, and Teams."
+        "explain": "Microsoft 365 E5 adds full Defender XDR, Entra ID P2, and advanced Purview capabilities such as Insider Risk Management. E3 covers the core productivity tools, Entra ID P1, and core Purview, and has included Defender for Office 365 Plan 1 since July 2026."
       },
       {
         "domain": "Identify the core features and objects of Microsoft 365 services",
@@ -11361,7 +11361,7 @@ const EXAMS = {
           "It automatically removes licenses from users who leave the organization"
         ],
         "correct": 0,
-        "explain": "Group-based licensing has a maximum of 20 groups per assignment and does not support nested groups; admins must also ensure each user has a location set for licensing enforcement to work."
+        "explain": "Group-based licensing in the admin center handles a maximum of 20 groups at a time and doesn't support nested groups. Users without a specific location inherit the tenant's location, so set it per user if people work in different countries."
       },
       {
         "domain": "Identify the core features and objects of Microsoft 365 services",
@@ -11437,7 +11437,7 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A smartphone has been modified to gain privileged 'root access,' bypassing manufacturer restrictions and disabling many built-in security features. What is this device called in the training?",
         "options": [
-          "A hybrid Azure AD joined device",
+          "A hybrid joined device",
           "A jailbroken device",
           "A rooted device",
           "A compliant device"
@@ -11495,7 +11495,7 @@ const EXAMS = {
           "Microsoft Entra Internet Access"
         ],
         "correct": 0,
-        "explain": "Microsoft Entra Verified ID enables decentralized identity solutions for issuing, presenting, and verifying digital credentials, distinct from Permissions Management, which governs cloud resource permissions across providers like AWS and Google Cloud."
+        "explain": "Microsoft Entra Verified ID enables decentralized identity solutions for issuing, presenting, and verifying digital credentials. Microsoft Entra Permissions Management, which covered permissions across cloud providers, was retired in 2025."
       },
       {
         "domain": "Identify the core features and objects of Microsoft 365 services",
@@ -11591,7 +11591,7 @@ const EXAMS = {
       {
         "domain": "Understand data protection and governance tasks for Microsoft 365 and Copilot",
         "difficulty": "medium",
-        "q": "Which Microsoft Purview capability monitors communications across email, Teams, and Yammer for inappropriate language, sensitive topics, or policy violations?",
+        "q": "Which Microsoft Purview capability monitors communications across email, Teams, and Viva Engage (formerly Yammer) for inappropriate language, sensitive topics, or policy violations?",
         "options": [
           "Insider Risk Management",
           "Communication Compliance",
@@ -11599,7 +11599,7 @@ const EXAMS = {
           "Data Lifecycle Management"
         ],
         "correct": 1,
-        "explain": "Communication Compliance scans messages across channels like email, Teams, and Yammer, flagging content for review to help maintain a compliant, respectful workplace."
+        "explain": "Communication Compliance scans messages across channels like email, Teams, and Viva Engage, flagging content for review to help maintain a compliant, respectful workplace."
       },
       {
         "domain": "Understand data protection and governance tasks for Microsoft 365 and Copilot",
@@ -11715,17 +11715,17 @@ const EXAMS = {
         "q": "What does the Compliance Score in Microsoft Purview Compliance Manager represent?",
         "options": [
           "The total storage consumed by compliance data",
-          "The percentage of controls that are satisfied, reflecting the organization's compliance posture",
+          "Progress in completing improvement actions",
           "The number of licensed users in the tenant",
           "The number of days since the last security incident"
         ],
         "correct": 1,
-        "explain": "The Compliance Score quantifies how well an organization meets regulatory requirements as a percentage of satisfied controls, serving as a strategic tool for prioritizing remediation and demonstrating progress."
+        "explain": "The compliance score measures progress in completing recommended improvement actions within controls. Actions earn different points depending on the risk they address, so the score helps with prioritizing work. It isn't a guarantee of compliance."
       },
       {
         "domain": "Understand data protection and governance tasks for Microsoft 365 and Copilot",
         "difficulty": "easy",
-        "q": "Which Microsoft Purview tool is designed to help administrators discover where sensitive information types, such as credit card numbers or SSNs, are stored across SharePoint, Teams, and OneDrive?",
+        "q": "Which Microsoft Purview tool is designed to help administrators discover where sensitive information types, such as credit card numbers or SSNs, are stored across Exchange, SharePoint, Teams, and OneDrive?",
         "options": [
           "Communication Compliance",
           "Data Explorer",
@@ -11733,20 +11733,20 @@ const EXAMS = {
           "Activity Explorer"
         ],
         "correct": 1,
-        "explain": "Data Explorer scans an organization's digital assets to locate sensitive information types and lets admins filter by location, sensitivity label, or content type to assess data exposure."
+        "explain": "Data Explorer shows a current snapshot of items that have a sensitivity label or retention label, or that match a sensitive information type, and lets admins drill down by location."
       },
       {
         "domain": "Understand data protection and governance tasks for Microsoft 365 and Copilot",
         "difficulty": "medium",
-        "q": "Using Microsoft Purview Data Explorer, an admin discovers that several documents containing credit card numbers in SharePoint are also accessible to external users. What capability of Data Explorer made this discovery possible?",
+        "q": "Using Microsoft Purview Data Explorer, an admin finds several SharePoint documents that contain credit card numbers. What capability of Data Explorer made this discovery possible?",
         "options": [
-          "It scans for sensitive info types and can flag documents that are also accessible to external users",
+          "It lists items that match sensitive info types and shows where they're stored",
           "It requires the documents to first be manually labeled by the document owner before they can be scanned at all",
           "It only scans email, not SharePoint content",
           "It automatically deletes any document containing a credit card number"
         ],
         "correct": 0,
-        "explain": "Data Explorer can identify documents containing specific sensitive info types (like credit card numbers) stored in SharePoint and flag those that are also accessible to external users, helping assess data leakage risk."
+        "explain": "Data Explorer lists items that match sensitive info types, such as credit card numbers, and shows their location. To find out whether those files are overshared, use data access governance reports in SharePoint or data risk assessments in DSPM."
       },
       {
         "type": "multi",
@@ -11781,28 +11781,28 @@ const EXAMS = {
       {
         "domain": "Understand data protection and governance tasks for Microsoft 365 and Copilot",
         "difficulty": "hard",
-        "q": "What is SharePoint Advanced Management (SAM), as described in the training?",
+        "q": "What is SharePoint Advanced Management (SAM)?",
         "options": [
           "A replacement for Microsoft Purview Compliance Manager",
-          "A paid add-on providing advanced governance features such as restricted site access and inactivity alerts",
+          "A set of advanced governance features, included with a Microsoft 365 Copilot license or bought as an add-on",
           "A free built-in feature available to every SharePoint tenant by default, with no add-on or extra licensing needed",
           "A tool exclusively for managing Exchange mailboxes"
         ],
         "correct": 1,
-        "explain": "SharePoint Advanced Management (SAM) is a paid add-on offering advanced governance features, including restricted site access, inactivity alerts, and site access reviews, going beyond native SharePoint capabilities."
+        "explain": "SharePoint Advanced Management (SAM) offers governance features beyond native SharePoint, including restricted access control, inactive site policies, and site access reviews. An organization gets most of them once at least one user has a Microsoft 365 Copilot license, or it can buy the SAM Plan 1 add-on."
       },
       {
         "domain": "Understand data protection and governance tasks for Microsoft 365 and Copilot",
         "difficulty": "medium",
-        "q": "Which SharePoint Advanced Management feature prevents unauthorized users from accessing sites containing sensitive data, such as limiting a finance team's site to devices managed by Intune?",
+        "q": "Which SharePoint Advanced Management feature limits a finance site to members of a specified group, even if other users already have permissions or a shared link?",
         "options": [
-          "Restricted site access",
+          "Restricted access control",
           "Sharing reports",
           "Inactivity alerts",
           "Site access reviews"
         ],
         "correct": 0,
-        "explain": "Restricted site access is a SAM feature that ensures only authorized users and compliant devices can connect to sites containing sensitive data."
+        "explain": "Restricted access control (also called restricted site access) limits a site and its content to the specified Microsoft 365 or security groups. Copilot and search honor it too. To require compliant devices, connect a Conditional Access policy to the site instead."
       },
       {
         "domain": "Understand data protection and governance tasks for Microsoft 365 and Copilot",
@@ -11815,7 +11815,7 @@ const EXAMS = {
           "Restricted site access"
         ],
         "correct": 2,
-        "explain": "Inactivity alerts detect and act on sites unused for a specified period, such as flagging a project site that wasn't accessed in six months so it can be archived or secured."
+        "explain": "Inactivity alerts, now configured through inactive site policies, detect sites unused for a specified period and notify site owners, such as flagging a project site that wasn't accessed in six months so it can be archived or secured."
       },
       {
         "domain": "Understand data protection and governance tasks for Microsoft 365 and Copilot",
@@ -11928,7 +11928,7 @@ const EXAMS = {
       {
         "domain": "Understand data protection and governance tasks for Microsoft 365 and Copilot",
         "difficulty": "hard",
-        "q": "A Marketing team member asks Copilot Chat, 'Show me the latest customer feedback about our mobile app,' and Copilot Chat searches across Outlook, Teams, and SharePoint together. What must an administrator ensure to support this scenario securely?",
+        "q": "A Marketing team member with a Microsoft 365 Copilot license asks Copilot Chat, 'Show me the latest customer feedback about our mobile app,' and Copilot Chat searches across Outlook, Teams, and SharePoint together. What must an administrator ensure to support this scenario securely?",
         "options": [
           "That the mobile app's source code is uploaded to SharePoint",
           "That transcription is disabled tenant-wide",
@@ -11936,7 +11936,7 @@ const EXAMS = {
           "That every user in the tenant is granted Global Administrator access so Copilot Chat can search across all three apps"
         ],
         "correct": 2,
-        "explain": "For cross-app search in Copilot Chat, admins must ensure Microsoft Search is properly configured so only content the requesting user has permission to see is included, and that any connected data sources use properly configured Graph connectors."
+        "explain": "For cross-app search in Copilot Chat, admins must ensure Microsoft Search is properly configured so only content the requesting user has permission to see is included, and that any connected data sources use properly configured Copilot connectors."
       },
       {
         "domain": "Understand data protection and governance tasks for Microsoft 365 and Copilot",
@@ -12105,15 +12105,15 @@ const EXAMS = {
       {
         "domain": "Understand data protection and governance tasks for Microsoft 365 and Copilot",
         "difficulty": "easy",
-        "q": "In Microsoft Purview Data Explorer, which of the following can an admin use to narrow down search results to just the sensitive files they're concerned about?",
+        "q": "In Microsoft Purview Data Explorer, which of the following can an admin use to narrow down results to just the sensitive files they're concerned about?",
         "options": [
           "Only the file owner's job title",
           "Filters are not available in Data Explorer, so admins must open each file",
-          "Filters based on location, sensitivity label, and content type",
+          "Sensitive info type, sensitivity label, and location",
           "Only the file's creation date"
         ],
         "correct": 2,
-        "explain": "Data Explorer lets admins apply filters based on location, sensitivity label, and content type, such as narrowing results to only 'Confidential - Finance' labeled files in a specific location."
+        "explain": "Data Explorer lets admins browse or search by sensitive info type, label, or classifier, and then drill down into a location such as a SharePoint site or an Exchange mailbox."
       },
       {
         "domain": "Understand data protection and governance tasks for Microsoft 365 and Copilot",
@@ -12187,7 +12187,7 @@ const EXAMS = {
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
         "difficulty": "medium",
-        "q": "Which three components does the training describe as working together to power Microsoft 365 Copilot's architecture?",
+        "q": "Which answer lists components that work together to power Microsoft 365 Copilot's architecture?",
         "options": [
           "Microsoft Sentinel, Microsoft Defender for Endpoint, and Microsoft Defender for Identity",
           "SharePoint, OneDrive, and Exchange Online only",
@@ -12195,7 +12195,7 @@ const EXAMS = {
           "Microsoft Graph, an orchestration service, and large language models (LLMs)"
         ],
         "correct": 3,
-        "explain": "Copilot combines Microsoft Graph for secure data connectivity, an orchestration service to manage prompts and rules, and LLMs that generate natural language responses."
+        "explain": "Copilot combines Microsoft Graph for secure data connectivity, an orchestration service to manage prompts and rules, and LLMs that generate natural language responses. Work IQ adds context about how people work."
       },
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
@@ -12247,7 +12247,7 @@ const EXAMS = {
           "The agent requires a separate Copilot Studio license to function on the site it was created for"
         ],
         "correct": 1,
-        "explain": "When Copilot automatically creates a ready-made agent for a new SharePoint site, the agent is scoped to that site's content and assigned as the site's default agent, though a site owner or admin can later set a custom agent as the default instead."
+        "explain": "When Copilot automatically creates a ready-made agent for a new SharePoint site, the agent is scoped to that site's content and assigned as the site's default agent. Microsoft is changing this: agents saved as .agent files stop responding after March 2027, and Copilot then becomes the only main agent on a site."
       },
       {
         "type": "multi",
@@ -12264,7 +12264,7 @@ const EXAMS = {
           0,
           3
         ],
-        "explain": "Everyday business users with no programming background can build agents in SharePoint and Copilot Chat using the lite experience; these agents are intentionally limited in capability to prioritize simplicity, ease of use, and security."
+        "explain": "Everyday business users with no programming background can build agents in SharePoint and Copilot Chat, both through Agent Builder (the training calls it the Copilot Studio lite experience). These agents have limited capabilities to prioritize simplicity, ease of use, and security."
       },
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
@@ -12277,7 +12277,7 @@ const EXAMS = {
           "Four: Personal, Family, Business, and Enterprise only, with no free Copilot chat plan"
         ],
         "correct": 2,
-        "explain": "The training describes three plan categories: the free Copilot chat experience (no organizational data access), the paid Microsoft 365 Copilot plan (integrated across apps, grounded in Graph data), and Copilot Studio (for building and managing agents)."
+        "explain": "The training describes three plan categories: the free Copilot chat experience (web-grounded), the paid Microsoft 365 Copilot plan (integrated across apps, grounded in Graph data), and Copilot Studio (for building and managing agents). Product pages now label the licenses Basic and Premium, with usage-based billing as a separate option."
       },
       {
         "type": "multi",
@@ -12299,15 +12299,15 @@ const EXAMS = {
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
         "difficulty": "easy",
-        "q": "Does the free Copilot Chat experience (without a paid Microsoft 365 Copilot license) have access to an organization's Microsoft Graph data, such as emails and files?",
+        "q": "Does the free Copilot Chat experience (without a paid Microsoft 365 Copilot license) automatically use an organization's Microsoft Graph data, such as emails and files?",
         "options": [
           "No, because free Copilot Chat doesn't work inside any Microsoft 365 app",
-          "No, free Copilot Chat provides web-grounded responses only, without a Microsoft 365 data connection",
+          "No, responses are grounded in web data, unless the user provides work content such as an uploaded file",
           "Yes, but only for Global Administrators",
           "Yes, it fully accesses Graph data by default, including the emails, files, and meetings of every signed-in user"
         ],
         "correct": 1,
-        "explain": "Free Copilot Chat provides basic conversational AI with web-grounded responses only; it doesn't connect to organizational Microsoft Graph data such as emails, files, or meetings the way the paid Microsoft 365 Copilot plan does."
+        "explain": "Without the paid license, Copilot Chat is grounded in web data and can't reach organizational data through Microsoft Graph. Users can still provide work content by uploading a file, working with content open in Outlook or Teams, or using a pay-as-you-go agent."
       },
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
@@ -12472,15 +12472,15 @@ const EXAMS = {
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
         "difficulty": "hard",
-        "q": "According to the training, what data limitation should admins account for when relying on Microsoft's built-in Copilot admin usage reports and dashboards?",
+        "q": "What data limitation should admins account for when relying on Microsoft's built-in Copilot admin usage reports and dashboards?",
         "options": [
-          "They cannot be exported under any circumstances",
+          "They cannot be exported under any circumstances, even by an admin who holds the Global Administrator role",
           "They only ever show data for the current calendar day",
-          "They can exhibit a 24-48 hour ingestion delay and might anonymize small groups to protect privacy",
+          "Recent activity can take a few days to appear, and user details might be concealed for privacy",
           "They update instantly with zero delay"
         ],
         "correct": 2,
-        "explain": "Microsoft's admin usage reports and dashboards can have a 24-48 hour ingestion delay and might intentionally anonymize small groups for privacy, which admins should account for when setting their monitoring cadence and thresholds."
+        "explain": "Usage data isn't real time. The training cites a 24-48 hour delay, and Microsoft Learn says reports typically take 24-72 hours and sometimes several days. User names can be concealed and small groups anonymized, so plan monitoring cadence and thresholds around that."
       },
       {
         "type": "multi",
@@ -12497,7 +12497,7 @@ const EXAMS = {
           0,
           3
         ],
-        "explain": "The prompt lifecycle described in the training includes saving prompts (with recommended naming conventions), sharing them with groups, scheduling them to run at predefined times (via the Copilot Scheduler), and deleting outdated ones. Converting prompts into agents or migrating them to Sentinel aren't part of this lifecycle."
+        "explain": "The prompt lifecycle described in the training includes saving prompts (with recommended naming conventions), sharing them with groups, scheduling them to run at predefined times, and deleting outdated ones. Older scheduled prompts that run on Power Platform are retired on January 25, 2027, and must be recreated as scheduled tasks."
       },
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
@@ -12528,7 +12528,7 @@ const EXAMS = {
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
         "difficulty": "medium",
-        "q": "A compliance officer needs to review audit logs and Copilot usage reports without gaining the ability to reset admin credentials or modify security policies. Which role fits this need?",
+        "q": "A compliance officer needs to manage compliance alerts and track regulatory compliance work in Microsoft Purview without gaining the ability to reset admin credentials or modify security policies. Which role fits this need?",
         "options": [
           "Security Administrator",
           "Compliance Administrator",
@@ -12536,33 +12536,33 @@ const EXAMS = {
           "Global Administrator"
         ],
         "correct": 1,
-        "explain": "The Compliance Administrator role allows viewing usage data, running reports, and reviewing compliance alerts, without the broader power to reset admin credentials or modify security policies that Security or Global Administrator would grant."
+        "explain": "The Compliance Administrator role manages compliance features in Microsoft Purview, including compliance alerts and Compliance Manager, without the broader power of Security or Global Administrator. Viewing Copilot usage reports takes a different role, such as Reports Reader."
       },
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
         "difficulty": "easy",
-        "q": "Which two experiences does Copilot Studio provide for creating agents, according to the training?",
+        "q": "Which two tools does Microsoft provide for creating agents, aimed at different levels of technical skill?",
         "options": [
-          "A 'trial' experience and a 'paid' experience",
-          "A 'basic' experience and a 'premium' experience, both requiring code",
-          "Only a single unified experience with no variation",
-          "A 'lite' experience for business users with no programming background, and a 'full' experience for developers requiring advanced customization"
+          "Microsoft Purview for business users and Microsoft Sentinel for developers requiring advanced customization",
+          "Exchange admin center and Teams admin center, both of which require code",
+          "Only a single tool with no variation",
+          "Agent Builder for business users, and Copilot Studio for advanced customization"
         ],
         "correct": 3,
-        "explain": "Copilot Studio offers a 'lite' experience for nontechnical business users to build agents quickly, and a 'full' experience for developers who need multi-step workflows, custom connectors, and granular security controls."
+        "explain": "Agent Builder in Microsoft 365 Copilot (the training calls it the Copilot Studio 'lite' experience) lets nontechnical users build agents quickly. Copilot Studio is the 'full' experience for multi-step workflows, custom connectors, and granular security controls."
       },
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
         "difficulty": "medium",
-        "q": "In the Copilot Studio lite experience, what is the purpose of the Describe tab?",
+        "q": "In Agent Builder (the Copilot Studio lite experience), what is the purpose of the Describe tab?",
         "options": [
           "It displays only the agent's usage analytics",
-          "It requires the user to write Python code",
+          "It requires the user to write Python code that defines the agent's name, description, instructions, and knowledge sources",
           "It is used exclusively to delete agents",
-          "It lets a user describe what they want the agent to do in plain language, and Copilot Studio interprets the instructions to draft the agent automatically"
+          "It lets a user describe in plain language what the agent should do, and the agent is configured automatically"
         ],
         "correct": 3,
-        "explain": "The Describe tab lets users author an agent using plain-language natural instructions, which Copilot Studio interprets to automatically create a draft version of the requested agent."
+        "explain": "The Describe tab lets users author an agent in natural language. Agent Builder fills in the name, description, and instructions, and refines them as the conversation continues."
       },
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
@@ -12580,7 +12580,7 @@ const EXAMS = {
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
         "difficulty": "medium",
-        "q": "What is the maximum number of knowledge sources (sites, document libraries, folders, or files) that can be added to a single Copilot Chat agent, according to the training?",
+        "q": "An agent is being created in Agent Builder. What is the maximum number of files that can be uploaded from a device as embedded knowledge?",
         "options": [
           "Unlimited",
           "10",
@@ -12588,12 +12588,12 @@ const EXAMS = {
           "20"
         ],
         "correct": 3,
-        "explain": "The training states that up to 20 knowledge sources can be added per agent, whether those sources are sites, document libraries, folders, or files."
+        "explain": "Each agent supports up to 20 embedded files uploaded from a device. Other sources have their own limits, such as 100 SharePoint files, 50 OneDrive files, and four public website URLs. The training still gives a single limit of 20 knowledge sources per agent."
       },
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
         "difficulty": "medium",
-        "q": "What permission level does a user need on a SharePoint site or document library in order to create a SharePoint agent for it?",
+        "q": "What permission level does a user need on a SharePoint site in order to create an agent there?",
         "options": [
           "Only Global Administrator has this ability",
           "Edit permission or higher",
@@ -12601,15 +12601,15 @@ const EXAMS = {
           "No permissions are required to create an agent"
         ],
         "correct": 1,
-        "explain": "To create an agent in SharePoint, a user must have Edit permissions or higher for the site or document library where they plan to create the agent."
+        "explain": "To create an agent in SharePoint, a user needs edit permissions on the site, plus a Microsoft 365 Copilot license or pay-as-you-go billing for agents in SharePoint."
       },
       {
         "type": "multi",
         "domain": "Perform basic administrative tasks for Copilot and agents",
         "difficulty": "medium",
-        "q": "From which two locations can a user initiate creating a new agent in SharePoint, according to the training? (Select two.)",
+        "q": "From which two locations can a user start creating a new agent in SharePoint? (Select two.)",
         "options": [
-          "The SharePoint site's homepage using +New > Agent",
+          "The context menu for selected files in a document library",
           "The Azure Cost Management budgets page",
           "The Microsoft Purview Compliance Manager dashboard",
           "The command bar of a document library"
@@ -12618,20 +12618,20 @@ const EXAMS = {
           0,
           3
         ],
-        "explain": "A SharePoint agent can be created from four places: the site homepage (+New > Agent), a document library's command bar, the context menu of selected files, or the agent chat pane. Compliance Manager and Azure Cost Management are unrelated to agent creation."
+        "explain": "Agent creation starts from the command bar of a document library or list, or from the context menu for selected files. Both open Agent Builder inside SharePoint. The older +New > Agent option on the site homepage, which the training still shows, is no longer available."
       },
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
         "difficulty": "hard",
-        "q": "In the SharePoint agent creation process, what distinguishes a 'draft' version of an agent from a 'live' version?",
+        "q": "A user finishes configuring an agent in Agent Builder and selects Create. Who can use the agent at that point?",
         "options": [
-          "A live version cannot be edited once published",
-          "A draft version exists only before the Create button is selected; after selecting Create, the agent becomes live and further changes apply directly to the live version",
-          "There is no distinction; both terms mean the same thing",
-          "A draft version can only be created by a Global Administrator"
+          "Everyone in the organization, as soon as it's created",
+          "Only the creator, until they share the agent",
+          "Anyone with access to the agent's knowledge sources",
+          "Only a Global Administrator, who must release it"
         ],
         "correct": 1,
-        "explain": "Changes made on any tab before selecting the Create button apply to a draft version of the agent; once Create is selected, the agent becomes live, though it can still be edited from that point onward."
+        "explain": "A new agent is private to its creator until they share it. Sharing the agent doesn't automatically give people access to its source content, because SharePoint knowledge sources respect each user's existing permissions."
       },
       {
         "type": "multi",
@@ -12653,15 +12653,15 @@ const EXAMS = {
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
         "difficulty": "hard",
-        "q": "Does having free Copilot Chat access (included in many Microsoft 365 subscriptions) automatically grant a user the ability to build, publish, or manage agents?",
+        "q": "Does having free Copilot Chat access (included in many Microsoft 365 subscriptions) automatically grant a user the ability to build, publish, or manage agents in Copilot Studio?",
         "options": [
-          "No, agent creation and management require distinct Copilot Studio licensing and the correct Power Platform environment role",
+          "No, that takes separate licensing and the correct Power Platform environment role",
           "No, agent building requires a Global Administrator role instead of any licensing",
           "Yes, Copilot Chat access and agent-building rights are the same entitlement, so no Copilot Studio licensing or environment role is needed",
           "Yes, but only on weekdays"
         ],
         "correct": 0,
-        "explain": "The training explicitly warns that Copilot Chat access doesn't automatically grant rights to build, publish, or manage agents; that requires separate Copilot Studio licensing and the correct environment role in Power Platform, such as Environment Maker."
+        "explain": "Copilot Chat access doesn't automatically grant rights to build, publish, or manage agents in Copilot Studio. That takes separate licensing and the correct environment role in Power Platform, such as Environment Maker."
       },
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
@@ -12691,7 +12691,7 @@ const EXAMS = {
           1,
           3
         ],
-        "explain": "The training lists five manageable agent types: Custom, Shared, First-party (like Researcher, Analyst, and Writing Coach), External, and Frontier agents. Firewall and Payroll agents aren't categories described in the training."
+        "explain": "The training lists five manageable agent types: Custom, Shared, First-party (like Researcher, Analyst, and Writing Coach), External, and Frontier agents. In the Microsoft 365 admin center, custom agents now appear as 'Published by your organization' and first-party agents as 'Microsoft agents'."
       },
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
@@ -12739,10 +12739,10 @@ const EXAMS = {
           "Reports > Usage",
           "Settings > Org settings > Reports",
           "Billing > Licenses",
-          "Copilot > Agents > Requested agents tab"
+          "Agents > All agents > Requests"
         ],
         "correct": 3,
-        "explain": "Administrators view pending agent submissions by navigating to Copilot > Agents in the admin center and selecting the Requested agents tab, which shows each request's name, description, and requested data connections."
+        "explain": "Administrators view pending agent submissions under Agents > All agents > Requests, where they can review the agent's details and then publish it or reject the submission. The training still shows the older path, Copilot > Agents > Requested agents."
       },
       {
         "type": "multi",
@@ -12786,7 +12786,7 @@ const EXAMS = {
           "Block",
           "Removal"
         ],
-        "explain": "The agent lifecycle moves from Creation (designing the agent, setting guardrails), through Approval and deployment, into ongoing Maintenance, and eventually to Block (preventing tenant-wide access while it stays in inventory) and finally Removal (deleting it from the inventory entirely)."
+        "explain": "The agent lifecycle moves from Creation (designing the agent, setting guardrails), through Approval and deployment, into ongoing Maintenance, and eventually to Block (preventing tenant-wide access while it stays in inventory) and finally Removal. An agent deleted in the admin center can be restored for 30 days."
       },
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
