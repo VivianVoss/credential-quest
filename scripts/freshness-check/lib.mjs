@@ -54,6 +54,22 @@ export function extractEffectiveDate(studyGuideText) {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
+const isoDate = date => date.toISOString().slice(0, 10);
+
+// In December 2026 the check put an outdated MB-310 weight on the site,
+// probably because Learn served an old copy of the study guide. A guide dated before the newest
+// one already seen for the exam must not change anything. Dates are ISO
+// strings, so they compare in order.
+function isOlderOutline(effectiveDate, lastOutlineDate) {
+  return Boolean(effectiveDate && lastOutlineDate && isoDate(effectiveDate) < lastOutlineDate);
+}
+
+// The date to remember for an exam: the newest outline seen that's in effect.
+export function newestOutlineDate(effectiveDate, lastOutlineDate, now = new Date()) {
+  if (!effectiveDate || effectiveDate > now || isOlderOutline(effectiveDate, lastOutlineDate)) return lastOutlineDate ?? null;
+  return isoDate(effectiveDate);
+}
+
 // Learn pages can stall on background requests, so wait for the content
 // itself rather than network idle, and retry before reporting a failure.
 async function loadMainText(page, url, attempts = 3) {
@@ -165,22 +181,38 @@ function certNameIssue(stored, liveName) {
   };
 }
 
-// Diffs a live scrape against the stored exam data. Returns:
+function olderOutlineIssue(stored, effectiveDate, lastOutlineDate, findings) {
+  return {
+    title: `Freshness check: ${stored.code} study guide shows an older outline`,
+    body:
+      `The live study guide is dated ${isoDate(effectiveDate)}, but an earlier run saw one dated ${lastOutlineDate}. ` +
+      `That's probably an old copy of the page, so these differences were not applied:\n\n` +
+      `${findings.join('\n')}\n\n` +
+      `Open ${stored.studyGuideUrl} and check its date.\n\n` +
+      `- If it shows ${lastOutlineDate} or later, close this issue. Nothing needs changing.\n` +
+      `- If Microsoft really went back to the older outline, set ${stored.code} to ${isoDate(effectiveDate)} in \`outline-dates.json\`. The next run then applies or files the differences.`
+  };
+}
+
+// Diffs a live scrape against the stored exam data. `lastOutlineDate` is the
+// newest outline date seen for the exam, or null. Returns:
 //   patches   – confident, mechanical field updates (safe to auto-apply)
 //   issues    – structural changes that need human/LLM judgment
 //   nameIssues – {title, body} for a renamed certification (filed, not patched)
+//   outlineIssues – {title, body} for changes held back because the guide is an older copy
 //   unverified – fields the scraper couldn't confirm this run (informational only)
 //   deferred  – outline changes that aren't in effect yet (reported, not applied)
-export function diffExam(stored, live, now = new Date()) {
+export function diffExam(stored, live, now = new Date(), lastOutlineDate = null) {
   const patches = [];
   const issues = [];
   const nameIssues = [];
+  const outlineIssues = [];
   const unverified = [];
   const deferred = [];
 
   if (live.error) {
     issues.push(`Could not load live pages for ${stored.code}: ${live.error}`);
-    return { patches, issues, nameIssues, unverified, deferred };
+    return { patches, issues, nameIssues, outlineIssues, unverified, deferred };
   }
 
   if (live.certName === null) unverified.push('cert name');
@@ -237,8 +269,13 @@ export function diffExam(stored, live, now = new Date()) {
     }
 
     const changed = domainPatches.length || domainIssues.length;
-    if (changed && live.effectiveDate && live.effectiveDate > now) {
-      const date = live.effectiveDate.toISOString().slice(0, 10);
+    if (changed && isOlderOutline(live.effectiveDate, lastOutlineDate)) {
+      outlineIssues.push(olderOutlineIssue(stored, live.effectiveDate, lastOutlineDate, [
+        ...domainPatches.map(p => `- "${p.domainName}" weight: \`${p.from}\` → \`${p.to}\``),
+        ...domainIssues.map(text => `- ${text}`),
+      ]));
+    } else if (changed && live.effectiveDate && live.effectiveDate > now) {
+      const date = isoDate(live.effectiveDate);
       deferred.push(`${stored.code}: new skills outline takes effect on ${date}. It will be picked up by the first run after that date.`);
     } else {
       patches.push(...domainPatches);
@@ -246,5 +283,5 @@ export function diffExam(stored, live, now = new Date()) {
     }
   }
 
-  return { patches, issues, nameIssues, unverified, deferred };
+  return { patches, issues, nameIssues, outlineIssues, unverified, deferred };
 }

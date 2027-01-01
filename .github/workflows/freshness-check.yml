@@ -4,6 +4,7 @@ name: Freshness check
 # for drift against data.js. Mechanical field changes (level, beta status, a
 # weight percentage on an unchanged domain) get auto-patched, merged and
 # deployed. Outline changes dated in the future wait until they take effect.
+# A study guide older than the last one seen changes nothing and gets filed.
 # Anything structural (a domain added/removed, a renamed certification, a
 # brand-new poster credential, a page the scraper couldn't parse) gets filed
 # as an issue instead — those need real content judgment, not just a data
@@ -68,6 +69,7 @@ jobs:
           add-paths: |
             data.js
             scripts/freshness-check/poster-state.json
+            scripts/freshness-check/outline-dates.json
 
       # A merge made with GITHUB_TOKEN doesn't fire the deploy workflow's push
       # trigger, so the deploy has to be started explicitly.
