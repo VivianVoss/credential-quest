@@ -99,7 +99,8 @@
     "change": "DSPM for AI is now the classic version. Microsoft Purview Data Security Posture Management (DSPM) replaces it",
     "pattern": "\\bDSPM\\)? for AI\\b|Data Security Posture Management for AI",
     "ignore": [
-      "SC-500 #52"
+      "SC-500 #52",
+      "AB-900 #46"
     ]
   },
   {
@@ -117,6 +118,11 @@
   {
     "change": "Customer Service admin center and Customer Service workspace are now Copilot Service admin center and Copilot Service workspace",
     "pattern": "\\bCustomer Service (admin center|workspace)\\b",
+    "ignore": []
+  },
+  {
+    "change": "AppSource is now Microsoft Marketplace",
+    "pattern": "\\bAppSource\\b(?! ?Cop)",
     "ignore": []
   }
 ]
