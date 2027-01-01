@@ -58888,7 +58888,7 @@ const EXAMS = {
       {
         "domain": "Configure and manage Microsoft 365 tenants and workloads",
         "difficulty": "medium",
-        "q": "What is the retention period for backed-up data under a Microsoft 365 Backup protection policy for OneDrive, SharePoint, and Exchange Online?",
+        "q": "What recovery window do existing Microsoft 365 Backup policies for OneDrive, SharePoint, and Exchange Online default to?",
         "options": [
           "7 years",
           "90 days",
@@ -58896,7 +58896,7 @@ const EXAMS = {
           "1 year"
         ],
         "correct": 3,
-        "explain": "Microsoft 365 Backup's feature summary lists a 1-year retention period for OneDrive, SharePoint, and Exchange Online alike."
+        "explain": "Existing policies default to a 1-year recovery window, but it's now configurable on each policy: 3 months, 6 months, or 1 to 10 years for OneDrive and SharePoint, and 3 months, 6 months, 1 year, or 2 years for Exchange Online."
       },
       {
         "domain": "Configure and manage Microsoft 365 tenants and workloads",
@@ -58914,7 +58914,7 @@ const EXAMS = {
       {
         "domain": "Configure and manage Microsoft 365 tenants and workloads",
         "difficulty": "easy",
-        "q": "Which three Microsoft 365 workloads can be protected using Microsoft 365 Backup?",
+        "q": "Which three Microsoft 365 workloads does Microsoft 365 Backup protect?",
         "options": [
           "Intune-managed devices, apps, and profiles",
           "Teams, Planner, and Viva Engage",
@@ -58922,7 +58922,7 @@ const EXAMS = {
           "Power BI, Fabric, and Dataverse"
         ],
         "correct": 2,
-        "explain": "Microsoft 365 Backup provides backup and restore for OneDrive accounts, SharePoint sites, and Exchange Online mailboxes."
+        "explain": "Microsoft 365 Backup provides backup and restore for OneDrive accounts, SharePoint sites, and Exchange Online mailboxes. Backup and recovery for Microsoft Entra objects is also offered through it, in preview."
       },
       {
         "domain": "Configure and manage Microsoft 365 tenants and workloads",
@@ -59018,7 +59018,7 @@ const EXAMS = {
       {
         "domain": "Configure and manage Microsoft 365 tenants and workloads",
         "difficulty": "hard",
-        "q": "In which of the following scenarios does a shared mailbox require an Exchange Online Plan 2 license?",
+        "q": "In which scenario does a shared mailbox need an Exchange Online Plan 2 license, or Plan 1 with the Exchange Online Archiving add-on?",
         "options": [
           "The shared mailbox is used only for receiving email, never sending",
           "The shared mailbox has fewer than 10 members",
@@ -59026,7 +59026,7 @@ const EXAMS = {
           "The shared mailbox is placed on litigation hold"
         ],
         "correct": 3,
-        "explain": "A shared mailbox needs an Exchange Online Plan 2 license if it exceeds 50 GB of storage, uses in-place archiving, or is placed on litigation hold."
+        "explain": "Litigation hold on a shared mailbox requires Exchange Online Plan 2, or Plan 1 with the Exchange Online Archiving add-on. Growing past 50 GB requires Plan 2. Otherwise a shared mailbox usually needs no license."
       },
       {
         "domain": "Configure and manage Microsoft 365 tenants and workloads",
@@ -59489,7 +59489,7 @@ const EXAMS = {
           "It disables SSPR for federated users"
         ],
         "correct": 2,
-        "explain": "SSPR writeback (configured through Microsoft Entra Connect cloud sync) writes password reset/change events back from Microsoft Entra ID to the on-premises directory for hybrid users."
+        "explain": "Password writeback sends password resets and changes from Microsoft Entra ID back to on-premises Active Directory for hybrid users. It can be set up through Microsoft Entra Connect or Microsoft Entra Cloud Sync."
       },
       {
         "domain": "Govern and secure Microsoft 365 tenants and workloads",
@@ -59754,14 +59754,14 @@ const EXAMS = {
         "options": [
           "An on-premises SQL Server database with no Purview scanner deployed",
           "Windows 10/11 and macOS endpoint devices",
-          "Microsoft 365 Copilot (preview)",
+          "Microsoft 365 Copilot and Copilot Chat",
           "A personal, unmanaged mobile phone with no MDM enrollment"
         ],
         "correct": [
           1,
           2
         ],
-        "explain": "DLP for Enterprise applications & devices can monitor Microsoft 365 Copilot (preview) and managed Windows/macOS endpoint devices, among other Microsoft 365 locations. Unmanaged/unscanned resources are not directly covered without additional configuration."
+        "explain": "DLP for Enterprise applications & devices can protect Microsoft 365 Copilot and Copilot Chat, and managed Windows and macOS endpoint devices, among other locations. Unmanaged or unscanned resources aren't directly covered without additional configuration."
       },
       {
         "domain": "Govern and secure Microsoft 365 tenants and workloads",
@@ -60077,7 +60077,7 @@ const EXAMS = {
           "Licensing, training, and support"
         ],
         "correct": 0,
-        "explain": "The Copilot Control System is organized into three pillars: security and governance, management controls, and measurement and reporting."
+        "explain": "The Copilot Control System is organized into three pillars: security and governance, management controls, and measurement and reporting. Microsoft Learn now calls this framework Copilot controls, with the same three pillars."
       },
       {
         "domain": "Manage and secure AI services in Microsoft 365",
@@ -60175,13 +60175,13 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What must an admin enable before users in the organization can be given access to Microsoft 365 Copilot Cowork?",
         "options": [
-          "Usage-based billing",
+          "Usage-based billing, with a policy that covers them",
           "A dedicated Cowork-only license SKU purchased per user",
           "Global Administrator role for every user",
           "SharePoint Advanced Management"
         ],
         "correct": 0,
-        "explain": "To allow users to access Cowork, admins must enable usage-based billing, since Cowork uses a consumption-based billing model rather than a traditional per-user license."
+        "explain": "Cowork uses consumption-based billing. Admins enable usage-based billing and create a spending policy that selects Cowork, and only users in that policy's scope get access. A low credit limit doesn't block access."
       },
       {
         "domain": "Manage and secure AI services in Microsoft 365",
@@ -60199,15 +60199,15 @@ const EXAMS = {
       {
         "domain": "Manage and secure AI services in Microsoft 365",
         "difficulty": "medium",
-        "q": "What tenant setting in the Microsoft 365 admin center controls whether Copilot Cowork can complete tasks in a user's local Microsoft Edge browser?",
+        "q": "Which Microsoft 365 admin center setting controls whether Copilot Cowork can complete tasks in a user's local Microsoft Edge browser?",
         "options": [
           "Restricted SharePoint Search",
-          "Cowork Browsing",
+          "Browser use in Microsoft Copilot",
           "Edge for Business DLP",
           "Copilot Web Search"
         ],
         "correct": 1,
-        "explain": "The 'Cowork Browsing' tenant setting in the Microsoft 365 admin center turns Cowork's browser-use capability on or off for the organization."
+        "explain": "Under Copilot > Cowork > Settings, 'Browser use in Microsoft Copilot' allows or blocks use of the local Edge browser, for all users or for specific users and groups. Users also need access to Cowork and permission for browser actions in Edge."
       },
       {
         "domain": "Manage and secure AI services in Microsoft 365",
@@ -60226,18 +60226,18 @@ const EXAMS = {
         "domain": "Manage and secure AI services in Microsoft 365",
         "difficulty": "medium",
         "type": "multi",
-        "q": "Which two of the following models are included in Copilot Cowork's model line-up according to Microsoft documentation? (Select two.)",
+        "q": "Which two of the following model families are included in Copilot Cowork's model line-up? (Select two.)",
         "options": [
-          "GPT 5.5",
-          "Claude Opus and Sonnet variants from Anthropic",
-          "Llama 3 from Meta",
-          "PaLM 2 from Google"
+          "GPT models from OpenAI",
+          "Claude models from Anthropic",
+          "Llama models from Meta",
+          "PaLM models from Google"
         ],
         "correct": [
           0,
           1
         ],
-        "explain": "Cowork ships with several models including Claude Opus and Sonnet variants from Anthropic, Claude Fable 5 (Preview), the Sonnet+Opus Advisor pairing, GPT 5.5, and Imagen 2 for image generation. Llama 3 and PaLM 2 are not part of this line-up."
+        "explain": "Cowork's model picker includes GPT models from OpenAI and Claude models from Anthropic. It also lists Grok and Mistral models. Specific versions change often, and admins control which models are available. Llama and PaLM aren't part of the line-up."
       },
       {
         "domain": "Manage and secure AI services in Microsoft 365",
@@ -60328,7 +60328,7 @@ const EXAMS = {
           "Microsoft 365 E5 paired with a Microsoft Agent 365 license, or Microsoft 365 E7 (which includes Agent 365 and Microsoft Entra Suite)"
         ],
         "correct": 3,
-        "explain": "Extending Microsoft Entra security features to agents requires Microsoft 365 E5 paired with a Microsoft Agent 365 license, or Microsoft 365 E7 (which includes Agent 365 and the Microsoft Entra Suite)."
+        "explain": "Microsoft 365 E7 includes Agent 365 and the Microsoft Entra Suite. Agent 365 is also available as an add-on to Microsoft 365 E5, among other plans, which extends Microsoft security features to agents."
       },
       {
         "domain": "Manage and secure AI services in Microsoft 365",
@@ -60484,41 +60484,41 @@ const EXAMS = {
       {
         "domain": "Manage and secure AI services in Microsoft 365",
         "difficulty": "medium",
-        "q": "In the Agent Registry's risk types table, what triggers a 'Shadow agent' risk, and what severity is it assigned?",
+        "q": "Which three dimensions does dynamic agent risk (preview) combine to assess an agent in the Agent Registry?",
         "options": [
-          "Medium severity, triggered when an agent's icon is missing",
-          "Low severity, triggered when an agent hasn't been used in 90 days",
-          "Critical severity, triggered when an agent has no registry entry, no owner, or no Microsoft Entra Agent ID",
-          "High severity, triggered only by prompt injection attempts"
+          "Age, popularity, and publisher type",
+          "Icon, description, and version",
+          "Exposure, blast radius, and runtime risk",
+          "Cost, license type, and storage use"
         ],
         "correct": 2,
-        "explain": "The Shadow agent risk type is Critical severity, sourced from Microsoft Entra and the Microsoft 365 admin center, and triggers when an agent has no registry entry, no owner, or no Microsoft Entra Agent ID."
+        "explain": "Dynamic agent risk combines signals from Microsoft Entra ID Protection, Microsoft Defender, and Microsoft Purview across three dimensions: exposure, blast radius, and runtime risk. They contribute to an overall risk level of low, medium, or high for supported agents."
       },
       {
         "domain": "Manage and secure AI services in Microsoft 365",
         "difficulty": "medium",
-        "q": "In the Agent Registry's risk types table, an 'Excessive permissions' risk (Critical severity) is triggered by which condition?",
+        "q": "In dynamic agent risk, what does an agent's 'blast radius' describe?",
         "options": [
-          "The agent was created more than a year ago",
-          "The agent has zero owners assigned",
-          "The agent's access rights exceed its declared function, violating least-privilege",
-          "The agent uses a third-party model provider"
+          "How many users have installed the agent since it was first published",
+          "How many prompts the agent has processed in the last 30 days",
+          "The potential impact if the agent is compromised, given what it can access",
+          "The number of other agents built on the same platform or by the same maker"
         ],
         "correct": 2,
-        "explain": "Excessive permissions is a Critical severity risk, signaled by Microsoft Entra and Microsoft Defender, triggered when an agent's access rights exceed its declared function — a least-privilege violation."
+        "explain": "Blast radius is the potential impact if an agent is compromised, based on the resources and permissions it can access. Removing unnecessary access, tools, and connections reduces it."
       },
       {
         "domain": "Manage and secure AI services in Microsoft 365",
         "difficulty": "medium",
-        "q": "In the Agent Registry's risk types table, which Microsoft security platform is the signal source for a 'Sensitive data access' risk, triggered when labeled data is accessed without a matching DLP policy exception?",
+        "q": "Which Microsoft security platform provides AI observability that shows agents' sensitive interactions and the policies that govern them?",
         "options": [
           "Microsoft Purview",
           "Microsoft Intune",
-          "Microsoft Entra only",
-          "Microsoft Defender only"
+          "Microsoft Entra",
+          "Microsoft Defender"
         ],
         "correct": 0,
-        "explain": "Sensitive data access is a High severity risk sourced from Microsoft Purview, triggered when labeled data is accessed by an agent without a matching DLP policy exception."
+        "explain": "Microsoft Purview provides AI observability for agents with activity in the last 30 days, including high-risk agents, sensitive interactions, and governing policies. Microsoft Entra covers risk-based access, and Microsoft Defender covers security posture and threats."
       },
       {
         "domain": "Manage and secure AI services in Microsoft 365",
@@ -60648,7 +60648,7 @@ const EXAMS = {
           "The Service health report"
         ],
         "correct": 1,
-        "explain": "The Microsoft 365 Copilot agent usage report specifically shows the adoption of agents within Microsoft 365 Copilot in the organization, distinct from the general Copilot usage report."
+        "explain": "The Microsoft 365 Copilot agent usage report shows how agents are used, separate from the general Copilot usage report. A newer version (preview) replaces the original report and also covers agents built by Microsoft and third parties."
       },
       {
         "domain": "Manage and secure AI services in Microsoft 365",
