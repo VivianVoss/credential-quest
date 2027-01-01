@@ -28,6 +28,15 @@ const RETIRED = {
   "PL-400": { date: "30 October 2026", replacedBy: "AB-400" },
 };
 
+// Exams that Microsoft will retire soon. They stay available, with a notice.
+const RETIRING = {
+  "AZ-400": {
+    date: "1 February 2027", iso: "2027-02-01",
+    replacedBy: "AZ-401", replacedByName: "Agentic DevOps Engineer Expert",
+    replacedByUrl: "https://learn.microsoft.com/en-us/credentials/certifications/agentic-devops-engineer-expert/",
+  },
+};
+
 const CATALOG = [
   // Cloud & AI Platforms — Fundamentals
   { code:"AZ-900", title:"Azure Fundamentals", category:"Cloud & AI Platforms", tier:"Fundamentals" },
