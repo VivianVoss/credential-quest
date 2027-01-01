@@ -94,5 +94,29 @@
     "change": "All FLUX models in Foundry retire in January 2027, and so do the serverless Phi-4 models",
     "pattern": "\\bFLUX\\b|\\bPhi-4\\b",
     "ignore": []
+  },
+  {
+    "change": "DSPM for AI is now the classic version. Microsoft Purview Data Security Posture Management (DSPM) replaces it",
+    "pattern": "\\bDSPM\\)? for AI\\b|Data Security Posture Management for AI",
+    "ignore": [
+      "SC-500 #52"
+    ]
+  },
+  {
+    "change": "Azure OpenAI On Your Data retired on October 14, 2026",
+    "pattern": "Azure OpenAI.{0,5}on your data",
+    "ignore": []
+  },
+  {
+    "change": "Customer support swarming and routing diagnostics are no longer supported in Dynamics 365 Customer Service",
+    "pattern": "\\bswarm(s|ing)?\\b|\\brouting diagnostics\\b",
+    "ignore": [
+      "MB-230 #103"
+    ]
+  },
+  {
+    "change": "Customer Service admin center and Customer Service workspace are now Copilot Service admin center and Copilot Service workspace",
+    "pattern": "\\bCustomer Service (admin center|workspace)\\b",
+    "ignore": []
   }
 ]
