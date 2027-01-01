@@ -49086,13 +49086,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A team is using the Microsoft Cybersecurity Reference Architecture (MCRA) to compare their existing tools against Microsoft's recommended capabilities. What common benefit do organizations often discover from this exercise?",
         "options": [
-          "That MCRA replaces the need for a SOC",
-          "That MCRA mandates migrating away from non-Microsoft clouds",
-          "That MCRA is only applicable to greenfield deployments",
-          "That they already have access to security technologies they weren't aware of through existing Microsoft 365 or Azure subscriptions"
+          "Their compliance audits can be replaced by the architecture diagrams",
+          "Their security controls must be rebuilt before they adopt Zero Trust",
+          "Their Microsoft tools can't be used alongside other vendors' products",
+          "Their existing subscriptions already include security tools they don't use"
         ],
         "correct": 3,
-        "explain": "When using MCRA to compare and assess existing capabilities, many organizations discover they already have access to security technologies they weren't aware of, particularly through existing Microsoft 365 or Azure subscriptions."
+        "explain": "Comparing current tools with MCRA often shows security capabilities that are already included in Microsoft 365 or Azure subscriptions."
       },
       {
         "domain": "Design solutions that align with security best practices and priorities",
@@ -49125,8 +49125,8 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A cybersecurity architect designing for regulated industries such as finance and healthcare wants a single benchmark whose controls are already mapped to CIS, NIST, and PCI-DSS. Which Microsoft resource should they use?",
         "options": [
-          "Microsoft Entra Permissions Management",
-          "Microsoft Secure Score only",
+          "Microsoft Entra ID Governance",
+          "Microsoft Secure Score",
           "The Microsoft Cloud Security Benchmark (MCSB)",
           "Azure Advisor cost recommendations"
         ],
@@ -49242,13 +49242,13 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which of the following best describes the purpose of Azure landing zones in relation to the Cloud Adoption Framework?",
         "options": [
-          "They are a replacement for the Well-Architected Framework",
-          "They exclusively manage cost optimization for Azure subscriptions",
-          "They implement a secure, governed environment aligned with CAF principles as the foundation for workloads",
-          "They are a marketing term with no defined technical scope"
+          "They replace the Well-Architected Framework for workload design",
+          "They track and reduce the cost of Azure subscriptions",
+          "They provide a secure, governed environment for workloads",
+          "They supply ready-made application code for common workloads"
         ],
         "correct": 2,
-        "explain": "Azure landing zones implement a secure, governed environment aligned with CAF principles, providing the foundation into which individual workloads (guided by the Well-Architected Framework) are deployed."
+        "explain": "Azure landing zones put Cloud Adoption Framework guidance into practice as a secure, governed environment. Workloads are then deployed into it."
       },
       {
         "domain": "Design security operations, identity, and compliance capabilities",
@@ -49307,13 +49307,13 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "When designing SOAR automation in the unified Defender portal, which statement correctly distinguishes automation rules from playbooks?",
         "options": [
-          "Automation rules provide centralized incident handling (tagging, assignment, closing, triggering playbooks) while playbooks execute complex multi-step workflows via Azure Logic Apps",
-          "Automation rules require Azure Logic Apps, while playbooks do not",
-          "Automation rules can only run on Sentinel alerts, while playbooks can only run on Defender XDR incidents",
-          "Playbooks are used exclusively for compliance reporting and cannot take remediation actions"
+          "Automation rules handle incidents centrally, while playbooks run multi-step Logic Apps workflows",
+          "Automation rules run Logic Apps workflows, while playbooks only tag and assign incidents",
+          "Automation rules work only on alerts, while playbooks work only on incidents",
+          "Automation rules respond to threats, while playbooks only create compliance reports"
         ],
         "correct": 0,
-        "explain": "Automation rules serve as the centralized orchestration layer for tagging, assigning, and closing incidents and can trigger playbooks, while playbooks themselves execute complex, multi-step response workflows built on Azure Logic Apps."
+        "explain": "Automation rules tag, assign, and close incidents in one place and can start playbooks. Playbooks are Azure Logic Apps workflows for more complex responses."
       },
       {
         "domain": "Design security operations, identity, and compliance capabilities",
@@ -49411,13 +49411,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which practice from the Enterprise Access Model ensures an organization can still administer its tenant if all Conditional Access-governed privileged accounts become inaccessible?",
         "options": [
-          "Assigning administrative units to every directory role",
-          "Requiring approval workflows for all role activations",
-          "Maintaining break-glass emergency access accounts with permanent Global Administrator access, protected with unique credentials",
-          "Just-in-time activation for all roles"
+          "Assigning an administrative unit to every privileged directory role",
+          "Requiring approval from two people for every role activation",
+          "Keeping emergency access accounts with permanent Global Administrator access",
+          "Using just-in-time activation for every role"
         ],
         "correct": 2,
-        "explain": "Emergency access (break-glass) accounts maintain permanent Global Administrator access, protected with unique credentials and physical security tokens, and should be excluded from Conditional Access policies but closely monitored."
+        "explain": "Emergency access accounts keep permanent Global Administrator access and are left out of Conditional Access policies that could lock them out. Protect them with strong credentials and monitor every sign-in."
       },
       {
         "domain": "Design security operations, identity, and compliance capabilities",
@@ -49474,7 +49474,7 @@ const EXAMS = {
       {
         "domain": "Design security operations, identity, and compliance capabilities",
         "difficulty": "medium",
-        "q": "Which hardening recommendation for domain controllers specifically protects credential hashes from being extracted from memory on Windows Server domain controllers?",
+        "q": "Which hardening recommendation protects credential hashes from being extracted from memory on the member servers and workstations that administrators sign in to?",
         "options": [
           "Using Server Core installations",
           "Restricting logon access to domain admins only",
@@ -49482,7 +49482,7 @@ const EXAMS = {
           "Deploying Read-Only Domain Controllers at branch offices"
         ],
         "correct": 2,
-        "explain": "Credential Guard uses hardware-based, virtualization-based security to isolate credentials, preventing extraction of NTLM hashes and Kerberos tickets from memory on domain controllers and workstations."
+        "explain": "Credential Guard uses virtualization-based security to isolate NTLM hashes and Kerberos tickets from the rest of the operating system. It isn't recommended on domain controllers, where it adds no protection."
       },
       {
         "domain": "Design security operations, identity, and compliance capabilities",
@@ -49534,7 +49534,7 @@ const EXAMS = {
           "Records Management"
         ],
         "correct": 1,
-        "explain": "Data Security Posture Management (DSPM), currently in preview, provides visibility and control for both traditional applications and AI apps and agents, helping discover sensitive data exposure and monitor AI data access."
+        "explain": "DSPM shows how traditional apps, AI apps, and agents use sensitive data. It helps you find exposed data and reduce the risk before it becomes a compliance issue."
       },
       {
         "domain": "Design security operations, identity, and compliance capabilities",
@@ -49632,13 +49632,13 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A cybersecurity architect is prioritizing remediation using Exposure Management attack path data and finds a point where multiple attack paths converge before reaching critical assets. What should be prioritized first, and why?",
         "options": [
-          "The asset farthest from any entry point, because it's hardest to reach and has the fewest attack paths",
-          "Any metric with the lowest weight, because it's the easiest fix",
-          "Initiative target scores only, ignoring individual attack paths",
-          "The convergence point (choke point), because fixing it can eliminate multiple attack paths at once"
+          "The asset farthest from any entry point, because it's the hardest to reach",
+          "The metric with the lowest weight, because it's the easiest to fix",
+          "The initiative with the lowest score, because it has the largest gap",
+          "The choke point, because fixing it can remove several attack paths"
         ],
         "correct": 3,
-        "explain": "Choke points are where multiple attack paths converge; addressing a single choke point can eliminate multiple attack vectors simultaneously, making them the highest-impact remediation priority."
+        "explain": "A choke point is where several attack paths meet. Fixing it can break many paths at once, so it usually has the biggest effect."
       },
       {
         "domain": "Design security solutions for infrastructure",
@@ -49658,13 +49658,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A cybersecurity architect must select a Defender for Cloud workload protection plan that extends coverage to virtual machines running in AWS, GCP, and on-premises in addition to Azure. Which plan provides this cross-cloud reach?",
         "options": [
-          "Defender for Servers, via Azure Arc and cloud connectors",
+          "Defender for Servers",
           "Defender for App Service",
           "Defender for Storage",
           "Defender for Key Vault"
         ],
         "correct": 0,
-        "explain": "Defender for Servers extends to AWS, GCP, and on-premises resources through Azure Arc and multicloud connectors, making it a critical selection for organizations with multicloud compute workloads, unlike Azure-native-only plans such as Defender for Storage or App Service."
+        "explain": "Defender for Servers covers machines in AWS, GCP, and on-premises through Azure Arc and multicloud connectors. The other plans protect Azure services, not virtual machines."
       },
       {
         "domain": "Design security solutions for infrastructure",
@@ -49801,26 +49801,26 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In Microsoft Defender for IoT's OT monitoring architecture, what technique do OT network sensors use to monitor traffic without impacting production systems or requiring agents on legacy PLCs?",
         "options": [
-          "Agentless, passive monitoring through SPAN ports or network TAPs",
-          "Installing lightweight agents on every PLC",
-          "Requiring firmware upgrades on all industrial controllers",
-          "Active polling of every device using proprietary SCADA credentials"
+          "Passive monitoring through SPAN ports or network TAPs",
+          "Lightweight agents installed on each PLC",
+          "Firmware upgrades that add monitoring to controllers",
+          "Active polling of devices with SCADA credentials"
         ],
         "correct": 0,
-        "explain": "Defender for IoT uses agentless, passive network monitoring through SPAN ports or TAPs, requiring no agents on endpoints and no changes to device configurations, which is essential for legacy PLCs and RTUs that can't support endpoint agents."
+        "explain": "OT network sensors watch a copy of the traffic from a SPAN port or TAP. Nothing is installed on the PLCs, so production isn't affected."
       },
       {
         "domain": "Design security solutions for infrastructure",
         "difficulty": "medium",
         "q": "For a container orchestration platform, which architectural requirement addresses the risk that, by default, all pods within a cluster can communicate freely with each other?",
         "options": [
-          "Specifying network policies with a default-deny posture and explicit allow rules",
-          "Enabling workload identities",
-          "Enforcing Pod Security Standards at the Restricted level",
-          "Requiring signed container images"
+          "Network policies with default deny and explicit allow rules",
+          "Workload identities for pods that call Azure services",
+          "Pod Security Standards at the Restricted level",
+          "Signed container images from approved registries"
         ],
         "correct": 0,
-        "explain": "By default, all pods can communicate freely within a cluster; network policies define rules restricting pod-to-pod traffic based on labels, namespaces, or ports, and architects should specify a default-deny posture with explicit allow rules for required paths."
+        "explain": "Pods can talk to each other freely by default. Network policies that deny traffic first and allow only the required paths close that gap."
       },
       {
         "domain": "Design security solutions for infrastructure",
@@ -49828,12 +49828,12 @@ const EXAMS = {
         "q": "Which AKS security requirement addresses the default behavior where clusters allow unrestricted outbound internet access, creating a data exfiltration risk?",
         "options": [
           "Requiring workload identities for all pods",
-          "Routing all cluster egress traffic through Azure Firewall with FQDN-based filtering",
-          "Enabling Kubernetes RBAC",
-          "Using Alpine or distroless base images"
+          "Routing egress through Azure Firewall with FQDN rules",
+          "Enabling Kubernetes RBAC for cluster access",
+          "Using distroless base images for all containers"
         ],
         "correct": 1,
-        "explain": "AKS clusters allow unrestricted outbound access by default; architects should require all egress traffic to pass through a network security point like Azure Firewall, which can restrict outbound traffic by FQDN and apply threat intelligence filtering, using user-defined routes to enforce it as the single egress point."
+        "explain": "AKS clusters can reach the internet freely by default. Sending egress through Azure Firewall lets you allow only approved domain names and inspect the traffic."
       },
       {
         "domain": "Design security solutions for infrastructure",
@@ -49916,15 +49916,15 @@ const EXAMS = {
       {
         "domain": "Design security solutions for infrastructure",
         "difficulty": "medium",
-        "q": "For a non-Azure server where Azure Arc onboarding isn't feasible, an architect chooses direct onboarding to Microsoft Defender for Endpoint with a Defender for Servers Plan 2 license. What is the resulting capability gap compared to Arc-onboarded Plan 2 servers?",
+        "q": "For a non-Azure server where Azure Arc onboarding isn't feasible, an architect chooses direct onboarding with Microsoft Defender for Endpoint. What protection does the server get from Defender for Servers?",
         "options": [
-          "The server can only run Plan 1, never Plan 2 features",
-          "The server loses EDR capabilities entirely",
-          "The server gets Plan 1 features plus premium Vulnerability Management, but not agentless scanning, file integrity monitoring, JIT VM access, or OS configuration assessment",
-          "No gap — all Plan 2 capabilities are available"
+          "Plan 2 features, except endpoint detection and response",
+          "Posture recommendations, but no threat protection",
+          "Plan 1 features, but not Plan 2 features such as file integrity monitoring",
+          "Plan 2 features, the same as a server connected through Azure Arc"
         ],
         "correct": 2,
-        "explain": "Directly onboarded servers with a Plan 2 license get Plan 1 features plus premium Defender Vulnerability Management capabilities, but capabilities like agentless scanning, file integrity monitoring, JIT VM access, and OS configuration assessment require Azure Arc onboarding."
+        "explain": "Direct onboarding provides Defender for Servers Plan 1, which includes endpoint detection and response. Plan 2 features such as file integrity monitoring aren't included."
       },
       {
         "domain": "Design security solutions for infrastructure",
@@ -49957,39 +49957,39 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A cybersecurity architect is designing container image security requirements and wants to ensure only approved, signed images can reach production clusters. Which control should be specified?",
         "options": [
-          "Kubernetes RBAC only",
-          "Admission controllers that validate image signatures and enforce approved registry policies",
-          "Enabling unrestricted outbound internet access for image pulls",
-          "Disabling registry scanning to speed up deployments"
+          "Kubernetes RBAC that limits who can create deployments",
+          "Admission control that checks image signatures and registries",
+          "Workload identities that let pods pull images without secrets",
+          "Registry geo-replication that keeps images close to clusters"
         ],
         "correct": 1,
-        "explain": "Admission controllers that validate image signatures and enforce approved registry policies ensure only signed images from approved sources deploy to production clusters, addressing image provenance requirements as part of defense-in-depth container security."
+        "explain": "Admission control checks each image before it's deployed. It rejects images that are unsigned or come from a registry that isn't approved."
       },
       {
         "domain": "Design security solutions for infrastructure",
         "difficulty": "medium",
         "q": "Which Microsoft Sentinel/Defender for IoT integration capability specifically maps OT alerts to MITRE ATT&CK for ICS techniques and provides OT-specific analytics rules and workbooks?",
         "options": [
-          "Secrets Store CSI Driver",
-          "Microsoft Sentinel integration via the Defender for IoT data connector",
-          "Windows LAPS integration",
-          "Compliant network check"
+          "The Syslog connector for network devices",
+          "The Microsoft Defender for IoT data connector",
+          "The Windows Security Events data connector",
+          "The threat intelligence TAXII data connector"
         ],
         "correct": 1,
-        "explain": "The Defender for IoT data connector streams alerts to Microsoft Sentinel, enabling a unified incident queue, OT-specific analytics rules and workbooks, SOAR playbooks, and MITRE ATT&CK for ICS technique mapping."
+        "explain": "The Defender for IoT connector sends OT alerts to Microsoft Sentinel. The integration adds OT analytics rules, workbooks, and mapping to MITRE ATT&CK for ICS."
       },
       {
         "domain": "Design security solutions for applications and data",
         "difficulty": "hard",
         "q": "An organization is deploying Microsoft 365 Copilot and is concerned it will surface SharePoint content that users can technically access but shouldn't see. What does Copilot's data access model mean for this risk?",
         "options": [
-          "Copilot only works with data explicitly uploaded to it, never live SharePoint content",
-          "Copilot only returns data the individual user has at least view permission to access, so existing access control weaknesses (like overly broad SharePoint sharing) are amplified",
-          "Copilot requires a separate license per document to access it, preventing oversharing",
-          "Copilot ignores existing permissions and applies its own separate access model"
+          "Copilot reads only uploaded files, so SharePoint sharing settings don't matter",
+          "Copilot returns only what the user can already view, so oversharing is easier to expose",
+          "Copilot has its own permissions, so SharePoint sharing settings don't apply",
+          "Copilot skips files without a sensitivity label, so only labeled content is at risk"
         ],
         "correct": 1,
-        "explain": "Copilot operates within the user's identity and tenant context and only returns data the user has at least view permission to access, enforced through Entra ID and existing Microsoft 365 access controls — meaning any oversharing in SharePoint permissions is amplified when Copilot surfaces that content."
+        "explain": "Copilot works with the user's own permissions. If a SharePoint site is shared too widely, Copilot can surface its content to people who shouldn't see it."
       },
       {
         "domain": "Design security solutions for applications and data",
@@ -50009,13 +50009,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which Microsoft Purview capability serves as the central hub for assessing and remediating oversharing risk specifically in Microsoft 365 Copilot and agent interactions?",
         "options": [
-          "Data Security Posture Management (DSPM) for AI",
+          "Data Security Posture Management (DSPM)",
           "eDiscovery",
           "Communication Compliance",
           "Records Management"
         ],
         "correct": 0,
-        "explain": "Microsoft Purview DSPM includes a dedicated objective to prevent data exposure in Copilot and agent interactions, offering data risk assessments, one-click policies, and AI observability as guided remediation workflows."
+        "explain": "Microsoft Purview DSPM helps prevent data exposure in Copilot and agent interactions. It offers risk assessments, policies, and reports on AI activity."
       },
       {
         "domain": "Design security solutions for applications and data",
@@ -50074,13 +50074,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In threat modeling, what specifically defines a 'trust boundary' in a data flow diagram?",
         "options": [
-          "The physical boundary of an Azure region",
-          "A point where the level of trust changes, such as between the internet and an internal network or between two Azure subscriptions",
-          "A boundary that only applies to encrypted data flows",
-          "Any line connecting two processes in the diagram"
+          "The edge of the Azure region where data is stored",
+          "A point where the level of trust changes between components",
+          "A data flow that must be encrypted while it's in transit",
+          "A line that connects two processes in the diagram"
         ],
         "correct": 1,
-        "explain": "Trust boundaries are points where the level of trust changes — for example, between the internet and your internal network, or between two different Azure subscriptions — and they represent points where security controls must exist to prevent unauthorized access."
+        "explain": "A trust boundary marks where the level of trust changes, such as between the internet and an internal network. Those points need security controls."
       },
       {
         "domain": "Design security solutions for applications and data",
@@ -50111,15 +50111,15 @@ const EXAMS = {
       {
         "domain": "Design security solutions for applications and data",
         "difficulty": "medium",
-        "q": "When designing a retrieval-augmented generation (RAG) solution using Azure OpenAI 'on your data,' how is document-level access control enforced for search results used to ground AI responses?",
+        "q": "When designing a retrieval-augmented generation (RAG) solution that uses Foundry IQ (Azure AI Search), how can document-level access control be enforced for the results used to ground AI responses?",
         "options": [
-          "All authenticated users see all indexed documents equally, with no trimming of search results",
-          "Security filters trim search results based on the requesting user's permissions",
-          "Access control is not possible in RAG scenarios",
+          "All signed-in users see every indexed document",
+          "Security filters trim results based on the user's identity",
+          "Content filters remove documents the user can't open",
           "Only Global Administrators can query the grounding data"
         ],
         "correct": 1,
-        "explain": "When using Azure OpenAI on your data, security filters trim search results based on user permissions, ensuring users only receive responses grounded in data they are authorized to access — access permissions flow through the RAG pipeline."
+        "explain": "Security filters compare the user's or group's identity with values stored on each document and leave out the rest. The AI response is then grounded only in documents the user may see."
       },
       {
         "domain": "Design security solutions for applications and data",
@@ -50139,13 +50139,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the key architectural difference between customer-managed keys (CMK) and platform-managed keys (PMK) in Azure envelope encryption?",
         "options": [
-          "CMK is only available for Azure Storage, not databases",
-          "PMK requires manual key rotation while CMK rotates automatically every two years",
-          "PMK encrypts data in transit only; CMK encrypts data at rest only",
-          "With CMK, the customer controls the key encryption key (KEK) via Key Vault or Managed HSM, enabling crypto-erasure by disabling the key; with PMK, Microsoft generates, stores, and rotates the KEK automatically"
+          "CMK protects only storage accounts, while PMK also protects databases",
+          "CMK is created and rotated by Microsoft, while PMK is created and rotated by the customer",
+          "CMK protects data at rest, while PMK protects data only in transit",
+          "CMK gives the customer control of the key encryption key, while Microsoft manages it with PMK"
         ],
         "correct": 3,
-        "explain": "With platform-managed keys, Microsoft generates, stores, and automatically rotates the key encryption key. With customer-managed keys, the customer controls the KEK through Key Vault or Managed HSM, which also enables crypto-erasure by disabling the key — at the cost of higher operational overhead."
+        "explain": "With platform-managed keys, Microsoft creates, stores, and rotates the key encryption key. With customer-managed keys, the customer controls it in Key Vault or Managed HSM and can disable it to block access to the data."
       },
       {
         "domain": "Design security solutions for applications and data",
@@ -50191,26 +50191,26 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "Which Azure Storage capability should a financial services architect specify to meet SEC 17a-4 style regulatory requirements for records that must not be alterable or deletable for a defined retention period?",
         "options": [
-          "Cool access tier",
-          "Shared Access Signatures",
-          "Lifecycle management policies",
-          "Immutable blob storage with time-based retention policies"
+          "Blob soft delete with a long retention period",
+          "Blob versioning with point-in-time restore",
+          "Lifecycle management that moves records to the archive tier",
+          "Immutable blob storage with a locked time-based retention policy"
         ],
         "correct": 3,
-        "explain": "Immutable blob storage with time-based retention policies (and locked policies that cannot be shortened) supports regulatory compliance requirements such as SEC 17a-4 for financial records and HIPAA retention rules for healthcare records."
+        "explain": "A locked time-based retention policy stops anyone from changing or deleting the records until the period ends. It can be extended but not shortened."
       },
       {
         "domain": "Design security solutions for applications and data",
         "difficulty": "medium",
-        "q": "Which Azure API Management deployment mode places the gateway inside a virtual network with no public IP address, appropriate for internal APIs that should never be internet-accessible?",
+        "q": "Which Azure API Management deployment mode makes the gateway reachable only from inside a virtual network, appropriate for internal APIs that should never be internet-accessible?",
         "options": [
-          "External mode virtual network integration",
-          "Internal mode virtual network integration",
-          "Developer portal-only mode",
+          "External mode virtual network injection",
+          "Internal mode virtual network injection",
+          "Outbound virtual network integration",
           "Self-hosted gateway in a public cloud"
         ],
         "correct": 1,
-        "explain": "Virtual network integration in internal mode places the APIM gateway inside a virtual network with no public IP address, so API consumers access it only through private endpoints or ExpressRoute/VPN — appropriate for APIs that should never be internet-accessible."
+        "explain": "In internal mode, the API Management endpoints sit behind an internal load balancer. Consumers reach them from the virtual network or from networks connected by VPN or ExpressRoute."
       },
       {
         "domain": "Design security solutions for applications and data",
@@ -50437,13 +50437,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "An admin wants to require multifactor authentication only when a sign-in is assessed as risky or comes from an unmanaged device, rather than for every sign-in. Which capability should be configured?",
         "options": [
-          "Self-service password reset",
-          "A Key Vault access policy",
-          "A per-user MFA setting",
-          "A Conditional Access policy with sign-in conditions and grant controls"
+          "A self-service password reset policy that requires two methods",
+          "An authentication methods policy that turns on passkeys",
+          "Per-user multifactor authentication for every account",
+          "A Conditional Access policy with risk and device conditions"
         ],
         "correct": 3,
-        "explain": "Conditional Access policies evaluate signals such as risk and device state and apply grant controls like requiring MFA, letting MFA be enforced conditionally rather than for every sign-in."
+        "explain": "Conditional Access checks signals such as sign-in risk and device state, then applies grant controls like requiring MFA. Per-user MFA can't target only risky or unmanaged sign-ins."
       },
       {
         "domain": "Manage identity, access, and governance",
@@ -50489,13 +50489,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the difference between an app registration and an enterprise application in Microsoft Entra ID?",
         "options": [
-          "An app registration defines the application object (globally), while the enterprise application is the local service principal instance used to assign access in the tenant",
-          "There is no difference, they are the same object",
-          "App registrations cannot request permissions",
-          "Enterprise applications are only for Azure resources, app registrations are only for SaaS, so each one is created in a different tenant and they never reference a shared application object"
+          "An app registration defines the app globally; an enterprise application is its service principal in a tenant",
+          "An app registration is the service principal in a tenant; an enterprise application defines the app globally",
+          "An app registration is for single-tenant apps; an enterprise application is for multitenant apps",
+          "An app registration holds user assignments; an enterprise application holds redirect URIs and secrets"
         ],
         "correct": 0,
-        "explain": "The app registration creates the application object, while the corresponding enterprise application (service principal) is the tenant-local representation used to configure access, assignment, and consent."
+        "explain": "The app registration creates the application object. The enterprise application is the service principal in a tenant, where you manage user assignment, access, and consent."
       },
       {
         "domain": "Manage identity, access, and governance",
@@ -50541,26 +50541,26 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "To restrict network access so only specific virtual networks or IP ranges can reach a Key Vault, which setting should be configured?",
         "options": [
-          "Key Vault firewall and virtual network rules / private endpoints",
-          "Resource locks",
-          "PIM eligible role",
-          "Conditional Access"
+          "Key Vault firewall with virtual network rules",
+          "Purge protection on the vault",
+          "Azure RBAC with the Key Vault Reader role",
+          "Soft delete with a longer retention period"
         ],
         "correct": 0,
-        "explain": "Key Vault firewall settings and private endpoints secure the network perimeter of the vault, restricting access to approved networks."
+        "explain": "The Key Vault firewall limits access to the virtual networks and IP ranges you approve. Private endpoints can restrict the network path further."
       },
       {
         "domain": "Manage identity, access, and governance",
         "difficulty": "hard",
         "q": "Which regulatory scenario is best addressed by importing customer-managed HSM-backed keys into Key Vault using Bring Your Own Key (BYOK)?",
         "options": [
-          "Removing the need for RBAC assignments",
-          "Disabling logging for performance",
-          "Allowing anonymous public access to secrets",
-          "Meeting compliance requirements that mandate customer control over cryptographic key material"
+          "Meeting a requirement to renew certificates automatically before they expire",
+          "Meeting a requirement to recover keys after a vault has been purged",
+          "Meeting a requirement to give administrators time-limited access to secrets",
+          "Meeting a requirement that the organization generates and controls its own keys"
         ],
         "correct": 3,
-        "explain": "BYOK lets organizations import their own HSM-protected keys into Key Vault, which is used to satisfy regulatory scenarios requiring customer-controlled key material."
+        "explain": "BYOK lets an organization create keys in its own HSM and import them into Key Vault. That helps when rules require customer control over key material."
       },
       {
         "domain": "Manage identity, access, and governance",
@@ -50580,13 +50580,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What does enabling Microsoft Defender for Key Vault primarily provide?",
         "options": [
-          "Removal of RBAC requirements",
-          "Free unlimited secret storage",
-          "Automatic key rotation",
-          "Detection of malicious and anomalous access patterns and attempts against the vault"
+          "Automatic rotation of keys and secrets on a schedule",
+          "Recovery of vaults and secrets after they're purged",
+          "Enforcement of network restrictions on vault access",
+          "Detection of unusual and harmful attempts to access vaults"
         ],
         "correct": 3,
-        "explain": "Defender for Key Vault detects malicious access patterns and suspicious attempts to access or exfiltrate keys, secrets, and certificates in a vault."
+        "explain": "Defender for Key Vault raises alerts about suspicious attempts to access or exploit vaults. It detects threats, but it doesn't rotate keys or set network rules."
       },
       {
         "domain": "Manage identity, access, and governance",
@@ -50645,13 +50645,13 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "Which combination of tools helps identify and remediate accounts that have more access than they need, supporting least-privilege governance at scale?",
         "options": [
-          "Microsoft Entra access reviews and Defender for Cloud Security Posture Management (CSPM) identity insights",
-          "Key Vault firewall and Bastion",
-          "Sentinel automation rules",
-          "Resource locks and Azure Firewall"
+          "Microsoft Entra access reviews and the identity insights in Defender CSPM",
+          "Microsoft Entra password protection and Conditional Access named locations",
+          "Microsoft Sentinel automation rules and watchlists",
+          "Azure resource locks and Azure Policy exemptions"
         ],
         "correct": 0,
-        "explain": "Identifying and remediating overprivileged access uses Microsoft Entra access reviews together with Defender CSPM identity insights to right-size RBAC role assignments."
+        "explain": "Access reviews confirm whether people still need their access, and Defender CSPM shows identities with more permissions than they use. Together they help you reduce excess role assignments."
       },
       {
         "domain": "Manage identity, access, and governance",
@@ -50671,31 +50671,31 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which Azure Backup capability keeps recovery points recoverable for a set period even if someone attempts to delete a backup, protecting against ransomware?",
         "options": [
-          "Custom roles",
-          "Enhanced soft delete",
-          "Azure Firewall",
-          "Conditional Access"
+          "Geo-redundant storage",
+          "Soft delete",
+          "Instant restore",
+          "Backup reports"
         ],
         "correct": 1,
-        "explain": "Enhanced soft delete retains deleted backup data for a retention period, protecting it from accidental deletion or ransomware and helping vaults achieve an improved security posture rating."
+        "explain": "Soft delete keeps deleted backup data recoverable for a retention period, 14 days by default. It protects against accidental deletion and against attackers who try to remove backups."
       },
       {
         "domain": "Manage identity, access, and governance",
         "difficulty": "medium",
         "q": "To prevent noncompliant infrastructure-as-code templates from ever reaching production, which combination should be integrated into the CI/CD pipeline?",
         "options": [
-          "Microsoft Defender for DevOps / MSDO extension scanning plus Azure Policy in a policy-as-code workflow",
-          "Key Vault soft delete",
-          "Only manual code review",
-          "Just-in-time VM access"
+          "Microsoft Security DevOps scanning plus Azure Policy as code",
+          "Microsoft Sentinel analytics rules plus automation playbooks",
+          "Defender for Servers vulnerability scanning plus Azure Update Manager",
+          "Microsoft Entra access reviews plus just-in-time VM access"
         ],
         "correct": 0,
-        "explain": "Embedding IaC security controls uses Microsoft Defender for DevOps and the MSDO extension for scanning, combined with Azure Policy enforced as policy-as-code at deployment time."
+        "explain": "The Microsoft Security DevOps (MSDO) extension scans infrastructure-as-code templates in the pipeline. Azure Policy, managed as code, then blocks noncompliant deployments."
       },
       {
         "domain": "Manage identity, access, and governance",
         "difficulty": "hard",
-        "q": "A Bicep template deploys a storage account without required encryption settings. What is the most proactive control to stop this from being deployed to a production subscription?",
+        "q": "Company policy requires customer-managed keys for storage account encryption. A Bicep template deploys a storage account without them. What is the most proactive control to stop this from being deployed to a production subscription?",
         "options": [
           "Reviewing Defender for Cloud recommendations weekly and fixing noncompliant resources afterward",
           "A resource lock applied after deployment",
@@ -50703,7 +50703,7 @@ const EXAMS = {
           "An Azure Policy definition with a deny effect assigned at the target scope"
         ],
         "correct": 3,
-        "explain": "A deny-effect Azure Policy assigned at the appropriate scope blocks noncompliant deployments (such as unencrypted storage) before they are created, which is the proactive governance control."
+        "explain": "An Azure Policy assignment with the deny effect blocks noncompliant deployments before the resource is created. Azure Storage is always encrypted at rest, but policy can also require customer-managed keys."
       },
       {
         "domain": "Manage identity, access, and governance",
@@ -50736,13 +50736,13 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which setting should be disabled on an Azure Storage account used by AI agents and enterprise workloads to prevent authentication using long-lived account keys?",
         "options": [
-          "Soft delete",
-          "Diagnostic settings",
-          "Firewall default action",
-          "Shared Key access, enforced disabled via Azure Policy"
+          "Blob soft delete",
+          "Blob versioning",
+          "Secure transfer required",
+          "Shared Key authorization"
         ],
         "correct": 3,
-        "explain": "Implementing security and managing access for Azure Storage includes enforcing Shared Key disable using Azure Policy so only Entra ID-based authorization or scoped SAS tokens are used instead of static account keys."
+        "explain": "Turning off Shared Key authorization blocks requests signed with the account keys, including service and account SAS tokens. Microsoft Entra ID authorization and user delegation SAS still work, and Azure Policy can enforce the setting."
       },
       {
         "domain": "Secure storage, databases, and networking",
@@ -50775,18 +50775,18 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which setting allows specific trusted Azure AI services to bypass storage account firewall rules for resource-specific access without opening the account to the public internet?",
         "options": [
-          "Purge protection",
-          "Just-in-time VM access",
-          "Row-level security",
-          "Resource instance rules / trusted service exceptions"
+          "Stored access policies on the containers",
+          "CORS rules for the blob service",
+          "Customer-managed keys in Key Vault",
+          "Resource instance rules and trusted services"
         ],
         "correct": 3,
-        "explain": "Configuring resource instance rules for Azure AI services and managing trusted service exceptions lets approved services access storage without broad public exposure."
+        "explain": "Resource instance rules allow specific Azure resources through the storage firewall. Trusted service exceptions do the same for approved Microsoft services, so the account stays closed to the public internet."
       },
       {
         "domain": "Secure storage, databases, and networking",
         "difficulty": "medium",
-        "q": "Which Defender for Cloud plan specifically detects malicious file uploads and threats such as malware in Azure Blob Storage, Files, and Data Lake Storage?",
+        "q": "Which Defender for Cloud plan detects threats to Azure Blob Storage, Azure Files, and Data Lake Storage, and can scan blobs for malware when they're uploaded?",
         "options": [
           "Defender for Key Vault",
           "Defender for Containers",
@@ -50794,7 +50794,7 @@ const EXAMS = {
           "Microsoft Defender for Storage"
         ],
         "correct": 3,
-        "explain": "Microsoft Defender for Storage detects threats against Blob Storage, Azure Files, and Data Lake Storage, including malicious uploads and compromised credentials, via activity monitoring and malware scanning."
+        "explain": "Microsoft Defender for Storage monitors activity for threats and can scan blobs for malware on upload. On-upload scanning doesn't cover Azure Files, but files can be scanned on demand."
       },
       {
         "domain": "Secure storage, databases, and networking",
@@ -50866,13 +50866,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Where should Azure SQL audit logs be routed to create tamper-resistant, long-term compliance records?",
         "options": [
-          "Local disk only",
-          "A public storage container",
-          "Azure Monitor, Event Hubs, and immutable blob storage",
-          "A shared access signature"
+          "A table in the same Azure SQL database",
+          "A blob container with lifecycle rules for the cool tier",
+          "Immutable blob storage, with a copy in Log Analytics",
+          "An event hub that feeds a live dashboard"
         ],
         "correct": 2,
-        "explain": "Configuring auditing for Azure SQL routes logs to Azure Monitor, Event Hubs, and immutable blob storage to build tamper-resistant compliance records meeting audit requirements."
+        "explain": "Immutable blob storage stops audit records from being changed or deleted during the retention period. Sending a copy to Log Analytics makes the records easy to query."
       },
       {
         "domain": "Secure storage, databases, and networking",
@@ -50892,13 +50892,13 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "At what scope should Microsoft Defender for Databases typically be enabled to ensure consistent protection across all current and future Azure SQL resources?",
         "options": [
-          "Subscription scope, using Azure Policy",
-          "Resource group scope only, manually",
-          "Tenant root only, without Policy",
-          "Only on individual databases as created"
+          "At the subscription, using Azure Policy",
+          "On each resource group, when a team asks for it",
+          "On each logical server, after it's created",
+          "On each database, after its first audit"
         ],
         "correct": 0,
-        "explain": "Enabling protection at subscription scope using Azure Policy ensures Defender for Databases automatically covers new Azure SQL resources as they're deployed, rather than manual per-database enablement."
+        "explain": "Turning on the plan at the subscription with Azure Policy covers current and new Azure SQL resources. Enabling it one resource at a time leaves gaps."
       },
       {
         "domain": "Secure storage, databases, and networking",
@@ -51022,13 +51022,13 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "After deploying multiple NSGs across a subnet and NIC, which tool determines the actual effective security rules being applied to a VM's NIC, accounting for rule precedence?",
         "options": [
-          "Key Vault diagnostic logs",
-          "Azure Policy compliance view",
-          "Defender CSPM Secure Score",
-          "Azure Network Watcher (effective security rules / IP flow verify)"
+          "The Network Watcher topology view",
+          "The Azure Policy compliance view",
+          "The Defender for Cloud secure score",
+          "Network Watcher effective security rules"
         ],
         "correct": 3,
-        "explain": "Azure Network Watcher diagnostics, such as effective security rules and IP flow verify, evaluate the actual combined effect of NSGs applied at subnet and NIC level."
+        "explain": "Effective security rules show the combined result of the NSGs on the subnet and the NIC. IP flow verify can then test whether a specific packet would be allowed or denied."
       },
       {
         "domain": "Secure storage, databases, and networking",
@@ -51074,39 +51074,39 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which access governance approach should storage account owners apply to eliminate account-key-based access in favor of identity-based, least-privilege access?",
         "options": [
-          "A single shared account key rotated yearly and given to every application",
-          "Microsoft Entra ID managed identities with RBAC on the storage account",
-          "Public anonymous read access",
-          "Disabling all authentication"
+          "Account keys stored in Key Vault and rotated yearly",
+          "Managed identities with Azure RBAC data roles",
+          "Service SAS tokens with stored access policies",
+          "Account SAS tokens limited to approved IP ranges"
         ],
         "correct": 1,
-        "explain": "Governing access with Microsoft Entra ID managed identities and RBAC, rather than shared account keys, is the recommended access model for Azure Storage."
+        "explain": "Managed identities with Azure RBAC give each app its own identity and only the access it needs. Account keys, and the SAS tokens signed with them, keep the shared secret in use."
       },
       {
         "domain": "Secure storage, databases, and networking",
         "difficulty": "hard",
         "q": "Which combination secures both data-in-transit encryption and the choice of authorization model as core account-level controls when implementing security for a new storage account?",
         "options": [
-          "Only enabling geo-redundant storage",
-          "Only configuring lifecycle management",
-          "Secure transfer (HTTPS-only) settings and choosing an appropriate authorization model (Entra ID vs. Shared Key)",
-          "Only enabling static website hosting"
+          "Turning on geo-redundant storage and blob versioning",
+          "Turning on blob soft delete and lifecycle management",
+          "Requiring secure transfer and choosing Microsoft Entra ID authorization",
+          "Turning on infrastructure encryption and customer-managed keys"
         ],
         "correct": 2,
-        "explain": "Implementing account-level security includes configuring secure transfer settings and choosing the appropriate authorization model, alongside stored access policies and Shared Key disablement."
+        "explain": "Requiring secure transfer accepts only encrypted connections. Choosing Microsoft Entra ID over Shared Key sets the authorization model for the account."
       },
       {
         "domain": "Secure compute",
         "difficulty": "easy",
         "q": "Which Microsoft Purview capability discovers how sensitive data flows into and through AI tools and identifies overexposed SharePoint content that Copilot could surface?",
         "options": [
-          "Conditional Access",
-          "Azure Policy",
-          "Defender for Storage",
-          "Data Security Posture Management (DSPM) for AI"
+          "Communication Compliance",
+          "Records Management",
+          "eDiscovery",
+          "Data Security Posture Management (DSPM)"
         ],
         "correct": 3,
-        "explain": "Microsoft Purview DSPM for AI is used to discover sensitive data flows through AI tools, identify overexposed SharePoint content, and review Copilot/AI application interaction risks."
+        "explain": "Microsoft Purview DSPM shows how sensitive data is used by AI apps and agents and helps find overshared SharePoint content. It now includes what the older DSPM for AI offered."
       },
       {
         "domain": "Secure compute",
@@ -51126,39 +51126,39 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which Defender XDR capability lets a security engineer assess how far a compromised AI agent identity could reach across data and resources, i.e., its 'blast radius'?",
         "options": [
-          "AI identity blast radius / attack path analysis in Defender XDR",
-          "Dynamic Data Masking",
-          "Azure Machine Configuration",
-          "Key Vault firewall settings"
+          "Blast radius information in the AI agent inventory",
+          "Automatic attack disruption for user accounts",
+          "Safe Links protection for messages and documents",
+          "Vulnerability assessments for device software"
         ],
         "correct": 0,
-        "explain": "Defender XDR is used to discover AI agents, assess the blast radius of each agent identity, and analyze attack paths that could lead to unauthorized data or resource access."
+        "explain": "The AI agent inventory in Microsoft Defender shows each agent's exposure and blast radius. This helps you judge the impact if the agent is compromised."
       },
       {
         "domain": "Secure compute",
         "difficulty": "medium",
-        "q": "Which product provides real-time runtime protection for Microsoft Copilot Studio agents, including alerts and Advanced Hunting data surfaced in Defender XDR?",
+        "q": "Where does a security team manage real-time protection rules for Microsoft Copilot Studio agents?",
         "options": [
-          "Microsoft Defender for Cloud Apps",
-          "Azure Backup",
-          "Azure Firewall",
-          "Microsoft Defender for Storage"
+          "Security for AI settings in the Microsoft Defender portal",
+          "Environment settings in Microsoft Defender for Cloud",
+          "Data loss prevention policies in the Microsoft Purview portal",
+          "Conditional Access policies in the Microsoft Entra admin center"
         ],
         "correct": 0,
-        "explain": "Enabling real-time protection for Copilot Studio agents is configured through Microsoft Defender for Cloud Apps (Settings for AI), with agent inventory and alerts then visible in Defender XDR."
+        "explain": "Real-time protection rules for AI agents are managed in the Microsoft Defender portal, under Security for AI. The rules can audit or block risky agent actions."
       },
       {
         "domain": "Secure compute",
         "difficulty": "hard",
-        "q": "When enabling real-time protection for Copilot Studio agents, which additional team must be coordinated with to configure the App ID needed for the integration?",
+        "q": "Real-time protection for Copilot Studio agents is using only its built-in default rule. The security team wants risky actions to be stopped, not just reported. What should they do?",
         "options": [
-          "Power Platform admins",
-          "Network engineering",
-          "Backup administrators",
-          "Database administrators"
+          "Create a custom real-time protection rule that blocks",
+          "Connect the Microsoft 365 app connector",
+          "Assign an Azure Policy definition with a deny effect",
+          "Apply a sensitivity label to each agent"
         ],
         "correct": 0,
-        "explain": "Enabling protection for Copilot Studio agents requires coordinating with Power Platform admins for App ID configuration so agent inventory and alerts populate correctly in Defender XDR."
+        "explain": "The default rule only audits agents and raises alerts. A custom rule can block matching actions before they run, and it can be scoped to specific agents."
       },
       {
         "domain": "Secure compute",
@@ -51217,26 +51217,26 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which capability is used to register AI agents, apply access controls, and monitor agent activity to enforce AI governance policy within the Microsoft 365 environment?",
         "options": [
-          "Network Watcher",
-          "Defender for Databases",
-          "Azure Virtual Network Manager",
-          "Microsoft Agent 365 / Microsoft 365 admin center agent management"
+          "Privileged Identity Management in the Microsoft Entra admin center",
+          "Communication Compliance in the Microsoft Purview portal",
+          "Device compliance policies in the Intune admin center",
+          "Microsoft Agent 365 in the Microsoft 365 admin center"
         ],
         "correct": 3,
-        "explain": "Managing agents in the Microsoft 365 admin center / Microsoft Agent 365 lets you register agents, apply access controls, and monitor usage to enforce governance policy."
+        "explain": "Microsoft Agent 365 and the agent pages in the Microsoft 365 admin center let you register agents, control access to them, and monitor what they do."
       },
       {
         "domain": "Secure compute",
         "difficulty": "hard",
         "q": "For a highly regulated workload, which Azure VM disk encryption approach lets an organization supply and control its own encryption key material via Key Vault, applied at the host level?",
         "options": [
-          "No encryption, relying on network isolation",
-          "BitLocker configured manually inside the guest OS only, with the keys kept on each VM",
-          "Default platform-managed encryption only",
-          "Encryption at host with customer-managed keys using Disk Encryption Sets"
+          "Encryption at host with platform-managed keys",
+          "Double encryption at rest with platform-managed keys",
+          "BitLocker in the guest OS with keys stored on the VM",
+          "Encryption at host with customer-managed keys"
         ],
         "correct": 3,
-        "explain": "Configuring encryption at host with customer-managed keys using Disk Encryption Sets lets the customer control the encryption key material rather than relying solely on platform-managed keys."
+        "explain": "Encryption at host with customer-managed keys uses a disk encryption set that points to a key in Key Vault. The organization controls the key, and encryption starts on the VM host."
       },
       {
         "domain": "Secure compute",
@@ -51371,15 +51371,15 @@ const EXAMS = {
       {
         "domain": "Secure compute",
         "difficulty": "medium",
-        "q": "Which control helps ensure that only signed, trusted container images can be pulled and run from Azure Container Registry?",
+        "q": "Which control helps ensure that only signed, trusted container images from Azure Container Registry are used?",
         "options": [
-          "Diagnostic settings",
-          "Content trust",
-          "Row-level security",
-          "Private endpoints alone"
+          "Diagnostic settings that log image pulls",
+          "Notary Project image signing and verification",
+          "Geo-replication of the registry",
+          "Private endpoints for the registry"
         ],
         "correct": 1,
-        "explain": "Configuring content trust for ACR, alongside RBAC and private endpoints, is one of the controls implemented to secure Azure Container Registry."
+        "explain": "Notary Project tools sign images and verify the signatures before deployment. They replace Docker Content Trust, which Azure Container Registry is retiring."
       },
       {
         "domain": "Secure compute",
@@ -51490,13 +51490,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which Defender for Cloud tool uses outside-in, recursive discovery to find unknown internet-facing organizational assets that traditional inventory tools might miss?",
         "options": [
-          "Microsoft Defender External Attack Surface Management (EASM)",
-          "Azure Policy compliance",
-          "Just-in-time VM access",
-          "Defender for Databases"
+          "Microsoft Defender External Attack Surface Management",
+          "Microsoft Defender Vulnerability Management",
+          "Azure Resource Graph Explorer",
+          "Agentless machine scanning"
         ],
         "correct": 0,
-        "explain": "Defender EASM performs recursive, outside-in discovery to find unknown internet-facing assets, which complements the inside-out visibility of other Defender for Cloud tools."
+        "explain": "Defender EASM scans from the outside to find internet-facing assets you may not know about. The other tools look at resources that are already in your inventory."
       },
       {
         "domain": "Manage and monitor security posture",
@@ -51555,13 +51555,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which premium Defender for Servers Plan 2 capabilities help enforce ongoing compliance beyond basic vulnerability scanning?",
         "options": [
-          "Row-level security",
-          "Stored access policies",
-          "Security baselines assessment and vulnerable application blocking",
-          "Storage firewall rules"
+          "Malware scanning and sensitive data discovery for storage",
+          "SQL vulnerability assessment and query anomaly alerts",
+          "Security baseline assessment and blocking of vulnerable apps",
+          "Binary drift detection and registry image scanning"
         ],
         "correct": 2,
-        "explain": "Defender for Servers Plan 2 premium capabilities include security baselines assessment and vulnerable application blocking to enforce ongoing compliance and reduce exploitation risk."
+        "explain": "Defender for Servers Plan 2 includes security baseline assessment and can block vulnerable applications. The other options belong to the storage, database, and container plans."
       },
       {
         "domain": "Manage and monitor security posture",
@@ -51581,13 +51581,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which Sentinel feature governs least-privilege access, such as letting an analyst view incidents without permission to manage automation or data connectors?",
         "options": [
-          "Purge protection",
-          "Role assignments in Microsoft Sentinel (e.g., Reader, Responder, Contributor)",
-          "Cloud Secure Score",
-          "Effective security rules"
+          "Data retention settings for the workspace",
+          "Microsoft Sentinel roles such as Reader and Responder",
+          "Microsoft Sentinel watchlists",
+          "Entity mapping in analytics rules"
         ],
         "correct": 1,
-        "explain": "Assigning roles in Microsoft Sentinel scopes what each analyst or engineer can view versus manage, supporting least-privilege security operations."
+        "explain": "Microsoft Sentinel roles set what each person can view or change. For example, a Reader can view incidents but can't manage automation or data connectors."
       },
       {
         "domain": "Manage and monitor security posture",
@@ -51607,13 +51607,13 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which Sentinel connectors are used to bring in log data from Azure resources such as activity logs and Microsoft 365 services?",
         "options": [
-          "The CEF connector only",
-          "The syslog connector only, forwarded from Linux log servers",
-          "Custom log tables only",
-          "Microsoft data connectors for Azure resources"
+          "The Common Event Format (CEF) connector",
+          "The Syslog connector for Linux machines",
+          "The threat intelligence TAXII connector",
+          "Microsoft data connectors for Azure and Microsoft 365"
         ],
         "correct": 3,
-        "explain": "Configuring and using Microsoft data connectors is how Azure resource logs and Microsoft 365 service data are connected into Sentinel."
+        "explain": "Microsoft data connectors bring Azure activity and Microsoft 365 logs straight into Microsoft Sentinel. CEF and Syslog connectors are for devices and Linux machines."
       },
       {
         "domain": "Manage and monitor security posture",
@@ -51646,13 +51646,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which two commonly collected Windows log types does Sentinel make easy to ingest using the Windows Events data connectors and data collection rules, optionally including Windows Event Forwarding?",
         "options": [
-          "Windows security events and Sysmon",
-          "Only firewall logs, with no security events or Sysmon",
-          "Only DNS logs",
-          "Only IIS logs"
+          "Windows security events and Sysmon events",
+          "Azure Firewall logs and NSG flow logs",
+          "Linux syslog and CEF messages",
+          "Microsoft Entra sign-in and audit logs"
         ],
         "correct": 0,
-        "explain": "Windows security events and Sysmon are two of the most common logs collected via the Microsoft Windows Events data connectors, which can also leverage Windows Event Forwarding (WEF)."
+        "explain": "Windows security events and Sysmon events are common Windows logs to collect with data collection rules. Windows Event Forwarding can gather them from many machines first."
       },
       {
         "domain": "Manage and monitor security posture",
@@ -51685,26 +51685,26 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which Sentinel data management setting differentiates data kept for fast interactive KQL queries from older data kept at lower cost for compliance retrieval?",
         "options": [
-          "NSG vs. ASG",
-          "Analytics tier vs. Archive tier retention",
-          "RBAC vs. ABAC",
-          "Plan 1 vs. Plan 2"
+          "Scheduled rules vs. near-real-time rules",
+          "Analytics tier vs. data lake tier",
+          "Built-in roles vs. custom roles",
+          "Automation rules vs. playbooks"
         ],
         "correct": 1,
-        "explain": "Sentinel data retention is managed by applying Analytics and Archive retention tiers, balancing interactive query performance against long-term, lower-cost compliance retention."
+        "explain": "The analytics tier keeps recent data ready for fast interactive queries. The data lake tier keeps data for longer at a lower cost."
       },
       {
         "domain": "Manage and monitor security posture",
         "difficulty": "hard",
         "q": "Where can a security analyst query Microsoft Purview Audit records alongside other security signals for a unified investigation?",
         "options": [
-          "The Microsoft Defender XDR portal",
-          "The Key Vault access policy blade",
+          "The Microsoft Defender portal",
+          "The Key Vault access policy page",
           "The Azure Backup center",
-          "The Azure Firewall Manager portal"
+          "The Azure Firewall Manager page"
         ],
         "correct": 0,
-        "explain": "Querying Microsoft Purview Audit logs is done within the Microsoft Defender XDR portal, integrating audit data with other security investigation signals."
+        "explain": "Purview Audit records can be queried in the Microsoft Defender portal. Analysts can compare them there with other security signals."
       },
       {
         "domain": "Manage and monitor security posture",
@@ -69840,16 +69840,16 @@ const EXAMS = {
       {
         "domain": "Manage cases in Customer Service",
         "type": "single",
-        "q": "A representative finishes helping a customer and wants to formally record that the case has been fixed. Which statement about closing the case is correct?",
+        "q": "A representative finishes helping a customer and wants to formally record that the case has been fixed. What should the representative do?",
         "options": [
-          "The representative can set the Case Status field directly to Resolved.",
-          "The representative must select Resolve Case on the command bar; the Case Status field can't be set to Resolved manually.",
-          "Only a system administrator can resolve a case.",
-          "The case is automatically resolved when all its activities are closed."
+          "Set the Case Status field to Resolved and save the case",
+          "Select Resolve Case on the command bar",
+          "Ask a system administrator to set the case to Resolved",
+          "Close all activities so that the case resolves itself"
         ],
         "correct": 1,
         "difficulty": "medium",
-        "explain": "Resolving a case is done through the Resolve Case command, which creates a case resolution activity and locks further edits; the Status field itself cannot be manually switched to Resolved."
+        "explain": "The Resolve Case command closes the case and creates a case resolution activity. The status can't be set to Resolved by hand."
       },
       {
         "domain": "Manage cases in Customer Service",
@@ -69882,16 +69882,16 @@ const EXAMS = {
       {
         "domain": "Manage cases in Customer Service",
         "type": "single",
-        "q": "On the Advanced tab of an automatic record creation and update rule for emails, which setting checks only that a customer has an entitlement record at all, without validating anything about the entitlement's specifics?",
+        "q": "On an automatic record creation and update rule for emails, which setting makes sure a case is created only if the customer has an active entitlement?",
         "options": [
           "Create records for email from unknown senders",
           "Create cases for activities associated with a resolved case",
-          "Create case if a valid entitlement exists for the customer",
-          "Evaluating conditions"
+          "Require a valid entitlement on the connected case",
+          "Allow emails with unresolved recipients"
         ],
         "correct": 2,
         "difficulty": "medium",
-        "explain": "The \"Create case if a valid entitlement exists for the customer\" setting simply checks that the customer has any active entitlement before a case is created, without inspecting entitlement terms or usage."
+        "explain": "When Require a valid entitlement on the connected case is set to Yes, the rule creates a case only if the customer has an active entitlement."
       },
       {
         "domain": "Manage cases in Customer Service",
@@ -70001,14 +70001,14 @@ const EXAMS = {
         "type": "single",
         "q": "A representative wants Copilot to only draw responses from content related to credit card questions rather than from all configured knowledge sources. What should the representative do?",
         "options": [
-          "Apply a filter in the Copilot pane before asking a question",
-          "Disable all other knowledge sources at the organization level",
-          "Create a new knowledge article category and manually tag every article",
-          "Ask Copilot to \"only discuss credit cards\" as part of every question"
+          "Apply a filter in the Copilot pane",
+          "Turn off the other knowledge sources for the organization",
+          "Add a new category to every knowledge article",
+          "Turn on suggest-as-you-type for knowledge search"
         ],
         "correct": 0,
         "difficulty": "easy",
-        "explain": "The Copilot pane provides a filter option that lets a representative narrow the sources Copilot draws from for a given question, such as limiting it to a specific topic or category."
+        "explain": "A filter in the Copilot pane narrows the sources that Copilot uses for an answer. It doesn't change the setup for other representatives."
       },
       {
         "domain": "Manage cases in Customer Service",
@@ -70043,28 +70043,28 @@ const EXAMS = {
         "type": "single",
         "q": "For a case created from an incoming email, how does the Case Management Agent determine which case to create and update?",
         "options": [
-          "It waits for a representative to link the email manually.",
-          "It relies on manual case creation only.",
-          "It uses automatic record creation (ARC) rules to create the case and then predicts values for configured default fields from the email.",
-          "It requires the customer to fill out a web form."
+          "It looks up the sender and updates their most recent open case",
+          "It waits for a representative to link the email to a case",
+          "A record creation rule creates the case, then the agent predicts field values",
+          "It sends the customer a form and creates the case from the answers"
         ],
         "correct": 2,
         "difficulty": "hard",
-        "explain": "The Case Management Agent builds on top of automatic record creation rules to generate the case, then uses AI to predict and populate values for the fields an administrator has configured as defaults."
+        "explain": "An automatic record creation rule creates the case from the email. The Case Management Agent then predicts values for the fields that an administrator configured."
       },
       {
         "domain": "Manage cases in Customer Service",
         "type": "single",
-        "q": "A representative wants the Case Management Agent to update case fields based on the current live conversation. Which button on the case form should the representative select?",
+        "q": "The Case Management Agent has predicted values for several fields on a case that a representative is creating. Which option accepts all the predicted values at once?",
         "options": [
-          "Resolve case",
+          "Resolve Case",
           "Save & Route",
-          "Update from conversation",
+          "Accept suggestions",
           "Add to Queue"
         ],
         "correct": 2,
         "difficulty": "easy",
-        "explain": "The Update from conversation button triggers the Case Management Agent to re-read the current conversation and refresh the case's configured fields accordingly."
+        "explain": "Accept suggestions accepts every value the agent predicted. The representative can also hover over one field to accept or reject its value."
       },
       {
         "domain": "Manage cases in Customer Service",
@@ -70197,28 +70197,28 @@ const EXAMS = {
         "type": "single",
         "q": "An organization wants to enable a custom table so that its records can be routed to queues. Where must this configuration be performed?",
         "options": [
-          "It cannot be configured for custom tables, only for out-of-the-box tables",
-          "The Power Apps app maker portal, under the table's Properties",
-          "Customer Service admin center only",
+          "It can't be configured for custom tables, only for out-of-the-box tables",
+          "The Power Apps maker portal, under the table's Properties",
+          "Copilot Service admin center only",
           "The classic Settings area only"
         ],
         "correct": 1,
         "difficulty": "medium",
-        "explain": "Enabling a custom table for queues is done in the Power Apps maker portal, by turning on the \"Queues\" option under that table's Properties."
+        "explain": "You enable a table for queues in the Power Apps maker portal, in the table's Properties. This works for custom tables too."
       },
       {
         "domain": "Manage cases in Customer Service",
         "type": "single",
-        "q": "An administrator wants representatives to be able to chat with subject matter experts in Microsoft Teams directly from inside Customer Service workspace, without switching applications. Under which admin center section is this feature enabled?",
+        "q": "An administrator wants representatives to be able to chat with subject matter experts in Microsoft Teams directly from inside Copilot Service workspace, without switching applications. Under which admin center section is this feature enabled?",
         "options": [
-          "Routing > Workstreams",
-          "Service terms > Other settings",
-          "Knowledge > General settings",
-          "Agent experience > Collaboration"
+          "Customer support > Workstreams",
+          "Operations > Insights",
+          "Support experience > Knowledge",
+          "Support experience > Collaboration"
         ],
         "correct": 3,
         "difficulty": "medium",
-        "explain": "Microsoft Teams collaboration features, including chatting with experts from within a Customer Service session, are enabled under the Agent experience > Collaboration section of the admin center."
+        "explain": "Microsoft Teams chat is turned on under Support experience > Collaboration in Copilot Service admin center."
       },
       {
         "domain": "Manage cases in Customer Service",
@@ -70251,84 +70251,84 @@ const EXAMS = {
       {
         "domain": "Manage cases in Customer Service",
         "type": "single",
-        "q": "Which license is required for an organization to use customer support swarming?",
+        "q": "A representative uses Join a Teams call to move a live chat to Microsoft Teams. What does the customer need in order to join?",
         "options": [
-          "Dynamics 365 Sales Enterprise",
-          "Microsoft 365 E3",
-          "Power Automate per-user",
-          "Dynamics 365 Customer Service Enterprise"
+          "A Microsoft 365 license",
+          "A guest account in the organization's tenant",
+          "A Dynamics 365 Team Members license",
+          "Only the meeting link"
         ],
         "correct": 3,
         "difficulty": "medium",
-        "explain": "Customer support swarming is a Customer Service Enterprise capability, requiring that license tier to bring together experts around a complex case in Teams."
+        "explain": "The representative sends the customer a link to the Teams meeting. The customer doesn't need a Teams license."
       },
       {
         "domain": "Manage cases in Customer Service",
         "type": "single",
-        "q": "Which Power Automate-driven component of customer support swarming turns on and manages the invitations that are sent to experts?",
+        "q": "Representatives can start Microsoft Teams chats that are connected to Dynamics 365 records. Which record type supports both AI-suggested and rules-based suggested contacts?",
         "options": [
-          "Expert Notification",
-          "Swarm Guide",
-          "Condition rules",
-          "Case details"
+          "Case",
+          "Account",
+          "Contact",
+          "Knowledge article"
         ],
         "correct": 0,
         "difficulty": "medium",
-        "explain": "The Expert Notification component, built on Power Automate, is responsible for sending and managing invitations to the subject matter experts pulled into a swarm."
+        "explain": "Cases support both AI and rules-based contact suggestions. Most other record types have only rules-based suggestions."
       },
       {
         "domain": "Manage cases in Customer Service",
         "type": "single",
-        "q": "Which record type stores the skills and characteristics assigned to an internal or external subject matter expert who is being matched to swarms?",
+        "q": "An administrator adds a rule that suggests contacts for Teams chats. The rule must call an existing custom action to find the right people. Which rule type should be selected?",
         "options": [
-          "Queue member",
-          "User record",
-          "Bookable resource",
-          "Security role"
+          "Relational",
+          "Role-based",
+          "Custom",
+          "Direct"
         ],
         "correct": 2,
         "difficulty": "medium",
-        "explain": "A bookable resource record captures the skills and attributes of experts, whether internal or external, so the swarming feature can match the right person to a case."
+        "explain": "A Custom rule uses your own logic by calling a custom action that returns users. A Relational rule suggests users who are related to the record."
       },
       {
         "domain": "Manage cases in Customer Service",
         "type": "single",
-        "q": "Which person is automatically added to a swarm and cannot have this setting edited?",
+        "q": "Which feature must be turned on before AI-suggested contacts can be used for cases in Microsoft Teams chats?",
         "options": [
-          "The account owner",
-          "The system administrator of the environment",
-          "The service representative's supervisor",
-          "The knowledge manager"
+          "Case summaries",
+          "Rules-based suggested contacts",
+          "AI suggestions for similar cases",
+          "Unified routing for cases"
         ],
         "correct": 2,
         "difficulty": "medium",
-        "explain": "The service representative's supervisor is automatically included in every swarm as a fixed, non-configurable participant so escalation oversight is always present."
+        "explain": "AI-suggested contacts are based on who resolved similar cases. That's why AI suggestions for similar cases must be turned on first."
       },
       {
         "domain": "Manage cases in Customer Service",
         "type": "order",
-        "q": "Place the stages of a Microsoft Teams meeting's lifecycle, as covered for Dynamics 365 Customer Service, in the correct order.",
+        "q": "Place the steps for turning on embedded Microsoft Teams chat in Copilot Service admin center in the correct order.",
         "items": [
-          "Pre-meeting",
-          "In-meeting",
-          "Post-meeting"
+          "Under Support experience, select Collaboration",
+          "In Embedded chat using Teams, select Manage",
+          "Turn on Microsoft Teams chats inside Dynamics 365"
         ],
         "difficulty": "easy",
-        "explain": "A Teams meeting integrated with Customer Service moves through Pre-meeting preparation, the In-meeting collaboration itself, and Post-meeting follow-up and documentation."
+        "explain": "Start on the Collaboration page under Support experience. Open the embedded chat settings with Manage, then turn on the Teams chats toggle."
       },
       {
         "domain": "Manage cases in Customer Service",
         "type": "single",
-        "q": "Which two primary sections are used to configure Copilot in the Customer Service admin center?",
+        "q": "Which two pages are used to configure Copilot in Copilot Service admin center?",
         "options": [
           "Knowledge and Categories",
           "Session templates and Application tab templates",
           "Routing and Workstreams",
-          "Copilot help pane and Summaries"
+          "Copilot settings and Summaries"
         ],
         "correct": 3,
         "difficulty": "medium",
-        "explain": "Copilot behavior in Customer Service is primarily configured through the Copilot help pane settings and the Summaries settings within the admin center."
+        "explain": "Copilot settings controls the Copilot features that representatives use. Summaries controls the case and conversation summaries."
       },
       {
         "domain": "Manage cases in Customer Service",
@@ -70377,14 +70377,14 @@ const EXAMS = {
         "type": "single",
         "q": "Which section of the Copilot Service admin center is used to configure autonomous case creation and update as well as autonomous case follow-up for the Case Management Agent?",
         "options": [
-          "Agent experience > Collaboration",
-          "Case Settings > Case Management",
-          "Knowledge > General settings",
-          "Routing > Workstreams"
+          "Support experience > Collaboration",
+          "Case Settings > Case Management Agent",
+          "Support experience > Knowledge",
+          "Customer support > Workstreams"
         ],
         "correct": 1,
         "difficulty": "medium",
-        "explain": "Autonomous case creation, update, and follow-up behavior for the Case Management Agent is configured under Case Settings > Case Management in the admin center."
+        "explain": "Autonomous case creation, update, and follow-up are set up under Case Management Agent on the Case Settings page."
       },
       {
         "domain": "Manage cases in Customer Service",
@@ -70392,13 +70392,13 @@ const EXAMS = {
         "q": "By default, which outcome does the activity monitor for automatic record creation and update rules capture?",
         "options": [
           "Only skipped events",
-          "All outcomes: failed, skipped, and successful",
           "Only failed events",
-          "Only successful events"
+          "All states: failed, skipped, and ready for Power Automate",
+          "Only events that are ready for Power Automate"
         ],
         "correct": 2,
         "difficulty": "medium",
-        "explain": "The activity monitor logs only failed rule executions by default, so administrators can troubleshoot problems without the log being flooded by every successful run."
+        "explain": "The activity monitor captures every state by default, so administrators can see which activities failed, were skipped, or are ready for Power Automate."
       },
       {
         "domain": "Manage cases in Customer Service",
@@ -70517,14 +70517,14 @@ const EXAMS = {
         "type": "single",
         "q": "When publishing an approved knowledge article, which of the following options is available to the publisher?",
         "options": [
-          "Publishing automatically deletes prior versions.",
-          "Only immediate publication is supported.",
-          "The article can be scheduled for a future date and given an expiration date after which it disappears from search.",
-          "The article must be re-approved before every publish."
+          "The article can be set to delete its earlier versions when it goes live",
+          "The article can be limited to a set number of views",
+          "The article can be scheduled for a future date and given an expiration date",
+          "The article can be set to translate itself into other languages"
         ],
         "correct": 2,
         "difficulty": "medium",
-        "explain": "When publishing, the publisher can set a future scheduled publish date as well as an expiration date, after which the article is automatically removed from search results."
+        "explain": "The publisher can publish now or schedule a future date. An expiration date can also be set for the article."
       },
       {
         "domain": "Manage cases in Customer Service",
@@ -70557,16 +70557,16 @@ const EXAMS = {
       {
         "domain": "Manage cases in Customer Service",
         "type": "single",
-        "q": "An author selects Translate from on a knowledge article and chooses French. What actually happens to the article content as a result of this action?",
+        "q": "An author selects Translate on a knowledge article and chooses French. What happens next?",
         "options": [
-          "Dynamics 365 automatically machine-translates the content into French and saves it as a new article with no review needed.",
-          "The original article is permanently converted to French.",
-          "The article is copied as-is with no language association.",
-          "A new major version associated with French is created, but the author must supply the translated text themselves."
+          "The content is machine-translated and published as a French article",
+          "The original article is converted to French and keeps its version number",
+          "A copy is created with no language and no link to the original",
+          "A linked French version is created, and the author enters the translated text"
         ],
         "correct": 3,
         "difficulty": "hard",
-        "explain": "Selecting Translate from creates a new major version tagged with the chosen language, but Dynamics 365 does not auto-translate the text — the author or translator must still write the translated content."
+        "explain": "The translation is a separate article that stays linked to the original. The author chooses a major or minor version and enters the translated text."
       },
       {
         "domain": "Manage cases in Customer Service",
@@ -70613,16 +70613,16 @@ const EXAMS = {
       {
         "domain": "Manage cases in Customer Service",
         "type": "single",
-        "q": "Which two settings can an administrator turn on for knowledge article search filters in the Customer Service admin center?",
+        "q": "Which two settings can an administrator turn on for knowledge article search filters in Copilot Service admin center?",
         "options": [
           "Origins allow list and Suggest-as-you-type",
           "Categories and Portals",
           "Enable Copilot and Enable knowledge base",
-          "Enable search filters and Allow representative to personalize"
+          "Enable search filters and Allow agent to personalize"
         ],
         "correct": 3,
         "difficulty": "medium",
-        "explain": "Administrators can enable search filters overall, and separately allow representatives to personalize which filters they see, both from the Customer Service admin center."
+        "explain": "Enable search filters turns the filters on. Allow agent to personalize lets representatives save the filters that matter to their work."
       },
       {
         "domain": "Manage cases in Customer Service",
@@ -70647,30 +70647,30 @@ const EXAMS = {
       {
         "domain": "Manage cases in Customer Service",
         "type": "single",
-        "q": "AI suggestions for article keywords and descriptions analyze which two fields on the knowledge article by default?",
+        "q": "AI-suggested keywords and descriptions for knowledge articles are no longer supported. Which Copilot capability does Microsoft recommend instead to help authors complete article fields?",
         "options": [
-          "Keywords and Origin",
-          "Title and Content",
-          "Category and Product",
-          "Author and Reviewer"
+          "Case summaries",
+          "Form fill assistance",
+          "Email drafts",
+          "Conversation summaries"
         ],
         "correct": 1,
         "difficulty": "medium",
-        "explain": "AI-generated keyword and description suggestions are based on analyzing the article's Title and Content fields, which carry the substantive text of the article."
+        "explain": "Microsoft recommends filling in forms with Copilot instead. It suggests values for the fields on a form, which the author can review."
       },
       {
         "domain": "Manage cases in Customer Service",
         "type": "single",
-        "q": "Before designing service-level agreements around business hours, an organization needs to define holidays such as New Year's Day so they do not count against SLA calculations. Where is a holiday calendar created?",
+        "q": "Before designing service-level agreements around business hours, an organization needs to define holidays such as New Year's Day so they don't count against SLA calculations. Where in Copilot Service admin center is a holiday calendar created?",
         "options": [
-          "Routing > Workstreams",
+          "Customer support > Workstreams",
           "Service terms > SLA KPIs",
-          "Customer Service admin center > Calendar > Holiday calendar",
-          "Copilot Service admin center > Knowledge > Categories"
+          "Calendar > Holiday calendar",
+          "Knowledge > Categories"
         ],
         "correct": 2,
         "difficulty": "easy",
-        "explain": "Holiday calendars are created under Calendar > Holiday calendar in the Customer Service admin center, and can then be referenced by business hours used in SLA calculations."
+        "explain": "Holiday calendars are created under Calendar > Holiday calendar. SLA calculations can then leave out those days."
       },
       {
         "domain": "Manage cases in Customer Service",
@@ -70703,16 +70703,16 @@ const EXAMS = {
       {
         "domain": "Manage cases in Customer Service",
         "type": "single",
-        "q": "Are SLAs in Dynamics 365 Customer Service defined per individual customer, or at a broader level?",
+        "q": "In Dynamics 365 Customer Service, at what level are SLAs defined?",
         "options": [
-          "At the organization level, then applied to cases via default assignment or entitlements",
-          "Per individual customer only",
-          "Per case only, defined manually each time",
-          "Per queue only"
+          "At the organization level, then applied by default or through entitlements",
+          "At the customer level, then copied to each of that customer's cases",
+          "At the case level, by the representative who creates the case",
+          "At the queue level, then applied to the cases that it holds"
         ],
         "correct": 0,
         "difficulty": "medium",
-        "explain": "SLAs are defined once at the organization level and then applied to individual cases either through a default SLA setting or through the customer's entitlement, rather than being authored per customer."
+        "explain": "SLAs are defined once for the organization. They're then applied to cases through a default SLA or the customer's entitlement."
       },
       {
         "domain": "Manage cases in Customer Service",
@@ -70759,16 +70759,16 @@ const EXAMS = {
       {
         "domain": "Manage cases in Customer Service",
         "type": "single",
-        "q": "Which type of SLA action, configured for an SLA item, is triggered when the success criteria are in jeopardy of not being met within the specified warning time, and is only available for enhanced SLAs?",
+        "q": "Which type of SLA action, configured for an SLA item, runs when the warning time is reached?",
         "options": [
-          "Is Non-compliant",
-          "Is Near Non-Compliance",
+          "Is Non-Compliant",
+          "Is Nearing Non-Compliance",
           "Is Succeeded",
-          "Is Escalated"
+          "Is Paused"
         ],
         "correct": 1,
         "difficulty": "hard",
-        "explain": "Is Near Non-Compliance fires a warning action when the record is approaching its failure time without yet meeting success conditions, and this action type is only available on enhanced SLAs."
+        "explain": "Is Nearing Non-Compliance runs at the warning time, before the SLA fails. This gives the team a chance to act."
       },
       {
         "domain": "Manage cases in Customer Service",
@@ -70831,14 +70831,14 @@ const EXAMS = {
         "type": "single",
         "q": "A case is placed into an On Hold status while waiting for the customer to respond, and On Hold has been configured as a pause status for the Case entity. What is the effect on the SLA timer?",
         "options": [
-          "The timer continues to run as normal.",
-          "The case is automatically removed from its queue.",
-          "The SLA is immediately marked as failed.",
-          "The timer is automatically paused while the case is On Hold, if the SLA item allows pause and resume."
+          "The timer keeps running until the case is resolved",
+          "The case leaves its queue until the customer responds",
+          "The timer resets to zero when the case resumes",
+          "The timer pauses if the SLA item allows pause and resume"
         ],
         "correct": 3,
         "difficulty": "medium",
-        "explain": "When On Hold is configured as a pause status and the SLA item has Allow Pause and Resume enabled, the SLA timer stops counting while the case sits in that status and resumes when it leaves it."
+        "explain": "On Hold is set as a pause status, so the timer stops while the case is in it. The SLA item must allow pause and resume, and the timer continues when the case leaves On Hold."
       },
       {
         "domain": "Manage cases in Customer Service",
@@ -70891,14 +70891,14 @@ const EXAMS = {
         "type": "single",
         "q": "Before an organization can turn on unified routing for records, what must be provided at the tenant level?",
         "options": [
-          "Consent for unified routing's application permissions from a tenant administrator",
-          "A published Power BI report",
-          "A custom SLA",
-          "A new security role"
+          "Admin consent for the data access that unified routing needs",
+          "A Power BI workspace for the unified routing reports",
+          "An active SLA for the Case table",
+          "A custom security role for routing administrators"
         ],
         "correct": 0,
         "difficulty": "medium",
-        "explain": "A tenant administrator must grant admin consent for unified routing's required application permissions before record routing can be enabled for the organization."
+        "explain": "A tenant administrator gives consent so that the unified routing services can read and write Dataverse data. Unified routing can then be turned on for the organization."
       },
       {
         "domain": "Configure representative experience and routing",
@@ -70991,22 +70991,22 @@ const EXAMS = {
         "options": [
           "Sentiment prediction",
           "Machine learning model",
-          "Logical",
-          "Effort estimation"
+          "Logical rules",
+          "Capacity forecasting"
         ],
         "correct": 2,
         "difficulty": "medium",
-        "explain": "A Logical rule type lets an administrator build classification logic from record attributes, skills, and capacity profiles instead of relying on a machine learning model."
+        "explain": "Logical rules set values when the conditions you define are met. They don't use a machine learning model."
       },
       {
         "domain": "Configure representative experience and routing",
         "type": "multi",
-        "q": "Which of the following are valid machine learning model options that can be used within a work classification rule set? (Select all that apply.)",
+        "q": "Which of the following statements about work classification rulesets are correct? (Select all that apply.)",
         "options": [
-          "Effort estimation",
-          "Sentiment prediction",
-          "Capacity forecasting",
-          "Skill identification"
+          "Machine learning rulesets can attach skills to a work item",
+          "Machine learning rulesets can predict customer sentiment",
+          "They assign the work item to a representative",
+          "Logical rules set attributes when conditions are met"
         ],
         "correct": [
           0,
@@ -71014,7 +71014,7 @@ const EXAMS = {
           3
         ],
         "difficulty": "medium",
-        "explain": "Work classification rule sets support Skill identification, Sentiment prediction, and Effort estimation as machine learning model options; capacity forecasting is not one of the available model types."
+        "explain": "Work classification adds information such as skills or predicted sentiment to a work item, with logical rules or machine learning models. Assigning the item to a representative happens later."
       },
       {
         "domain": "Configure representative experience and routing",
@@ -71049,28 +71049,28 @@ const EXAMS = {
         "type": "single",
         "q": "A work item does not match any of the route-to-queue rules configured for its workstream. What happens to it?",
         "options": [
-          "It is routed to the default queue of the respective channel type.",
-          "The workstream configuration becomes invalid.",
-          "It is discarded.",
-          "It stays unassigned indefinitely with no queue until an administrator steps in."
+          "It's routed to the workstream's fallback queue.",
+          "It's routed to the queue with the most free capacity.",
+          "It's closed, and the workstream is turned off.",
+          "It stays unassigned until an administrator steps in."
         ],
         "correct": 0,
         "difficulty": "medium",
-        "explain": "If no configured route-to-queue rule matches, the work item falls back to the default queue for its channel type, ensuring it is never left completely unrouted."
+        "explain": "If no route-to-queue rule matches, the work item goes to the fallback queue of its workstream."
       },
       {
         "domain": "Configure representative experience and routing",
         "type": "single",
-        "q": "When creating a new queue for unified routing, which three pieces of information must be defined?",
+        "q": "When creating an advanced queue for unified routing, which three queue types are available?",
         "options": [
-          "Name, Type, and Group number",
-          "Name, SLA, and KPI",
-          "Name, Workstream, and Capacity Profile",
-          "Name, Owner, and Business Hours"
+          "Messaging, Record, and Voice",
+          "Push, Pick, and Direct",
+          "Case, Lead, and Opportunity",
+          "Public, Private, and Personal"
         ],
         "correct": 0,
         "difficulty": "medium",
-        "explain": "Creating a unified routing queue requires a Name, a Type (basic or advanced), and a Group number, which together identify and categorize the queue."
+        "explain": "An advanced queue has the type Messaging, Record, or Voice. You also give it a name and a priority."
       },
       {
         "domain": "Configure representative experience and routing",
@@ -71089,16 +71089,16 @@ const EXAMS = {
       {
         "domain": "Configure representative experience and routing",
         "type": "single",
-        "q": "Which assignment method is selected by default when creating a new advanced queue for unified routing?",
+        "q": "Which assignment method is selected by default when you create a voice or messaging queue for unified routing?",
         "options": [
-          "Round robin",
-          "Skill count",
+          "Advanced round robin",
+          "Highest capacity",
           "Custom",
-          "Highest capacity"
+          "Least active"
         ],
         "correct": 3,
         "difficulty": "medium",
-        "explain": "A new advanced queue defaults to the Highest capacity assignment method, which sends work to the available representative with the most remaining capacity."
+        "explain": "Least active is the default for new voice and messaging queues. It assigns work to the matching representative who has been least active."
       },
       {
         "domain": "Configure representative experience and routing",
@@ -71117,30 +71117,30 @@ const EXAMS = {
       {
         "domain": "Configure representative experience and routing",
         "type": "single",
-        "q": "Which set of default queues acts as a safeguard so that work items are still routed somewhere even if classification fails or no route-to-queue rule matches?",
+        "q": "Which system-defined queues help manage work items when no other queues are available for routing them?",
         "options": [
-          "Personal queues for every user",
-          "Default entity queue, Default messaging queue, and Default voice queue",
-          "Overflow queues configured per workstream",
-          "Only the organization's default SLA queue"
+          "Personal queues for each representative",
+          "Default entity, messaging, and voice queues",
+          "Overflow queues for each workstream",
+          "Basic queues for each business unit"
         ],
         "correct": 1,
         "difficulty": "medium",
-        "explain": "The Default entity, Default messaging, and Default voice queues act as a system-provided safety net, ensuring work still lands somewhere if classification or routing rules fail to match."
+        "explain": "The default entity, messaging, and voice queues come with the system. They help handle work items when other queues aren't available."
       },
       {
         "domain": "Configure representative experience and routing",
         "type": "single",
-        "q": "Can membership in the default entity, messaging, and voice queues be changed by an administrator?",
+        "q": "Can an administrator choose the members of the default entity, messaging, and voice queues?",
         "options": [
-          "No, all Omnichannel for Customer Service users are automatically members and this can't be changed.",
-          "Membership can only be changed by Microsoft support.",
-          "Only supervisors can be removed from default queues.",
-          "Yes, membership can be freely modified."
+          "No, all representatives with the Omnichannel agent role are members",
+          "Yes, but only for the default voice queue",
+          "Yes, but only supervisors can be removed",
+          "Yes, by editing the list of users on each of the default queues"
         ],
         "correct": 0,
         "difficulty": "medium",
-        "explain": "Every Omnichannel for Customer Service user is automatically a member of the default queues, and this fixed membership cannot be altered by an administrator."
+        "explain": "Every representative with the Omnichannel agent role belongs to the default queues. Administrators can change only the assignment method of these queues."
       },
       {
         "domain": "Configure representative experience and routing",
@@ -71191,7 +71191,7 @@ const EXAMS = {
       {
         "domain": "Configure representative experience and routing",
         "type": "order",
-        "q": "Place the four stages that a work item passes through in the unified routing diagnostics flow in the correct order.",
+        "q": "Place the four stages that a record passes through in unified routing in the correct order.",
         "items": [
           "Intake",
           "Classification",
@@ -71199,21 +71199,21 @@ const EXAMS = {
           "Assignment"
         ],
         "difficulty": "medium",
-        "explain": "Unified routing processes a work item through Intake, then Classification, then Route to queue, and finally Assignment to a specific representative, and diagnostics trace this same sequence."
+        "explain": "Intake rules choose the workstream, classification adds information, and route-to-queue rules pick the queue. The work item is then assigned to a representative."
       },
       {
         "domain": "Configure representative experience and routing",
         "type": "single",
-        "q": "In routing diagnostics, which status indicates a work item passed through a rule set and its conditions matched?",
+        "q": "A support team uses conversation diagnostics to troubleshoot how work items are routed and assigned. Where is the diagnostics data stored?",
         "options": [
-          "Applied",
-          "Processed",
-          "Not processed",
-          "Skipped"
+          "Azure Application Insights",
+          "The Dataverse audit log",
+          "A SharePoint document library",
+          "The Power Platform admin center"
         ],
         "correct": 0,
         "difficulty": "medium",
-        "explain": "An Applied status in routing diagnostics means the rule set's conditions were evaluated and matched, so that rule's outcome was used for the work item."
+        "explain": "Conversation diagnostics sends routing and conversation events to Azure Application Insights. It replaces the older routing diagnostics feature, which stored its data in Dataverse."
       },
       {
         "domain": "Configure representative experience and routing",
@@ -71262,14 +71262,14 @@ const EXAMS = {
         "type": "single",
         "q": "Closest skill matching is configured for a workstream, and no representative meets or exceeds the minimum proficiency level required. What happens next, before falling back to capacity and availability alone?",
         "options": [
-          "The conversation is automatically canceled.",
-          "The system searches for a representative with a lower proficiency level than the minimum criteria.",
-          "The conversation is routed to the default queue only.",
-          "The conversation stays in the queue indefinitely."
+          "The conversation is closed and the customer is asked to try again",
+          "The system looks for a representative with a lower proficiency level",
+          "The conversation moves to the default queue for its channel",
+          "The conversation waits until a matching representative signs in"
         ],
         "correct": 1,
         "difficulty": "hard",
-        "explain": "Closest skill matching relaxes the requirement and looks for the representative with the nearest, even if lower, proficiency level before ultimately falling back to capacity and availability alone."
+        "explain": "Closest match looks for the representative with the nearest proficiency level, even if it's below the minimum. Capacity and availability alone are used only after that."
       },
       {
         "domain": "Configure representative experience and routing",
@@ -71330,16 +71330,16 @@ const EXAMS = {
       {
         "domain": "Configure representative experience and routing",
         "type": "single",
-        "q": "An organization wants routing rules to run automatically whenever a case is created from a customer-facing portal, without any manual step. Which approach should be used?",
+        "q": "An organization wants routing rules to run automatically whenever an email record is created, without any manual step. Which approach should be used?",
         "options": [
-          "A capacity profile",
-          "An automatic trigger built with Power Automate using the msdyn_ApplyRoutingRule unbound action",
-          "A basic queue with no automation",
-          "Manual trigger using Save & Route"
+          "A capacity profile assigned to the email queue",
+          "A Power Automate flow that applies the routing rule",
+          "A basic queue that lists email as its source",
+          "A macro that a representative runs on each email"
         ],
         "correct": 1,
         "difficulty": "hard",
-        "explain": "Automatic routing without manual intervention is achieved with a Power Automate flow that calls the msdyn_ApplyRoutingRule unbound action, triggering routing programmatically as soon as a case is created."
+        "explain": "A Power Automate flow can run when an email record is created and call the msdyn_ApplyRoutingRuleEntityRecord unbound action. No one has to start routing by hand."
       },
       {
         "domain": "Configure representative experience and routing",
@@ -71372,7 +71372,7 @@ const EXAMS = {
       {
         "domain": "Configure representative experience and routing",
         "type": "single",
-        "q": "Which macro connector should be used to refresh a tab or put focus on a specific tab within a Customer Service workspace session?",
+        "q": "Which macro connector should be used to refresh a tab or put focus on a specific tab within a Copilot Service workspace session?",
         "options": [
           "Omnichannel Connector",
           "Session Connector",
@@ -71381,7 +71381,7 @@ const EXAMS = {
         ],
         "correct": 1,
         "difficulty": "medium",
-        "explain": "The Session Connector provides actions for manipulating the workspace session itself, such as refreshing or focusing a particular tab."
+        "explain": "The Session Connector has actions for working with the session itself, such as refreshing a tab or setting focus to it."
       },
       {
         "domain": "Configure representative experience and routing",
@@ -71400,21 +71400,21 @@ const EXAMS = {
       {
         "domain": "Configure representative experience and routing",
         "type": "single",
-        "q": "Which three types of steps can be used when building an agent script?",
+        "q": "Which three action types can be used for the steps of a script?",
         "options": [
-          "Text instructions, Macro, and Agent script",
+          "Text instruction, Macro, and Script",
           "Skill, Rating, and Proficiency",
           "Condition, Action, and Trigger",
           "Form, View, and Chart"
         ],
         "correct": 0,
         "difficulty": "medium",
-        "explain": "Agent scripts are built from three step types: Text instructions to guide the representative, Macro to run an automated action, and nested Agent script steps to reuse other scripts."
+        "explain": "A step can show a text instruction, run a macro, or open another script."
       },
       {
         "domain": "Configure representative experience and routing",
         "type": "single",
-        "q": "An administrator is creating a new agent script and must supply a Unique Name in the <prefix>_<name> format. What are the requirements for the prefix portion?",
+        "q": "An administrator is creating a new script for representatives and must supply a Unique Name in the <prefix>_<name> format. What are the requirements for the prefix portion?",
         "options": [
           "Any length, alphabetic only",
           "Alphanumeric, between three and eight characters",
@@ -71423,26 +71423,26 @@ const EXAMS = {
         ],
         "correct": 1,
         "difficulty": "hard",
-        "explain": "The publisher prefix used in the agent script's unique name must be alphanumeric and between three and eight characters, consistent with Dataverse customization prefix rules."
+        "explain": "The prefix in the unique name must be alphanumeric and between three and eight characters long."
       },
       {
         "domain": "Configure representative experience and routing",
         "type": "single",
-        "q": "After an agent script has been created, how does an administrator ensure it actually loads for representatives working a specific type of session, such as SMS?",
+        "q": "After a script has been created, how does an administrator make sure it loads for representatives working a specific type of session, such as SMS?",
         "options": [
-          "The agent script must be associated with the appropriate session template.",
-          "The agent script must be linked to a security role.",
-          "Agent scripts load automatically for all sessions with no further configuration.",
-          "The agent script must be added to a workstream's classification rule."
+          "The script must be associated with the right session template.",
+          "The script must be linked to a security role.",
+          "The script loads for all sessions with no further setup.",
+          "The script must be added to a work classification rule."
         ],
         "correct": 0,
         "difficulty": "medium",
-        "explain": "An agent script only becomes visible to representatives once it is explicitly associated with the session template used for that channel or work type, such as SMS."
+        "explain": "Representatives see a script only after it's associated with the session template for that type of session."
       },
       {
         "domain": "Configure representative experience and routing",
         "type": "single",
-        "q": "Smart assist uses which type of Microsoft-provided cards to render recommendation content, such as suggested knowledge articles, to representatives?",
+        "q": "A custom smart assist agent shows recommendations to representatives during a conversation. Which type of Microsoft card does it use to display them?",
         "options": [
           "Adaptive cards",
           "Timeline cards",
@@ -71451,21 +71451,21 @@ const EXAMS = {
         ],
         "correct": 0,
         "difficulty": "medium",
-        "explain": "Smart assist renders its bot-driven recommendations, such as suggested knowledge articles, using Adaptive Cards, a Microsoft standard for rich, interactive card content."
+        "explain": "Smart assist agents show their recommendations as Adaptive Cards. The cards appear in the productivity pane."
       },
       {
         "domain": "Configure representative experience and routing",
         "type": "single",
-        "q": "Before a smart assist bot's suggestions become visible to representatives, which type of application user must be created and assigned the necessary permissions?",
+        "q": "Before a smart assist agent's suggestions become visible to representatives, which type of application user must be created and assigned the necessary permissions?",
         "options": [
           "A queue member user",
           "A knowledge author user",
-          "A supervisor user",
-          "A bot user pointing to the smart assist bot"
+          "A supervisor user for the session",
+          "An agent user for the smart assist agent"
         ],
         "correct": 3,
         "difficulty": "medium",
-        "explain": "A dedicated application (bot) user pointing to the smart assist bot must be created and granted the required permissions before its suggestions will surface to representatives."
+        "explain": "An agent user is an application user that represents the smart assist agent. It needs the Omnichannel agent role and must be added to the workstream."
       },
       {
         "domain": "Configure representative experience and routing",
@@ -71500,14 +71500,14 @@ const EXAMS = {
         "type": "single",
         "q": "Out-of-the-box application tab templates, such as Customer Summary and Knowledge Search, can be used as-is. What is a key limitation of these templates?",
         "options": [
-          "They automatically expire after 90 days.",
-          "They cannot be customized; a custom template must be created for different requirements.",
-          "They can only be used in Omnichannel for Customer Service, not Customer Service workspace.",
-          "They can be freely customized like any other template."
+          "They expire after 90 days.",
+          "They can't be customized by an administrator.",
+          "They can each be used in only one session template.",
+          "They can't be opened more than once in a session."
         ],
         "correct": 1,
         "difficulty": "medium",
-        "explain": "The default application tab templates provided out of the box cannot be edited; if different behavior is required, an administrator must build a new custom template instead."
+        "explain": "The out-of-the-box application tab templates can't be customized. An administrator creates a custom template when something different is needed."
       },
       {
         "domain": "Configure representative experience and routing",
@@ -71561,18 +71561,18 @@ const EXAMS = {
         "q": "An organization needs a group of representatives to have a completely different combination of session templates, channels, and productivity tools than what any of the out-of-the-box default profiles offer, and the out-of-the-box profiles cannot be edited. What should the administrator do?",
         "options": [
           "Use a routing rule set instead of a profile.",
-          "Ask Microsoft support to unlock the default profile for editing, then add the required components to it.",
-          "Modify one of the default profiles directly.",
-          "Create a new agent experience profile with the required components and assign users to it."
+          "Ask Microsoft support to unlock a default profile for editing.",
+          "Change one of the default profiles directly.",
+          "Create a custom experience profile and assign users to it."
         ],
         "correct": 3,
         "difficulty": "medium",
-        "explain": "Because default agent experience profiles are read-only, the administrator must create a new custom profile combining the desired session templates, channels, and tools, then assign it to the affected users."
+        "explain": "Out-of-the-box experience profiles can't be changed. The administrator creates a custom profile with the right session templates, channels, and tools, then assigns users to it."
       },
       {
         "domain": "Configure representative experience and routing",
         "type": "single",
-        "q": "Within an agent experience profile, which section defines whether representatives can view all their assigned work items — such as conversations and email — on one consolidated screen?",
+        "q": "Within an experience profile, which section defines whether representatives can view all their assigned work items, such as conversations and email, on one screen?",
         "options": [
           "Inbox",
           "Productivity pane",
@@ -71581,12 +71581,12 @@ const EXAMS = {
         ],
         "correct": 0,
         "difficulty": "medium",
-        "explain": "The Inbox section of an agent experience profile controls whether representatives see a consolidated list of all their assigned work items in one place."
+        "explain": "The Inbox section turns on a view where representatives see all their work items on one screen."
       },
       {
         "domain": "Configure representative experience and routing",
         "type": "single",
-        "q": "At any given time, how many agent experience profiles can a single user be assigned to?",
+        "q": "At any given time, how many experience profiles apply to a single user?",
         "options": [
           "Unlimited",
           "One per app",
@@ -71595,12 +71595,12 @@ const EXAMS = {
         ],
         "correct": 2,
         "difficulty": "medium",
-        "explain": "A user can be assigned to only one agent experience profile at a time, ensuring a single, unambiguous configuration of their session and productivity experience."
+        "explain": "Only one experience profile applies to a user at a time. If several profiles match through security roles, the one with the lowest rank number is used."
       },
       {
         "domain": "Configure representative experience and routing",
         "type": "single",
-        "q": "An administrator wants representatives using a custom agent experience profile to see agent scripts and smart assist suggestions in a collapsible auxiliary panel while working a session. Which profile component controls this?",
+        "q": "An administrator wants representatives using a custom experience profile to see scripts and smart assist suggestions in a side pane while working a session. Which profile component controls this?",
         "options": [
           "Entity session template",
           "Inbox",
@@ -71609,7 +71609,7 @@ const EXAMS = {
         ],
         "correct": 3,
         "difficulty": "medium",
-        "explain": "The Productivity pane component of an agent experience profile governs the auxiliary panel that surfaces tools like agent scripts and smart assist suggestions during a session."
+        "explain": "The Productivity pane section turns on tools such as scripts and smart assist for the profile."
       },
       {
         "domain": "Extend Customer Service",
@@ -71628,16 +71628,16 @@ const EXAMS = {
       {
         "domain": "Extend Customer Service",
         "type": "single",
-        "q": "What is the maximum number of language translations that can be provided for a single Customer Voice survey?",
+        "q": "What is the maximum number of languages that can be added to a single Customer Voice survey?",
         "options": [
-          "5",
           "10",
-          "Unlimited",
-          "23"
+          "23",
+          "50",
+          "86"
         ],
         "correct": 3,
         "difficulty": "hard",
-        "explain": "A single Customer Voice survey supports up to 23 additional language translations beyond its base language."
+        "explain": "You can add up to 86 languages to one survey."
       },
       {
         "domain": "Extend Customer Service",
@@ -71704,16 +71704,16 @@ const EXAMS = {
       {
         "domain": "Extend Customer Service",
         "type": "single",
-        "q": "A survey link is shared anonymously on a social media page rather than sent as a personalized invitation to a specific respondent. What is the effect on any custom variables defined for the survey, apart from First Name and Last Name?",
+        "q": "A survey uses variables in its text, and its generic link is shared on a social media page. What do respondents see in place of the variables?",
         "options": [
-          "They are converted into hidden satisfaction metrics.",
-          "They are populated randomly for testing purposes.",
-          "They cannot be personalized this way; variables require the survey to be sent directly to a specified person.",
-          "They are populated automatically from the respondent's browser."
+          "The values from the most recent response",
+          "The values from the survey owner's contact record",
+          "The variable names, without any values filled in",
+          "The values stored in the respondent's browser"
         ],
         "correct": 2,
         "difficulty": "medium",
-        "explain": "Personalized variable values are only populated when a survey is sent to a known, specific recipient; an anonymously shared link has no recipient context to draw variable values from."
+        "explain": "A generic link carries no variable values, so the variable names show as they are. Custom links or email invitations can supply the values."
       },
       {
         "domain": "Extend Customer Service",
@@ -71846,42 +71846,42 @@ const EXAMS = {
         "type": "single",
         "q": "A recipient selects the unsubscribe link included in a Customer Voice survey email. What is the effect on future survey sends from that environment?",
         "options": [
-          "The recipient's address is added to the environment's unsubscribe list and future sends are checked against it.",
-          "Nothing changes; the link is only informational.",
-          "All surveys in the organization are immediately paused.",
-          "The recipient's contact record is deleted."
+          "The address is added to the environment's unsubscribe list",
+          "The address is removed only from this survey's recipient list",
+          "All surveys in the environment are paused for review",
+          "The recipient's contact record is deactivated"
         ],
         "correct": 0,
         "difficulty": "medium",
-        "explain": "Clicking unsubscribe adds the recipient's address to the environment-wide unsubscribe list, and subsequent survey sends check this list to avoid emailing them again."
+        "explain": "The address goes on the environment's unsubscribe list. Later survey sends are checked against that list."
       },
       {
         "domain": "Extend Customer Service",
         "type": "single",
-        "q": "A survey is shared anonymously through a public link, and the Distribution setting allows anyone with the link to respond. What toggle controls whether variables like language or department are still saved with the response even though the respondent's identity is not captured?",
+        "q": "Anonymous responses is turned on for a survey. Which toggle in the Personalization panel controls whether a variable's value, such as department, is still stored with the response?",
         "options": [
-          "Anonymous responses",
-          "Allow personalize",
-          "Enable search filters",
-          "Origins allow list"
+          "Save value",
+          "Shuffle questions",
+          "Progress bar",
+          "One response per person"
         ],
         "correct": 0,
         "difficulty": "medium",
-        "explain": "The Anonymous responses toggle controls whether variable values, such as language or department passed via the link, are still recorded with the response even though the respondent themselves is not identified."
+        "explain": "When Anonymous responses is on, each variable gets a Save value toggle, which is off by default. Turn it on for the variables you want to store in the response."
       },
       {
         "domain": "Extend Customer Service",
         "type": "single",
         "q": "An organization wants to send the same survey to hundreds of respondents, each with different custom variable values such as Account Manager, without manually creating each link. What feature supports this at scale?",
         "options": [
-          "A downloadable CSV template that can be filled out and uploaded to generate multiple unique links",
-          "A QR code with no variables",
-          "A single non-personalized survey link",
-          "An email template with no send mechanism"
+          "Custom links created in bulk by uploading a CSV file",
+          "A QR code created from the survey link",
+          "A generic survey link shared with every respondent",
+          "A survey embedded on the company website"
         ],
         "correct": 0,
         "difficulty": "medium",
-        "explain": "Customer Voice provides a downloadable CSV template that can be populated with per-recipient variable values and re-uploaded to bulk-generate personalized, unique survey links."
+        "explain": "You download a CSV template, fill in the variable values, and upload it. Customer Voice then creates a custom link for each row."
       },
       {
         "domain": "Extend Customer Service",
