@@ -37,8 +37,8 @@ const CATALOG = [
   { code:"AZ-104", title:"Azure Administrator Associate", category:"Cloud & AI Platforms", tier:"Role-based" },
   { code:"AZ-802", title:"Windows Server Administrator Associate", category:"Cloud & AI Platforms", tier:"Role-based" },
   { code:"AI-103", title:"Azure AI Apps and Agents Developer Associate", category:"Cloud & AI Platforms", tier:"Role-based" },
-  { code:"AI-200", title:"Azure AI Cloud Developer Associate Certification", category:"Cloud & AI Platforms", tier:"Role-based", isNew:true },
-  { code:"AI-500", title:"Multi-Agent AI Solutions Expert Certification", category:"Cloud & AI Platforms", tier:"Role-based", expert:true, isNew:true },
+  { code:"AI-200", title:"Azure AI Cloud Developer Associate", category:"Cloud & AI Platforms", tier:"Role-based", isNew:true },
+  { code:"AI-500", title:"Multi-Agent AI Solutions Expert", category:"Cloud & AI Platforms", tier:"Role-based", expert:true, isNew:true },
   { code:"AZ-305", title:"Azure Solutions Architect Expert", category:"Cloud & AI Platforms", tier:"Role-based", expert:true },
   { code:"AZ-400", title:"DevOps Engineer Expert", category:"Cloud & AI Platforms", tier:"Role-based", expert:true },
   { code:"AZ-700", title:"Azure Network Engineer Associate", category:"Cloud & AI Platforms", tier:"Role-based" },
@@ -49,9 +49,9 @@ const CATALOG = [
   { code:"DP-750", title:"Azure Databricks Data Engineer Associate", category:"Cloud & AI Platforms", tier:"Role-based" },
   { code:"DP-800", title:"SQL AI Developer Associate", category:"Cloud & AI Platforms", tier:"Role-based" },
   { code:"PL-300", title:"Power BI Data Analyst Associate", category:"Cloud & AI Platforms", tier:"Role-based" },
+  { code:"DP-420", title:"Azure Cosmos DB AI Developer Associate", category:"Cloud & AI Platforms", tier:"Role-based" },
   // Cloud & AI Platforms — Specialty
   { code:"AZ-120", title:"Azure for SAP Workloads Specialty", category:"Cloud & AI Platforms", tier:"Specialty" },
-  { code:"DP-420", title:"Azure Cosmos DB AI Developer Associate", category:"Cloud & AI Platforms", tier:"Specialty" },
   { code:"AZ-140", title:"Azure Virtual Desktop Specialty", category:"Cloud & AI Platforms", tier:"Specialty" },
   { code:"GH-100", title:"GitHub Administration", category:"Cloud & AI Platforms", tier:"Specialty", provider:"GitHub" },
   { code:"GH-300", title:"GitHub Copilot", category:"Cloud & AI Platforms", tier:"Specialty", provider:"GitHub" },
@@ -60,7 +60,7 @@ const CATALOG = [
   { code:"GH-600", title:"GitHub Agentic AI Developer", category:"Cloud & AI Platforms", tier:"Specialty", provider:"GitHub", isNew:true },
 
   // AI Business Solutions — Fundamentals
-  { code:"AB-900", title:"Microsoft 365 Copilot and Agent Administration Fundamentals", category:"AI Business Solutions", tier:"Fundamentals" },
+  { code:"AB-900", title:"Copilot and Agent Administration Fundamentals", category:"AI Business Solutions", tier:"Fundamentals" },
   { code:"PL-900", title:"Power Platform Fundamentals", category:"AI Business Solutions", tier:"Fundamentals" },
   // AI Business Solutions — Role-based
   { code:"MD-102", title:"Endpoint Administrator Associate", category:"AI Business Solutions", tier:"Role-based" },
@@ -74,7 +74,7 @@ const CATALOG = [
   { code:"MB-230", title:"Dynamics 365 Customer Service Functional Consultant Associate", category:"AI Business Solutions", tier:"Role-based" },
   { code:"AB-400", title:"Power Platform Developer Associate", category:"AI Business Solutions", tier:"Role-based", isNew:true },
   { code:"AB-410", title:"Intelligent Applications Builder Associate", category:"AI Business Solutions", tier:"Role-based", isNew:true },
-  { code:"AB-100", title:"Agentic AI Business Solutions Architect", category:"AI Business Solutions", tier:"Role-based", expert:true },
+  { code:"AB-100", title:"Agentic AI Business Solutions Architect Expert", category:"AI Business Solutions", tier:"Role-based", expert:true },
   { code:"AB-250", title:"Dynamics 365 Contact Center AI Engineer Associate", category:"AI Business Solutions", tier:"Role-based", isNew:true },
   { code:"AB-620", title:"AI Agent Builder Associate", category:"AI Business Solutions", tier:"Role-based" },
   { code:"AB-650", title:"Microsoft 365 and AI Services Administrator Associate", category:"AI Business Solutions", tier:"Role-based", isNew:true },
@@ -88,7 +88,7 @@ const CATALOG = [
   // Security — Role-based
   { code:"SC-401", title:"Information Security Administrator Associate", category:"Security", tier:"Role-based" },
   { code:"SC-100", title:"Cybersecurity Architect Expert", category:"Security", tier:"Role-based", expert:true },
-  { code:"SC-500", title:"Cloud and AI Security Engineer Associate Certification", category:"Security", tier:"Role-based", isNew:true },
+  { code:"SC-500", title:"Cloud and AI Security Engineer Associate", category:"Security", tier:"Role-based", isNew:true },
   { code:"SC-200", title:"Security Operations Analyst Associate", category:"Security", tier:"Role-based" },
   { code:"SC-300", title:"Identity and Access Administrator Associate", category:"Security", tier:"Role-based" },
   // Security — Specialty
