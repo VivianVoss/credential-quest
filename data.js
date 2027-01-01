@@ -6738,10 +6738,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What distinguishes an autonomous agent, as described in the business-value module on Copilot Studio?",
         "options": [
-          "It cannot be deployed to Microsoft Teams",
-          "It requires a professional developer to configure every response, and it only takes action when a user asks it to",
-          "It can only respond when a user directly asks it a question",
-          "It operates proactively in the background, taking a sequence of actions without direct human initiation"
+          "It can only answer questions inside Microsoft Teams channels",
+          "It needs a developer to script every response it gives to users",
+          "It responds only when a user starts a conversation with it",
+          "It acts on its own in the background, without a user starting it"
         ],
         "correct": 3,
         "explain": "The module describes autonomous agents as monitoring things like a Dataverse table for new records and then taking actions — updating records, sending notifications, escalating — without any direct human initiation."
@@ -6751,10 +6751,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is generative AI, as defined in the module on copilots and generative AI features?",
         "options": [
-          "A synonym for robotic process automation",
-          "AI systems that can create new content based on patterns learned from large datasets, understanding intent expressed in natural language",
-          "Software that follows a fixed, unchanging set of rules",
-          "A feature exclusive to Power BI"
+          "AI that forecasts a number, such as next month's sales, from history",
+          "AI that creates new content from patterns learned in large datasets",
+          "Software that follows a fixed set of rules written by a developer",
+          "Software that replays recorded clicks and keystrokes on a screen"
         ],
         "correct": 1,
         "explain": "The module defines generative AI as AI systems that create new content — text, data models, code, images — based on learned patterns, and that understand natural-language intent rather than following fixed rules."
@@ -6781,10 +6781,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Per the module on responsible AI in Power Platform, how are Copilot's AI-generated suggestions in Power Platform tools presented to users?",
         "options": [
-          "As starting points for human review, not final decisions",
-          "As final decisions that cannot be reviewed",
-          "As content that bypasses all filtering",
-          "As suggestions only visible to administrators for human review"
+          "As starting points that a person should review",
+          "As final decisions that are applied right away",
+          "As drafts that only an administrator can approve",
+          "As read-only results that makers can't change"
         ],
         "correct": 0,
         "explain": "The module states Copilot always presents its suggestions as starting points for human review, reflecting Microsoft's human-in-the-loop design commitment."
@@ -6807,10 +6807,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "If a business needs to connect Power Platform to a niche internal system that has no prebuilt connector, what does the module say the organization can build instead?",
         "options": [
-          "A desktop flow only",
-          "A Power Pages site",
-          "A new Dataverse environment",
-          "A custom connector defined using an OpenAPI specification"
+          "A desktop flow that is published as a connector for the system",
+          "A Power Pages site that is published as an API for the system",
+          "A virtual table that reads the system's data without any provider",
+          "A custom connector that is defined with an OpenAPI specification"
         ],
         "correct": 3,
         "explain": "The module explains that custom connectors are defined using OpenAPI specifications and let Power Platform communicate with any service exposing an API, including internal systems."
@@ -6820,10 +6820,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "In Dataverse, which security capability is provided out of the box, in contrast to traditional databases where it typically requires custom scripts and stored procedures?",
         "options": [
-          "No security model at all",
-          "A requirement that every user share one login, with access controlled by stored procedures",
-          "Role-based access control, row-level, and column-level security",
-          "Manual SQL injection prevention only"
+          "Automatic rewriting of unsafe SQL queries that users submit",
+          "Shared database logins with access set by stored procedures",
+          "Role-based, row-level, and column-level access control",
+          "Password-protected tables that each have their own login"
         ],
         "correct": 2,
         "explain": "The module states Dataverse provides advanced security — role-based access control, row-level, and column-level security — out of the box, unlike traditional databases that rely on custom-configured permissions."
@@ -6833,10 +6833,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What does the Common Data Model (CDM) provide as the foundation of Dataverse?",
         "options": [
-          "A standardized schema with predefined table definitions for common business concepts shared across Microsoft products",
-          "A tool for writing custom ETL pipelines",
-          "A replacement for Power Fx",
-          "A requirement that all data be stored only in Excel"
+          "A standardized schema with predefined tables for common business concepts",
+          "A visual tool for writing custom pipelines that transform imported data",
+          "A formula language for adding logic to tables, columns, and canvas apps",
+          "A storage format that keeps every business record in linked Excel files"
         ],
         "correct": 0,
         "explain": "The module describes the CDM as a standardized schema with predefined table definitions (like accounts and contacts) shared across Microsoft products, so data created in one app can be used directly in another without transformation."
@@ -6846,10 +6846,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the Dataverse Model Context Protocol (MCP) server, as described in the module?",
         "options": [
-          "A replacement for row-level security",
-          "A tool that lets Copilot Studio agents query structured Dataverse data conversationally and use it to drive intelligent workflows",
-          "A desktop flow action for legacy applications",
-          "A type of business rule"
+          "A feature that replaces row-level security for agent users",
+          "A way for agents to query and act on Dataverse data conversationally",
+          "A desktop flow action that copies legacy data into Dataverse tables",
+          "A type of business rule that checks data before an agent can save it"
         ],
         "correct": 1,
         "explain": "The module describes the Dataverse MCP server, released in 2025, as making Dataverse data interactive so Copilot Studio agents can query it conversationally instead of requiring custom API integrations."
@@ -6929,10 +6929,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What distinguishes Dataverse Functions from calculated (formula) columns in Dataverse?",
         "options": [
-          "Functions replace the need for tables entirely",
-          "Functions only work in canvas apps",
-          "Functions can accept input parameters, perform multiple steps, and be called from any app or flow, while formula columns compute a single value",
-          "Formula columns can accept parameters and functions cannot"
+          "Functions replace tables as the place where business data is stored",
+          "Functions run only in canvas apps, while formula columns run in any app",
+          "Functions accept parameters and run several steps; formula columns return one value",
+          "Functions return one value; formula columns accept parameters and run several steps"
         ],
         "correct": 2,
         "explain": "The module explains that unlike formula columns, which compute one value, Dataverse Functions are reusable named blocks of Power Fx logic that accept parameters, run multiple steps, and can be invoked from any app or flow."
@@ -6998,10 +6998,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "In Dataverse, what is the difference between a form and a view?",
         "options": [
-          "A form is only used for reporting",
-          "A form and a view are the same thing",
-          "A form displays a single record in detail; a view shows multiple records in a filtered, sorted grid",
-          "A view can only be used in canvas apps"
+          "A form lists many records; a view shows one record in detail",
+          "A form stores the data; a view stores the security settings for it",
+          "A form shows one record in detail; a view lists multiple records",
+          "A form is for canvas apps; a view is for model-driven apps only"
         ],
         "correct": 2,
         "explain": "The module explains a form controls how an individual record is displayed, while a view is a saved query defining which records appear, in what order, in a list."
@@ -7011,10 +7011,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "When a maker uses Copilot to create a table in Dataverse by describing what it should track in plain language, what does Copilot generate as a starting point?",
         "options": [
-          "A fully published canvas app with no table",
-          "A draft table with suggested column names, appropriate data types, and sample data",
-          "A Power Automate flow only",
-          "Only a blank table with no columns, data types, or sample data, ready for the maker to fill in by hand"
+          "A published canvas app that stores its data in an Excel file",
+          "A draft table with suggested columns, data types, and sample data",
+          "A Power Automate flow that creates the table when it first runs",
+          "A blank table with only a primary column for the maker to extend"
         ],
         "correct": 1,
         "explain": "The module states Copilot interprets the natural-language description and generates a draft table with suggested columns, data types, and sample data that the maker can then refine."
@@ -7024,9 +7024,9 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "If a maker prompts Copilot with 'Each employee can complete many training courses, and each course can be completed by many employees,' what type of relationship will Copilot recognize and configure?",
         "options": [
-          "One-to-many",
-          "One-to-one",
-          "No relationship is created",
+          "One-to-many, with a lookup on the course table",
+          "One-to-one, with a lookup on both of the tables",
+          "Many-to-one, with a lookup on the employee table",
           "Many-to-many, with an intersect table"
         ],
         "correct": 3,
@@ -7050,10 +7050,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In Dataverse, what is the key difference between a formula column and a rollup column?",
         "options": [
-          "A formula column computes a value from other columns on the same or related row in real time; a rollup column aggregates data from related records on a scheduled basis",
-          "Formula columns can only exist in canvas apps",
-          "A rollup column is calculated in real time and a formula column is scheduled",
-          "Rollup columns cannot reference related records"
+          "A formula column computes values live; a rollup column aggregates related records on a schedule",
+          "A formula column works only in canvas apps; a rollup column works only in model-driven apps",
+          "A formula column aggregates related records on a schedule; a rollup column computes values live",
+          "A formula column stores text values only; a rollup column stores only dates and whole numbers"
         ],
         "correct": 0,
         "explain": "The module explains formula columns compute values live from row data (e.g., unit price times quantity), while rollup columns aggregate related records, such as summing related opportunity values, and recalculate on a schedule."
@@ -7076,10 +7076,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is a Power Platform environment, as defined in the governance module?",
         "options": [
-          "A Copilot Studio knowledge source",
-          "A single canvas app screen",
-          "A type of Dataverse column",
-          "A container that holds an organization's business data, apps, flows, agents, and other resources"
+          "A package that moves apps and flows between tenants",
+          "A set of rules that controls which connectors can be used",
+          "A group of users who share the same security roles",
+          "A container for business data, apps, flows, and agents"
         ],
         "correct": 3,
         "explain": "The module defines an environment as a container for organizing and separating an organization's business data, apps, flows, agents, and other resources."
@@ -7146,10 +7146,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What does the 'environment routing' feature of Managed Environments do?",
         "options": [
-          "Blocks all connectors by default",
-          "Deletes unused environments automatically",
-          "Encrypts all Dataverse data with a customer-supplied key",
-          "Automatically directs makers visiting make.powerapps.com to their personal developer environments instead of the shared default environment"
+          "Blocks the connectors that an administrator hasn't classified yet",
+          "Deletes environments that haven't been used for a set period",
+          "Encrypts Dataverse data with a key that the customer supplies",
+          "Sends makers to their own developer environments by default"
         ],
         "correct": 3,
         "explain": "The module describes environment routing as automatically sending makers to their personal developer environments rather than the shared default environment, reducing clutter and improving governance."
@@ -7159,10 +7159,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What does multifactor authentication (MFA) in Power Platform's security model require, beyond a password?",
         "options": [
-          "A different password for every app",
-          "A manually entered security question every login, in addition to a different password for each app",
-          "A second verification factor, such as a mobile app notification, phone call, or biometric scan",
-          "Nothing extra — MFA is the same as a password"
+          "A different password for each app that the user opens",
+          "A security question that the user answers at each sign-in",
+          "A second factor, such as an app prompt or a fingerprint",
+          "A longer password that the user has to change every month"
         ],
         "correct": 2,
         "explain": "The module explains MFA requires users to verify identity through a second factor in addition to their password, significantly reducing the risk from a compromised password alone."
@@ -7172,10 +7172,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In the Power Platform security model, at which three levels does role-based access control (RBAC) operate?",
         "options": [
-          "Only for Copilot Studio agents",
-          "Only at the tenant level, with no app-level or record-level access",
-          "Environment-level, app-level, and record-level access",
-          "Only within canvas apps"
+          "Tenant, subscription, and resource group",
+          "Solution, component, and publisher",
+          "Environment, app, and record",
+          "Site, page, and web part"
         ],
         "correct": 2,
         "explain": "The module describes RBAC as operating at the environment level (which environments a user can access), app level (which apps, flows, or agents they can run or edit), and record level (which specific records they can view or edit)."
@@ -7185,10 +7185,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What governance principle does the module recommend organizations follow when assigning security roles, to reduce the risk of unauthorized data access?",
         "options": [
-          "Give all users identical permissions for simplicity, whatever their job function involves or needs them to do",
-          "The principle of least privilege — granting only the permissions required for the job function",
-          "Assign every user the System Administrator role",
-          "Avoid using security roles altogether"
+          "Give everyone in a department the same broad set of permissions",
+          "Give each user only the permissions that the job requires",
+          "Give makers the System Administrator role while they're building",
+          "Give new users full access, then remove what they don't use"
         ],
         "correct": 1,
         "explain": "The module recommends the principle of least privilege: granting users only the permissions required for their job function to reduce the risk of accidental or unauthorized access."
@@ -7211,10 +7211,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the key difference between tenant-level and environment-level DLP policies?",
         "options": [
-          "Environment-level policies always override tenant-level policies",
-          "There is no difference between the two",
-          "Tenant-level policies only apply to Copilot Studio agents",
-          "Tenant-level policies apply across the whole organization and cannot be overridden by environment-level policies, which customize connector access for specific teams"
+          "Environment-level policies override tenant-level policies when the two conflict",
+          "Tenant-level policies cover only the default environment, and environment-level ones cover the rest",
+          "Tenant-level policies cover only Copilot Studio agents, not apps or cloud flows",
+          "Tenant-level policies apply everywhere, and environment-level policies can't override them"
         ],
         "correct": 3,
         "explain": "The module states tenant-level DLP policies apply organization-wide and cannot be overridden by environment-level policies, which can customize connector access for specific teams or workloads within that boundary."
@@ -7250,10 +7250,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What does 'customer-managed keys' allow an organization to do with its Dataverse data, per the security module?",
         "options": [
-          "Remove the need for DLP policies",
-          "Bypass encryption entirely",
-          "Supply its own encryption keys rather than relying solely on Microsoft-managed keys",
-          "Disable role-based access control"
+          "Store data without encryption to improve performance",
+          "Let each user encrypt the rows that the user owns",
+          "Encrypt data with keys that it supplies itself",
+          "Share one encryption key with other organizations"
         ],
         "correct": 2,
         "explain": "The module describes customer-managed keys as letting organizations supply their own encryption keys for Dataverse data instead of relying solely on Microsoft-managed keys, for greater control."
@@ -7276,10 +7276,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What capability does the module say Power Platform administrators can use Microsoft Purview for, related to individuals' data rights?",
         "options": [
-          "Creating new Dataverse tables",
-          "Publishing Copilot Studio agents",
-          "Conducting data subject requests (DSRs) to locate, export, or delete personal data stored in Dataverse",
-          "Configuring canvas app screens"
+          "Creating Dataverse tables that store personal data separately",
+          "Publishing agents that answer employees' privacy questions",
+          "Finding, exporting, or deleting a person's data on request",
+          "Blocking users from entering personal data in canvas apps"
         ],
         "correct": 2,
         "explain": "The module states administrators can use Microsoft Purview to conduct data subject requests, locating and exporting or deleting personal data stored in Dataverse and other Power Platform data stores."
@@ -7289,10 +7289,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What does the Power Apps Accessibility Checker help makers identify?",
         "options": [
-          "Unused Dataverse tables",
-          "Slow-running Power Automate flows",
-          "Issues such as missing alt text, insufficient color contrast, and controls unreachable by keyboard",
-          "DLP policy violations"
+          "Dataverse tables and columns that none of the screens use",
+          "Formulas and data calls that make screens load slowly",
+          "Missing alt text, low contrast, and keyboard issues",
+          "Connectors in the app that a data policy blocks"
         ],
         "correct": 2,
         "explain": "The module describes the Accessibility Checker as automatically reviewing canvas app design for issues like missing alt text, poor color contrast, and controls not reachable via keyboard."
@@ -7315,10 +7315,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What does the Power Automate 'Connectors report' in the admin center help administrators validate?",
         "options": [
-          "The physical server location of Dataverse",
-          "The exact source code of each flow",
-          "Which connectors are in active use across flows, useful for validating DLP policy coverage",
-          "The personal email addresses of every maker, useful for contacting those who need to review DLP policy coverage"
+          "Which Dataverse tables use the most storage in an environment",
+          "Which makers haven't signed in during the past 30 days",
+          "Which connectors flows use, to check data policy coverage",
+          "Which flow actions contain expressions that aren't valid"
         ],
         "correct": 2,
         "explain": "The module describes the Connectors report as showing which connectors are actively used across flows, which helps administrators confirm DLP policy coverage is complete."
@@ -7328,23 +7328,23 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What does the Center of Excellence (CoE) Starter Kit provide, according to the monitoring and analytics module?",
         "options": [
-          "A mandatory paid add-on required for all environments",
-          "A replacement for the Power Platform admin center",
-          "A collection of components including a Power BI dashboard, governance automation, maker nurture tools, and audit components",
-          "A single Dataverse table with no additional functionality"
+          "A paid license that turns on governance features in production environments",
+          "A Microsoft support plan that reviews an organization's environments each month",
+          "A set of components for governance, maker support, and usage reporting",
+          "A Dataverse table that stores the names of the makers in an organization"
         ],
         "correct": 2,
-        "explain": "The module describes the CoE Starter Kit as including a Power BI dashboard for tenant-wide insight, governance automation components, maker nurture components, and audit components."
+        "explain": "The CoE Starter Kit bundles a Power BI dashboard with governance, maker nurture, and audit components. Microsoft no longer actively maintains it, because its core capabilities are now part of the Power Platform admin center."
       },
       {
         "domain": "Manage the Microsoft Power Platform environment",
         "difficulty": "easy",
         "q": "In Power Platform Application Lifecycle Management (ALM), what is a 'solution'?",
         "options": [
-          "A single Power Automate action",
-          "A container that packages all the components of a Power Platform application — tables, apps, flows, agents, and more — into a single deployable unit",
-          "A type of Dataverse security role",
-          "A Copilot Studio knowledge source"
+          "A group of related actions inside one cloud flow",
+          "A package that holds an app's components to deploy",
+          "A security role that lets makers publish their apps",
+          "A backup copy of a whole environment and its data"
         ],
         "correct": 1,
         "explain": "The module defines a solution as a container packaging all of an application's components into a single deployable, versioned, trackable unit."
@@ -7395,10 +7395,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "(Select two.) Per the module's ALM best practices, which of the following are recommended?",
         "options": [
-          "Always develop in a dedicated development environment, never directly in production",
-          "Develop and test exclusively in the production environment to save time",
-          "Use environment variables to store environment-specific configuration values",
-          "Avoid using the Solution Checker until just before go-live"
+          "Develop in a dedicated development environment",
+          "Develop and test in the production environment",
+          "Use environment variables for settings that vary",
+          "Run the Solution Checker only after go-live"
         ],
         "correct": [
           0,
@@ -7450,13 +7450,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "When creating a canvas app by pointing Power Apps at an existing SharePoint list, what does Power Apps Studio generate automatically?",
         "options": [
-          "Only a Power BI report",
-          "A model-driven app instead of a canvas app",
-          "A three-screen app: a browse screen, a details screen, and an edit screen",
-          "A single blank screen with no data connection, leaving the maker to add every control by hand"
+          "A Power BI report that charts the columns in the list",
+          "A model-driven app that stores a copy of the list in Dataverse",
+          "An app connected to the list, with screens to view and edit items",
+          "A blank app with no data connection and a single empty screen"
         ],
         "correct": 2,
-        "explain": "The module states that building a canvas app from a SharePoint list (or other supported data source) automatically generates a three-screen app: browse, details, and edit."
+        "explain": "Power Apps Studio opens with an app that's already connected to the list, so users can browse and edit items. The layout depends on the template, which can combine browsing and editing on one screen."
       },
       {
         "domain": "Demonstrate the capabilities of Power Apps",
@@ -7476,10 +7476,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the fundamental design principle behind model-driven apps, as opposed to canvas apps?",
         "options": [
-          "Model-driven apps require makers to hand-place every UI control on a blank screen, and the platform generates Dataverse tables from that layout",
-          "Model-driven apps only run on mobile devices",
-          "Model-driven apps start with the data model in Dataverse, and the platform generates the UI automatically from that model",
-          "Model-driven apps cannot use Dataverse"
+          "They start with the screen layout, and the platform creates tables from it",
+          "They start with a mobile design, and the platform adapts it for the web",
+          "They start with the Dataverse data model, and the platform generates the UI",
+          "They start with a SharePoint list, and the platform adds forms and views"
         ],
         "correct": 2,
         "explain": "The module describes model-driven apps as data-first: makers define tables, relationships, forms, and views in Dataverse, and the app UI is generated automatically from that model."
@@ -7489,10 +7489,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which enterprise applications does the module note use the same model-driven architecture as apps built by Power Platform makers?",
         "options": [
-          "Windows File Explorer",
-          "Microsoft Excel and Word",
-          "Microsoft Edge",
-          "Microsoft Dynamics 365 apps such as Sales, Customer Service, and Field Service"
+          "Microsoft SharePoint",
+          "Microsoft Excel",
+          "Microsoft Power BI",
+          "Dynamics 365 Sales"
         ],
         "correct": 3,
         "explain": "The module states that Dynamics 365 Sales, Customer Service, Field Service, and other Dynamics 365 apps are themselves model-driven apps built on Dataverse."
@@ -7502,10 +7502,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is a business process flow in a model-driven app?",
         "options": [
-          "A type of Dataverse column data type",
-          "A DLP policy setting",
-          "A guided, stage-based process shown across the top of a record that walks users through a predefined sequence of steps",
-          "A canvas app screen transition animation"
+          "A cloud flow that runs in the background when a record is saved",
+          "A rule that shows or hides columns on a form based on their values",
+          "A guided set of stages and steps shown at the top of a record",
+          "A chart that shows how many records are in each status"
         ],
         "correct": 2,
         "explain": "The module defines business process flows as guided, stage-based processes appearing across the top of a record, such as guiding a user through lead qualification or case resolution stages."
@@ -7515,10 +7515,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Model-driven apps automatically inherit which of the following from Dataverse, without requiring extra app-level configuration?",
         "options": [
-          "Security roles, business unit hierarchies, and row-level access controls",
-          "A fixed app color scheme that cannot be changed by makers, administrators, or any custom theme",
-          "A requirement to disable all security",
-          "Offline mode is never available"
+          "Security roles, business units, and row-level access",
+          "Connector classifications set in the tenant's data policies",
+          "Sign-in methods configured for Power Pages visitors",
+          "Sharing permissions set on SharePoint sites and lists"
         ],
         "correct": 0,
         "explain": "The module states model-driven apps inherit Dataverse's full security model — security roles, business unit hierarchies, row-level, and column-level security — without additional app-level security configuration."
@@ -7539,7 +7539,7 @@ const EXAMS = {
       {
         "domain": "Demonstrate the capabilities of Power Apps",
         "difficulty": "easy",
-        "q": "Which Power Apps app type is built by professional developers using code-first tools like Visual Studio Code, and published using the Power Platform CLI?",
+        "q": "Which Power Apps app type is built by professional developers using code-first tools like Visual Studio Code, and published using the Power Apps CLI?",
         "options": [
           "Model-driven apps",
           "Canvas apps",
@@ -7547,7 +7547,7 @@ const EXAMS = {
           "Power Pages sites"
         ],
         "correct": 2,
-        "explain": "The module describes code apps as custom web applications built locally with standard developer tooling and published to Power Platform using the Power Platform CLI."
+        "explain": "Code apps are custom web applications that developers build locally in an IDE. They use the Power Apps CLI to run them and publish them to Power Platform."
       },
       {
         "type": "multi",
@@ -7571,10 +7571,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is a Power Apps Component Framework (PCF) control, per the module?",
         "options": [
-          "A reusable UI component built in TypeScript that can be used across both canvas and model-driven apps",
-          "A type of Dataverse security role",
-          "A DLP policy category",
-          "A built-in Copilot Studio topic"
+          "A reusable UI component built with code for canvas and model-driven apps",
+          "A reusable group of actions that several cloud flows can call as a child flow",
+          "A reusable set of connector rules that applies to multiple environments",
+          "A reusable conversation topic that several Copilot Studio agents can share"
         ],
         "correct": 0,
         "explain": "The module describes PCF controls as reusable UI components, built in TypeScript by professional developers, usable across both canvas apps and model-driven apps."
@@ -7584,10 +7584,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "When a maker uses Copilot to create a canvas app, what is generated first, before the app itself?",
         "options": [
-          "One or more Dataverse tables with sample data",
+          "One or more Dataverse tables",
           "A Copilot Studio agent",
-          "A Power BI report",
-          "A desktop flow"
+          "A Power BI semantic model",
+          "A set of cloud flows"
         ],
         "correct": 0,
         "explain": "The module explains Copilot works in two phases: it first creates the data model in Dataverse (with sample data), then generates the canvas app built on that data model."
@@ -7599,22 +7599,22 @@ const EXAMS = {
         "q": "Put the following steps of creating a canvas app with Copilot in the order described in the module's walkthrough.",
         "items": [
           "Describe the app you want to build in natural language",
-          "Copilot generates one or more Dataverse tables with sample data",
-          "Review and refine the data model through conversation with Copilot",
-          "Copilot generates the canvas app with browse, detail, and edit screens",
-          "Refine the app further through conversation in Power Apps Studio"
+          "Copilot generates one or more Dataverse tables",
+          "Review and refine the data model",
+          "Select Save and open app",
+          "Customize the app in Power Apps Studio"
         ],
-        "explain": "The module's five-step sequence begins with describing the app, then Copilot builds the data model, the maker refines it, Copilot generates the app, and the maker continues refining it in Studio."
+        "explain": "You describe the app, and Copilot proposes the Dataverse tables it needs. After you refine the data model, select Save and open app, and then keep customizing the app in Power Apps Studio."
       },
       {
         "domain": "Demonstrate the capabilities of Power Apps",
         "difficulty": "easy",
         "q": "In the model-driven app designer, what does the 'Generative page' option let a maker do?",
         "options": [
-          "Delete all existing pages in the app",
-          "Describe a specialized page in natural language and have an agent build it",
-          "Manually code an HTML page from scratch",
-          "Convert the app into a canvas app using a natural language description"
+          "Copy a page from another app in the same environment",
+          "Describe a page in natural language and have AI build it",
+          "Embed a canvas app page that a maker has already published",
+          "Convert the whole app into a responsive canvas app"
         ],
         "correct": 1,
         "explain": "The module lists 'Generative page' as a page type that lets makers describe a specialized page they want, with an agent building it."
@@ -7650,10 +7650,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In the model-driven app designer walkthrough, what is the purpose of adding a dashboard as the app's home page?",
         "options": [
-          "To disable Copilot for app users",
-          "So that managers see a performance overview — charts, KPIs, and top-count lists — when they open the app",
-          "To remove the need for any Dataverse tables",
-          "To replace all existing views permanently"
+          "To let users start the app without signing in to Dataverse",
+          "To show managers key charts and KPIs when they open the app",
+          "To limit which tables and views each manager can open",
+          "To speed up the app by caching records on the first page"
         ],
         "correct": 1,
         "explain": "The module's example configures a dashboard showing charts of open requests, request volume by priority, and a KPI card for average resolution days, then sets it as the home page so managers immediately see the performance overview."
@@ -7715,13 +7715,13 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What tool do professional developers use to create, build, publish, and manage code apps from the command line?",
         "options": [
-          "Power Apps Studio only",
-          "Power BI Desktop",
-          "Power Platform CLI",
-          "Copilot Studio authoring canvas"
+          "Azure CLI",
+          "Power Apps Studio",
+          "Power Apps CLI",
+          "GitHub CLI"
         ],
         "correct": 2,
-        "explain": "The module states the Power Platform CLI provides commands for creating, building, publishing, and managing code apps, integrating with CI/CD pipelines."
+        "explain": "The Power Apps CLI has the commands for creating, running, and publishing code apps. Power Apps Studio is for canvas apps, and the Azure and GitHub command-line tools don't manage code apps."
       },
       {
         "domain": "Demonstrate the capabilities of Power Apps",
@@ -7766,15 +7766,14 @@ const EXAMS = {
         "type": "order",
         "domain": "Demonstrate the capabilities of Power Apps",
         "difficulty": "hard",
-        "q": "Plan Designer builds a shipment-tracking solution for a distribution company by coordinating specialized AI agents. Put the following steps of that engagement in the order described in the module.",
+        "q": "Plan designer builds a shipment-tracking solution for a distribution company by coordinating AI agents. Put the following steps in the order in which they happen.",
         "items": [
           "Describe the business problem in plain language",
-          "The Solution Agent frames the overall end-to-end approach",
-          "The Process Agent maps the workflows the solution needs to support",
-          "The Data Agent designs the Dataverse data model",
-          "The Experience Agent proposes the role-specific apps, portals, or reports"
+          "The Requirement Agent generates user requirements",
+          "The Data Agent suggests Dataverse tables and relationships",
+          "The Solution Agent proposes technologies such as apps, flows, and agents"
         ],
-        "explain": "The module's walkthrough follows this exact sequence: the team first describes the problem, then the Solution Agent frames the approach, the Process Agent maps the workflow, the Data Agent designs the data foundation, and finally the Experience Agent proposes user-facing experiences."
+        "explain": "After you describe the problem, the Requirement Agent turns it into user requirements. The Data Agent then suggests tables, and the Solution Agent uses the needs, processes, and data to propose apps, flows, and agents."
       },
       {
         "domain": "Demonstrate the capabilities of Power Automate",
@@ -7807,23 +7806,23 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A compliance team needs to rename, sort, and archive thousands of files stored locally based on client name and matter number. Which flow type best fits this task?",
         "options": [
-          "A cloud flow using only Microsoft 365 connectors",
-          "An instant flow triggered from Teams",
+          "A cloud flow that uses an approval action",
+          "An instant flow started from a Teams message",
           "A desktop flow",
-          "A scheduled flow with no actions"
+          "A business process flow"
         ],
         "correct": 2,
-        "explain": "The module lists 'file organization and archiving' as a desktop flow example, since it depends on local file system operations rather than cloud connectors."
+        "explain": "Renaming, sorting, and archiving local files depends on the computer's file system, which is what desktop flows automate. Cloud flows, approvals, and business process flows don't work with local files directly."
       },
       {
         "domain": "Demonstrate the capabilities of Power Automate",
         "difficulty": "medium",
         "q": "What is the difference between an attended and an unattended desktop flow, per the module?",
         "options": [
-          "Attended flows can only run once per day",
-          "Unattended flows require a logged-in user and run interactively; attended flows never do, and they always run in the background on a schedule set by the maker",
-          "There is no difference between the two",
-          "Attended flows require the user to be logged in and can run interactively; unattended flows run in the background without a logged-in user"
+          "Attended flows run in the cloud; unattended flows run on a user's own device",
+          "Attended flows run without a signed-in user; unattended flows need one signed in",
+          "Attended flows use the recorder; unattended flows have to be written as scripts",
+          "Attended flows run while a user is signed in; unattended flows run without one"
         ],
         "correct": 3,
         "explain": "The module's tip explains attended flows require the user logged in and can run alongside their work, while unattended flows run in the background without a logged-in user for fully automated scenarios."
@@ -7834,8 +7833,8 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "(Select two.) According to the module, which of the following are approval types available for the 'Start and wait for an approval' action?",
         "options": [
-          "Send and forget with no waiting",
-          "Auto-approve after 24 hours with no response option",
+          "Approve/Reject - Majority must approve",
+          "Approve/Reject - Approve after 24 hours",
           "Approve/Reject - First to respond",
           "Approve/Reject - Everyone must approve"
         ],
@@ -7843,17 +7842,17 @@ const EXAMS = {
           2,
           3
         ],
-        "explain": "The module lists four approval types: Approve/Reject - Everyone must approve, Approve/Reject - First to respond, Custom Responses - Wait for one response, and Custom Responses - Wait for all responses. The other two options are not real approval types described."
+        "explain": "The Approve/Reject types are Everyone must approve and First to respond. Custom responses and sequential approval are also available, but there's no majority vote or automatic approval type."
       },
       {
         "domain": "Demonstrate the capabilities of Power Automate",
         "difficulty": "easy",
         "q": "From which surfaces can approvers respond to a Power Automate approval request, per the module?",
         "options": [
-          "Only through a phone call to IT",
-          "Only from the Power Automate web app, with Outlook email and Microsoft Teams used for notifications alone",
-          "Only from a physical printed form",
-          "Outlook email, Microsoft Teams, and the Power Automate mobile and web apps"
+          "Only the Power Automate web portal and the mobile app",
+          "Only Outlook email, with Teams used for notifications",
+          "Only the SharePoint list or library that started the flow",
+          "Outlook, Teams, and the Power Automate web and mobile apps"
         ],
         "correct": 3,
         "explain": "The module lists Outlook email, Teams, and the Power Automate mobile and web apps as the surfaces from which approvers can respond to requests."
@@ -7863,10 +7862,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the primary purpose of the AI Builder document processing capability used in Power Automate flows?",
         "options": [
-          "To translate documents into other languages",
-          "To convert PDFs into PowerPoint slides",
-          "To extract specific fields — such as invoice number, vendor name, and total amount — from documents like invoices",
-          "To generate new documents from scratch with no input"
+          "To translate documents into the language of the reader",
+          "To convert scanned documents into editable slide decks",
+          "To extract fields, such as invoice totals, from documents",
+          "To write new contracts from a short text description"
         ],
         "correct": 2,
         "explain": "The module describes AI Builder document processing models as using machine learning to extract tagged fields like invoice numbers, vendor names, and totals from incoming documents."
@@ -7901,10 +7900,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is the difference between a polling trigger and a webhook trigger in Power Automate, per the module?",
         "options": [
-          "A polling trigger checks the connected system at a defined interval; a webhook trigger receives an instant notification the moment the event occurs",
-          "A webhook trigger only works with SharePoint",
-          "There is no functional difference",
-          "A polling trigger is always faster than a webhook trigger"
+          "A polling trigger checks at set intervals; a webhook trigger is notified instantly",
+          "A polling trigger is notified instantly; a webhook trigger checks at set intervals",
+          "A polling trigger is started by a user; a webhook trigger runs on a schedule",
+          "A polling trigger needs a gateway; a webhook trigger works only with SharePoint"
         ],
         "correct": 0,
         "explain": "The module explains polling triggers regularly check for the trigger condition, while webhook triggers get an instant notification, resulting in near-instantaneous execution."
@@ -7915,9 +7914,9 @@ const EXAMS = {
         "q": "Which trigger type allows a flow to run at a specific time or on a recurring interval, such as every Monday morning?",
         "options": [
           "Automated trigger",
-          "HTTP trigger",
+          "HTTP request trigger",
           "Instant trigger",
-          "Scheduled trigger (Recurrence)"
+          "Scheduled trigger"
         ],
         "correct": 3,
         "explain": "The module describes the Recurrence trigger as the primary scheduled trigger, letting makers define an interval, start time, time zone, and specific days for the flow to run."
@@ -7940,10 +7939,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What does the 'When an HTTP request is received' trigger create, allowing any external system to start the flow?",
         "options": [
-          "A Dataverse security role",
-          "A unique URL endpoint that can be called with a JSON payload",
-          "A SharePoint list item",
-          "A scheduled recurrence"
+          "A connection reference that other solutions can reuse",
+          "A unique URL that can be called with a JSON payload",
+          "A shared mailbox that collects incoming requests",
+          "A custom connector that is listed in the gallery"
         ],
         "correct": 1,
         "explain": "The module explains this HTTP trigger creates a unique URL endpoint; any system that can make an HTTP request can trigger the flow by calling that URL with a JSON payload."
@@ -7953,10 +7952,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is the benefit of applying trigger filters or conditions early in a cloud flow, per the module's tip?",
         "options": [
-          "It reduces unnecessary flow runs, conserves the daily action limit, and improves responsiveness",
-          "It removes the need for a trigger altogether",
-          "It has no measurable benefit",
-          "It disables the trigger entirely"
+          "It reduces unnecessary runs and saves the daily action limit",
+          "It lets the flow run without needing any connections",
+          "It raises the number of actions that one flow can contain",
+          "It hides the flow's run history from other co-owners"
         ],
         "correct": 0,
         "explain": "The module's tip recommends filtering events as early as possible to reduce unnecessary runs, conserve the daily action limit, and improve overall flow responsiveness."
@@ -8005,13 +8004,13 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What does a 'Parallel branch' control action allow a cloud flow to do?",
         "options": [
-          "Run multiple action sequences simultaneously, reducing total execution time",
-          "Convert the flow into a desktop flow, reducing the total number of actions to run",
-          "Pause the flow indefinitely",
-          "Delete all previous actions"
+          "Run several sequences of actions at the same time",
+          "Run the same action once for each item in a list",
+          "Pause the flow until an external system responds",
+          "Run one of two action sets based on a condition"
         ],
         "correct": 0,
-        "explain": "The module explains parallel branches let independent actions run concurrently rather than sequentially, reducing the flow's total execution time."
+        "explain": "Parallel branches run independent actions at the same time, which shortens the flow's total run time. Repeating for each item, waiting, and choosing by condition are the jobs of other controls."
       },
       {
         "type": "multi",
@@ -8049,75 +8048,75 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What distinguishes standard connectors from premium connectors in Power Automate?",
         "options": [
-          "There is no licensing difference between them",
-          "Standard connectors are available to all license tiers; premium connectors require a Premium or per-flow license for enterprise services like Dataverse or SAP",
-          "Premium connectors are free and standard connectors cost extra",
-          "Standard connectors can only be used in desktop flows"
+          "Standard connectors work only in the cloud; premium connectors work only in desktop flows",
+          "Standard connectors work with any license; premium ones need a Premium or Process license",
+          "Standard connectors are built by Microsoft; premium connectors are built only by partners",
+          "Standard connectors need a Premium license; premium connectors come with any license"
         ],
         "correct": 1,
-        "explain": "The module states standard connectors are available to all license tiers, while premium connectors — covering services like Dataverse, SQL Server, Salesforce, and SAP — require a Premium or per-flow license."
+        "explain": "Standard connectors are available with any Power Automate license, including Free. Premium connectors, such as Dataverse and SAP, need a Power Automate Premium or Process license or equivalent use rights."
       },
       {
         "domain": "Demonstrate the capabilities of Power Automate",
         "difficulty": "medium",
-        "q": "When using Copilot to create a cloud flow, which prompt pattern does the module recommend for best results?",
+        "q": "When you describe a cloud flow in natural language so that an AI assistant can build it, which prompt pattern gives the best results?",
         "options": [
-          "A single vague word like 'automate'",
-          "The 'When X happens, do Y' pattern, naming specific services and describing conditions explicitly",
-          "Only ever using yes/no questions",
-          "Avoiding any mention of specific connectors"
+          "Name the business goal and let the assistant choose the trigger",
+          "Write 'When X happens, do Y' and name the services involved",
+          "Ask a series of yes or no questions about the process",
+          "List the actions you want without saying what starts the flow"
         ],
         "correct": 1,
-        "explain": "The module's tips for effective Copilot prompts recommend the 'When X happens, do Y' pattern, naming specific services (e.g., SharePoint, Teams) and spelling out conditions explicitly."
+        "explain": "A 'When X happens, do Y' prompt gives the assistant a trigger and an action. Naming the services and spelling out the conditions leaves less for it to guess."
       },
       {
         "domain": "Demonstrate the capabilities of Power Automate",
         "difficulty": "easy",
-        "q": "In Power Automate for Desktop, what is 'Record with Copilot' (the AI Recorder) used for?",
+        "q": "In Power Automate for desktop, what is the recorder used for?",
         "options": [
-          "Scheduling flows to run at specific times",
-          "Building a desktop flow by sharing your screen and narrating steps as you perform them",
-          "Translating flow documentation into other languages by narrating each of the steps to a shared screen",
-          "Recording a video tutorial for other employees only"
+          "Scheduling desktop flows to run at specific times",
+          "Turning the actions you perform on screen into flow actions",
+          "Saving a video of each flow run for later troubleshooting",
+          "Logging who edited a desktop flow and what was changed"
         ],
         "correct": 1,
-        "explain": "The module describes the AI Recorder as letting makers demonstrate a process by screen-sharing and narrating steps, which Copilot then converts into a desktop flow with named actions."
+        "explain": "The recorder captures what you do with the mouse and keyboard and turns it into desktop flow actions that you can edit. The older AI-based recorder, Record with Copilot, is deprecated."
       },
       {
         "domain": "Demonstrate the capabilities of Power Automate",
         "difficulty": "medium",
-        "q": "What limitation does the module note about the 'Record with Copilot' (AI Recorder) feature?",
+        "q": "Record with Copilot, the AI recorder, is deprecated. How can a maker still use AI to build a desktop flow?",
         "options": [
-          "It cannot be edited after recording",
-          "It is a preview feature that currently supports English and requires screen-sharing and microphone permissions",
-          "It supports every language equally with no restrictions",
-          "It replaces the need for Power Automate for Desktop entirely, and it records steps with no screen-sharing or microphone permissions"
+          "Upload a video of the process to the flow checker",
+          "Describe the flow to Copilot in Power Automate for desktop",
+          "Import a process map from Power BI into the flow designer",
+          "Turn on AI Builder document processing for the machine"
         ],
         "correct": 1,
-        "explain": "The module's note states Record with Copilot is a preview feature currently supporting English, requiring screen-sharing permissions and an active microphone."
+        "explain": "Copilot in Power Automate for desktop can create a desktop flow from a natural language description, and the regular recorder can add steps. Computer use in Copilot Studio is another replacement for the AI recorder."
       },
       {
         "domain": "Demonstrate the capabilities of Power Automate",
         "difficulty": "easy",
-        "q": "In the cloud flow designer, what are the two available modes for building or modifying a flow?",
+        "q": "Which two versions of the cloud flow designer can a maker switch between in Power Automate?",
         "options": [
-          "Text mode and Binary mode",
-          "Offline mode and Online mode",
-          "Visual designer mode and Copilot-assisted mode",
-          "Test mode and Production mode only, with no other mode offered"
+          "Basic designer and advanced designer",
+          "Desktop designer and mobile designer",
+          "New designer and classic designer",
+          "Maker designer and admin designer"
         ],
         "correct": 2,
-        "explain": "The module describes the designer's two modes: the default visual designer (cards on a canvas) and Copilot-assisted mode, where the Copilot panel is available alongside the visual canvas."
+        "explain": "A toggle in the designer switches between the new designer and the classic designer. The Copilot pane that used to be available in the designer was retired on November 30, 2026."
       },
       {
         "domain": "Demonstrate the capabilities of Power Automate",
         "difficulty": "easy",
         "q": "What does the Power Automate 'Flow checker' do before a flow is saved?",
         "options": [
-          "Converts the flow into a desktop flow",
-          "Automatically publishes the flow to all users, then removes any required fields or expressions that it found to be invalid",
-          "Validates the flow configuration, identifying missing required fields or invalid expressions",
-          "Deletes the flow if any error is found"
+          "Estimates how many Power Platform requests the flow will use",
+          "Compares the flow with its last version and lists the changes",
+          "Checks for missing required fields and invalid expressions",
+          "Runs the flow with sample data and shows the test results"
         ],
         "correct": 2,
         "explain": "The module describes the Flow checker as validating configuration before saving, catching missing required fields, invalid expressions, or errors that would cause the flow to fail."
@@ -8127,10 +8126,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "According to the module's testing tip, why should makers use a test SharePoint list or dedicated test mailbox when testing a flow that sends emails or creates records?",
         "options": [
-          "To avoid creating real records or sending real emails to customers during development",
-          "Because production systems cannot be accessed during testing or at any other point in development",
-          "It is not actually recommended by the module",
-          "Because test lists run faster than production lists"
+          "To avoid changing real records or emailing real customers",
+          "To avoid using up the flow's daily limit on actions",
+          "To let the flow run without the maker's own connections",
+          "To make test runs finish faster than production runs"
         ],
         "correct": 0,
         "explain": "The module's tip specifically recommends using test resources during development to avoid creating real records or sending real emails to customers while validating a flow."
@@ -8153,10 +8152,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is the purpose of Power Automate's flow template gallery?",
         "options": [
-          "To replace the need for connectors",
-          "To permanently lock a flow so it can never be edited, keeping common scenarios the same for every maker",
-          "To provide prebuilt starting points for common automation scenarios that makers can customize",
-          "To automatically delete unused flows"
+          "To store backup copies of flows that makers have deleted",
+          "To share flows that are locked so that makers can't edit them",
+          "To provide prebuilt flows that makers can customize",
+          "To list the flows in a tenant that haven't run recently"
         ],
         "correct": 2,
         "explain": "The module describes templates as prebuilt starting points for common scenarios (e.g., saving Outlook attachments to OneDrive) that makers can discover and customize, often faster than building from scratch."
@@ -8179,10 +8178,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the role of the HTTP action within a cloud flow, per the module?",
         "options": [
-          "It is exclusively used for sending emails",
-          "It can only send GET requests",
-          "It replaces the need for triggers",
-          "It allows a flow to call any REST API endpoint, enabling integration with services that lack a prebuilt connector"
+          "It sends email from a flow without using a connector",
+          "It starts a flow when a web page is opened by a user",
+          "It uploads files to SharePoint from an on-premises folder",
+          "It calls a REST API, even if no prebuilt connector exists"
         ],
         "correct": 3,
         "explain": "The module describes the HTTP action as letting a flow call any REST API endpoint with GET, POST, PUT, PATCH, or DELETE requests, enabling integration beyond prebuilt connectors."
@@ -8192,10 +8191,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is the key difference between a conversational agent and an autonomous agent in Copilot Studio, per the module?",
         "options": [
-          "A conversational agent interacts through dialogue in response to user requests, while an autonomous agent acts proactively without a user initiating each action",
-          "There is no meaningful difference between them",
-          "Conversational agents can only be published to Teams",
-          "Autonomous agents cannot use knowledge sources"
+          "A conversational agent replies to users; an autonomous agent acts on its own",
+          "A conversational agent runs on a schedule; an autonomous agent waits for a user",
+          "A conversational agent works only in Teams; an autonomous agent only on websites",
+          "A conversational agent uses knowledge sources; an autonomous agent can't use any"
         ],
         "correct": 0,
         "explain": "The module defines conversational agents as responding to user dialogue, while autonomous agents take action proactively — on a schedule or trigger — without a human initiating each step."
@@ -8218,10 +8217,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Does Microsoft use an organization's Copilot Studio prompts, responses, or knowledge-source data to train its foundation AI models?",
         "options": [
-          "Yes, always, to improve the models for all customers",
-          "Only for agents published to Microsoft Teams",
-          "Only if the organization opts in via a paid add-on",
-          "No — this data is used only to generate responses during the session and is never used to train foundation models"
+          "Yes, but only after all personal data has been removed",
+          "Yes, but only for agents published to Microsoft Teams",
+          "Yes, unless the organization buys a paid opt-out add-on",
+          "No, the data is used only to generate responses"
         ],
         "correct": 3,
         "explain": "The module explicitly states Microsoft does not use prompts, responses, or knowledge-source data to train foundation AI models — that data is used only to generate responses in the session."
@@ -8243,10 +8242,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "By default, within which geographic boundary are a Copilot Studio agent's data and conversation logs stored?",
         "options": [
-          "Randomly assigned across all Microsoft data centers",
-          "Always in the United States, regardless of tenant region, per the Power Platform data residency model for all environments",
-          "Within the geographic region associated with the environment, per the Power Platform data residency model",
-          "Only on the local device of each user"
+          "In the region closest to the user who is chatting",
+          "In the United States, for all tenants and environments",
+          "In the region associated with the environment",
+          "In the region where the maker created the agent"
         ],
         "correct": 2,
         "explain": "The module states Copilot Studio follows the Power Platform geographic data residency model, storing agent data and conversation logs within the environment's associated region by default."
@@ -8256,10 +8255,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "When a Copilot Studio agent retrieves information from SharePoint or Dataverse on behalf of a user, what access level does it use?",
         "options": [
-          "The agent runs as the authenticated user and can only access content that user already has permission to see",
-          "The agent bypasses all security to answer faster",
-          "The agent uses the app maker's permissions for every user",
-          "The agent always has elevated administrator privileges regardless of the user, so that it can access all content in SharePoint and Dataverse"
+          "The access of the signed-in user who is chatting",
+          "The access of a shared service account for all users",
+          "The access of the maker who published the agent",
+          "The access of an administrator in the environment"
         ],
         "correct": 0,
         "explain": "The module states agents run as the authenticated user, so they can only access content that user already has permission to see — never elevated beyond the user's own access."
@@ -8269,10 +8268,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Are Power Platform DLP policies enforced on Copilot Studio agents?",
         "options": [
-          "DLP policies only apply to canvas apps",
-          "No, DLP policies only apply to Power Automate flows",
-          "DLP policies apply only to autonomous agents, not conversational ones, which can use any connector as a tool or knowledge source",
-          "Yes — if a connector is blocked by a DLP policy, agents cannot use it as a tool or knowledge source"
+          "No, they apply only to canvas apps and model-driven apps",
+          "No, they apply only to cloud flows and desktop flows",
+          "Yes, but only for autonomous agents that use triggers",
+          "Yes, and agents can't use connectors that a policy blocks"
         ],
         "correct": 3,
         "explain": "The module confirms DLP policy enforcement extends to Copilot Studio: if a connector is blocked by policy, agents cannot use it as a tool or knowledge source."
@@ -8282,10 +8281,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What does Customer Lockbox require before Microsoft support personnel can access customer data during a troubleshooting scenario?",
         "options": [
-          "A signed physical document mailed to Microsoft",
-          "No approval is ever required",
-          "Explicit customer approval",
-          "Nothing — Microsoft can always access data freely"
+          "A signed nondisclosure agreement",
+          "A Premier support contract",
+          "Explicit approval from the customer",
+          "A Customer Lockbox exemption"
         ],
         "correct": 2,
         "explain": "The module describes Customer Lockbox as requiring explicit customer approval before Microsoft support personnel can access customer data during troubleshooting."
@@ -8295,26 +8294,26 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Can a maker disable the built-in responsible AI content filters (powered by Azure AI Content Safety) in Copilot Studio?",
         "options": [
-          "Filters only apply to autonomous agents",
-          "Yes, filters can be fully disabled by any maker",
-          "Only environment administrators can disable it, with no restrictions, and makers can then replace it with their own topic-level guardrails for each agent",
-          "No — content moderation runs automatically and cannot be disabled by makers, though makers can add supplemental topic-level guardrails"
+          "Yes, if the agent is used only inside the organization",
+          "Yes, if the maker adds topic-level guardrails instead",
+          "No, unless an environment administrator turns them off",
+          "No, but makers can adjust the level and add guardrails"
         ],
         "correct": 3,
-        "explain": "The module states content moderation runs automatically and cannot be disabled by makers, though makers can supplement it with custom topic-level instructions and safety guardrails."
+        "explain": "Content moderation runs automatically, and makers can't switch it off. They can adjust the moderation level for an agent or topic and add their own guardrails on top."
       },
       {
         "domain": "Describe features and capabilities of agents in Microsoft Copilot Studio",
         "difficulty": "medium",
-        "q": "What is the difference between topic-based orchestration and generative orchestration in Copilot Studio, per the module?",
+        "q": "What is the difference between classic orchestration and generative orchestration in Copilot Studio?",
         "options": [
-          "Topic-based orchestration always uses AI to decide dynamically",
-          "Topic-based orchestration matches messages against configured trigger phrases; generative orchestration lets the AI model dynamically decide the best response strategy at runtime",
-          "Generative orchestration cannot use knowledge sources",
-          "They are identical approaches with different names"
+          "Classic lets AI choose the next step at runtime; generative matches trigger phrases",
+          "Classic matches messages to trigger phrases; generative lets AI choose the next step",
+          "Classic can answer only by voice; generative can answer only in text channels",
+          "Classic uses knowledge sources; generative uses only the topics a maker writes"
         ],
         "correct": 1,
-        "explain": "The module explains topic-based orchestration matches user messages against configured trigger phrases, while generative orchestration lets the AI model dynamically decide whether to answer from knowledge, call a tool, invoke a topic, or ask a clarifying question."
+        "explain": "With classic orchestration, the agent runs the topic whose trigger phrases match the message. With generative orchestration, AI decides at runtime whether to use knowledge, a tool, a topic, or a follow-up question."
       },
       {
         "type": "order",
@@ -8354,10 +8353,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What distinguishes a 'tool' from a 'knowledge source' in Copilot Studio, per the module?",
         "options": [
-          "Knowledge sources can take actions, but tools cannot",
-          "Only autonomous agents can have tools",
-          "Knowledge gives an agent something to read and reason over; tools give an agent something to do, like retrieving live data or running processes",
-          "Tools and knowledge sources are the same thing"
+          "Knowledge lets an agent take actions; tools give it content to read",
+          "Knowledge is for autonomous agents; tools are for conversational ones",
+          "Knowledge gives an agent content to read; tools let it take actions",
+          "Knowledge is added by users; tools are added only by administrators"
         ],
         "correct": 2,
         "explain": "The module explicitly frames the distinction: knowledge gives an agent something to read and reason over, while tools give it something to do — actions to retrieve live data, run processes, or interact with systems."
@@ -8385,10 +8384,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What does the 'Computer Using Agents (CUA)' tool category allow a Copilot Studio agent to do?",
         "options": [
-          "Interact with the graphical user interface of legacy systems without APIs, by simulating mouse clicks and keyboard input",
-          "Automatically write Power Fx code with no review",
-          "Only read from Dataverse tables",
-          "Replace the need for any knowledge sources"
+          "Work in apps without APIs by clicking and typing on screen",
+          "Write and run Power Fx formulas inside a canvas app",
+          "Read rows from Dataverse tables through a connector",
+          "Call an external service through its published REST API"
         ],
         "correct": 0,
         "explain": "The module describes CUA as an advanced capability letting agents interact with legacy systems' GUIs — simulating clicks and keystrokes — when no API is available."
@@ -8411,10 +8410,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is Model Context Protocol (MCP), as defined in the module?",
         "options": [
-          "An open standard that defines how AI agents and models communicate with external data sources and services",
-          "A DLP policy connector group",
-          "A type of Dataverse relationship",
-          "A proprietary Microsoft-only file format"
+          "An open standard for connecting agents to data and services",
+          "A Microsoft file format for moving agents between environments",
+          "A connector group in data policies for AI models and services",
+          "A security protocol that encrypts messages between agents"
         ],
         "correct": 0,
         "explain": "The module defines MCP as an open standard for how AI agents and models communicate with external data sources and services."
@@ -8424,10 +8423,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "How does the module say MCP server connections differ from traditional API integrations built into a conversation flow?",
         "options": [
-          "There is no difference described in the module",
-          "MCP servers cannot expose any operations to agents",
-          "MCP servers require the maker to hardcode a fixed sequence of API calls, exactly like traditional integrations, and the orchestrator can't change that sequence at runtime or read the server's declared capabilities",
-          "The agent's AI orchestrator dynamically composes the operations it needs at runtime based on the MCP server's declared capabilities, rather than following a maker-hardcoded sequence"
+          "The maker writes the sequence of calls, and the server runs it on a schedule",
+          "The server sends its data once, and the agent stores a copy for later use",
+          "The maker maps each API field to a topic before the agent can use the server",
+          "The agent decides at runtime which of the server's operations to use"
         ],
         "correct": 3,
         "explain": "The module explains MCP servers are designed for AI consumption: the server declares its capabilities, and the agent's orchestrator dynamically decides at runtime which operations to call, unlike a maker hardcoding a fixed API call sequence."
@@ -8436,29 +8435,29 @@ const EXAMS = {
         "type": "multi",
         "domain": "Describe features and capabilities of agents in Microsoft Copilot Studio",
         "difficulty": "medium",
-        "q": "(Select three.) Which of the following operations does the module list as exposed by the first-party Dataverse MCP server?",
+        "q": "(Select three.) Which of the following operations does the Dataverse MCP server make available to agents?",
         "options": [
           "Create record",
           "Delete environment",
-          "Read data",
-          "List tables"
+          "Read query",
+          "Search data"
         ],
         "correct": [
           0,
           2,
           3
         ],
-        "explain": "The module lists nine Dataverse MCP server operations including List tables, Describe table, Read data, Create record, Update record, and knowledge-related operations. 'Delete environment' is an administrative action, not one of the listed MCP operations."
+        "explain": "The Dataverse MCP server has tools for searching data, running read queries, and creating, updating, or deleting records and tables. Deleting an environment is an admin task and isn't one of its tools."
       },
       {
         "domain": "Describe features and capabilities of agents in Microsoft Copilot Studio",
         "difficulty": "medium",
         "q": "Are agent connections to MCP servers subject to Power Platform DLP governance, per the module?",
         "options": [
-          "No, MCP connections bypass all governance",
-          "DLP only applies to conversational agents, not MCP tool calls",
-          "Yes — because MCP connections use Power Platform connectors underneath, they are subject to the same DLP policies as other integrations",
-          "Only third-party MCP servers are subject to DLP, not the Dataverse MCP server, because Microsoft-built connections sit outside the policies that cover other integrations"
+          "No, MCP connections aren't covered by any data policy",
+          "No, data policies cover conversations but not tool calls",
+          "Yes, because MCP connections use Power Platform connectors",
+          "Yes, but only for MCP servers that aren't from Microsoft"
         ],
         "correct": 2,
         "explain": "The module states MCP server connections use Power Platform connectors for underlying connectivity, so they are subject to DLP policies just like any other Power Platform integration."
@@ -8468,10 +8467,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What kind of process does an 'agent flow' execute, in contrast to the AI orchestrator's dynamic reasoning?",
         "options": [
-          "A random sequence chosen each time it runs",
-          "A process identical to generative orchestration",
-          "An explicitly defined, deterministic sequence of steps that always executes the same way",
-          "A process that only a human can trigger manually, never the agent, and that varies each time it runs"
+          "A sequence of steps that AI chooses each time the flow runs",
+          "A conversation path that depends on the user's trigger phrases",
+          "A defined sequence of steps that runs the same way each time",
+          "A sequence of steps that a user has to confirm one by one"
         ],
         "correct": 2,
         "explain": "The module describes agent flows as deterministic automation workflows following an explicitly defined sequence, ideal for processes that must always execute in a specific order or apply fixed business rules."
@@ -8481,10 +8480,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Per the module's guidance table, should a scenario like 'calculate commission based on a fixed rate table' use an agent flow or generative orchestration?",
         "options": [
-          "Neither — this cannot be automated in Copilot Studio",
-          "An agent flow, because business rules must always apply exactly the same way with no variation",
-          "Generative orchestration, because commission calculations vary by conversation, and the AI can adjust the rates that apply on each run",
-          "A child agent only, never a flow"
+          "A knowledge source, because the agent can read the rate table and reply",
+          "An agent flow, because the same rule has to apply the same way every time",
+          "Generative orchestration, because AI can adjust the rates in each chat",
+          "A child agent, because each rate in the table needs its own specialist"
         ],
         "correct": 1,
         "explain": "The module's guidance table specifically lists fixed-rate commission calculation as a case for an agent flow, since the business rule must apply consistently with no variation."
@@ -8492,25 +8491,25 @@ const EXAMS = {
       {
         "domain": "Describe features and capabilities of agents in Microsoft Copilot Studio",
         "difficulty": "easy",
-        "q": "How does an agent typically invoke an agent flow during a conversation, per the module?",
+        "q": "Which trigger lets an agent call an agent flow during a conversation?",
         "options": [
-          "Only by a human administrator manually starting it every time",
-          "Using the 'Run a flow from Copilot' trigger",
-          "Only through a scheduled recurrence, never on demand",
-          "Agent flows cannot be invoked by agents at all"
+          "When a row is added, modified or deleted",
+          "When an agent calls the flow",
+          "When an HTTP request is received",
+          "When a new response is submitted"
         ],
         "correct": 1,
-        "explain": "The module states agent flows are triggered on demand by the agent using the 'Run a flow from Copilot' trigger, in addition to Power Platform events, manual invocation, or a schedule."
+        "explain": "An agent flow that an agent calls on demand starts with the When an agent calls the flow trigger and returns results with the Respond to the agent action. Flows can also start from events, a schedule, or a manual run."
       },
       {
         "domain": "Describe features and capabilities of agents in Microsoft Copilot Studio",
         "difficulty": "medium",
         "q": "What can an 'approval gate' within an agent flow do, per the module?",
         "options": [
-          "Only function within canvas apps, not agent flows, where a user approves a request in Outlook or Teams",
-          "Pause flow execution to request approval from a designated user via Outlook or Teams before continuing",
-          "Permanently stop the flow with no way to resume",
-          "Remove the need for any human involvement ever"
+          "Check a user's license before the flow is allowed to start",
+          "Pause the flow until a person approves or rejects a request",
+          "Publish a new version of the flow after all its tests pass",
+          "Block connectors that aren't approved by a data policy"
         ],
         "correct": 1,
         "explain": "The module describes approval gates as pausing flow execution to request human approval via Outlook or Teams before continuing, supporting human-in-the-loop processes."
@@ -8534,10 +8533,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "In the 'Envision and design' stage of agent development, which of the following questions does the module say should be answered?",
         "options": [
-          "How many child agents must be created before any design work?",
-          "What programming language will the agent's UI use?",
+          "How many environments will the tenant have?",
+          "Which color theme will the chat window use?",
           "What is the agent's primary use case?",
-          "Which competitor product will the agent be compared against?"
+          "Which support plan will the organization buy?"
         ],
         "correct": 2,
         "explain": "The module lists four envisioning questions: the agent's primary use case, what data it needs, what actions it should take, and how success will be measured."
@@ -8558,15 +8557,15 @@ const EXAMS = {
       {
         "domain": "Describe features and capabilities of agents in Microsoft Copilot Studio",
         "difficulty": "easy",
-        "q": "Which Copilot Studio evaluation grading method compares the agent's response to an expected response using semantic similarity, even if the exact wording differs?",
+        "q": "Which Copilot Studio evaluation method checks whether the agent's response has the same meaning as the expected response, even if the wording differs?",
         "options": [
-          "Similarity",
+          "Meaning match",
           "Tool use",
-          "Quality",
+          "Answer quality",
           "Text match"
         ],
         "correct": 0,
-        "explain": "The module describes the 'Similarity' grading method as measuring how closely the meaning of the response matches the expected response, even with different wording."
+        "explain": "Meaning match scores how close the meaning of the response is to the expected answer, even when the wording is different. Text match compares the text itself, and Answer quality doesn't need an expected answer."
       },
       {
         "domain": "Describe features and capabilities of agents in Microsoft Copilot Studio",
@@ -8574,12 +8573,12 @@ const EXAMS = {
         "q": "Which evaluation grading method specifically validates whether the agent called a specific tool or invoked a specific topic while generating its response?",
         "options": [
           "Text match",
-          "Similarity",
-          "Quality",
+          "Meaning match",
+          "Answer quality",
           "Tool use"
         ],
         "correct": 3,
-        "explain": "The module describes the 'Tool use' grading method as confirming orchestration behavior — whether the agent called the intended tool or topic — matches the maker's intent."
+        "explain": "Tool use checks whether the agent called the expected tools or topics. The other methods score the response itself, not how the agent got there."
       },
       {
         "domain": "Describe features and capabilities of agents in Microsoft Copilot Studio",
@@ -8599,10 +8598,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What deployment best practice does the module recommend before a full agent rollout?",
         "options": [
-          "Start with a pilot group of 20–50 users to gather real-world feedback before full rollout",
-          "Only deploy agents outside of Power Platform Pipelines",
-          "Skip evaluation entirely if the pilot group is small",
-          "Deploy directly to the entire organization with no pilot, then gather real-world feedback"
+          "Start with a small pilot group and collect feedback",
+          "Publish to everyone and collect feedback afterward",
+          "Skip evaluation if the pilot group is small enough",
+          "Build a separate agent for each department first"
         ],
         "correct": 0,
         "explain": "The module recommends deploying with Power Platform Pipelines and starting with a pilot group of 20–50 users to gather feedback before a full rollout."
@@ -8623,15 +8622,15 @@ const EXAMS = {
       {
         "domain": "Describe features and capabilities of agents in Microsoft Copilot Studio",
         "difficulty": "easy",
-        "q": "What does the Copilot Studio Kit's 'Agent Inventory' feature provide to administrators?",
+        "q": "What does the 'Agent Inventory' feature in the Copilot Agent Kit give administrators?",
         "options": [
-          "A replacement for the analytics dashboard",
-          "Tenant-wide visibility into all Copilot Studio agents across all environments, including creation date, publish status, and feature usage",
-          "A single agent's conversation transcript only",
-          "A way to permanently delete all agents at once"
+          "Automated test results for each new version of an agent",
+          "A tenant-wide view of agents across all environments",
+          "Full conversation transcripts for one selected agent",
+          "A catalog of agent templates that makers can install"
         ],
         "correct": 1,
-        "explain": "The module describes Agent Inventory as giving administrators tenant-wide visibility into all agents across all environments, including metadata like creation date, publish status, and AI feature adoption."
+        "explain": "Agent Inventory shows administrators the custom and declarative agents across the tenant, with details such as ownership, lifecycle, and usage. The kit was previously called the Copilot Studio Kit."
       }
     ]
   },
@@ -80417,10 +80416,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "A global company needs quotes, orders, and the product catalog to support transactions in USD, EUR, and MXN. What must be configured to support this?",
         "options": [
-          "Currencies, including code, symbol, decimal precision, and conversion rate relative to US dollars",
-          "A dedicated security role per currency",
-          "A single discount list shared across all regions",
-          "A separate Dataverse environment for each currency"
+          "Currencies, each with a code, symbol, precision, and conversion rate",
+          "Security roles, with one role for each currency that sellers use",
+          "Discount lists, with one list shared across all the sales regions",
+          "Environments, with a separate Dataverse environment per currency"
         ],
         "correct": 0,
         "explain": "Administrators add the currencies customers use, specifying currency type, code, symbol, decimal precision, and conversion rate relative to US dollars, to support multi-currency quotes, orders, and pricing."
@@ -80428,15 +80427,15 @@ const EXAMS = {
       {
         "domain": "Configure Dynamics 365 Sales core features for AI",
         "difficulty": "medium",
-        "q": "An organization wants Teams chats linked directly to Dynamics 365 records and wants specific Dynamics 365 views pinned inside Teams channels. Where should the administrator start this configuration?",
+        "q": "An organization wants sellers to use Microsoft Teams chat on the sales records they work on in Sales Hub. Where should the administrator turn this on?",
         "options": [
           "Power Platform admin center > Document management",
-          "Sales settings > Microsoft Teams collaboration > Quick setup",
+          "App Settings > General Settings > Chat and collaborate",
           "App Settings > Data improvement > Duplicate detection",
           "AI Hub > Manage agents"
         ],
         "correct": 1,
-        "explain": "Both embedded Teams chat and record-to-channel linking are enabled together from Sales settings > Microsoft Teams collaboration > Quick setup, with advanced settings available for controlling which record types can be linked."
+        "explain": "Teams chat is turned on under Chat and collaborate in the Sales Hub app settings, for all or selected Dynamics 365 apps. Linking records to Teams channels is a separate feature that was deprecated in May 2026."
       },
       {
         "domain": "Configure Dynamics 365 Sales core features for AI",
@@ -80495,10 +80494,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A company sells spare parts individually, by the box (10 each), and by the pallet (50 boxes). Which product catalog concept should be configured first to support these selling quantities?",
         "options": [
-          "A discount list",
-          "A product bundle",
-          "A product family with choice properties",
-          "A unit group with a primary unit and additional units defined as multiples of it"
+          "A discount list with a quantity break for each pack size",
+          "A product bundle for each box and each pallet of parts",
+          "A product family with a property for each pack size",
+          "A unit group with a primary unit and its multiples"
         ],
         "correct": 3,
         "explain": "Unit groups define how a product can be sold (each, box, pallet); each unit group has a primary unit, with other units defined as multiples of that base so Dynamics 365 can calculate quantities and pricing correctly."
@@ -80507,14 +80506,14 @@ const EXAMS = {
         "domain": "Configure Dynamics 365 Sales core features for AI",
         "difficulty": "medium",
         "type": "order",
-        "q": "Put the following product lifecycle states in the order a new product record normally progresses when it is first created, made available for sale, and later discontinued.",
+        "q": "Put the following product states in the order a product goes through when it's created, made available for sale, opened for changes, and later discontinued.",
         "items": [
           "Draft",
-          "Published",
-          "Revised",
+          "Active",
+          "Under Revision",
           "Retired"
         ],
-        "explain": "New products start in Draft; selecting Publish makes them available for opportunities/quotes; Revise returns a published product to draft to make changes before republishing; Retire deactivates a discontinued product so it can no longer be sold."
+        "explain": "A new product starts in Draft and becomes Active when it's published. Revising it changes the status to Under Revision, and retiring it means it can't be sold anymore."
       },
       {
         "domain": "Configure Dynamics 365 Sales core features for AI",
@@ -80587,16 +80586,16 @@ const EXAMS = {
         "type": "multi",
         "q": "Which two entities are examples of records governed by the Sales security model's privilege-and-access-level matrix in Dynamics 365 Sales? (Select two.)",
         "options": [
-          "Azure Resource Groups",
+          "Microsoft Entra groups",
           "Leads",
           "Opportunities",
-          "IIS application pools"
+          "SharePoint Online sites"
         ],
         "correct": [
           1,
           2
         ],
-        "explain": "Security roles apply privileges (Create, Read, Write, Delete, Append, Append To, Assign, Share) and access levels to Dataverse tables used by Sales, such as opportunities and leads; Azure Resource Groups and IIS pools are outside Dataverse's security model."
+        "explain": "Security roles set privileges and access levels on Dataverse tables such as leads and opportunities. Microsoft Entra groups and SharePoint Online sites are managed outside Dataverse's security model."
       },
       {
         "domain": "Optimize AI-driven sales",
@@ -80618,15 +80617,15 @@ const EXAMS = {
       {
         "domain": "Optimize AI-driven sales",
         "difficulty": "easy",
-        "q": "Which Dynamics 365 Sales offering lets sellers who primarily work in Outlook and Teams capture and update customer data across any CRM without manual data entry?",
+        "q": "Which Dynamics 365 Sales offering lets sellers who primarily work in Outlook and Teams capture and update customer data in Dynamics 365 Sales or Salesforce without leaving those apps?",
         "options": [
           "Sales Premium",
           "Sales Professional",
-          "Sales in Microsoft 365 Copilot",
+          "Sales agent in Microsoft 365 Copilot",
           "Microsoft Relationship Sales"
         ],
         "correct": 2,
-        "explain": "Sales in Microsoft 365 Copilot is aimed at sellers who use Outlook and Teams, providing AI-powered capture of customer data across any CRM and sales intelligence directly in Microsoft 365 apps."
+        "explain": "Sales agent in Microsoft 365 Copilot brings CRM data and sales insights into Outlook and Teams. It works with Dynamics 365 Sales and Salesforce."
       },
       {
         "domain": "Optimize AI-driven sales",
@@ -80646,10 +80645,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "An administrator opens App Settings > General settings > Copilot in Sales Hub to configure which fields Copilot uses to summarize opportunities, but the Copilot settings page is disabled. What is the most likely reason?",
         "options": [
-          "The Power Platform administrator has not yet turned on Copilot for Dynamics 365 Sales in the Power Platform admin center",
-          "Opportunities do not support Copilot summarization",
-          "The Sales accelerator has not been published yet",
-          "The organization has exceeded its Copilot Studio message capacity"
+          "A Power Platform administrator hasn't turned on Copilot for Sales",
+          "An administrator hasn't selected the minimum number of summary fields",
+          "A sales manager hasn't published the sales accelerator for the team",
+          "A billing administrator hasn't bought more Copilot Studio capacity"
         ],
         "correct": 0,
         "explain": "Until a Power Platform administrator turns on Copilot for Dynamics 365 Sales under Copilot > Settings in the Power Platform admin center, the Copilot settings page in Sales Hub remains disabled."
@@ -80665,7 +80664,7 @@ const EXAMS = {
           "The save button stays unavailable because at least 4 fields must be selected"
         ],
         "correct": 3,
-        "explain": "For both Summary and Recent changes, admins can define up to 10 fields, but at least 4 must be selected before the save button becomes available."
+        "explain": "Administrators must select at least four fields before they can save. The maximum is 15 fields for summaries and 10 fields for recent changes."
       },
       {
         "domain": "Optimize AI-driven sales",
@@ -80737,10 +80736,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A sales operations admin tries to enable conversation intelligence but the toggle remains unavailable. What is a required configuration step before it can be enabled?",
         "options": [
-          "Defining at least one tracked keyword and one competitor in conversation tracking settings",
-          "Publishing a sales accelerator sequence",
-          "Creating at least ten sales territories",
-          "Assigning the System Administrator role to every seller"
+          "Defining at least one tracked keyword and one competitor",
+          "Publishing at least one sales accelerator sequence",
+          "Creating at least one sales territory for each seller",
+          "Assigning the System Administrator role to each seller"
         ],
         "correct": 0,
         "explain": "Conversation intelligence requires at least one tracked keyword and one competitor to be defined in the global conversation tracking settings before it can be enabled."
@@ -80748,15 +80747,15 @@ const EXAMS = {
       {
         "domain": "Optimize AI-driven sales",
         "difficulty": "medium",
-        "q": "By default, how long does Microsoft retain recorded sales call data for conversation intelligence before an organization needs to bring its own storage?",
+        "q": "What is the longest retention period that you can choose for call recordings in Microsoft-provided storage before you need your own storage?",
         "options": [
-          "30 days with no option to extend",
-          "7 days, matching the recent-changes audit window",
-          "90 days, after which an Azure Blob Storage container can be connected for longer retention",
-          "Indefinitely, with no retention limit"
+          "30 days",
+          "60 days",
+          "90 days",
+          "180 days"
         ],
         "correct": 2,
-        "explain": "Microsoft provides call recording storage by default with a 90-day retention limit; organizations that need longer retention can connect their own Azure Blob Storage container during setup."
+        "explain": "With Microsoft-provided storage, you can keep recordings for 30 or 90 days. To keep them longer, you need to use your own storage."
       },
       {
         "domain": "Optimize AI-driven sales",
@@ -80906,10 +80905,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "An administrator deactivates a custom forecast that is no longer needed. Later, a manager asks to bring that exact forecast back. What should the administrator tell them?",
         "options": [
-          "Deactivated forecasts can be reactivated at any time from the Inactive tab",
-          "Only Sales Premium licenses support reactivating a forecast",
-          "Deactivation is permanent, so a deactivated forecast can't be reactivated — a new one would need to be created, potentially by cloning a similar active forecast first",
-          "Deactivated forecasts automatically reactivate at the start of the next fiscal year"
+          "It can be reactivated at any time from the Inactive tab",
+          "It can be reactivated only with a Sales Premium license",
+          "It can't be reactivated, so a new forecast has to be created",
+          "It reactivates on its own when the next fiscal year starts"
         ],
         "correct": 2,
         "explain": "Deactivation is permanent in Dynamics 365 Sales forecast configuration — a deactivated forecast can't be reactivated, unlike deletion, which is also permanent but distinct; cloning an existing forecast before deactivating it is one way to preserve a configuration for reuse."
@@ -80971,10 +80970,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "An administrator is defining a new goal metric for tracking the number of qualified leads generated each month, rather than a revenue amount. Which metric type should they choose, and what else must a goal metric define?",
         "options": [
-          "Amount, along with a fiscal year override and a discount list",
-          "Count, along with the record type being tracked, contributing columns, and status mapping",
-          "Count, and nothing else since counts don't require status mapping or contributing columns to be defined",
-          "Amount, along with a currency conversion table only"
+          "Amount, with a fiscal year override and a discount list",
+          "Count, with a record type, contributing columns, and status mapping",
+          "Count, with a record type only, because counts need no status mapping",
+          "Amount, with a currency conversion table and a related price list"
         ],
         "correct": 1,
         "explain": "A goal metric defines the record type being tracked, whether the metric type is amount or count, the contributing columns that roll up into the goal, and status mapping (for example, closed-won = actual). Counting qualified leads calls for the count metric type."
@@ -80997,10 +80996,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Why should an organization configure its fiscal year settings before creating any sales goals?",
         "options": [
-          "Goals are date-bound to fiscal periods, and changing fiscal year settings after goals exist can affect how existing goal periods are calculated",
-          "Fiscal year settings control the currency used for all goal targets",
-          "Fiscal year settings determine which security roles can view a goal",
-          "Goals cannot reference a goal metric until the fiscal year is set"
+          "Goals are tied to fiscal periods, so later changes can affect them",
+          "Goals take their currency from the organization's fiscal year settings",
+          "Goals are visible only to roles listed in the fiscal year settings",
+          "Goals can't use a goal metric until the first fiscal year has ended"
         ],
         "correct": 0,
         "explain": "All goals are tied to a specific time period based on the organization's fiscal calendar, so fiscal year settings (start date, duration, period naming) should be configured first; changing them after goals exist can affect how existing periods are calculated."
@@ -81144,10 +81143,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "Before the Sales Qualification Agent can own lead records, send emails, and update records on its own behalf, what must an administrator configure?",
         "options": [
-          "A shared Microsoft Teams channel dedicated to the agent",
-          "A custom price list scoped to agent-generated opportunities",
-          "An Azure app registration in Microsoft Entra ID, added as a Dataverse app user and assigned the AISalesPerson security role",
-          "A new Dynamics 365 Sales Professional license assigned to a service account"
+          "A Microsoft Teams channel, with the agent added as a channel owner",
+          "A custom price list, scoped to the opportunities the agent creates",
+          "An Entra app, added as a Dataverse user with the AISalesPerson role",
+          "A Dynamics 365 Sales Professional license, assigned to a service account"
         ],
         "correct": 2,
         "explain": "The agent needs its own identity: an application registered in Microsoft Entra ID, added as an app user in Dataverse, and assigned the AISalesPerson security role, which lets it own leads, send emails, and update records independently."
@@ -81168,15 +81167,15 @@ const EXAMS = {
       {
         "domain": "Qualify and prioritize leads by using AI",
         "difficulty": "hard",
-        "q": "A newly deployed Sales Qualification Agent is handing over very few leads, and the ones it does disqualify look like leads sellers would normally pursue. What is the most likely tuning issue, and what guidance applies?",
+        "q": "A newly deployed Sales Qualification Agent is handing over very few leads, and the ones it disqualifies look like leads that sellers would normally pursue. What is the most likely issue, and what should you do?",
         "options": [
-          "BANT criteria were configured in Research-only mode by mistake",
-          "The target customer profile criteria are too narrow; start with 10-15 high-confidence criteria and expand after reviewing initial performance",
-          "The selection criteria include too many lead sources; remove all filtering entirely",
-          "The agent's Copilot Studio license has expired"
+          "BANT criteria were set in Research-only mode; move them to another mode",
+          "The customer profile is too narrow; start with fewer criteria, then expand",
+          "The selection criteria are too broad; remove most of the lead sources",
+          "The Copilot Studio license has expired; renew it and restart the agent"
         ],
         "correct": 1,
-        "explain": "An overly narrow TCP causes the agent to disqualify leads sellers would have pursued. Guidance recommends starting with fewer than 25 TCP criteria — 10-15 high-confidence ones — and expanding only after reviewing 2-4 weeks of performance data; over-specifying TCP criteria from day one is the most common deployment mistake."
+        "explain": "When the customer profile is too narrow, the agent disqualifies leads that sellers would have pursued. Start with a few criteria you're confident about, review the results, and then add more."
       },
       {
         "domain": "Qualify and prioritize leads by using AI",
@@ -81207,15 +81206,15 @@ const EXAMS = {
       {
         "domain": "Qualify and prioritize leads by using AI",
         "difficulty": "medium",
-        "q": "A sales team has specialized sellers who should each receive leads for a specific product line or geography, rather than an even round-robin split. Which Sales Qualification Agent assignment method fits this need?",
+        "q": "An administrator sets the Sales Qualification Agent's assignment rule to hand leads over to a team. How are the leads distributed to the sellers in that team?",
         "options": [
-          "Default round-robin",
-          "Manual reassignment by System Administrators only",
-          "CSV-based custom routing",
-          "The Lead to Opportunity Sales Process business process flow"
+          "By each seller's open capacity",
+          "By each seller's sales territory",
+          "In round-robin order",
+          "By each lead's predictive score"
         ],
         "correct": 2,
-        "explain": "CSV-based custom routing lets an administrator map lead attributes such as geography or product line to specific sellers or queues, which fits specialized teams better than the default round-robin distribution."
+        "explain": "The assignment rule lets you choose sellers or a team. The agent then uses round-robin distribution to share the leads fairly among them."
       },
       {
         "domain": "Qualify and prioritize leads by using AI",
@@ -81274,10 +81273,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Sellers report that the Sales Qualification Agent has stopped processing any new leads even though selection criteria appear correct. What are two things to check first?",
         "options": [
-          "Whether the agent is in Draft state rather than On, and whether selection criteria actually match current lead data",
-          "Whether the sales territory hierarchy was recently reorganized",
-          "Whether a new discount list was published",
-          "Whether the fiscal year settings have changed recently"
+          "Whether the agent is still in Draft, and whether leads match its criteria",
+          "Whether the sales territory hierarchy or the territory owners have changed",
+          "Whether a discount list was published, and whether it expired recently",
+          "Whether the fiscal year settings changed, and whether goals still match"
         ],
         "correct": 0,
         "explain": "According to the troubleshooting guidance, an agent not processing leads is usually because the selection criteria don't match the lead data in the system, or because the agent is still in Draft state rather than On."
@@ -81300,10 +81299,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "On the Lead research page created by the Sales Qualification Agent, what does the 'Signal strength' indicator communicate to the seller?",
         "options": [
-          "The strength of the customer's internet connection during the qualification call",
-          "The dollar value of the opportunity that will be created if the lead is later qualified by the seller",
-          "How complete and reliable the underlying research data was when the agent formed its assessment",
-          "Whether the lead's email domain matches a public company website"
+          "How quickly the lead replied to the agent's outreach emails",
+          "How large the opportunity will be once the lead is qualified",
+          "How complete and reliable the underlying research data was",
+          "How closely the lead's email domain matches its website"
         ],
         "correct": 2,
         "explain": "Signal strength is one of the transparency indicators in Key insights, telling the seller how complete and reliable the data behind the agent's assessment was, so limited information can be factored into the seller's judgment."
@@ -81313,10 +81312,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A supervisor reviews a lead the Sales Qualification Agent disqualified and believes it was a mistake. What action can the supervisor take directly from the disqualified leads view?",
         "options": [
-          "Select Reassign to route the lead to a seller based on the configured assignment rules",
-          "Manually re-run the BANT evaluation without seller involvement",
-          "Convert the lead directly to an invoice",
-          "Permanently delete the lead so it doesn't skew future model training for the qualification agent"
+          "Reassign it to a seller, using the assignment rules",
+          "Rerun the BANT evaluation with different criteria",
+          "Merge it with another lead that the agent has qualified",
+          "Convert it to an opportunity owned by the agent"
         ],
         "correct": 0,
         "explain": "Supervisors reviewing the Leads disqualified by AI agent view can select Reassign if they believe the agent's assessment was incorrect, routing the lead to a seller according to the configured assignment rules."
@@ -81326,10 +81325,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "In Research-only mode, once a lead is handed to a seller, what is the seller's remaining responsibility before advancing the lead?",
         "options": [
-          "Re-run all research manually since the agent's findings can't be trusted",
-          "Wait for BANT evaluation to complete automatically before taking any action",
-          "Review the research and draft outreach email, then decide whether to send it and make the final qualify or disqualify decision",
-          "Escalate every handed-over lead to a supervisor for a second opinion"
+          "Repeat the research manually before contacting the lead",
+          "Wait for the BANT evaluation to finish before doing anything",
+          "Review the research and draft email, then qualify or disqualify",
+          "Ask a supervisor to approve the lead before any outreach"
         ],
         "correct": 2,
         "explain": "In Research-only mode, the agent researches the lead, evaluates TCP fit, and drafts an outreach email, but the seller reviews that work, decides whether to send the email, and makes the final qualify or disqualify decision."
@@ -81355,18 +81354,18 @@ const EXAMS = {
         "domain": "Develop deals by using intelligent opportunity research",
         "difficulty": "medium",
         "type": "multi",
-        "q": "Which two infrastructure components must be created specifically to support the Sales Close Agent's ability to send outreach emails, beyond what the Sales Opportunity Agent requires? (Select two.)",
+        "q": "Which two prerequisites must be in place before an administrator can activate the Sales Development agent? (Select two.)",
         "options": [
-          "A dedicated shared mailbox connected via server-side synchronization",
-          "An Azure app registration with Mail.ReadWrite and Mail.Send permissions",
-          "A sales territory hierarchy",
-          "A product family with choice properties"
+          "Microsoft 365, Microsoft 365 Copilot, and Teams licenses",
+          "Copilot Frontier enabled in the Microsoft 365 admin center",
+          "A Dynamics 365 Sales user license assigned to the agent",
+          "A shared mailbox connected by server-side synchronization"
         ],
         "correct": [
           0,
           1
         ],
-        "explain": "Because the Sales Close Agent sends real emails, it needs its own Azure app registration with mail-related Graph permissions and a dedicated shared mailbox validated through server-side synchronization; the Sales Opportunity Agent, by contrast, only informs sellers and doesn't require email-sending infrastructure."
+        "explain": "The Sales Development agent is a Frontier feature, so Copilot Frontier has to be enabled along with the required Microsoft 365, Microsoft 365 Copilot, and Teams licenses. Access to Dynamics 365 Sales is set up later, and only if you integrate the agent with it. The agent gets its own mailbox when an instance is created."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
@@ -81386,10 +81385,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What record is automatically generated when a seller selects Close as Won or Close as Lost on an opportunity?",
         "options": [
-          "A duplicate detection rule for the account",
-          "A new lead record for future reference",
-          "A new price list scoped to that customer",
-          "An Opportunity Close activity capturing revenue, close date, and related details"
+          "A duplicate detection rule for the related account",
+          "A new lead record for the next sales conversation",
+          "A new price list scoped to the customer's account",
+          "An Opportunity Close activity with the deal details"
         ],
         "correct": 3,
         "explain": "Selecting Close as Won or Close as Lost generates an Opportunity Close activity record, capturing details such as Actual Revenue and Close Date (for Won) or Competitor and loss reason (for Lost)."
@@ -81415,10 +81414,10 @@ const EXAMS = {
           "The editable grid",
           "The side panel",
           "The Sales funnel chart",
-          "The Deal tracker"
+          "The Bubble chart"
         ],
         "correct": 2,
-        "explain": "The Sales funnel chart shows how deals are distributed across all stages of the sales cycle, revealing clustering or bottlenecks, while the Deal tracker organizes opportunities by close date and deal size."
+        "explain": "The Sales funnel chart shows how deals are spread across the stages of the sales cycle, which reveals bottlenecks. The Bubble chart plots individual deals, with bubble size showing revenue."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
@@ -81449,15 +81448,15 @@ const EXAMS = {
       {
         "domain": "Develop deals by using intelligent opportunity research",
         "difficulty": "hard",
-        "q": "A seller manually changes a product line item's Price Per Unit on an opportunity to offer a strategic discount. What visual indicator appears, and how can the original price be restored?",
+        "q": "For one opportunity only, a seller wants to charge a price per unit that differs from the product catalog. What should the seller do on the product line?",
         "options": [
-          "The opportunity is automatically closed as Lost",
-          "A red lock icon appears permanently and cannot be removed",
-          "A gray icon appears next to the price; selecting Use Default Price reverts it to the price list value",
-          "The line item is automatically deleted and must be re-added from the price list to restore the original price"
+          "Edit the price list item, then recalculate the opportunity",
+          "Change the product's default unit, then publish the product",
+          "Select Override Price, then enter the new price per unit",
+          "Set revenue to User Provided, then enter the new total"
         ],
         "correct": 2,
-        "explain": "When a price is manually overridden, a gray icon appears next to the price field; selecting the back-arrow Use Default Price icon reverts the line item to the original price list value. The system still tracks that an override occurred."
+        "explain": "Override Price lets a seller enter a different price per unit for that product line. The catalog price stays the same, so other opportunities aren't affected."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
@@ -81466,7 +81465,7 @@ const EXAMS = {
         "options": [
           "Write-in products",
           "The enhanced product experience grid view",
-          "The Opportunity Pipeline Deal tracker",
+          "The Opportunity Pipeline Bubble chart",
           "Prices Locked mode"
         ],
         "correct": 1,
@@ -81475,15 +81474,15 @@ const EXAMS = {
       {
         "domain": "Develop deals by using intelligent opportunity research",
         "difficulty": "hard",
-        "q": "How do the Sales Opportunity Agent and Sales Close Agent primarily differ in their relationship with customers?",
+        "q": "How do the Sales Opportunity Agent and the Sales Development agent mainly differ in how they work with customers?",
         "options": [
-          "The Sales Opportunity Agent only surfaces insights to sellers and takes no customer-facing action, while the Sales Close Agent autonomously sends emails directly to customers",
-          "Both agents send emails directly to customers with no seller review",
-          "The Sales Opportunity Agent sends emails to customers while the Sales Close Agent only produces internal reports",
-          "Neither agent is customer-facing; both only generate internal dashboards"
+          "The Opportunity Agent informs sellers; the Development agent emails prospects",
+          "The Opportunity Agent emails prospects; the Development agent informs sellers",
+          "Both agents email prospects, but only the Opportunity Agent hands off to sellers",
+          "Neither agent emails prospects; both only prepare research and insights for sellers"
         ],
         "correct": 0,
-        "explain": "The Sales Opportunity Agent researches and informs — it doesn't send emails or take action on the seller's behalf. The Sales Close Agent is customer-facing: it autonomously sends outreach and follow-up emails from a dedicated shared mailbox."
+        "explain": "The Sales Opportunity Agent researches deals and gives sellers insights. The Sales Development agent contacts prospects by email, handles their replies, and hands qualified prospects to a seller. It replaces the deprecated Sales Close Agent."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
@@ -81496,7 +81495,7 @@ const EXAMS = {
           "Flagging at-risk opportunities based on signals like deal age, inactivity, and competitor mentions"
         ],
         "correct": 3,
-        "explain": "The Sales Opportunity Agent's risk assessment capability flags opportunities at risk based on signals such as deal age, lack of recent activity, close date proximity, and competitor mentions; sending emails and handling objections are Sales Close Agent capabilities."
+        "explain": "The Sales Opportunity Agent flags opportunities at risk based on signals such as inactivity and competitive pressure. It informs sellers and doesn't email customers, which is the Sales Development agent's job."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
@@ -81540,132 +81539,132 @@ const EXAMS = {
       {
         "domain": "Develop deals by using intelligent opportunity research",
         "difficulty": "medium",
-        "q": "Which capability is unique to the Sales Close Agent and not part of the Sales Opportunity Agent's function?",
+        "q": "Which capability belongs to the Sales Development agent and not to the Sales Opportunity Agent?",
         "options": [
-          "Identifying stakeholders and flagging relationship gaps",
-          "Recognizing common customer objections in email replies and drafting appropriate responses",
-          "Scoring opportunities based on likelihood to close",
-          "Delivering a weekly research digest of at-risk opportunities so sellers can review their open pipeline"
+          "Flagging stakeholders who have become disengaged",
+          "Sending outreach emails and handling the replies",
+          "Pointing out deals that show slowing momentum",
+          "Summarizing research about competitors on a deal"
         ],
         "correct": 1,
-        "explain": "Objection handling — recognizing objections in customer replies and drafting responses — is a Sales Close Agent capability, along with autonomous outreach and seller hand-off; the other options describe the research-focused Sales Opportunity Agent."
+        "explain": "The Sales Development agent sends outreach emails and handles prospects' replies. The other options are research and risk insights that the Sales Opportunity Agent gives to sellers."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
         "difficulty": "hard",
-        "q": "Before the Sales Close Agent can access a seller's email context to generate smarter follow-ups, what must happen?",
+        "q": "The Sales Development agent hands a qualified prospect over to a seller in an email thread. Who handles the prospect's later replies in that thread?",
         "options": [
-          "The seller must upgrade to a Sales Research Agent license",
-          "Each seller must individually provide consent; an administrator cannot grant it on their behalf",
-          "The System Administrator grants blanket consent for the entire organization at once from the AI Hub",
-          "No consent is required since the agent operates from its own mailbox only"
+          "The agent, with the seller kept in copy on each reply",
+          "The seller, because the agent has left the thread",
+          "The agent, until the seller closes the opportunity",
+          "The agent manager, who then assigns each of the replies"
         ],
         "correct": 1,
-        "explain": "Sellers must individually provide consent before the Sales Close Agent can access their email context for smarter follow-ups; an admin cannot grant this consent on a seller's behalf."
+        "explain": "After a handoff, the agent leaves the thread and doesn't come back to it. The seller handles all later replies."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
         "difficulty": "hard",
-        "q": "Which Microsoft Graph application permissions must be granted to the Azure app registration used by the Sales Close Agent so it can operate its shared mailbox?",
+        "q": "Which role can activate the Sales Development agent in the Microsoft 365 admin center?",
         "options": [
-          "Calendars.ReadWrite only",
-          "Mail.ReadWrite, Mail.Send, and User.Read.All",
-          "Files.ReadWrite.All and Sites.FullControl.All only",
-          "Directory.ReadWrite.All and Group.ReadWrite.All"
+          "Exchange Administrator",
+          "AI Administrator",
+          "Teams Administrator",
+          "User Administrator"
         ],
         "correct": 1,
-        "explain": "The Sales Close Agent's Azure app registration requires Mail.ReadWrite (read/update email), Mail.Send (send email), and User.Read.All (read user profile information) Microsoft Graph application permissions, with admin consent granted."
+        "explain": "Activating the agent takes the AI Administrator or Global Administrator role. The other administrator roles don't include this permission."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
         "difficulty": "medium",
-        "q": "Which security roles are typically assigned to the non-interactive application user that represents the Sales Close Agent in Dynamics 365?",
+        "q": "What is set up automatically when a user creates an instance of the Sales Development agent?",
         "options": [
-          "AISalesperson and Delegate",
-          "Sales Copilot Agent User and Basic User",
-          "System Administrator and System Customizer",
-          "Salesperson and Sales Manager only"
+          "A Dynamics 365 Sales license, a shared mailbox, and a lead queue",
+          "A Teams account, an Exchange mailbox, OneDrive, and SharePoint",
+          "A Dataverse environment, a security role, and a business unit",
+          "An Azure subscription, an app registration, and a storage account"
         ],
         "correct": 1,
-        "explain": "The application user created for the Sales Close Agent (linked to its Azure app registration) is typically assigned the Sales Copilot Agent User role (or equivalent, allowing it to create and read activity records) plus the Basic User role."
+        "explain": "Each instance gets its own identity with a Teams account, an Exchange mailbox, OneDrive, and SharePoint. That's how it can chat with its manager and email prospects."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
         "difficulty": "medium",
-        "q": "What must be verified before the Sales Close Agent's shared mailbox can be used to send outreach emails?",
+        "q": "An agent manager asks the Sales Development agent to change its playbook in a Teams chat. What happens to the change?",
         "options": [
-          "The mailbox has been linked to a business process flow",
-          "The mailbox has been assigned a dedicated price list",
-          "The mailbox owner has completed predictive lead scoring training",
-          "The mailbox has passed the server-side synchronization test after being added as an approved mailbox"
+          "It applies right away to all outreach that's in progress",
+          "It applies only to prospect lists that are uploaded later",
+          "It waits for an administrator to approve it in the admin center",
+          "It stays in a draft until the manager tells the agent to apply it"
         ],
         "correct": 3,
-        "explain": "After creating the shared mailbox, server-side synchronization must be configured and the mailbox added as approved; the mailbox must pass the server-side sync test before the Sales Close Agent can send emails — this validation step shouldn't be skipped."
+        "explain": "Playbook and guideline changes are saved as a draft that the manager can test. They affect outreach only after the manager tells the agent to apply them."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
         "difficulty": "hard",
-        "q": "When configuring 'target customers' (segment conditions) for the Sales Close Agent, what condition applies by default even before an administrator adds any custom filters?",
+        "q": "A prospect list for the Sales Development agent has a blank Assigned Seller value for one prospect. Who receives the handoff when that prospect is qualified?",
         "options": [
-          "The opportunity must already be closed as Won",
-          "The opportunity must have a Sales Premium license flag set",
-          "The primary contact must have an email address on file",
-          "The account must be located in North America"
+          "The AI Administrator",
+          "The account owner",
+          "The agent manager",
+          "The next seller in round robin"
         ],
         "correct": 2,
-        "explain": "By default, target customer segment conditions require the primary contact to have an email address, since the agent can't reach anyone without one; administrators can add up to 10 additional conditions to further narrow scope."
+        "explain": "If the Assigned Seller column is missing or blank, handoffs and escalations go to the agent manager. Adding a seller's email address for each prospect sends them to the right person."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
         "difficulty": "medium",
-        "q": "What governs which contacts the Sales Close Agent is allowed to email, respecting the organization's consent management policies?",
+        "q": "What does the Sales Development agent do in a running campaign after its Copilot Credits run out?",
         "options": [
-          "The product catalog lifecycle state",
-          "The compliance profile, purpose, and topic selected in the Email delivery settings",
-          "The forecast configuration's rollup entity",
-          "The opportunity's Revenue calculation method"
+          "It sends new outreach but stops handling replies",
+          "It handles replies but doesn't send new outreach",
+          "It stops all activity and deletes the draft emails",
+          "It continues as usual until the campaign has ended"
         ],
         "correct": 1,
-        "explain": "Email delivery settings define the compliance profile, purpose, and topic that govern agent outreach; the agent only sends emails to contacts who gave consent under the selected profile."
+        "explain": "When credits run out, new campaigns and new outreach are blocked. Campaigns already in progress still handle replies to outreach that was sent earlier."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
         "difficulty": "easy",
-        "q": "Which three types of knowledge sources can be connected to the Sales Close Agent to improve the relevance of its outreach emails?",
+        "q": "Which sources can an agent manager give the Sales Development agent as product knowledge?",
         "options": [
           "Fiscal year settings, currency lists, and sales territories",
-          "Internal SharePoint documents, public web URLs, and the product catalog",
-          "Power BI dashboards, Advanced Find queries, and Excel templates uploaded to the agent",
-          "Business process flows, the timeline control, and the Assistant"
+          "Product documents, SharePoint files, and public web pages",
+          "Power BI dashboards, saved views, and Excel templates",
+          "Business process flows, timeline notes, and work lists"
         ],
         "correct": 1,
-        "explain": "The Sales Close Agent supports internal documents (SharePoint sales playbooks, product briefs), web sources (public URLs like case studies or pricing pages), and product catalog data to ground its outreach emails."
+        "explain": "The agent can learn about products from uploaded documents, files in SharePoint or OneDrive, and public web pages. It uses that content to make its emails more relevant."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
         "difficulty": "medium",
-        "q": "On the AI Hub dashboard for the opportunity agents, which metric is described as a strong early indicator that sellers may need more training on where to find agent insights, rather than a sign the agent's output is poor?",
+        "q": "Which Sales Opportunity Agent metric shows how often sellers act on the risks that the agent finds?",
         "options": [
-          "A low seller adoption rate",
-          "A low number of opportunities researched",
-          "A high number of customer emails sent",
-          "A high number of escalations triggered"
+          "Risk mitigation rate",
+          "Deal velocity",
+          "Win rate",
+          "Opportunities at risk"
         ],
         "correct": 0,
-        "explain": "The guidance specifically notes that a low adoption rate often indicates sellers don't know the feature exists or missed training on where to find insights, not that the agent is producing poor output."
+        "explain": "Risk mitigation rate is the percentage of at-risk opportunities that sellers acted on. Deal velocity and win rate measure results, and opportunities at risk is only a count."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
         "difficulty": "hard",
-        "q": "Sellers report that Sales Close Agent outreach emails are landing in customer spam folders. What is the most likely cause according to the troubleshooting guidance?",
+        "q": "After a user adds the Sales Development agent in Teams, the agent's listing is blank. What is the most likely cause?",
         "options": [
-          "The seller has not yet consented to email context access",
-          "The agent's Copilot Studio capacity license has lapsed",
-          "Missing domain authentication — SPF and DKIM records aren't configured for the shared mailbox domain",
-          "The opportunity's price list has expired"
+          "The user isn't the owner of any active sales opportunities",
+          "The agent's monthly Copilot Credits have been used up",
+          "The user selected Add instead of Create instance",
+          "The prospect list has no Assigned Seller column"
         ],
         "correct": 2,
-        "explain": "Agent emails landing in spam is attributed to missing domain authentication; confirming Sender Policy Framework (SPF) and DomainKeys Identified Mail (DKIM) records are configured for the shared mailbox domain is the resolution."
+        "explain": "Selecting Add installs only the personal app and doesn't create a working agent. The user needs to select Create instance instead."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
@@ -81698,13 +81697,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A manager starts with the question 'which accounts stalled?' and then wants to explore 'which sellers own the most stalled accounts?' as a related but distinct angle, while keeping the original analysis visible. What Sales Research Agent capability supports this?",
         "options": [
-          "Multi-branch research journeys",
-          "General context configuration",
-          "The AI cursor's chart-type switcher",
+          "Follow-on questions",
+          "General context",
+          "The chart-type switcher",
           "The Show work feature"
         ],
         "correct": 0,
-        "explain": "Multi-branch research journeys let a user branch a follow-up question into a new, linked blueprint rather than overwriting the original, building a map of related questions that stay visible and navigable."
+        "explain": "You can ask the Sales Research Agent a follow-on question to explore a related angle after it generates a blueprint. General context, chart types, and Show work don't start new research."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
@@ -81722,15 +81721,15 @@ const EXAMS = {
       {
         "domain": "Develop deals by using intelligent opportunity research",
         "difficulty": "easy",
-        "q": "Which license is required for a user to access the Sales Research Agent?",
+        "q": "Sellers already have the right Dynamics 365 Sales license. Which security role must an administrator assign so that they can use the Sales Research Agent?",
         "options": [
-          "Sales Premium",
-          "Microsoft 365 Copilot only",
-          "Sales Professional",
-          "Power BI Pro"
+          "Sales Research Agent Reader",
+          "AISalesPerson",
+          "Environment Maker",
+          "Sales Copilot Agent User"
         ],
         "correct": 0,
-        "explain": "The Sales Research Agent is available to users with a Sales Premium license, once an admin has configured it in the Power Platform admin center."
+        "explain": "By default, only the System Administrator and System Customizer roles can see the Sales Research Agent. Other users need the Sales Research Agent Reader role, along with a suitable Dynamics 365 Sales license."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
@@ -81750,10 +81749,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "An organization wants the Sales Research Agent to correctly interpret internal shorthand like 'ARR' and know that 'the current period' means the current fiscal quarter. Where should this be configured?",
         "options": [
-          "The General context field in the agent's configuration settings",
-          "A custom price list note",
-          "A business process flow step",
-          "The Sales accelerator sequence description"
+          "In the agent's General context settings",
+          "In the description of the related price list",
+          "In a step of the business process flow",
+          "In the description of a sales sequence"
         ],
         "correct": 0,
         "explain": "The General context field lets administrators provide natural-language descriptions of internal acronyms, data definitions, default assumptions, and organizational context, which persists across sessions and applies to all research blueprints."
@@ -81761,25 +81760,25 @@ const EXAMS = {
       {
         "domain": "Develop deals by using intelligent opportunity research",
         "difficulty": "hard",
-        "q": "A company wants the Sales Research Agent to apply different metric definitions depending on whether a Sales Operations user or an Account Management user asks a pipeline question. What feature supports this without requiring users to manually pick a mode?",
+        "q": "A company wants the Sales Research Agent to use different metric definitions for Sales Operations questions and Account Management questions. Which feature supports this?",
         "options": [
-          "The AI cursor, which only changes chart types",
-          "General context, which applies identically to every user",
-          "Business functions, which the agent surfaces automatically based on the questions being asked",
-          "Predictive forecasting's Auto-hide parent row setting"
+          "Quick Insights, which shows early findings first",
+          "General context, which applies to every question",
+          "Business functions, which users select for their research",
+          "Predictive forecasting, which estimates future revenue"
         ],
         "correct": 2,
-        "explain": "Business functions are named bundles of context and configuration for a specific use case or audience (for example, Sales Operations vs. Account Management); the agent automatically surfaces the most relevant one based on the questions asked, without manual selection."
+        "explain": "A business function gives the agent a role, context, and instructions for one use case, and the user selects which one to use. General context applies to all questions, so it can't separate the two teams."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
         "difficulty": "hard",
         "q": "Before enabling the Sales Research Agent, an administrator reviews a custom Dataverse table that has no description. Why does this matter?",
         "options": [
-          "The agent uses table names, column headers, and field descriptions to understand data, so an undocumented custom table might not be identified as relevant to certain questions",
-          "The Sales Research Agent cannot be enabled at all if any table lacks a description",
-          "Dataverse tables without descriptions are automatically hidden from all Sales Hub users",
-          "Undocumented tables cause the environment's fiscal year settings to reset"
+          "The agent might not see the table as relevant to some questions",
+          "The agent can't be turned on until every table has a description",
+          "The table is hidden from Sales Hub users until it's described",
+          "The table can be researched, but its data can't appear in charts"
         ],
         "correct": 0,
         "explain": "The agent relies on table names, column headers, and field descriptions to understand your data; undocumented custom tables might not be identified as relevant when answering certain questions, so reviewing and adding descriptions beforehand is recommended."
@@ -81792,37 +81791,38 @@ const EXAMS = {
         "options": [
           "Sending autonomous follow-up emails from a shared mailbox",
           "Evaluating leads against BANT criteria",
-          "Delivering a weekly research digest and proactive alerts",
+          "Combining CRM data, emails, and web research into deal insights",
           "Risk assessment based on signals like deal age and competitor mentions"
         ],
         "correct": [
           2,
           3
         ],
-        "explain": "The Sales Opportunity Agent performs risk assessment and delivers automated insights such as a weekly research digest and proactive alerts. Sending autonomous emails is a Sales Close Agent capability, and BANT evaluation belongs to the Sales Qualification Agent."
+        "explain": "The Sales Opportunity Agent combines CRM data, email, meeting activities, and web research into deal insights, and it flags risks. Emailing prospects is the Sales Development agent's job, and BANT evaluation belongs to the Sales Qualification Agent."
       },
       {
         "domain": "Develop deals by using intelligent opportunity research",
         "difficulty": "medium",
         "type": "order",
-        "q": "Put the following Sales Close Agent prerequisite setup steps in the correct order.",
+        "q": "Put the following Sales Development agent setup steps in the correct order.",
         "items": [
-          "Register an application in Microsoft Entra ID and grant Mail.ReadWrite, Mail.Send, and User.Read.All permissions",
-          "Create a non-interactive application user in Dynamics 365 linked to the app registration and assign security roles",
-          "Create a dedicated shared mailbox and configure server-side synchronization",
-          "Test and validate the mailbox sync before configuring the agent profile in AI Hub"
+          "Enable Copilot Frontier in the Microsoft 365 admin center",
+          "Activate the agent under Agents > All Agents",
+          "Create an instance of the agent",
+          "Configure the playbook, guidelines, and product knowledge in Teams",
+          "Test the agent and then start live outreach"
         ],
-        "explain": "The Azure app registration with the correct Graph permissions comes first, followed by creating the linked application user with the right security roles, then creating and connecting the shared mailbox via server-side sync, and finally validating that sync before configuring the agent itself."
+        "explain": "Copilot Frontier has to be enabled before an administrator can activate the agent. A user then creates an instance, configures it in a Teams chat, and tests it before outreach starts."
       },
       {
         "domain": "Extend and enhance Sales",
         "difficulty": "medium",
         "q": "Which security-related prerequisites must be in place before a seller can use the Dynamics 365 Sales mobile app, in addition to Dataverse relevance search and server-side synchronization?",
         "options": [
-          "System Administrator role and Global Administrator role in Microsoft Entra ID",
-          "Write permission on the fiscal year settings table",
-          "Read permission for the Organization table, Read permission for the Mailbox table, and the Dynamics 365 for mobile privilege",
-          "Sales Copilot Agent User role and AISalesperson role"
+          "System Administrator role in Dataverse and Global Administrator role in Microsoft Entra ID",
+          "Write access to the Account and Contact tables, and the Export to Excel privilege",
+          "Read access to the Organization and Mailbox tables, and the Dynamics 365 for mobile privilege",
+          "Sales Manager and AISalesPerson roles in Dataverse, and the Bulk Edit privilege for leads"
         ],
         "correct": 2,
         "explain": "Mobile app prerequisites include Read permission for the Organization table, Read permission for the Mailbox table, and the Dynamics 365 for mobile privilege, in addition to enabling relevance search and server-side synchronization."
@@ -81858,10 +81858,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "An administrator wants to send a push notification to a field seller's mobile device whenever a new opportunity is assigned to them. Which two components are used together to build this?",
         "options": [
-          "A Power Automate flow using the Dataverse connector to trigger on opportunity creation, and the Power Apps Notifications V2 connector's Send a push notification action",
-          "A discount list trigger and the Assistant Studio card designer",
-          "A business process flow on the opportunity form and the Sales accelerator work list",
-          "The AI Hub's agent insights dashboard and a custom security role"
+          "A Power Automate flow and the Power Apps Notifications V2 connector",
+          "A discount list and a card that is designed in Assistant Studio",
+          "A business process flow and a work list in the sales accelerator",
+          "An agent insights dashboard and a custom security role for sellers"
         ],
         "correct": 0,
         "explain": "Push notifications are built with a Power Automate flow (using the Dataverse connector to trigger on record events like opportunity creation) that calls the Power Apps Notifications V2 connector's Send a push notification V2 action."
@@ -81884,13 +81884,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which of the following is NOT one of the supported text messaging providers for the SMS channel in Dynamics 365 Sales?",
         "options": [
-          "SharePoint Online",
+          "Vonage",
           "Azure Communication Services",
           "Twilio",
           "Infobip"
         ],
         "correct": 0,
-        "explain": "Supported text messaging providers include Azure Communication Services, Infobip, LINK Mobility, Telesign, Twilio, and Vibes (US/Canada only); SharePoint Online is a document management service, not an SMS provider."
+        "explain": "Supported text messaging providers include Azure Communication Services, Infobip, LINK Mobility, Telesign, Twilio, and Vibes. Vonage isn't on the list, so it would need a custom SMS channel. Azure is retiring some Azure Communication Services features on September 30, 2028, so check the current guidance before choosing it for something new."
       },
       {
         "domain": "Extend and enhance Sales",
@@ -81934,25 +81934,25 @@ const EXAMS = {
       {
         "domain": "Extend and enhance Sales",
         "difficulty": "medium",
-        "q": "In the Chat and collaboration settings for Teams integration, which primary configuration option should generally be enabled first, unlocking additional options like Enhanced Microsoft Teams Integration and Confidential Labels?",
+        "q": "When an administrator turns on Teams chat under Chat and collaborate, which option also covers supported Dynamics 365 apps that are added later?",
         "options": [
-          "Enable the linking of Dynamics 365 records to Microsoft Teams Channels",
-          "Enable server-side synchronization",
-          "Enable predictive opportunity scoring",
-          "Enable the Sales Research Agent"
+          "Turn on for all Dynamics 365 apps",
+          "Turn on for selected Dynamics 365 apps",
+          "Turn on for Sales Hub only",
+          "Turn on for custom apps only"
         ],
         "correct": 0,
-        "explain": "Enabling the linking of Dynamics 365 records to Microsoft Teams Channels is the primary Team integration setting to enable first; once enabled, additional options such as Enhanced Microsoft Teams Integration and Confidential Labels become available."
+        "explain": "Turning chat on for all Dynamics 365 apps includes supported apps that are added in the future. The selected apps option covers only the apps that the administrator chooses."
       },
       {
         "domain": "Extend and enhance Sales",
         "difficulty": "medium",
         "q": "How do embedded Power Automate flows accessed from the Flow menu on a Dynamics 365 record differ from a fully automated background flow?",
         "options": [
-          "Embedded flows are user-initiated and automatically receive the current record as input when a user runs them",
-          "Embedded flows never appear in the standard Power Automate designer",
-          "Embedded flows can only be built by developers, while automated flows can be built by anyone with a Power Automate license",
-          "Embedded flows can only read data and can never create or update records"
+          "Embedded flows are started by a user and receive the current record",
+          "Embedded flows run on a schedule and process all of the open records",
+          "Embedded flows are built as plug-ins and can be edited only in code",
+          "Embedded flows can read the current record but can't update any data"
         ],
         "correct": 0,
         "explain": "Embedded flows are standard Power Automate cloud flows that surface contextually in the model-driven app's command bar and automatically receive the current record as input; they're user-initiated, unlike background automated flows that run without user involvement."
@@ -81962,13 +81962,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What must an administrator do before the Flow button appears in the command bar of a model-driven app for embedded Power Automate flows?",
         "options": [
-          "Enable predictive lead scoring",
-          "Assign the AISalesperson role to every seller",
-          "Turn on the Power Automate embedded setting for that environment in the Power Platform admin center",
-          "Publish at least one product family"
+          "Turn on predictive lead scoring for sellers in the app",
+          "Assign the Environment Maker role to every seller in the app",
+          "Turn on Show Power Automate on forms and in the site map",
+          "Publish a business process flow for each table in the app"
         ],
         "correct": 2,
-        "explain": "Embedded flows are enabled at the environment level; an administrator turns on the Power Automate embedded setting for the environment in the Power Platform admin center, after which the Flow button appears in the command bar."
+        "explain": "An administrator turns on Show Power Automate on forms and in the site map in the environment's Behavior settings in the Power Platform admin center. Once it's turned on, this setting can't be turned off."
       },
       {
         "domain": "Extend and enhance Sales",
@@ -82014,10 +82014,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "An account manager opens an account record and sees a Power BI report automatically filtered to show only that account's pipeline data, with no manual filtering required. Which embedding approach and mechanism produces this behavior?",
         "options": [
-          "A PCF control that queries Power BI's REST API directly",
-          "Dashboard embedding, which always shows aggregate data across every account",
-          "In-form embedding using row-context filtering, where the record's identifier is passed to the report as a URL filter argument",
-          "A business process flow step that triggers a report refresh"
+          "A system dashboard with a tile that is pinned for each account",
+          "Dashboard embedding that shows total figures for all accounts",
+          "In-form embedding that passes the record's ID as a report filter",
+          "A business process flow stage that refreshes the report's data"
         ],
         "correct": 2,
         "explain": "In-form embedding uses row-context filtering: Dynamics 365 passes the current record's identifier (typically its GUID) to the Power BI report as a URL filter argument, and the report is configured with a matching filter field so it renders filtered to that record automatically."
@@ -82027,10 +82027,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A consultant configures an embedded Power BI report and tests it while signed in as a System Administrator; everything works. After rollout, several standard sellers report an access error instead of the report. What is the most likely cause, and what testing practice would have caught it earlier?",
         "options": [
-          "The opportunity's Revenue field was set to User Provided instead of System Calculated",
-          "The sellers' security roles are missing the prvIntelligenceUsage privilege",
-          "The sellers lack the required Power BI license or workspace access, which Dynamics 365 security roles don't grant; testing with a standard licensed user rather than an admin would have caught it",
-          "The report was published to the wrong Dataverse environment"
+          "The Revenue field is user provided; test with closed opportunities",
+          "Sellers lack the prvIntelligenceUsage privilege; test with Copilot off",
+          "Sellers lack Power BI access; test as a standard licensed user",
+          "The report is in the wrong environment; test in the production app"
         ],
         "correct": 2,
         "explain": "The embedded report loads using the signed-in user's credentials, so that user needs access to the Power BI workspace; Dynamics 365 security roles don't grant Power BI access, since it's managed separately. Administrators often have broader Power BI access, which is why testing with a standard licensed user is recommended."
@@ -84326,10 +84326,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "By default, does Microsoft use a customer's Dynamics 365 Contact Center conversation data to train its AI models?",
         "options": [
-          "Only when autonomous agents are enabled",
-          "Yes, always, to continuously improve the models",
+          "No, and customers have no way to opt in",
+          "Yes, unless the customer explicitly opts out",
           "No, unless the customer explicitly opts in",
-          "Only for features that are in preview"
+          "Yes, but only for features that are in preview"
         ],
         "correct": 2,
         "explain": "One of Microsoft's responsible AI commitments is that customer data isn't used to train AI models unless the customer explicitly opts in."
@@ -84380,7 +84380,7 @@ const EXAMS = {
       {
         "domain": "Deploy Dynamics 365 Contact Center",
         "difficulty": "medium",
-        "q": "Which prebuilt Dynamics 365 Contact Center AI agent is currently offered only as a preview feature, limited to the United States and the English language?",
+        "q": "Which prebuilt Dynamics 365 Contact Center AI agent helps administrators configure, validate, and troubleshoot the contact center by using natural language?",
         "options": [
           "Quality Assurance Agent",
           "Customer Assist Agent",
@@ -84388,20 +84388,20 @@ const EXAMS = {
           "Service Operations Agent"
         ],
         "correct": 3,
-        "explain": "Service Operations Agent is explicitly called out as a preview feature currently available only in the United States and in English, unlike the Customer Assist Agent and Quality Assurance Agent."
+        "explain": "Service Operations Agent supports administrators with setup, validation, and troubleshooting tasks, and it's available in English only. The other agents help customers, check service quality, or maintain knowledge."
       },
       {
         "domain": "Deploy Dynamics 365 Contact Center",
         "difficulty": "hard",
         "q": "A partner claims that the Case Management Agent can be enabled directly within a standalone Dynamics 365 Contact Center deployment through Agent Hub. Is this accurate?",
         "options": [
-          "No, Case Management Agent is available in Dynamics 365 Customer Service only and isn't available in Contact Center standalone",
-          "Yes, but only after enabling the Health Agent first",
-          "Yes, it is one of the three autonomous service agents available through Agent Hub",
-          "No, because it was replaced by the Customer Assist Agent"
+          "No, it's available in Dynamics 365 Customer Service only",
+          "Yes, through a rollout plan that is created in Agent Hub",
+          "Yes, if Customer Intent Agent is turned on beforehand",
+          "No, because Customer Assist Agent has replaced it"
         ],
         "correct": 0,
-        "explain": "Case Management Agent is available in Dynamics 365 Customer Service only; it isn't part of the Dynamics 365 Contact Center standalone agent portfolio. The three autonomous service agents configured through Agent Hub rollout plans are Customer Intent Agent, Customer Knowledge Management Agent, and Quality Evaluation Agent."
+        "explain": "Case Management Agent is available in Dynamics 365 Customer Service only. A standalone Dynamics 365 Contact Center deployment can't turn it on."
       },
       {
         "domain": "Deploy Dynamics 365 Contact Center",
@@ -84411,10 +84411,10 @@ const EXAMS = {
           "Contact Center Add-on",
           "Contact Center Accelerate Program",
           "Dynamics 365 Contact Center standalone",
-          "Microsoft Contact Center AI (CCAI)"
+          "Microsoft Contact Center Intelligence"
         ],
         "correct": 3,
-        "explain": "Microsoft Contact Center AI (CCAI) is an AI overlay that adds generative AI, self-service, and analytics capabilities on top of existing non-Microsoft CCaaS platforms without requiring a platform migration."
+        "explain": "Microsoft Contact Center Intelligence adds AI agents, quality assurance, and insights on top of existing CCaaS platforms, including non-Microsoft ones. Organizations can modernize step by step without migrating first."
       },
       {
         "domain": "Deploy Dynamics 365 Contact Center",
@@ -84592,7 +84592,7 @@ const EXAMS = {
       {
         "domain": "Implement channels",
         "difficulty": "medium",
-        "q": "Which Azure resource must have Advanced Messaging for WhatsApp configured before a WhatsApp channel can be created in Copilot Service admin center?",
+        "q": "An organization already uses Azure for messaging and sets up WhatsApp without Twilio. Which Azure resource must have Advanced Messaging for WhatsApp configured before the channel can be created in Copilot Service admin center?",
         "options": [
           "Azure Bot Service",
           "Azure Event Hub",
@@ -84600,7 +84600,7 @@ const EXAMS = {
           "Azure Cognitive Search"
         ],
         "correct": 2,
-        "explain": "WhatsApp through Azure Communication Services requires setting up Advanced Messaging for WhatsApp on the ACS resource, which registers the WhatsApp Business account and provisions a channel ID."
+        "explain": "This WhatsApp option needs Advanced Messaging on an Azure Communication Services resource, which registers the WhatsApp Business account. It's deprecated and supported only through September 30, 2028, so new deployments should use Twilio."
       },
       {
         "domain": "Implement channels",
@@ -84622,28 +84622,28 @@ const EXAMS = {
       {
         "domain": "Implement channels",
         "difficulty": "hard",
-        "q": "A contact center provisions a toll-free phone number through Azure Communication Services. According to the digital channels guidance, can this same number be used for both the SMS channel and inbound/outbound voice calls?",
+        "q": "An existing Azure Communication Services customer has a toll-free number. Can the same number be used for both the SMS channel and inbound and outbound voice calls?",
         "options": [
-          "Yes, this reduces the number of phone numbers the organization needs to manage",
-          "No, only Teams Phone numbers support this",
-          "No, an ACS number can only serve a single channel type",
-          "Yes, but only for outbound SMS, never inbound"
+          "Yes, the number can handle both SMS and voice calls",
+          "No, only Teams Phone numbers can handle both channels",
+          "No, each number can be used for only one type of channel",
+          "Yes, but it can send SMS messages and can't receive them"
         ],
         "correct": 0,
-        "explain": "The guidance explicitly notes that the same toll-free ACS phone number can be used for both SMS and inbound/outbound voice calls, reducing the number of phone numbers to manage."
+        "explain": "The same toll-free number can be used for SMS and for inbound and outbound calls. SMS through Azure Communication Services is deprecated and ends on September 30, 2028, so new deployments should use Twilio or Infobip."
       },
       {
         "domain": "Implement channels",
         "difficulty": "easy",
-        "q": "Which tab in the chat widget configuration wizard lets an administrator enable proactive chat, configure pre- and post-conversation surveys, and set authentication settings?",
+        "q": "Which tab in the chat widget configuration wizard lets an administrator configure pre- and post-conversation surveys, authentication settings, and customer wait time?",
         "options": [
           "User features",
           "Behaviors",
           "General configuration",
-          "Color settings"
+          "Chat widget"
         ],
         "correct": 1,
-        "explain": "The Behaviors tab controls how the chat channel interacts with customers before and during conversations, including proactive chat, surveys, authentication, and customer wait time."
+        "explain": "The Behaviors tab has the surveys, authentication settings, custom automated messages, and customer wait time. Proactive chat is set on the Chat widget tab, and file attachments and transcripts are on the User features tab."
       },
       {
         "domain": "Implement channels",
@@ -84663,10 +84663,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A developer wants to pass the customer's account ID from the company website into an authenticated chat session. Can they use the setContextProvider method from the Live Chat SDK for this?",
         "options": [
-          "No, custom context passing isn't supported in Dynamics 365 Contact Center",
-          "Yes, setContextProvider works for both authenticated and unauthenticated chat",
-          "Yes, but only for a maximum of 10 context variables",
-          "No, setContextProvider is supported for unauthenticated chat only; authenticated chat must pass context using a JSON Web Token (JWT)"
+          "No, custom context can't be passed into any chat session",
+          "Yes, it works for authenticated and unauthenticated chat",
+          "Yes, but for no more than 10 context variables per chat",
+          "No, authenticated chat needs a JSON Web Token (JWT)"
         ],
         "correct": 3,
         "explain": "setContextProvider is supported for unauthenticated chat only. For authenticated chat, context must be passed using a JWT instead."
@@ -84702,10 +84702,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "In a custom messaging channel built with the Messaging API, what typically converts a message from the external platform's format into the Dynamics 365 Messaging API schema?",
         "options": [
-          "An adapter service, such as an Azure Function or Logic App",
-          "The Live Chat SDK",
-          "The Channel Integration Framework",
-          "The Copilot Service admin center"
+          "An adapter service, such as an Azure Function",
+          "The Live Chat SDK on the company's website",
+          "The Channel Integration Framework in the workspace",
+          "A routing rule in the channel's workstream"
         ],
         "correct": 0,
         "explain": "The adapter service (commonly an Azure Function or Logic App) translates the external platform's message format into the Messaging API schema and forwards it to the Dynamics 365 REST endpoint."
@@ -84715,10 +84715,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Why should a custom channel adapter implement message ID deduplication?",
         "options": [
-          "To comply with WhatsApp's 24-hour messaging window",
-          "To satisfy Teams Phone licensing requirements",
-          "To handle duplicate webhook deliveries and avoid processing the same message more than once",
-          "To reduce Copilot Credit consumption"
+          "To keep replies inside WhatsApp's 24-hour window",
+          "To keep messages in the order they were sent",
+          "To avoid processing the same message twice",
+          "To confirm that a webhook's sender is genuine"
         ],
         "correct": 2,
         "explain": "Custom channel design guidance calls out idempotency: the adapter should use message ID deduplication to handle duplicate webhook deliveries without processing the same message twice."
@@ -84734,7 +84734,7 @@ const EXAMS = {
           "Microsoft Graph"
         ],
         "correct": 2,
-        "explain": "The voice channel is built on Azure Communication Services (ACS). Teams Phone Extensibility connects Dynamics 365 to the PSTN through Teams infrastructure without requiring direct ACS management."
+        "explain": "The voice channel is built on Azure Communication Services. Teams Phone extensibility connects Dynamics 365 to the phone network through Teams, so the organization doesn't manage Azure Communication Services directly. It's also Microsoft's recommended option, because calling set up directly through Azure Communication Services is supported only through September 30, 2028."
       },
       {
         "domain": "Implement channels",
@@ -85030,15 +85030,15 @@ const EXAMS = {
       {
         "domain": "Implement channels",
         "difficulty": "medium",
-        "q": "An administrator enables sensitive data masking to protect credit card numbers appearing in conversation transcripts. Which interaction type does this masking NOT apply to?",
+        "q": "An organization uses data masking to protect credit card numbers in customer conversations. Which content does masking NOT change?",
         "options": [
-          "Voice call recordings",
-          "Chat",
-          "Email",
-          "SMS"
+          "Retained call recordings",
+          "Live chat messages",
+          "Voice call transcripts",
+          "SMS messages"
         ],
         "correct": 0,
-        "explain": "Masking rules apply to real-time conversation display and stored transcripts for text-based channels, but they don't apply to voice recordings — sensitive data spoken during voice calls isn't masked in call recordings or transcripts."
+        "explain": "Masking works on text, including digital messages and voice transcripts. It doesn't remove anything from retained audio recordings, so those need other controls, such as pausing the recording."
       },
       {
         "domain": "Implement channels",
@@ -85129,7 +85129,7 @@ const EXAMS = {
           "A shift plan on its own"
         ],
         "correct": 1,
-        "explain": "Long-term forecasts display daily-level predictions for up to six months and are intended for strategic planning, hiring decisions, and budget allocation, unlike short-term forecasts (up to six weeks, 15-minute intervals)."
+        "explain": "Long-term scenarios predict daily volume for up to three years, which suits hiring and budget planning. Short-term scenarios cover up to six weeks in 15-minute intervals."
       },
       {
         "domain": "Implement channels",
@@ -85175,10 +85175,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What best describes proactive engagement in Dynamics 365 Contact Center?",
         "options": [
-          "A capability that lets the organization reach customers through outbound voice calls and SMS messages at scale",
-          "A knowledge management feature for representatives",
-          "A method for representatives to escalate difficult calls to supervisors",
-          "A queue prioritization technique"
+          "A way to reach customers at scale through outbound voice and SMS",
+          "A way to suggest knowledge articles before a representative searches",
+          "A way to alert supervisors when customer sentiment drops in a call",
+          "A way to move urgent conversations ahead of others in a queue"
         ],
         "correct": 0,
         "explain": "Proactive engagement enables organizations to reach customers through outbound voice calls and SMS at scale, combining AI agents and service representatives to handle outbound interactions efficiently."
@@ -85214,10 +85214,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A marketing team wants to use representative-led predictive dial mode to run a sales promotion campaign. Is this an appropriate use of the feature according to Microsoft's guidance?",
         "options": [
-          "Yes, predictive dial is specifically designed for sales and marketing outreach",
-          "No, using AI-led or representative-led progressive/predictive dial modes for commercial marketing or sales purposes violates Microsoft's terms of service",
-          "No, because predictive dial only supports AI-led engagements",
-          "Yes, as long as frequency limits and quiet hours are configured"
+          "Yes, because predictive dial is designed for sales campaigns",
+          "No, because this use violates Microsoft's terms of service",
+          "No, because predictive dial supports only AI-led engagements",
+          "Yes, if frequency limits and quiet hours are configured first"
         ],
         "correct": 1,
         "explain": "Microsoft's guidance explicitly states that using AI agent-led Copilot, progressive, and predictive dial modes, or representative-led progressive and predictive dial modes, for commercial marketing or sales purposes violates Microsoft's terms of service."
@@ -85616,10 +85616,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A Copilot analytics report shows a high number of daily active users but a low percentage of Copilot AI responses used. What does this combination most likely indicate?",
         "options": [
-          "Representatives are engaging with Copilot but its output isn't useful enough to apply, often pointing to a knowledge source quality issue",
-          "The knowledge base hasn't been published",
-          "Copilot Credits have been exhausted for the billing period",
-          "Representatives aren't aware Copilot exists"
+          "Representatives use Copilot but often don't find it useful",
+          "Most representatives haven't been given access to Copilot yet",
+          "Copilot Credits ran out early in the current billing period",
+          "Representatives don't know that Copilot is available to them"
         ],
         "correct": 0,
         "explain": "A high daily active user count paired with a low percentage of responses used signals that representatives are engaging with Copilot but not finding its output useful enough to apply — typically pointing to a knowledge source quality issue, poor response instructions, or missing filters."
@@ -85698,9 +85698,9 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "If a queue has no operating hours record attached, when is it active?",
         "options": [
-          "Only during business hours (9-5) in the default time zone",
-          "Only when overflow conditions are met",
-          "Never, until hours are configured",
+          "From 9 AM to 5 PM in the default time zone",
+          "Only while an overflow condition is met",
+          "Never, until operating hours are added",
           "24 hours a day, seven days a week"
         ],
         "correct": 3,
@@ -85813,10 +85813,10 @@ const EXAMS = {
       {
         "domain": "Configure work distribution",
         "difficulty": "medium",
-        "q": "A supervisor notices conversations are consistently landing in the fallback queue. Which conversation diagnostics subscenario should they check first, and what description text would confirm the cause?",
+        "q": "A supervisor notices that conversations keep landing in the fallback queue. Which conversation diagnostics subscenario should they check first, and what should they look for?",
         "options": [
           "IntentDetermination; look for a failed intent lookup",
-          "Route-to-queue; look for \"Valid route to queue rules are missing in workstream. Routed to fallback queue.\"",
+          "Route-to-queue; look for missing valid queue rules",
           "CSRConfiguration; look for a skill proficiency mismatch",
           "AssignmentRuleset; look for a ruleset syntax error"
         ],
@@ -85841,10 +85841,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Can an administrator delete or modify one of the default experience profiles that ship with Dynamics 365 Contact Center?",
         "options": [
-          "No, default profiles can't be deleted or modified; a custom profile must be created for different behavior",
-          "Yes, freely",
-          "Only if no users are currently assigned to it",
-          "Only the System Administrator can modify them"
+          "No, a custom profile has to be created instead",
+          "Yes, any administrator can edit or delete them",
+          "Yes, if no users are currently assigned to them",
+          "No, they can be edited but they can't be deleted"
         ],
         "correct": 0,
         "explain": "Default experience profiles can't be deleted or modified. When representatives need a workspace tailored to their role, an administrator creates a custom profile instead."
@@ -85971,10 +85971,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A newly configured custom productivity panel needs to know which case is currently open in the representative's session, but it doesn't automatically receive that information. What must be done to pass session context to the tool?",
         "options": [
-          "Nothing; custom tools automatically inherit session context",
-          "Enable the Global setting on the tool",
-          "Use the updateContext method from the App profile manager JavaScript API to pass values programmatically",
-          "Add the tool as a session template anchor tab"
+          "Nothing, because custom tools inherit the session context",
+          "Turn on the Global setting for the tool in the pane",
+          "Use the updateContext method to pass the values",
+          "Add the tool as an anchor tab in the session template"
         ],
         "correct": 2,
         "explain": "Custom productivity tools aren't contextually bound to the session by default; the updateContext method from the App profile manager JavaScript API must be used to pass session context values to the tool at runtime."
@@ -86037,10 +86037,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "An administrator starts historical knowledge creation using the Customer Knowledge Management Agent to process a large backlog of resolved cases. What should they know about this process?",
         "options": [
-          "It only processes the 100 most recent cases",
-          "It's a long-running process that can't be stopped once started, and can process up to 100,000 cases or conversations",
-          "It can be paused and resumed at any time",
-          "It requires manual approval for every batch of 10 cases"
+          "It processes only the 100 most recently resolved cases",
+          "It can't be stopped and handles up to 100,000 cases",
+          "It can be paused and resumed from the admin center",
+          "It needs manual approval for each batch of 10 cases"
         ],
         "correct": 1,
         "explain": "Historical creation is explicitly called out as a long-running process that can't be stopped once started, and it can process up to 100,000 cases or conversations — the guidance recommends running it in batches to keep it manageable."
@@ -86102,10 +86102,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What does the Force Close supervisor action do?",
         "options": [
-          "Immediately ends a voice call or messaging conversation and sets its status to Closed",
-          "Removes a representative from a queue",
-          "Pauses a conversation for later review",
-          "Archives the conversation transcript"
+          "It ends a voice call or messaging conversation and closes it",
+          "It signs out a representative and requeues their open work",
+          "It moves a conversation to Waiting so it can be reviewed later",
+          "It transfers a conversation to the supervisor who selected it"
         ],
         "correct": 0,
         "explain": "Force Close forcibly ends voice calls and conversations on voice and messaging channels, setting the conversation status to Closed, regardless of resolution status."
@@ -86113,12 +86113,12 @@ const EXAMS = {
       {
         "domain": "Manage analytics for the Dynamics 365 Contact Center",
         "difficulty": "hard",
-        "q": "Supervisors have Supervisor Assign enabled in Copilot Service admin center but still can't assign conversations to representatives. What should be checked as a likely cause?",
+        "q": "Supervisors have Supervisor Assign enabled in Copilot Service admin center but still can't assign conversations to representatives. What is a likely cause?",
         "options": [
-          "Confirm the Screen Recording Admin role is assigned",
-          "Confirm the Omnichannel Supervisor role has been removed from those users",
-          "Confirm the Quality Evaluator role is assigned",
-          "Confirm the Omnichannel API access role isn't assigned to those users, since it can interfere with assignment actions"
+          "The Screen Recording Admin role isn't assigned to them",
+          "The Omnichannel supervisor role is assigned to them",
+          "The Quality Evaluator role isn't assigned to them",
+          "The Omnichannel API access role is assigned to them"
         ],
         "correct": 3,
         "explain": "The guidance specifically notes that if supervisors can't assign conversations after enabling the setting, administrators should verify the Omnichannel API access role isn't assigned, since that role can interfere with assignment actions."
@@ -86128,9 +86128,9 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What does screen recording capture for a representative during an active session?",
         "options": [
-          "The representative's entire screen, including other applications",
-          "Only voice audio, not screen content",
-          "Only the productivity pane",
+          "The whole screen, including other applications",
+          "Only the active session tab in the workspace",
+          "Only the productivity pane and conversation panel",
           "Only the Dynamics 365 Contact Center browser tab"
         ],
         "correct": 0,
@@ -86232,10 +86232,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Does the Azure Application Insights conversation diagnostics integration capture the actual content of customer conversations?",
         "options": [
-          "No, it doesn't capture anything related to conversations",
-          "Yes, full transcripts are stored in Application Insights",
-          "Yes, but only for voice calls",
-          "No, it captures routing and lifecycle events, not conversation content, and complements (rather than replaces) transcripts and recordings"
+          "No, it captures only usage totals for each queue",
+          "Yes, it stores transcripts for all of the channels",
+          "Yes, but it stores the content of voice calls only",
+          "No, it captures only routing and lifecycle events"
         ],
         "correct": 3,
         "explain": "Conversation diagnostics captures routing and lifecycle events — not the conversation content itself — and is explicitly described as complementing, not replacing, the Omnichannel transcripts and recording features."
