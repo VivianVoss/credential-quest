@@ -63214,12 +63214,12 @@ const EXAMS = {
         "q": "Which statement about Copilot's cost model versus Azure AI's cost model is accurate?",
         "options": [
           "Both are billed exclusively on a token basis",
-          "Microsoft 365 Copilot uses predictable subscription-based pricing, while Azure AI typically uses pay-as-you-go, token-based billing",
+          "Microsoft Copilot uses predictable subscription-based pricing, while Azure AI typically uses pay-as-you-go, token-based billing",
           "Azure AI has no cost associated with model training",
-          "Microsoft 365 Copilot requires customers to manage their own compute infrastructure, while Azure AI is billed as a flat per-user subscription"
+          "Microsoft Copilot requires customers to manage their own compute infrastructure, while Azure AI is billed as a flat per-user subscription"
         ],
         "correct": 1,
-        "explain": "Microsoft 365 Copilot uses predictable, subscription-based per-user pricing, while Azure AI's cost model is pay-as-you-go and token-based, scaling with usage volume and prompt complexity."
+        "explain": "Microsoft Copilot uses predictable, subscription-based per-user pricing, while Azure AI's cost model is pay-as-you-go and token-based, scaling with usage volume and prompt complexity. Some newer experiences, such as Copilot Cowork, are billed by usage on top of the subscription."
       },
       {
         "domain": "Identify the business value of generative AI solutions",
@@ -63250,11 +63250,11 @@ const EXAMS = {
       {
         "domain": "Identify the business value of generative AI solutions",
         "difficulty": "hard",
-        "q": "Scenario: A company currently pays a predictable per-user subscription for Microsoft 365 Copilot. Leadership is now considering building a custom multilingual support chatbot on Azure AI. What cost-model shift should leadership expect?",
+        "q": "Scenario: A company currently pays a predictable per-user subscription for Microsoft Copilot. Leadership is now considering building a custom multilingual support chatbot on Azure AI. What cost-model shift should leadership expect?",
         "options": [
           "Costs remain subscription-based and predictable, identical to Copilot, whatever the chatbot's usage volume",
           "Azure AI eliminates the need to consider infrastructure cost entirely",
-          "Azure AI cannot be used alongside Microsoft 365 Copilot",
+          "Azure AI cannot be used alongside Microsoft Copilot",
           "Costs shift toward pay-as-you-go, token-based billing tied to usage volume and prompt complexity"
         ],
         "correct": 3,
@@ -63653,7 +63653,7 @@ const EXAMS = {
       {
         "domain": "Identify the business value of generative AI solutions",
         "difficulty": "medium",
-        "q": "Why might an organization use Microsoft 365 Copilot and Azure AI together rather than choosing only one?",
+        "q": "Why might an organization use Microsoft Copilot and Azure AI together rather than choosing only one?",
         "options": [
           "Because Copilot cannot access enterprise data",
           "Because they cannot technically coexist",
@@ -63812,7 +63812,7 @@ const EXAMS = {
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
         "difficulty": "easy",
-        "q": "What data source does Microsoft 365 Copilot use to ground its responses in an organization's own content, such as files, emails, chats, and calendars?",
+        "q": "What data source does Microsoft Copilot use to ground its responses in an organization's own content, such as files, emails, chats, and calendars?",
         "options": [
           "GitHub repositories",
           "Microsoft Graph",
@@ -63820,7 +63820,7 @@ const EXAMS = {
           "Azure Data Lake"
         ],
         "correct": 1,
-        "explain": "Microsoft 365 Copilot uses Microsoft Graph to ground its responses in an organization's own content, such as files, emails, chats, and calendars, delivering secure, permission-aware, context-rich answers rather than generic responses."
+        "explain": "Microsoft Copilot (formerly Microsoft 365 Copilot) uses Microsoft Graph to ground its responses in an organization's own content, such as files, emails, chats, and calendars, delivering secure, permission-aware, context-rich answers rather than generic responses."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
@@ -63828,12 +63828,12 @@ const EXAMS = {
         "q": "Which Copilot experience is a conversational interface on web and mobile, available at no additional cost to users with an eligible Microsoft 365 subscription?",
         "options": [
           "Copilot Studio",
-          "Microsoft 365 Copilot Chat",
+          "Microsoft Copilot Chat",
           "Microsoft Foundry",
           "Azure AI Search"
         ],
         "correct": 1,
-        "explain": "Microsoft 365 Copilot Chat is a conversational interface on web and mobile that is available at no additional cost to users with an eligible Microsoft 365 subscription, distinct from the licensed Copilot experience embedded in apps."
+        "explain": "Microsoft Copilot Chat (formerly Microsoft 365 Copilot Chat) is a conversational interface on web and mobile that is available at no additional cost to users with an eligible Microsoft 365 subscription, distinct from the licensed Copilot experience embedded in apps."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
@@ -63843,7 +63843,7 @@ const EXAMS = {
           "Azure Document Intelligence",
           "Microsoft Graph",
           "Microsoft Copilot Studio",
-          "Microsoft 365 Copilot Chat"
+          "Microsoft Copilot Chat"
         ],
         "correct": 2,
         "explain": "Microsoft Copilot Studio is the low-code platform that lets organizations build and customize agents and extend existing copilots without writing code."
@@ -63864,7 +63864,7 @@ const EXAMS = {
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
         "difficulty": "easy",
-        "q": "Which of the following is listed as a core organizational benefit of Microsoft 365 Copilot?",
+        "q": "Which of the following is listed as a core organizational benefit of Microsoft Copilot?",
         "options": [
           "Eliminating the need for any employee training",
           "Replacing human decision-making entirely",
@@ -63942,7 +63942,7 @@ const EXAMS = {
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
         "difficulty": "medium",
-        "q": "What is the primary purpose of Microsoft 365 Copilot Search, as distinct from Copilot Chat?",
+        "q": "What is the primary purpose of Microsoft Copilot Search, as distinct from Copilot Chat?",
         "options": [
           "It replaces Microsoft Graph",
           "It exclusively manages Copilot licensing",
@@ -63950,7 +63950,7 @@ const EXAMS = {
           "It is a universal, AI-powered search experience across Microsoft 365 apps and connected data sources, using natural language"
         ],
         "correct": 3,
-        "explain": "Microsoft 365 Copilot Search is a universal, AI-powered search experience that works across Microsoft 365 apps and connected data sources using natural language, distinct from Copilot Chat's conversational, task-oriented interface."
+        "explain": "Microsoft Copilot Search is a universal, AI-powered search experience that works across Microsoft 365 apps and connected data sources using natural language, distinct from Copilot Chat's conversational, task-oriented interface."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
@@ -63999,7 +63999,7 @@ const EXAMS = {
           "Sales forecasting maps to Excel Copilot",
           "Policy and compliance documentation maps to Word Copilot",
           "Meeting follow-ups map to Teams Copilot",
-          "Customer support summaries map to Microsoft 365 Copilot Chat"
+          "Customer support summaries map to Microsoft Copilot Chat"
         ],
         "correct": 1,
         "explain": "The business process mapping table pairs policy and compliance documentation with Word Copilot, which generates consistent, compliant drafts based on existing templates."
@@ -64113,13 +64113,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the primary role of Copilot connectors, as distinct from Copilot agents?",
         "options": [
-          "Connectors bring organizational data into Microsoft 365 Copilot so it can access and reason over a broader set of enterprise information, while agents are AI-powered assistants that retrieve insights and act on behalf of users",
+          "Connectors bring organizational data into Microsoft Copilot so it can access and reason over a broader set of enterprise information, while agents are AI-powered assistants that retrieve insights and act on behalf of users",
           "Connectors are used only for billing integration",
           "Connectors and agents are identical features with different names",
           "Connectors replace the need for Microsoft Graph"
         ],
         "correct": 0,
-        "explain": "Copilot connectors bring organizational data into Microsoft 365 Copilot so it can reason over a broader set of enterprise information, while Copilot agents are AI-powered assistants that retrieve insights and act on behalf of users."
+        "explain": "Copilot connectors bring organizational data into Microsoft Copilot so it can reason over a broader set of enterprise information, while Copilot agents are AI-powered assistants that retrieve insights and act on behalf of users."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
@@ -64150,15 +64150,15 @@ const EXAMS = {
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
         "difficulty": "easy",
-        "q": "Which Microsoft 365 Copilot licensing option is a per-user add-on for enterprise customers with eligible Microsoft 365 plans such as E3 or E5?",
+        "q": "Which Microsoft Copilot licensing option is a per-user add-on for enterprise customers with eligible Microsoft 365 plans such as E3 or E5?",
         "options": [
           "Pay-as-you-go",
           "Copilot Studio credits",
           "Copilot Business",
-          "Microsoft 365 Copilot (add-on)"
+          "Microsoft Copilot (add-on)"
         ],
         "correct": 3,
-        "explain": "The Microsoft 365 Copilot (add-on) is a per-user add-on license for enterprise customers with eligible Microsoft 365 plans such as E3 or E5, providing full Copilot capabilities across Microsoft 365 apps."
+        "explain": "The Microsoft Copilot add-on (formerly the Microsoft 365 Copilot add-on) is a per-user license for enterprise customers with eligible Microsoft 365 plans such as E3 or E5, providing full Copilot capabilities across Microsoft 365 apps. Microsoft 365 E7 already includes Copilot, so it needs no add-on."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
@@ -64167,7 +64167,7 @@ const EXAMS = {
         "options": [
           "Foundry Agent Service",
           "Pay-as-you-go",
-          "Microsoft 365 Copilot (add-on)",
+          "Microsoft Copilot (add-on)",
           "Microsoft 365 Copilot Business"
         ],
         "correct": 3,
@@ -64179,7 +64179,7 @@ const EXAMS = {
         "q": "Which licensing option is best suited for a company piloting Copilot in a short-term product development experiment without committing to a long-term subscription?",
         "options": [
           "Microsoft 365 Copilot Business",
-          "Microsoft 365 Copilot (add-on)",
+          "Microsoft Copilot (add-on)",
           "Pay-as-you-go / consumption-based pricing",
           "Microsoft 365 Business with Copilot bundle"
         ],
@@ -64189,7 +64189,7 @@ const EXAMS = {
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
         "difficulty": "easy",
-        "q": "Does Microsoft 365 Copilot Chat require a separate Copilot license for users who already have an eligible Microsoft 365 subscription?",
+        "q": "Does Microsoft Copilot Chat require a separate Copilot license for users who already have an eligible Microsoft 365 subscription?",
         "options": [
           "Only when accessed from a mobile device",
           "Only for E5 subscribers",
@@ -64197,12 +64197,12 @@ const EXAMS = {
           "No, it is available at no additional cost with an eligible Microsoft 365 subscription"
         ],
         "correct": 3,
-        "explain": "Microsoft 365 Copilot Chat is available at no additional cost to users with an eligible Microsoft 365 subscription (such as E3, E5, or Business Standard/Premium); no separate Copilot license is required."
+        "explain": "Microsoft Copilot Chat is available at no additional cost to users with an eligible Microsoft 365 subscription, such as E3, E5, or Business Basic, Standard, or Premium. No separate Copilot license is required. Without one, answers are grounded in web data, unless the user provides work content with the prompt."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
         "difficulty": "medium",
-        "q": "How is Microsoft Copilot Studio typically billed, as distinct from the core Microsoft 365 Copilot subscription?",
+        "q": "How is Microsoft Copilot Studio typically billed, as distinct from the core Microsoft Copilot subscription?",
         "options": [
           "It cannot be billed at all",
           "It uses the exact same per-user billing as Copilot Business",
@@ -64210,7 +64210,7 @@ const EXAMS = {
           "It is licensed separately using Copilot Credits consumed across agent capabilities like conversations and workflow automation"
         ],
         "correct": 3,
-        "explain": "Microsoft Copilot Studio is licensed separately from the core Microsoft 365 Copilot subscription and billed using Copilot Credits, which are consumed across agent capabilities like conversations, knowledge retrieval, and workflow automation."
+        "explain": "Microsoft Copilot Studio is licensed separately from the core Microsoft Copilot subscription and billed using Copilot Credits, which are consumed across agent capabilities like conversations, knowledge retrieval, and workflow automation. Organizations can buy credits through pay-as-you-go, prepurchase plans, or prepaid packs."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
@@ -64249,12 +64249,12 @@ const EXAMS = {
           "Azure Language"
         ],
         "correct": 2,
-        "explain": "Azure Vision detects common objects in images, generates captions, descriptions, and tags, and reads text within images, making it well suited to automating visual inspections or extracting text from scanned documents."
+        "explain": "Azure Vision detects common objects in images, generates captions, descriptions, and tags, and reads text within images, making it well suited to automating visual inspections or extracting text from scanned documents. Its Image Analysis feature is deprecated and shuts down on September 25, 2028."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
         "difficulty": "medium",
-        "q": "Which Foundry Tool is best suited to gauging customer sentiment, summarizing large volumes of text, and supporting multilingual translation?",
+        "q": "Which Foundry Tool is best suited to gauging customer sentiment, summarizing large volumes of text, and supporting question-answering tools?",
         "options": [
           "Microsoft Foundry",
           "Azure Vision",
@@ -64262,7 +64262,7 @@ const EXAMS = {
           "Azure Language"
         ],
         "correct": 3,
-        "explain": "Azure Language helps organizations understand text at scale, including gauging sentiment, summarizing large volumes of content, and supporting multilingual translation and conversational experiences."
+        "explain": "Azure Language helps organizations understand text at scale, including gauging sentiment, summarizing content, and answering questions. Translation is mainly the job of a separate tool, Azure Translator. These three Azure Language features retire on March 31, 2029, and Microsoft directs new projects to Foundry models instead."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
@@ -64301,7 +64301,7 @@ const EXAMS = {
           "Azure AI Search"
         ],
         "correct": 1,
-        "explain": "Azure Vision enables automated, real-time image and video analysis that can detect defects such as scratches or misalignments on a production line, matching the manufacturer's visual quality-inspection scenario."
+        "explain": "Azure Vision matches this scenario in Microsoft's training, which describes automated, real-time image and video analysis that detects defects such as scratches or misalignments. For a new project, check the roadmap first: Azure Vision's Image Analysis shuts down on September 25, 2028, and Microsoft suggests Content Understanding or multimodal models in Foundry instead."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
@@ -64405,7 +64405,7 @@ const EXAMS = {
           "Free tier only"
         ],
         "correct": 2,
-        "explain": "The pre-paid (committed spend) model offers discounts for committing to a set level of usage and is best suited to mature deployments with stable, predictable demand."
+        "explain": "The pre-paid (committed spend) model offers discounts for committing to a set level of usage and is best suited to mature deployments with stable, predictable demand. For Foundry Tools, Microsoft calls this commitment tier pricing: a fixed fee for a set amount of usage."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
@@ -64506,7 +64506,7 @@ const EXAMS = {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
         "difficulty": "medium",
         "type": "multi",
-        "q": "Which two of the following are identified as core benefits of Microsoft 365 Copilot for organizations? (Select two.)",
+        "q": "Which two of the following are identified as core benefits of Microsoft Copilot for organizations? (Select two.)",
         "options": [
           "Boosting productivity by automating repetitive tasks",
           "Strengthening governance with enterprise-grade compliance",
@@ -64517,7 +64517,7 @@ const EXAMS = {
           0,
           1
         ],
-        "explain": "Boosting productivity by automating repetitive tasks and strengthening governance with enterprise-grade compliance are two of Microsoft 365 Copilot's core organizational benefits identified in training content, along with improving decision quality."
+        "explain": "Boosting productivity by automating repetitive tasks and strengthening governance with enterprise-grade compliance are two of Microsoft Copilot's core organizational benefits identified in training content, along with improving decision quality."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
@@ -64528,19 +64528,19 @@ const EXAMS = {
           "Microsoft 365 Copilot Business",
           "Pay-as-you-go / consumption-based pricing",
           "A free trial with no licensing implications",
-          "Microsoft 365 Copilot (add-on)"
+          "Microsoft Copilot (add-on)"
         ],
         "correct": [
           0,
           3
         ],
-        "explain": "The Microsoft 365 Copilot (add-on) and Microsoft 365 Copilot Business are subscription-based licensing options designed for predictable, broad rollout, as opposed to pay-as-you-go pricing, which suits short-term experimentation."
+        "explain": "The Microsoft Copilot (add-on) and Microsoft 365 Copilot Business are subscription-based licensing options designed for predictable, broad rollout, as opposed to pay-as-you-go pricing, which suits short-term experimentation."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
         "difficulty": "medium",
         "type": "multi",
-        "q": "Which two of the following are named as specialized Copilot agents built into Microsoft 365 Copilot for research and data-analysis tasks? (Select two.)",
+        "q": "Which two of the following are named as specialized Copilot agents built into Microsoft Copilot for research and data-analysis tasks? (Select two.)",
         "options": [
           "Researcher",
           "Composer",
@@ -64551,7 +64551,7 @@ const EXAMS = {
           0,
           2
         ],
-        "explain": "Researcher and Analyst are the two specialized Copilot agents named in training content for research and data-analysis tasks, built into Microsoft 365 Copilot."
+        "explain": "Researcher and Analyst are the two specialized Copilot agents named in training content for research and data-analysis tasks, built into Microsoft Copilot."
       },
       {
         "domain": "Identify an implementation and adoption strategy for Microsoft's AI apps and services",
