@@ -18,7 +18,7 @@
    --------------------------------------------------------------- */
 
 // Set by the monthly freshness check. Shown on the site.
-const LAST_CHECKED = "December 2026";
+const LAST_CHECKED = "January 2027";
 
 // Exams retired from the poster, so old links can say what happened.
 const RETIRED = {
@@ -56636,8 +56636,8 @@ const EXAMS = {
     "domains": [
       {
         "name": "Plan and configure agent solutions",
-        "weight": "30-35%",
-        "mid": 32.5,
+        "weight": "50-55%",
+        "mid": 52.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/design-agent-conversations-responses-topics-copilot-studio/",
         "skills": [
           "Plan an agent solution",
@@ -56667,8 +56667,8 @@ const EXAMS = {
       },
       {
         "name": "Integrate and extend agents in Copilot Studio",
-        "weight": "40-45%",
-        "mid": 42.5,
+        "weight": "20-25%",
+        "mid": 22.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/integrate-agents-enterprise-systems-copilot-studio/",
         "skills": [
           "Connect to Copilot connectors",
@@ -56690,8 +56690,8 @@ const EXAMS = {
       },
       {
         "name": "Test and manage agents",
-        "weight": "20-25%",
-        "mid": 22.5,
+        "weight": "25-30%",
+        "mid": 27.5,
         "link": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-overview",
         "skills": [
           "Create a test set",
@@ -65104,8 +65104,8 @@ const EXAMS = {
     "domains": [
       {
         "name": "Plan the architecture and solution design",
-        "weight": "5-10%",
-        "mid": 7.5,
+        "weight": "10-15%",
+        "mid": 12.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/introduction-develop-finance-operations/",
         "skills": [
           "Plan for the major components of finance and operations apps",
@@ -65122,8 +65122,8 @@ const EXAMS = {
       },
       {
         "name": "Apply developer tools",
-        "weight": "5-10%",
-        "mid": 7.5,
+        "weight": "10-15%",
+        "mid": 12.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/build-finance-operations/",
         "skills": [
           "Customize finance and operations apps by using Visual Studio",
@@ -65143,8 +65143,8 @@ const EXAMS = {
       },
       {
         "name": "Design and develop AOT elements",
-        "weight": "15-20%",
-        "mid": 17.5,
+        "weight": "10-15%",
+        "mid": 12.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/build-finance-operations/",
         "skills": [
           "Create and extend UI elements",
@@ -65191,8 +65191,8 @@ const EXAMS = {
       },
       {
         "name": "Implement reporting",
-        "weight": "10-15%",
-        "mid": 12.5,
+        "weight": "5-10%",
+        "mid": 7.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/configure-analytics-reporting-finance-operations/",
         "skills": [
           "Select reporting tools in finance and operations apps",
@@ -76226,8 +76226,8 @@ const EXAMS = {
     "domains": [
       {
         "name": "Implement financial management",
-        "weight": "40-45%",
-        "mid": 42.5,
+        "weight": "35-40%",
+        "mid": 37.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/set-up-configure-financial-management-work-general-ledger/",
         "skills": [
           "Design and configure the chart of accounts, main accounts, and financial dimensions",
@@ -80044,8 +80044,8 @@ const EXAMS = {
       },
       {
         "name": "Optimize AI-driven sales",
-        "weight": "20-25%",
-        "mid": 22.5,
+        "weight": "25-30%",
+        "mid": 27.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/configure-sales-ai-selling/",
         "skills": [
           "Design an AI-first sales strategy",
@@ -80085,8 +80085,8 @@ const EXAMS = {
       },
       {
         "name": "Develop deals by using intelligent opportunity research",
-        "weight": "25-30%",
-        "mid": 27.5,
+        "weight": "15-20%",
+        "mid": 17.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/win-deals-ai-sales/",
         "skills": [
           "Optimize opportunity management",
@@ -80107,8 +80107,8 @@ const EXAMS = {
       },
       {
         "name": "Extend and enhance Sales",
-        "weight": "10-15%",
-        "mid": 12.5,
+        "weight": "15-20%",
+        "mid": 17.5,
         "link": "https://learn.microsoft.com/en-us/training/paths/extend-d365-sales-ai-platforms/",
         "skills": [
           "Configure supporting apps and services",
