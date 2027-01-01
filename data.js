@@ -233,13 +233,13 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Why is 'reliability and safety' considered an important responsible AI principle?",
         "options": [
-          "AI models never make mistakes once deployed",
-          "It replaces the need for content filters",
-          "It only applies to computer vision systems",
-          "AI is based on probabilistic models and is not infallible, so risks must be mitigated"
+          "Models may expose personal data, so access must be strictly controlled",
+          "Users may not know AI is used, so its use must be disclosed",
+          "Some groups may be left out, so designs must be accessible",
+          "Models are probabilistic and can be wrong, so risks must be managed"
         ],
         "correct": 3,
-        "explain": "Because AI is probabilistic rather than infallible, AI-powered applications need to account for this and mitigate risks accordingly."
+        "explain": "Because AI is probabilistic rather than infallible, AI-powered applications need to account for this and mitigate risks accordingly. The other options describe privacy and security, transparency, and inclusiveness."
       },
       {
         "domain": "Identify AI concepts and capabilities",
@@ -285,10 +285,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "According to the responsible AI principles, who is ultimately responsible for the actions of an AI system?",
         "options": [
-          "The cloud provider hosting the compute resources that run the AI solution",
-          "No one, because AI decisions are autonomous",
+          "The cloud provider that hosts the compute resources for the solution",
+          "The regulators that set the rules for how the AI solution can be used",
           "The people and organizations that develop and distribute the AI solution",
-          "Only the end user who submits prompts"
+          "The end users who submit prompts and act on the generated responses"
         ],
         "correct": 2,
         "explain": "The accountability principle states that the people and organizations that develop and distribute AI solutions are accountable for their actions and should apply a governance framework."
@@ -298,10 +298,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is the primary purpose of a content filter in an AI system?",
         "options": [
-          "To compress training data before use",
-          "To increase the speed of model inference on every request sent",
+          "To ground model responses in an organization's own data",
+          "To limit the number of requests a client can send per minute",
           "To mitigate the risk of harmful content generation",
-          "To translate prompts into other languages"
+          "To record prompts and responses for later evaluation"
         ],
         "correct": 2,
         "explain": "Content filters are described as one way that AI systems mitigate the risk of harmful, illegal, or offensive content generation."
@@ -310,7 +310,7 @@ const EXAMS = {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "medium",
         "type": "multi",
-        "q": "A robotics company builds a computer-vision-based robot that only interacts with a physical object if its object-identification confidence is above a set threshold. Which two responsible AI principles does this design choice primarily support? (Select two.)",
+        "q": "A robotics company builds a robot with computer vision that only touches an object if its confidence in identifying the object is above a set threshold. Which two responsible AI considerations does this design support? (Select two.)",
         "options": [
           "Inclusiveness",
           "Reliability and safety",
@@ -326,7 +326,7 @@ const EXAMS = {
       {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "hard",
-        "q": "An AI-powered college admissions system is tested to confirm it evaluates applications based on relevant academic criteria while avoiding discrimination based on irrelevant demographic factors. Which responsible AI principle is this testing designed to validate?",
+        "q": "An AI-powered college admissions system is tested to confirm that it evaluates applications on relevant academic criteria and doesn't discriminate based on irrelevant demographic factors. Which responsible AI principle does this testing validate?",
         "options": [
           "Accountability",
           "Reliability and safety",
@@ -334,17 +334,17 @@ const EXAMS = {
           "Fairness"
         ],
         "correct": 3,
-        "explain": "This is the module's specific example of fairness: testing that a system evaluates applications fairly and avoids unfounded discrimination based on irrelevant demographic factors."
+        "explain": "Fairness means that a system treats people equally. Testing that demographic factors don't influence the evaluation helps prevent unfounded discrimination."
       },
       {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "easy",
         "q": "What is the key difference between a large language model (LLM) and a small language model (SLM)?",
         "options": [
-          "SLMs require no training data",
-          "SLMs cannot generate natural language at all, only classify existing text",
-          "The volume of training data and number of variables in the model",
-          "LLMs can only be used for image generation"
+          "The number of users who can send prompts to the model at once",
+          "The use of labeled training data instead of unlabeled data",
+          "The volume of training data and the number of model variables",
+          "The type of output, with SLMs classifying text and LLMs writing it"
         ],
         "correct": 2,
         "explain": "LLMs and SLMs differ based on the volume of data and number of variables in the model; LLMs generalize well but cost more, while SLMs suit focused topics and locally deployed applications."
@@ -354,10 +354,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which of the following best defines generative AI?",
         "options": [
-          "A technique used only to detect objects in photographs",
-          "A branch of AI that enables software to generate new content such as natural language, images, video, or code",
-          "A rule-based system that cannot produce original content",
-          "A method for compressing large datasets"
+          "A branch of AI that assigns items to known categories based on labeled examples",
+          "A branch of AI that creates new content, such as text, images, video, or code",
+          "A branch of AI that forecasts numeric values from patterns in historical data",
+          "A branch of AI that groups similar items together without using any labels"
         ],
         "correct": 1,
         "explain": "Generative AI is described as a branch of AI that enables software applications to generate new content, often natural language dialogs but also images, video, and code."
@@ -365,12 +365,12 @@ const EXAMS = {
       {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "medium",
-        "q": "According to the module on AI agents, what are the three key elements of an AI agent?",
+        "q": "What are the three key elements of an AI agent?",
         "options": [
-          "A database, a user interface, and a network connection",
-          "A model, a firewall, and a load balancer",
+          "A knowledge base, a vector index, and a search service",
+          "A prompt template, a content filter, and a token quota",
           "A large language model, instructions, and tools",
-          "Training data, a GPU, and a REST API"
+          "Training data, a neural network, and an evaluation set"
         ],
         "correct": 2,
         "explain": "AI agents have three key elements: a large language model (the agent's brain), instructions (a system prompt defining role and behavior), and tools (used to interact with the world)."
@@ -379,41 +379,41 @@ const EXAMS = {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "medium",
         "type": "multi",
-        "q": "An agent's tools can be grouped into two categories described in the module. Which two are they? (Select two.)",
+        "q": "The tools of an AI agent can be grouped into two categories. Which two are they? (Select two.)",
         "options": [
-          "Compression tools that reduce token usage",
-          "Action tools that let the agent perform tasks like sending emails",
-          "Knowledge tools that provide access to information",
-          "Rendering tools that draw the user interface"
+          "Training tools that adjust the weights of the underlying model",
+          "Action tools that let the agent perform tasks such as sending emails",
+          "Knowledge tools that give the agent access to information",
+          "Moderation tools that score the responses of the agent for harm"
         ],
         "correct": [
           1,
           2
         ],
-        "explain": "The module describes knowledge tools (such as search engines or databases) and action tools (such as sending emails or controlling devices) as the two categories of agent tools."
+        "explain": "Knowledge tools, such as search engines or databases, give the agent information. Action tools let it do things, such as sending emails or controlling devices."
       },
       {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "medium",
         "q": "In a multi-agent system, how do the individual agents typically coordinate work with one another?",
         "options": [
-          "They can only operate completely independently with no communication, each completing its tasks in isolation",
-          "They share a single hard-coded script with no independent reasoning",
-          "They exchange raw training data directly",
-          "They communicate with each other through prompts, using generative AI to determine tasks and responsibilities"
+          "They follow a fixed script that assigns every task in advance",
+          "They share one set of model weights that is updated after each task",
+          "They exchange training data so that each agent can learn the task",
+          "They send prompts to each other to work out tasks and responsibilities"
         ],
         "correct": 3,
-        "explain": "The module states that agents communicate with each other through prompts, using generative AI to determine what tasks are required and which agents are responsible."
+        "explain": "Agents communicate with each other through prompts, and use generative AI to determine which tasks are required and which agents are responsible."
       },
       {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "easy",
         "q": "What is the difference between a system prompt and a user prompt?",
         "options": [
-          "There is no functional difference between them",
-          "A system prompt sets the model's overall behavior and constraints, while a user prompt elicits a response to a specific question or instruction",
-          "A system prompt is only used for image generation",
-          "A user prompt can only be written by developers, never end users"
+          "A system prompt asks a specific question, while a user prompt sets the model's behavior and constraints",
+          "A system prompt sets the model's behavior and constraints, while a user prompt asks for a specific response",
+          "A system prompt holds the grounding data, while a user prompt holds the examples the model should copy",
+          "A system prompt is used while the model is trained, while a user prompt is used after it's deployed"
         ],
         "correct": 1,
         "explain": "System prompts set the behavior, tone, and constraints for the model, while user prompts elicit a response to a specific question or instruction, such as a chat message."
@@ -423,10 +423,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Why do generative AI chat applications commonly include summarized conversation history in subsequent prompts?",
         "options": [
-          "To reduce the number of tokens the model can process",
-          "Because language models cannot process more than one prompt per session",
-          "To automatically translate the conversation into other languages for each new user",
-          "To provide ongoing context so the model can build on the conversation consistently"
+          "To reduce the number of tokens that are sent with each request",
+          "To train the model further on the questions that users ask most",
+          "To let the content filter compare each response with earlier ones",
+          "To give the model ongoing context that it can build on"
         ],
         "correct": 3,
         "explain": "Keeping track of conversation history and including summarized versions in subsequent prompts ensures there's ongoing context that the model can build on."
@@ -435,28 +435,28 @@ const EXAMS = {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "medium",
         "type": "multi",
-        "q": "Which two of the following are given as tips for writing better prompts to a generative AI model? (Select two.)",
+        "q": "Which two of the following are recommended when you write prompts for a generative AI model? (Select two.)",
         "options": [
-          "Never include any context about the topic",
-          "Ask for structure, like bullet points or tables",
-          "Be clear and specific rather than vague",
-          "Always keep prompts under 5 words"
+          "Leave out background details so the model isn't distracted",
+          "Ask for structure, such as bullet points or tables",
+          "Be clear and specific about what you want",
+          "Combine several unrelated tasks in a single prompt"
         ],
         "correct": [
           1,
           2
         ],
-        "explain": "The module recommends being clear and specific, adding context, using examples, and asking for structure (such as bullet points) — not omitting context or artificially limiting prompt length."
+        "explain": "Good prompts are clear and specific, add context, use examples, and ask for structure such as bullet points. Leaving out context or mixing unrelated tasks makes the response less useful."
       },
       {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "hard",
         "q": "A finance chatbot retrieves the relevant section of an expense policy document and includes it in the prompt before asking the model to answer a user's question about travel expense limits. What is this technique called?",
         "options": [
-          "Beam search decoding",
+          "Supervised fine-tuning of the model",
           "Retrieval augmented generation (RAG)",
-          "Text normalization",
-          "Semantic segmentation"
+          "Few-shot prompting with examples",
+          "Abstractive text summarization"
         ],
         "correct": 1,
         "explain": "Retrieval augmented generation (RAG) retrieves relevant information and uses it to augment the prompt so the model's response is grounded in that information."
@@ -466,10 +466,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In a generative AI model, what is a 'token'?",
         "options": [
-          "A unit that measures a model's GPU memory usage",
-          "A unique password required to access the model API",
-          "A word, sub-word, punctuation mark, or other commonly used sequence of characters that makes up the model's vocabulary",
-          "A single training image used for computer vision"
+          "A numeric vector that captures the meaning of a whole sentence or document",
+          "A weight in the model that is adjusted each time a batch of data is processed",
+          "A word, sub-word, or punctuation mark that is part of the model's vocabulary",
+          "A complete prompt and response pair that is counted as one unit of model usage"
         ],
         "correct": 2,
         "explain": "LLMs break their vocabulary into tokens, which include whole words but also sub-words (like 'un' in 'unbelievable'), punctuation, and other commonly used character sequences."
@@ -479,10 +479,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "In a transformer model, what is the role of the encoder block?",
         "options": [
-          "It renders the final image from a diffusion process",
-          "It converts audio waveforms into MFCC coefficients",
-          "It stores the model's API key securely",
-          "It creates embeddings by applying attention to determine how each token is influenced by surrounding tokens"
+          "It selects the most probable next token and adds it to the output sequence",
+          "It splits the input text into tokens and assigns an ID to each of them",
+          "It compares the final output with the expected text to calculate the training loss",
+          "It creates embeddings by using attention to weigh how tokens affect each other"
         ],
         "correct": 3,
         "explain": "The encoder block creates embeddings by applying attention, which examines each token and determines how it's influenced by the tokens around it."
@@ -493,8 +493,8 @@ const EXAMS = {
         "q": "What technique does a transformer's decoder use during training so that it only considers tokens that precede the one being predicted?",
         "options": [
           "Masked attention",
-          "Term Frequency-Inverse Document Frequency (TF-IDF)",
-          "Semantic segmentation",
+          "Multi-head attention",
+          "Tokenization",
           "Positional encoding"
         ],
         "correct": 0,
@@ -505,10 +505,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Why is positional encoding added to token vectors before they're fed into a transformer?",
         "options": [
-          "To convert text tokens into audio waveforms",
-          "Because the order in which tokens appear in a sequence is relevant to how they relate to one another",
-          "To assign each token a fixed color value for image generation",
-          "To reduce the number of tokens in the vocabulary by merging any that tend to appear next to each other"
+          "Because tokens with a similar meaning must be placed close together in the vector space",
+          "Because the order of tokens in a sequence affects how they relate to one another",
+          "Because every token vector must have the same number of dimensions as the others",
+          "Because rare tokens in the vocabulary need a higher weight than common tokens"
         ],
         "correct": 1,
         "explain": "Positional encoding indicates where a token appears in the sequence of training text, which matters because token order affects meaning."
@@ -518,9 +518,9 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What mathematical measure is commonly used to determine how semantically similar two token embeddings are?",
         "options": [
-          "Mel-frequency cepstral coefficients",
-          "Beam width",
-          "TF-IDF score",
+          "Term frequency",
+          "Softmax probability",
+          "Inverse document frequency",
           "Cosine similarity"
         ],
         "correct": 3,
@@ -557,10 +557,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the purpose of detecting and redacting personally identifiable information (PII) in text?",
         "options": [
-          "To identify and remove sensitive details such as names, addresses, and phone numbers before sharing or analyzing data",
-          "To translate text automatically into another language",
-          "To improve the speed of image classification models",
-          "To generate a shorter summary of a long document"
+          "To find and remove sensitive details, such as names and phone numbers, before data is shared",
+          "To find the main points of a document and return them as a list of short key phrases to index",
+          "To find names of places and brands in text and link each one to an online reference",
+          "To find the language of each document and route it to the right regional support team"
         ],
         "correct": 0,
         "explain": "PII detection is a specialized form of entity detection used to find and redact personal details like names, addresses, and phone numbers, often to comply with privacy policies."
@@ -570,10 +570,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "When preparing a corpus for statistical text analysis, what is the effect of applying 'stop word removal'?",
         "options": [
-          "Words are grouped into three-word phrases called trigrams",
-          "Words are converted to their dictionary base form using linguistic rules, so 'running' becomes 'run'",
-          "Common words like 'the', 'a', or 'it' that add little semantic meaning are excluded from analysis",
-          "All punctuation is converted into unique tokens"
+          "Words are grouped into phrases of two or three terms that often appear together",
+          "Words are converted to their dictionary base form, so 'running' becomes 'run'",
+          "Common words that add little meaning, such as 'the' or 'a', are left out",
+          "Words are converted to lowercase so that 'Bank' and 'bank' count as one term"
         ],
         "correct": 2,
         "explain": "Stop words such as 'the', 'a', or 'it' make text easier for people to read but add little semantic meaning, so removing them can help a text analysis solution identify important words."
@@ -583,10 +583,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "What is the key difference between stemming and lemmatization when normalizing tokens like 'running' and 'powering'?",
         "options": [
-          "Stemming strips word endings without guaranteeing a valid word, while lemmatization uses linguistic rules to reduce a word to a valid dictionary form",
-          "Lemmatization only works on numbers, while stemming only works on proper nouns",
-          "Stemming and lemmatization are two names for exactly the same process",
-          "Stemming requires a neural network, while lemmatization does not"
+          "Stemming strips word endings and may leave an invalid word, while lemmatization returns a valid dictionary form",
+          "Stemming returns a valid dictionary form by using linguistic rules, while lemmatization only strips word endings",
+          "Stemming removes common words with little meaning, while lemmatization removes punctuation and special characters",
+          "Stemming splits a sentence into separate tokens, while lemmatization joins tokens that form a common phrase"
         ],
         "correct": 0,
         "explain": "Stemming simply chops off endings like 's', 'ing', or 'ed' to consolidate related words, whereas lemmatization uses linguistic rules and vocabulary to ensure the result is a genuine word, such as 'running' becoming 'run'."
@@ -596,9 +596,9 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In text analysis, what does a 'bigram' refer to during n-gram extraction?",
         "options": [
-          "A numeric identifier assigned to each token in the corpus",
-          "A single normalized word token",
-          "A three-word phrase used for summarization",
+          "A word that appears exactly twice in a document",
+          "A pair of sentences that are compared for similarity",
+          "A word that is split into two sub-word tokens",
           "A two-word phrase, such as 'artificial intelligence'"
         ],
         "correct": 3,
@@ -609,10 +609,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "In Term Frequency-Inverse Document Frequency (TF-IDF), why does a term that appears in every document in a corpus end up with little or no discriminative weight?",
         "options": [
-          "Because the term frequency for common words is always set to zero",
-          "Because its Inverse Document Frequency, calculated as log(N / df(t)), approaches or equals zero when the term appears in all N documents",
-          "Because such terms are automatically removed before tokenization occurs",
-          "Because TF-IDF only evaluates the first sentence of each document"
+          "Because its term frequency is divided by the total number of terms in the corpus",
+          "Because its inverse document frequency, log(N / df(t)), equals zero",
+          "Because its inverse document frequency grows with every document that contains it",
+          "Because its term frequency is counted only once for each document in the corpus"
         ],
         "correct": 1,
         "explain": "IDF is calculated as log(N / df(t)); when a term appears in every document (df(t) = N), the ratio is 1 and log(1) = 0, so the term carries no discriminative TF-IDF weight even if it's frequent."
@@ -622,10 +622,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What machine learning technique represents text tokens as a vector of word frequencies while ignoring grammar and word order?",
         "options": [
-          "Vision transformer patch embedding",
+          "Word2Vec embeddings",
           "Bag-of-words",
           "Positional encoding",
-          "Beam search decoding"
+          "Part-of-speech tagging"
         ],
         "correct": 1,
         "explain": "Bag-of-words is a feature extraction technique that represents text as a vector of word frequencies or occurrences, ignoring grammar and order, and is commonly paired with classifiers like Naive Bayes."
@@ -635,10 +635,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "TextRank models a document as a graph in which sentences are nodes and edges are weighted by similarity. What is this algorithm most commonly used for?",
         "options": [
-          "Converting speech audio into phonemes",
-          "Encrypting personally identifiable information found in the highest-ranked nodes",
-          "Extractive text summarization, by selecting the highest-ranked sentences",
-          "Generating new images from a text prompt"
+          "Sentiment analysis, by averaging the score of each connected sentence",
+          "Named entity recognition, by linking sentences that mention the same name",
+          "Extractive summarization, by selecting the highest-ranked sentences",
+          "Language detection, by comparing each sentence with a reference text"
         ],
         "correct": 2,
         "explain": "TextRank applies a PageRank-like approach to rank sentences by importance based on their similarity to other sentences, and the highest-ranked sentences are extracted to form a summary."
@@ -660,10 +660,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What distinguishes 'extractive' summarization from 'abstractive' summarization?",
         "options": [
-          "Extractive summarization always produces a longer result than the original document, while abstractive summarization only ever removes sentences from the source",
-          "Extractive summarization can only be performed on images, not text",
-          "Extractive summarization selects a subset of the original sentences, while abstractive summarization generates new language to summarize the source",
-          "Abstractive summarization never uses AI models"
+          "Extractive summarization writes new sentences about the source, while abstractive summarization copies the key sentences",
+          "Extractive summarization returns a list of key terms, while abstractive summarization returns the named entities",
+          "Extractive summarization selects sentences from the source, while abstractive summarization writes new text",
+          "Extractive summarization works on a single document, while abstractive summarization needs a set of related documents"
         ],
         "correct": 2,
         "explain": "Extractive summarization selects existing sentences from the document with no new text generated, while abstractive summarization uses semantic modeling to generate new language that summarizes key themes."
@@ -679,17 +679,17 @@ const EXAMS = {
           "All three pairs have identical similarity"
         ],
         "correct": 2,
-        "explain": "Calculating cosine similarity for each pair in the module's worked example gives dog/cat ≈ 0.992, dog/tree ≈ 0.333, and cat/tree ≈ 0.452 — dog and cat are by far the most semantically similar, while tree is the clear outlier."
+        "explain": "The cosine similarity is about 0.99 for dog and cat, 0.33 for dog and tree, and 0.45 for cat and tree. Dog and cat point in almost the same direction, so they're the most similar."
       },
       {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "hard",
         "q": "Using vector arithmetic on word embeddings where dog + young = puppy, what would you expect kitten - young to approximately equal?",
         "options": [
-          "ball",
+          "foal",
           "dog",
           "cat",
-          "tree"
+          "puppy"
         ],
         "correct": 2,
         "explain": "Because the 'young' vector encodes the semantic shift from an adult animal to its young counterpart, subtracting it from 'kitten' reverses that shift and approximates the vector for 'cat'."
@@ -697,15 +697,15 @@ const EXAMS = {
       {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "medium",
-        "q": "Which vector-based technique became common for encoding text tokens as dense numeric vectors before the rise of attention-based contextual embeddings?",
+        "q": "Which techniques became common for encoding text tokens as dense numeric vectors before the rise of attention-based contextual embeddings?",
         "options": [
           "Word2Vec and GloVe",
-          "Semantic segmentation and object detection",
-          "OCR and MFCC extraction",
-          "Beam search and greedy decoding"
+          "TF-IDF and bag-of-words",
+          "Stemming and lemmatization",
+          "Beam search and language modeling"
         ],
         "correct": 0,
-        "explain": "The module identifies Word2Vec and GloVe as early techniques that represented text tokens as dense vectors, later advanced by attention-based contextualized embeddings such as those in the GPT family."
+        "explain": "Word2Vec and GloVe represent text tokens as dense vectors, and were later improved on by attention-based contextual embeddings. TF-IDF and bag-of-words produce sparse vectors based on word counts."
       },
       {
         "domain": "Identify AI concepts and capabilities",
@@ -713,9 +713,9 @@ const EXAMS = {
         "q": "What is the fundamental difference between speech recognition and speech synthesis?",
         "options": [
           "Speech recognition converts speech to text, while speech synthesis converts text to speech",
-          "There is no meaningful difference; they are the same capability",
-          "Speech recognition only works with recorded audio files, never live microphones, unlike synthesis",
-          "Speech synthesis is used exclusively for translating between languages"
+          "Speech recognition identifies who is speaking, while speech synthesis converts speech to text",
+          "Speech recognition converts text to speech, while speech synthesis translates it into other languages",
+          "Speech recognition detects the spoken language, while speech synthesis removes background noise"
         ],
         "correct": 0,
         "explain": "Speech recognition (speech-to-text) is the ability of AI to interpret spoken language, while speech synthesis (text-to-speech) is the ability to vocalize text as spoken language."
@@ -723,12 +723,12 @@ const EXAMS = {
       {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "medium",
-        "q": "According to the AI speech module, roughly what sampling rate is typically used for speech recognition audio capture, and why?",
+        "q": "What sampling rate is typically used to capture audio for speech recognition, and why?",
         "options": [
-          "192 kHz, matching professional studio recording standards",
-          "1 kHz, to minimize file size at the cost of all clarity",
-          "There is no standard sampling rate for speech applications, since recognition accuracy doesn't depend on audio clarity at all",
-          "8 kHz to 16 kHz, because it balances clarity and processing efficiency for speech (versus 44.1 kHz for music)"
+          "96 kHz to 192 kHz, because it keeps the detail needed for studio editing",
+          "1 kHz to 2 kHz, because it keeps audio files as small as possible",
+          "44.1 kHz to 48 kHz, because speech needs the same detail as music",
+          "8 kHz to 16 kHz, because it balances clarity and processing efficiency"
         ],
         "correct": 3,
         "explain": "Speech recognition typically samples audio at 8 kHz to 16 kHz to balance clarity and efficiency, while higher rates like 44.1 kHz (used for music) capture more detail but require more processing."
@@ -738,10 +738,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "What do Mel-Frequency Cepstral Coefficients (MFCCs) represent in a speech recognition pipeline?",
         "options": [
-          "The pitch contour used to generate expressive text-to-speech output, stored as a set of numbers for each sentence in a voice model",
-          "The confidence score assigned to a recognized phoneme",
-          "A compact set of numbers (often 13 coefficients) that summarize the spectral shape of each audio frame, mimicking human hearing",
-          "The final transcribed text output by the decoder"
+          "The pitch and duration values that tell a synthesis model how each word should be spoken",
+          "The probability that each audio frame matches one of the phonemes in the target language",
+          "A compact set of numbers that summarizes the spectral shape of each audio frame",
+          "The list of candidate transcriptions that the decoder ranks before it returns the text"
         ],
         "correct": 2,
         "explain": "MFCC is a feature extraction technique that compresses each short audio frame into a small set of coefficients (often 13) that summarize spectral shape, emphasizing frequencies important to human speech perception."
@@ -751,10 +751,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In speech recognition, what is a 'phoneme'?",
         "options": [
-          "A single MFCC coefficient",
-          "The confidence score of a decoded word",
-          "The smallest unit of sound that distinguishes words, such as the three sounds that make up the word 'cat'",
-          "A complete transcribed sentence"
+          "The shortest audio frame that is analyzed in the pre-processing stage",
+          "The smallest written unit of a language, such as a single letter or symbol",
+          "The smallest unit of sound that distinguishes one word from another",
+          "The smallest unit of meaning in a language, such as a prefix or a suffix"
         ],
         "correct": 2,
         "explain": "Phonemes are the smallest units of sound that distinguish words; English uses about 44 phonemes, and 'cat' comprises three of them: /k/, /æ/, and /t/."
@@ -764,10 +764,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Why can't an acoustic model alone reliably distinguish between the words 'their' and 'there' in speech recognition?",
         "options": [
-          "Because acoustic models cannot process homophones under any circumstances, so the words are dropped from the transcript before decoding",
-          "Because the two words share identical phonemes, so a language model is needed to resolve the ambiguity using vocabulary and grammar",
-          "Because only text-to-speech systems handle homophones",
-          "Because 'their' and 'there' are not part of the English phoneme set"
+          "Because the two words have different phonemes, so the model needs a higher sampling rate to tell them apart",
+          "Because the two words share the same phonemes, so a language model is needed to resolve the ambiguity",
+          "Because the two words are too short, so the model needs punctuation to find where each one starts and ends",
+          "Because the two words are often stressed differently, so a prosody model is needed to compare the intonation"
         ],
         "correct": 1,
         "explain": "Phoneme predictions alone don't guarantee accurate transcription; a language model resolves ambiguity between words like 'their' and 'there' that share identical phonemes by applying knowledge of grammar and common patterns."
@@ -777,10 +777,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "What does the 'beam search' decoding technique do in a speech recognition pipeline?",
         "options": [
-          "It converts raw audio samples directly into MFCC coefficients and keeps only the strongest frames at each step",
-          "It compresses the final audio output to reduce file size",
-          "It generates synthetic training data for acoustic models",
-          "It maintains a shortlist of top-scoring partial transcriptions and extends the best candidates at each step"
+          "It converts each audio frame into coefficients and keeps only the strongest frequencies",
+          "It formats the finished transcript by adding punctuation, capital letters, and numbers",
+          "It picks the single most probable word at each step and never looks at the alternatives",
+          "It keeps a shortlist of the best partial transcriptions and extends them at each step"
         ],
         "correct": 3,
         "explain": "Beam search maintains a shortlist (the 'beam') of top-scoring partial transcriptions, extending each with the next most likely word and pruning low-scoring paths at every step."
@@ -791,8 +791,8 @@ const EXAMS = {
         "type": "multi",
         "q": "Which two of the following are examples of post-processing tasks applied to raw speech recognition output? (Select two.)",
         "options": [
-          "Fourier transform of the audio frame",
-          "Positional encoding of tokens",
+          "Extraction of MFCC features",
+          "Prediction of phoneme probabilities",
           "Punctuation restoration",
           "Capitalization correction"
         ],
@@ -800,7 +800,7 @@ const EXAMS = {
           2,
           3
         ],
-        "explain": "Post-processing refines the decoder's raw text and includes tasks like capitalization, punctuation restoration, number formatting, and inverse text normalization — not audio-domain steps like Fourier transforms."
+        "explain": "Post-processing refines the decoder's raw text and includes tasks like capitalization, punctuation restoration, number formatting, and inverse text normalization. MFCC extraction and phoneme prediction happen earlier, before the decoder produces any text."
       },
       {
         "domain": "Identify AI concepts and capabilities",
@@ -822,10 +822,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is grapheme-to-phoneme (G2P) conversion used for in speech synthesis?",
         "options": [
-          "Compressing an image before it's analyzed by a vision model",
-          "Converting audio waveforms back into written transcripts",
-          "Assigning a confidence score to an OCR-extracted field",
-          "Mapping written letters to their pronunciation sounds, since English spelling doesn't reliably indicate pronunciation"
+          "Predicting the pitch, pauses, and emphasis for each sentence in the text",
+          "Expanding numbers and abbreviations in the text into full spoken words",
+          "Turning a mel-spectrogram into the audio waveform that users will hear",
+          "Mapping written letters to the sounds that make up their pronunciation"
         ],
         "correct": 3,
         "explain": "G2P conversion maps written graphemes to phonemes; it's needed because English spelling is inconsistent, as shown by 'though', 'through', and 'cough' all containing 'ough' but sounding completely different."
@@ -836,25 +836,25 @@ const EXAMS = {
         "q": "In speech synthesis, what does 'prosody' refer to?",
         "options": [
           "The rhythm, stress, and intonation patterns that make speech sound natural",
-          "The written text before it is normalized",
-          "The confidence score of a recognized phoneme",
-          "The list of supported languages for a voice, along with their regional accents"
+          "The expansion of numbers and abbreviations into the full form that is spoken",
+          "The mapping of written letters to the sounds used to pronounce them",
+          "The conversion of a mel-spectrogram into a playable audio waveform"
         ],
         "correct": 0,
-        "explain": "Prosody encompasses pitch contours, duration, intensity, pauses, and stress patterns — the elements that determine how words are said rather than simply which sounds are produced."
+        "explain": "Prosody covers pitch, duration, intensity, pauses, and stress patterns. These elements determine how words are said, rather than which sounds are produced."
       },
       {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "medium",
         "q": "What role do neural vocoders such as WaveNet and HiFi-GAN play in speech synthesis?",
         "options": [
-          "They classify an image into a category label",
-          "They translate spoken audio into a different language",
-          "They convert mel-spectrograms into raw audio waveforms to produce the final synthesized speech",
-          "They detect personally identifiable information in a transcript before it's read aloud by a voice"
+          "They expand numbers and abbreviations in the text into spoken words",
+          "They predict the pitch and duration of each phoneme in a sentence",
+          "They convert mel-spectrograms into the final audio waveform",
+          "They map each written word to the phonemes used to pronounce it"
         ],
         "correct": 2,
-        "explain": "Neural vocoders convert mel-spectrograms (generated by an acoustic model) into raw audio waveforms; the module notes a vocoder essentially performs the inverse of what speech recognition does."
+        "explain": "Neural vocoders convert mel-spectrograms, which an acoustic model generates, into raw audio waveforms."
       },
       {
         "domain": "Identify AI concepts and capabilities",
@@ -874,10 +874,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "In computer vision, what is 'object detection' used for?",
         "options": [
-          "Identifying the location of specific objects in an image using bounding boxes",
-          "Classifying individual pixels by the object they belong to, without locating any of the objects",
-          "Generating a brand-new image from a text description",
-          "Predicting a single overall label for the entire image"
+          "Locating specific objects in an image by using bounding boxes",
+          "Assigning each individual pixel in an image to an object class",
+          "Creating a new image of an object based on a text description",
+          "Predicting one label that describes the subject of a whole image"
         ],
         "correct": 0,
         "explain": "Object detection models examine regions of an image to find individual objects and their locations, indicated by the coordinates of a bounding box, unlike image classification which predicts one label for the whole image."
@@ -887,10 +887,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "How does semantic segmentation differ from basic object detection?",
         "options": [
-          "Semantic segmentation can only be applied to grayscale images",
-          "Semantic segmentation is only used for audio processing",
-          "Semantic segmentation predicts a single label for an entire image with no localization, rather than drawing a bounding box around each object",
-          "Semantic segmentation classifies individual pixels according to the object they belong to, rather than just drawing a bounding box"
+          "It predicts one label for the whole image rather than locating each object",
+          "It reads the text in an image rather than identifying the objects in it",
+          "It draws a tighter bounding box around each object rather than a loose one",
+          "It classifies individual pixels by object rather than drawing a bounding box"
         ],
         "correct": 3,
         "explain": "Semantic segmentation is a more sophisticated form of object detection where a model classifies individual pixels based on the object they belong to, producing a more precise location than a bounding box."
@@ -900,10 +900,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "In a digital color image, how are pixel values typically represented?",
         "options": [
-          "As a single grayscale channel only, with no color information possible in any digital image",
-          "As three channels of values representing red, green, and blue (RGB) color hues",
-          "As text strings describing each color by name",
-          "As a single value between -1 and 1 for the whole image"
+          "As one channel of values that range from black to white",
+          "As three channels of values for red, green, and blue",
+          "As two channels of values for brightness and contrast",
+          "As one channel that stores an object label for each pixel"
         ],
         "correct": 1,
         "explain": "Most digital images are multidimensional and consist of three channels representing red, green, and blue (RGB) hues, while a single layer of values represents a grayscale image (0=black to 255=white)."
@@ -913,23 +913,23 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What does a Laplace filter do when convolved across an image?",
         "options": [
-          "It extracts personally identifiable information from the image",
+          "It reduces the noise in the image by blurring it",
           "It highlights the edges of shapes in the image",
-          "It classifies the main subject of the image",
-          "It converts the image into an audio waveform"
+          "It converts the image from color to grayscale",
+          "It increases the resolution of the image"
         ],
         "correct": 1,
-        "explain": "A Laplace filter is a specific type of convolutional filter kernel used in the module's example that highlights the edges of objects in an image."
+        "explain": "A Laplace filter is a type of convolutional filter kernel that highlights the edges of objects in an image."
       },
       {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "hard",
         "q": "In a convolutional neural network (CNN) used for image classification, what is the purpose of the final output layer's softmax function?",
         "options": [
-          "To detect personally identifiable information in the image data",
+          "To extract edges, shapes, and textures from the input image",
           "To produce a probability value for each possible class label",
-          "To convert the image into MFCC coefficients",
-          "To generate a new image from random noise"
+          "To shrink the feature maps and keep the main features",
+          "To flatten the feature maps into a single list of values"
         ],
         "correct": 1,
         "explain": "The output layer uses a softmax or similar function to produce a result containing a probability value for each possible class, such as [0.2, 0.5, 0.3] for three fruit classes."
@@ -953,10 +953,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A vision transformer (ViT) processes an image differently from a language transformer processing text. What does the vision transformer extract instead of text-based tokens?",
         "options": [
-          "Named entities detected in an image caption, which are converted into linear vectors",
-          "TF-IDF scores for each pixel",
-          "Audio waveforms sampled at 16 kHz",
-          "Patches of pixel values from the image, which are converted into linear vectors"
+          "Named entities from the image caption, which are converted into tokens",
+          "Objects from the image, which are converted into bounding box coordinates",
+          "Edges from the image, which are converted into a set of grayscale masks",
+          "Patches of pixel values from the image, which are converted into vectors"
         ],
         "correct": 3,
         "explain": "Instead of encoding text-based tokens, a vision transformer extracts patches of pixel values from the image and generates a linear vector from the pixel values, using the same attention technique as language models."
@@ -966,10 +966,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What technique allows a multimodal model to combine embeddings from a language transformer and a vision transformer into a single unified representation?",
         "options": [
-          "Stop word removal",
+          "Hybrid search",
           "Cross-model attention",
-          "TF-IDF weighting",
-          "Beam search decoding"
+          "Masked attention",
+          "Positional encoding"
         ],
         "correct": 1,
         "explain": "When training data includes images with text descriptions, cross-model attention combines the encoders from a language transformer and a vision transformer to define a unified spatial representation of the embeddings."
@@ -979,10 +979,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Most modern image-generation models use a technique called diffusion. How does this process work?",
         "options": [
-          "Directly copying pixels from a database of existing images that match the prompt, then blending them at each step",
-          "Starting with random pixel values and iteratively removing 'noise' to build structure matching the prompt",
-          "Applying stemming and lemmatization to the prompt text",
-          "Converting the prompt into MFCC coefficients before rendering"
+          "It finds existing images that match the prompt and blends them together in steps",
+          "It starts with random pixels and removes noise in steps until it matches the prompt",
+          "It starts with a low-resolution image and adds sharper pixels until it fits the size",
+          "It draws the image from left to right and predicts each new pixel from the ones before"
         ],
         "correct": 1,
         "explain": "In diffusion, the image is created iteratively, starting with a random set of pixel values and removing noise to create structure, comparing the result to the prompt at each iteration until a final image is produced."
@@ -990,12 +990,12 @@ const EXAMS = {
       {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "medium",
-        "q": "According to the module, what additional factors does video generation need to consider beyond what image generation considers?",
+        "q": "What does video generation need to consider beyond what image generation considers?",
         "options": [
-          "The physical behavior of objects and the temporal progression of activity over time",
-          "The number of pixels in a single static frame and the resolution of each image over time",
-          "The cost of the Azure subscription used",
-          "Only the file size of the final output"
+          "How objects behave physically and how activity progresses over time",
+          "How many pixels are in each frame and which colors they should have",
+          "How closely the visual features match the language used in the prompt",
+          "How the noise is removed from the random pixels to create structure"
         ],
         "correct": 0,
         "explain": "Video generation uses the same technique as image generation to associate visual features with language, but must also account for physical behavior of objects (like feet staying on the ground) and logical temporal progression."
@@ -1005,10 +1005,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is the basis for most document analysis solutions that need to extract text from scanned images?",
         "options": [
-          "TF-IDF scoring",
+          "Object detection with bounding boxes",
           "Optical character recognition (OCR)",
-          "Speech synthesis",
-          "Semantic segmentation"
+          "Image classification by document type",
+          "Semantic segmentation of each page"
         ],
         "correct": 1,
         "explain": "The basis for most document analysis solutions is optical character recognition (OCR), a computer vision technology that identifies the location of text in an image."
@@ -1018,10 +1018,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Beyond simply recognizing characters, what additional capability does an information extraction solution need to turn OCR output into usable business data?",
         "options": [
-          "A tool that redacts every extracted value automatically",
-          "A model that converts extracted text into an audio file",
-          "An analytical model that can interpret individual values and map them to specific fields",
-          "A model that detects the primary language of the extracted text only, without interpreting any values"
+          "A translation model that converts the extracted text into another language",
+          "A speech model that reads the extracted text aloud for accessibility",
+          "An analytical model that interprets values and maps them to specific fields",
+          "A generative model that writes a short summary of the extracted text"
         ],
         "correct": 2,
         "explain": "OCR is often combined with an analytical model that can interpret individual values in a document and extract specific fields, such as matching receipt text to fields in an expense claim."
@@ -1030,28 +1030,28 @@ const EXAMS = {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "easy",
         "type": "multi",
-        "q": "Which two of the following are given as example scenarios for AI-based data and insight extraction? (Select two.)",
+        "q": "Which two of the following are examples of AI-based data and insight extraction? (Select two.)",
         "options": [
           "Automated processing of expense claim forms",
-          "Real-time translation of a live video call",
-          "Generating brand-new marketing images from text prompts",
+          "Live translation of a video call with a customer",
+          "Creation of marketing images from text prompts",
           "Large-scale digitization of paper census records"
         ],
         "correct": [
           0,
           3
         ],
-        "explain": "The module lists automated form processing (like expense claims) and large-scale digitization of paper records (like census archives) as example information extraction scenarios, distinct from translation or image generation."
+        "explain": "Automated form processing and large-scale digitization of paper records both extract information from existing content. Live translation and image creation are speech and generative AI scenarios."
       },
       {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "medium",
-        "q": "According to the module on generative AI, what limitation of large language models does retrieval augmented generation (RAG) primarily address?",
+        "q": "Which limitation of large language models does retrieval augmented generation (RAG) primarily address?",
         "options": [
-          "The model's inability to run on cloud infrastructure",
-          "The model's inability to generate any natural language text",
-          "The model's inability to access information that wasn't part of its training data",
-          "The model's inability to accept more than one prompt per session without being restarted"
+          "They can't keep the earlier messages of a long conversation in the context window",
+          "They can't respond fast enough for apps with a high volume of requests",
+          "They can't access information that wasn't part of their training data",
+          "They can't return output in a structured format such as JSON or a table"
         ],
         "correct": 2,
         "explain": "RAG adds context by retrieving relevant information (such as documents) and including it in the prompt, addressing the fact that a model's training data doesn't include every piece of information an application might need."
@@ -1059,25 +1059,25 @@ const EXAMS = {
       {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "hard",
-        "q": "A language model gives a confident-sounding answer to a factual question, but the answer turns out to be incorrect and isn't backed by any specific source. Which limitation of language models does this illustrate?",
+        "q": "A language model gives a confident answer to a factual question, but the answer is wrong and no source backs it up. Which limitation of language models does this illustrate?",
         "options": [
-          "Positional encoding",
-          "Semantic segmentation",
-          "Tokenization",
+          "Context window size",
+          "Token limits",
+          "Inference latency",
           "Verifiability"
         ],
         "correct": 3,
-        "explain": "Verifiability is the limitation that a model can generate a confident response that isn't supported by a reliable source — one of the reasons RAG-style grounding is used."
+        "explain": "Verifiability is the limitation that a model can generate a confident response that isn't supported by a reliable source. It's one of the reasons why RAG is used to ground answers."
       },
       {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "medium",
         "q": "What is meant by a 'grounded response' in the context of retrieval augmented generation?",
         "options": [
-          "A response whose answer is based on supplied source content, often with citations back to that content",
-          "A response generated entirely without any prompt",
-          "A response that only contains numeric data",
-          "A response generated using masked attention exclusively, often with no source content supplied to it at all"
+          "A response that is based on supplied source content, often with citations",
+          "A response that is checked by a person before it's shown to the end user",
+          "A response that follows the tone and format set in the system prompt",
+          "A response that is generated from the model's training data alone"
         ],
         "correct": 0,
         "explain": "A grounded response is described as an answer based on supplied source content, and a RAG application can return citations or links so the user can inspect that content."
@@ -1087,13 +1087,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "When an organization's policy documents change, how does a RAG-based application typically stay up to date?",
         "options": [
-          "Nothing needs to change, because RAG applications ignore document updates",
-          "The documentation and its search index are updated, without needing to retrain the underlying model",
-          "The application must be rebuilt from scratch with a new model",
-          "The model's learned parameters are automatically retrained every time a document changes in the index"
+          "The model is fine-tuned on the changed documents each time a new version is published",
+          "The documents and their search index are updated, without retraining the model",
+          "The system prompt is extended with the full text of each document that has changed",
+          "The embedding model is replaced, so that the new documents can be understood"
         ],
         "correct": 1,
-        "explain": "RAG doesn't change the language model's learned parameters — it supplies relevant knowledge at run time, so updating the documentation and its index keeps answers current without retraining the model."
+        "explain": "RAG supplies relevant knowledge at run time and doesn't change what the language model learned. Updating the documents and their index keeps answers current without retraining."
       },
       {
         "domain": "Identify AI concepts and capabilities",
@@ -1113,10 +1113,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is a key tradeoff to consider when deciding how large to make each chunk in a RAG solution?",
         "options": [
-          "Smaller chunks always eliminate the need for an embedding model",
-          "Larger chunks always improve accuracy with no downside",
-          "Chunks that are too large can include irrelevant information and consume more of the model's context window, while chunks that are too small can lose important surrounding context",
-          "Chunk size has no effect on RAG performance"
+          "Large chunks can lose surrounding context, while small chunks can include irrelevant information and fill the context window",
+          "Large chunks can only be searched by keyword, while small chunks can only be searched by comparing embedding vectors",
+          "Large chunks can include irrelevant information and fill the context window, while small chunks can lose surrounding context",
+          "Large chunks need a larger embedding model to be trained, while small chunks can be indexed without any embeddings"
         ],
         "correct": 2,
         "explain": "Chunking involves a tradeoff: chunks too large can contain irrelevant information and consume more context window, while chunks too small can separate a statement from headings or definitions needed to understand it."
@@ -1126,9 +1126,9 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which type of search combines both keyword search and vector search in a RAG solution's index?",
         "options": [
-          "Linear search",
-          "Beam search",
-          "Grid search",
+          "Semantic ranking",
+          "Full-text search",
+          "Similarity search",
           "Hybrid search"
         ],
         "correct": 3,
@@ -1137,38 +1137,38 @@ const EXAMS = {
       {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "hard",
-        "q": "When evaluating retrieval quality in a RAG solution, which of the following is explicitly listed as something to assess?",
+        "q": "You evaluate the retrieval quality of a RAG solution, separately from the generated answers. What should you assess?",
         "options": [
-          "Whether the image resolution exceeds 1080p",
-          "Whether the model's temperature setting is above 0.5",
+          "Whether the answers are written in a fluent and natural style",
+          "Whether the answers fully address what the user asked",
           "Whether the strongest results are ranked ahead of weaker ones",
-          "Whether the audio sampling rate is 16 kHz for each of the retrieved results"
+          "Whether the answers follow the tone set in the system prompt"
         ],
         "correct": 2,
-        "explain": "Retrieval evaluation considers relevance, coverage, ranking (are the strongest results placed ahead of weaker ones), and security/freshness of the content — not audio or image settings, which are unrelated to text retrieval."
+        "explain": "Retrieval evaluation looks at relevance, coverage, ranking, and the security and freshness of the content. Fluency, completeness, and tone are qualities of the generated answer."
       },
       {
         "domain": "Identify AI concepts and capabilities",
         "difficulty": "medium",
         "q": "What does 'groundedness' measure when evaluating a RAG solution's generated response?",
         "options": [
-          "Whether the response includes an image",
-          "Whether each claim in the response is supported by the retrieved content",
-          "Whether the response was generated faster than one second after retrieval",
-          "Whether the response uses fewer than 100 tokens"
+          "Whether the response is relevant to the question that the user asked",
+          "Whether the claims in the response are supported by the retrieved content",
+          "Whether the response is written in fluent and grammatically correct text",
+          "Whether the response matches the wording of a human-written sample answer"
         ],
         "correct": 1,
-        "explain": "Groundedness asks whether each claim in the generated response is supported by the retrieved content — a key generation-evaluation criterion alongside relevance, completeness, and citation quality."
+        "explain": "Groundedness asks whether each claim in the response is supported by the retrieved content. Relevance, fluency, and similarity are separate evaluation criteria."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "easy",
         "q": "What does it mean for an AI application to be described as 'model-powered'?",
         "options": [
-          "It never changes behavior after it's deployed",
-          "It uses trained models to process inputs and generate outputs such as text, images, or decisions",
-          "It can only run on a user's local device with no cloud connection, and never calls a hosted model",
-          "It requires no training data of any kind"
+          "It follows rules that developers write by hand to turn inputs into outputs",
+          "It uses trained models to turn inputs into outputs such as text or decisions",
+          "It stores its inputs and outputs in a data model with related tables",
+          "It runs on hardware that is designed to train large models from scratch"
         ],
         "correct": 1,
         "explain": "AI applications are described as model-powered because they use trained models to process inputs and generate outputs, and as dynamic because they can improve over time through retraining or fine-tuning."
@@ -1178,10 +1178,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "In the context of AI applications, what does 'inference' mean?",
         "options": [
-          "The process of converting a resource group into a subscription",
+          "The model adjusting its weights based on labeled examples",
           "The model applying what it learned during training to new input",
-          "The process of labeling training data by hand before a model is trained on it",
-          "The process of billing an Azure subscription"
+          "The model being tested against a benchmark before its release",
+          "The model being packaged and published to a secure endpoint"
         ],
         "correct": 1,
         "explain": "When you interact with an AI application, the model performs inference, meaning it applies what it learned during training to new input."
@@ -1191,10 +1191,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which four categories does Azure provide as its core services for building cloud applications?",
         "options": [
-          "Storage, Billing, Marketing, and Compute",
+          "Compute, Storage, Billing, and Marketplace",
           "Compute, Storage, Networking, and App Services",
-          "Networking, Hosting, Training, and Licensing",
-          "Compute, Marketing, Sales, and Networking"
+          "Networking, Identity, Training, and Licensing",
+          "Storage, Databases, Analytics, and Support Plans"
         ],
         "correct": 1,
         "explain": "Azure provides four core categories of services: Compute (running workloads), Storage (saving and managing data), Networking (connecting resources), and App Services (ready-made hosting platforms)."
@@ -1204,10 +1204,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In Azure's organizational structure, what is a 'tenant'?",
         "options": [
-          "A billing container tied to a payment method",
-          "A folder used to group related resources",
-          "An organization's dedicated and secure home base and identity in Microsoft's cloud",
-          "An individual service instance such as a storage account, created in Microsoft's cloud by an organization"
+          "A billing container that is tied to an organization's payment method",
+          "A folder that groups related resources so they can be managed together",
+          "An organization's dedicated and secure home base in Microsoft's cloud",
+          "A geographic area with one or more datacenters that host resources"
         ],
         "correct": 2,
         "explain": "An Azure tenant is described as an organization's home base and identity in Microsoft's cloud, a dedicated and secure space where the organization's users, groups, and resources live."
@@ -1217,10 +1217,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the relationship between an Azure subscription and a resource group?",
         "options": [
-          "A resource group is used only for billing, never for organizing resources, while a subscription is a folder that holds related resources",
-          "A subscription is a billing container that can contain multiple resource groups, which are folders that hold related resources",
-          "A resource group can contain many subscriptions",
-          "A subscription and a resource group are the same thing"
+          "A resource group is a billing container that can hold many subscriptions, which are folders of resources",
+          "A subscription is a billing container that can hold many resource groups, which are folders of resources",
+          "A subscription is a folder of resources that belongs to one resource group, which sets the region",
+          "A resource group is an identity boundary that links one subscription to the users of an organization"
         ],
         "correct": 1,
         "explain": "An Azure subscription is a billing container for cloud resources, and one subscription can have multiple resource groups, which are folders that hold related resources so they can be managed together."
@@ -1230,10 +1230,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is an Azure resource?",
         "options": [
-          "A synonym for a tenant",
-          "A synonym for an Azure subscription",
-          "Any individual service or object you create in Azure, such as a storage account, database, or Foundry resource",
-          "A billing document generated monthly"
+          "The dedicated space where an organization's users and groups are managed",
+          "The agreement that links the services you use to a payment method",
+          "Any service or object you create in Azure, such as a storage account",
+          "The geographic location where the data of your services is stored"
         ],
         "correct": 2,
         "explain": "An Azure resource is any individual service or object you create in Azure, each with a resource type, configuration settings, a unique name and ID, and optional access controls."
@@ -1243,10 +1243,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Why might a developer choose to create Azure resources programmatically instead of through the Azure portal?",
         "options": [
-          "Because the Azure portal cannot create any AI-related resources",
-          "Because programmatic creation is required before any resource can be deleted from an Azure environment",
-          "Because the Azure CLI is the only way to view billing information",
-          "To repeat the same setup reliably across environments, automate deployments, and reduce manual errors"
+          "To create resource types that the portal can't show in its marketplace",
+          "To avoid the role assignments that the portal needs for each new resource",
+          "To pay a lower rate than for resources that are created in the portal",
+          "To repeat the same setup across environments and reduce manual errors"
         ],
         "correct": 3,
         "explain": "Creating resources programmatically using code or scripts is useful for repeating the same setup across environments, automating deployments, and reducing manual errors, especially for larger AI applications."
@@ -1256,10 +1256,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the difference between a 'secret' and a 'key' in the context of securing an Azure AI application?",
         "options": [
-          "A secret can only be a password, never an API credential",
-          "A key is a synonym for a resource group",
-          "A secret is always stored in application code, while a key is never stored anywhere and is generated fresh for each request that is made to an endpoint by the app",
-          "A secret is any sensitive value an application must keep hidden, while a key is a specific type of secret that authenticates a request to an endpoint"
+          "A secret is a public identifier of an app, while a key is the private password that belongs to it",
+          "A secret is used to encrypt data at rest, while a key is used to encrypt data while it's in transit",
+          "A secret is a type of key that only works for databases, while a key works for any Azure service",
+          "A secret is any sensitive value to keep hidden, while a key is a secret that authenticates a request"
         ],
         "correct": 3,
         "explain": "A secret is any sensitive value that grants access to a system, service, or data (such as API keys, connection strings, or tokens), while a key is specifically a long, randomly generated string that authenticates a request when calling an endpoint."
@@ -1270,22 +1270,22 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Put the following steps of an AI chatbot securely calling a model endpoint in the correct order.",
         "items": [
-          "The application calls the model's endpoint",
-          "The request includes a key to authenticate the call",
           "The key is stored in Azure Key Vault as a secret",
-          "The application retrieves the secret at runtime using a secure method such as managed identity"
+          "The application authenticates to Key Vault with its managed identity",
+          "The application retrieves the secret at runtime",
+          "The application calls the model's endpoint with the key in the request"
         ],
-        "explain": "The described flow is: the app calls the endpoint, the request includes an authenticating key, that key lives in Azure Key Vault as a secret, and the app retrieves it securely at runtime via managed identity rather than hardcoding it."
+        "explain": "The key is stored in Key Vault first, so it never has to appear in code. At runtime the app uses its managed identity to get the secret, and then sends the key with its request to the endpoint."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
         "q": "What is the main difference between Azure Kubernetes Service (AKS) and Azure App Service for hosting AI applications?",
         "options": [
-          "AKS orchestrates large numbers of containers, while App Service hosts web applications, APIs, and background jobs",
-          "AKS is used only for storage of containers, while App Service is used only for networking between web applications and APIs",
-          "App Service can only run on-premises, never in the cloud",
-          "AKS and App Service are two names for the exact same underlying service"
+          "AKS orchestrates large numbers of containers, while App Service hosts web apps, APIs, and background jobs",
+          "AKS hosts web apps and APIs without containers, while App Service orchestrates large container clusters",
+          "AKS stores container images for later use, while App Service runs the containers from those images",
+          "AKS runs short pieces of code when an event occurs, while App Service runs virtual machines you manage"
         ],
         "correct": 0,
         "explain": "AKS orchestrates, or manages, a large number of containers holding what your code needs to run, while Azure App Service hosts web applications, APIs, and background jobs."
@@ -1295,10 +1295,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is the difference between 'scaling out' and 'scaling up' an application?",
         "options": [
-          "Scaling out only applies to storage accounts",
-          "Scaling out and scaling up mean exactly the same thing",
-          "Scaling out adds more instances (horizontal), while scaling up increases CPU or memory on an existing instance (vertical)",
-          "Scaling up always requires deleting the current resource group"
+          "Scaling out moves an app to another region, while scaling up adds more instances in one region",
+          "Scaling out increases CPU or memory on an instance, while scaling up adds more instances",
+          "Scaling out adds more instances, while scaling up increases CPU or memory on an instance",
+          "Scaling out adds storage for the app's data, while scaling up adds network bandwidth"
         ],
         "correct": 2,
         "explain": "Scaling out (horizontal) adds more instances, while scaling up (vertical) increases CPU or memory on the existing instance; cloud platforms like Azure can automate either based on metrics."
@@ -1306,25 +1306,25 @@ const EXAMS = {
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "easy",
-        "q": "What is Microsoft Foundry, as described in the Azure AI application development module?",
+        "q": "What is Microsoft Foundry?",
         "options": [
-          "A programming language used exclusively for speech synthesis",
-          "A single Azure storage account type used only for images",
-          "A billing tool used to estimate Azure subscription costs for running AI agents securely",
-          "An enterprise-grade platform for developing and operating AI agents securely on Azure"
+          "A low-code platform for building business apps on Dataverse",
+          "An analytics platform for storing and reporting on company data",
+          "A governance platform for classifying and protecting sensitive data",
+          "A platform for developing and operating AI apps and agents on Azure"
         ],
         "correct": 3,
-        "explain": "Microsoft Foundry is described as an enterprise-grade platform for developing and operating AI agents securely on Azure, bringing together the AI capabilities needed for an application."
+        "explain": "Microsoft Foundry is an enterprise-grade platform for developing and operating AI apps and agents securely on Azure. The other options describe Power Apps, Microsoft Fabric, and Microsoft Purview."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
-        "q": "According to Microsoft Foundry's platform overview, what are the four elements Foundry brings together for developers?",
+        "q": "Which four elements does Microsoft Foundry bring together for developers who build AI solutions?",
         "options": [
-          "Speech, vision, language, and video only",
+          "Pipelines, notebooks, lakehouses, and reports",
           "Subscriptions, tenants, resource groups, and resources",
           "Models, agents, tools, and knowledge",
-          "Storage, networking, compute, and billing"
+          "Tables, forms, views, and business rules"
         ],
         "correct": 2,
         "explain": "Foundry offers the ability to choose from a wide range of models, use them to build agents, connect agents to tools, and integrate knowledge through Foundry IQ."
@@ -1334,10 +1334,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the relationship between a Foundry resource and a Foundry project?",
         "options": [
-          "A Foundry project is a billing construct with no development capabilities",
-          "A Foundry resource is the Azure resource providing model hosting and platform capabilities, while a Foundry project is a workspace inside that resource for building agents and evaluations",
-          "A Foundry project always contains multiple Foundry resources",
-          "A Foundry resource and a Foundry project are identical concepts with different names"
+          "A resource is a workspace for building agents, while a project is the Azure resource that hosts the models",
+          "A resource provides model hosting and platform capabilities, while a project is a workspace inside it",
+          "A resource holds the billing details, while a project is a separate Azure subscription linked to it",
+          "A resource stores files and indexes, while a project is the deployed endpoint that client apps call"
         ],
         "correct": 1,
         "explain": "A Foundry resource provides model hosting and platform capabilities (models, agent service, governance, monitoring), while a Foundry project is a workspace inside that resource where you build agents, evaluations, files, and vector indexes."
@@ -1347,13 +1347,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In the new Foundry portal interface, what does the 'Ask AI' agent helper do?",
         "options": [
-          "It uses specialized sub-agents to answer questions, explain model catalog capabilities, and help manage deployments and evaluations",
-          "It only functions within the classic Foundry portal UI",
-          "It replaces the need for an Azure subscription",
-          "It automatically deletes unused Foundry projects"
+          "It answers questions, explains models in the catalog, and helps with deployments and evaluations",
+          "It tests your own agents by sending them sample prompts and scoring each of the responses",
+          "It routes each prompt from your app to the model that offers the best balance of cost and quality",
+          "It scans prompts and responses in your app for harmful content and blocks them when needed"
         ],
         "correct": 0,
-        "explain": "The Ask AI experience in the new Foundry portal uses specialized sub-agents to guide users through documentation, explain model catalog capabilities, troubleshoot issues, and support evaluation workflows."
+        "explain": "Ask AI is a helper in the Foundry portal that guides users through documentation, explains models in the catalog, and supports troubleshooting and evaluation work."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
@@ -1390,10 +1390,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What does an API endpoint represent when working with a Foundry resource?",
         "options": [
-          "A local file stored only on the developer's computer",
-          "A visual dashboard showing billing information",
-          "The name of the Azure resource group containing the project that client code belongs to",
-          "A unique HTTP address that serves as a service entry point for client application code"
+          "A portal page where you can test prompts against a deployed model",
+          "A secret value that proves the identity of a client application",
+          "A code library that wraps requests for a programming language",
+          "A unique HTTP address that client application code can call"
         ],
         "correct": 3,
         "explain": "Foundry resources are accessed through an API endpoint, which has a unique HTTP address (similar to a website) intended for client application code rather than a human using a browser."
@@ -1403,10 +1403,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Why might a developer choose to use a software development kit (SDK) instead of calling REST endpoints directly?",
         "options": [
-          "SDKs can only be used with the classic Foundry portal",
-          "SDKs eliminate the need for an API key or authentication entirely",
-          "SDKs replace the need to deploy a model before use",
-          "SDKs abstract REST interfaces with code libraries for a preferred programming language, building the REST calls automatically"
+          "SDKs give access to models that can't be called through REST",
+          "SDKs remove the need to authenticate requests to the endpoint",
+          "SDKs run the model on the client, so no deployment is needed",
+          "SDKs wrap REST calls in code libraries for a chosen language"
         ],
         "correct": 3,
         "explain": "Most developers prefer to work with SDKs that abstract REST interfaces into code libraries for languages like Python, JavaScript, or C#, which build the underlying REST calls for you."
@@ -1414,25 +1414,25 @@ const EXAMS = {
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
-        "q": "In the Foundry model catalog, what is the key difference between models 'sold directly by Azure' and models 'from partners and the community'?",
+        "q": "In the Foundry model catalog, what is the key difference between models 'sold by Azure' and models 'from partners and community'?",
         "options": [
-          "Only community models can be deployed in a production environment",
-          "Models sold directly by Azure are hosted by Microsoft with enterprise SLAs and preconfigured security, while partner/community models support broader experimentation and specialized tasks",
-          "There is no practical difference between the two categories",
-          "Models sold directly by Azure cannot be evaluated using leaderboards"
+          "Models sold by Azure can only be used in the playground, while partner and community models can also be used in production",
+          "Models sold by Azure are hosted by Microsoft with enterprise SLAs, while partner and community models add specialized options",
+          "Models sold by Azure are all built by Microsoft, while partner and community models come from other companies",
+          "Models sold by Azure are free to use within a quota, while partner and community models are billed for each token"
         ],
         "correct": 1,
-        "explain": "Models sold directly by Azure are hosted by Microsoft with enterprise-grade SLAs, preconfigured security, and compliance alignment, while partner and community models support broader experimentation and specialized or domain-specific tasks."
+        "explain": "Microsoft hosts, evaluates, and sells models sold by Azure, and backs them with enterprise-grade SLAs, even when another provider built them. Partner and community models cover a wide range of specialized scenarios and industries."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "easy",
         "q": "What is a 'model family' in the Foundry model catalog?",
         "options": [
-          "A single specific deployed model instance",
-          "A billing tier applied to all Azure subscriptions",
-          "A group of related models that share the same underlying architecture or lineage but differ in size, capability, or version",
-          "A category of Azure storage accounts"
+          "A set of models from different providers that a router can choose from per prompt",
+          "A set of deployments in one project that share the same quota",
+          "A set of models that share an architecture or lineage but differ in size or version",
+          "A set of models that are benchmarked on the same dataset in a leaderboard"
         ],
         "correct": 2,
         "explain": "A model family refers to a group of related models that share the same underlying architecture or lineage, but differ in size, capability, specialization, or version."
@@ -1440,25 +1440,25 @@ const EXAMS = {
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
-        "q": "Which model is described as available to all Foundry users without registration, optimized for speed and low-latency inference in high-volume production workloads like customer support?",
+        "q": "A customer support chat must answer a high volume of simple questions in real time. Which type of model in Foundry fits this workload best?",
         "options": [
-          "GPT-5.x",
-          "GPT-4.1",
-          "Claude Opus 4.5",
-          "Sora 2"
+          "A reasoning model that is set to think deeply about each question",
+          "A fast, general-purpose chat model with low latency",
+          "An embedding model that turns each question into a vector",
+          "An image generation model that accepts text prompts"
         ],
         "correct": 1,
-        "explain": "GPT-4.1 is described as available to all Foundry users (unlike the GPT-5 family, which requires registration) and is optimized for speed, efficiency, and low-latency inference for real-time chat and customer support."
+        "explain": "Live customer support needs fast, efficient responses, so a low-latency chat model fits best. Deep reasoning adds latency and cost that simple questions don't need, and embedding and image models don't write chat answers."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
         "q": "What is a 'foundation model' in Microsoft Foundry?",
         "options": [
-          "A synonym for a Foundry resource",
-          "A model that can only run locally with no cloud dependency",
-          "A model exclusively used for video generation",
-          "A large, pretrained model that provides general language, reasoning, or multimodal capabilities out of the box and can be fine-tuned"
+          "A small model that is trained from scratch on the data of one company",
+          "A base prompt that sets the behavior of every agent in a project",
+          "A model that is limited to classifying text into fixed categories",
+          "A large, pretrained model with general capabilities that can be fine-tuned"
         ],
         "correct": 3,
         "explain": "Foundation models are large, pretrained models such as GPT, Claude, and Mistral that provide general capabilities out of the box, and can be deployed immediately or customized through fine-tuning."
@@ -1485,23 +1485,23 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the role of an 'evaluator' in Foundry's Evaluator Library?",
         "options": [
-          "A billing tool that estimates token costs before deployment",
-          "A tool that automatically retrains a model when quality drops",
-          "A component that measures the quality, safety, and effectiveness of AI model or agent outputs, but does not actively resolve issues it finds",
-          "A component that deploys a model to a new region"
+          "It retrains a model when the quality of the responses drops",
+          "It blocks harmful prompts and responses before users see them",
+          "It measures the quality and safety of model or agent outputs",
+          "It compares the price and speed of models before deployment"
         ],
         "correct": 2,
-        "explain": "Evaluators measure quality, safety, and effectiveness — for example, safety evaluators scan for harmful content or bias — but the module notes that on their own, evaluators detect and score issues without actively resolving them."
+        "explain": "Evaluators measure the quality, safety, and effectiveness of outputs, for example by scanning for harmful content or bias. They detect and score issues, but they don't fix or block them."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
         "q": "What does 'deploying' a model in Foundry mean?",
         "options": [
-          "Taking an AI model and making it available for use in production through a stable, scalable, and secure endpoint",
-          "Converting a chat client into a REST API specification document so that applications can call it securely in production",
-          "Deleting an unused Foundry project",
-          "Uploading raw training data to Azure Blob Storage"
+          "Making it available to applications through a stable and secure endpoint",
+          "Training it further on your own examples to improve its responses",
+          "Comparing its quality and cost with other models in the model catalog",
+          "Testing its responses with different prompts in the playground"
         ],
         "correct": 0,
         "explain": "Deploying a model takes it and makes it available for use in production through a stable, scalable, secure endpoint that applications can call, usually through an API."
@@ -1511,10 +1511,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In Foundry, what does a Tokens Per Minute (TPM) allocation control for a model deployment?",
         "options": [
-          "The color depth of images generated by a vision model",
-          "The maximum number of Foundry projects allowed per tenant, along with the related rate-limit boundaries on each project",
-          "The number of resource groups a subscription can contain",
-          "The speed and scale at which the model can process token traffic, along with related rate-limit boundaries"
+          "The maximum length of a single response that the model can generate",
+          "The number of tokens that the model can keep in its context window",
+          "The number of model deployments that a project can have at once",
+          "The amount of token traffic that the deployment can process"
         ],
         "correct": 3,
         "explain": "TPM determines the speed and scale at which a deployment can process inputs and its rate-limit boundaries (such as requests per minute); a higher TPM allocation increases capacity, while a lower TPM reduces it."
@@ -1524,10 +1524,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In a cloud compute context, what does 'throttling' mean?",
         "options": [
-          "Automatically increasing a deployment's TPM allocation without limit",
-          "Permanently deleting a model deployment",
-          "Intentionally slowing down or limiting how much compute work can happen at once, to keep a system stable near its processing limits",
-          "Converting a REST API call into an SDK method call"
+          "Automatically adding more instances when demand goes up",
+          "Moving a workload to another region when a datacenter fails",
+          "Limiting how much work can run at once to keep a system stable",
+          "Storing frequent responses so that they can be returned faster"
         ],
         "correct": 2,
         "explain": "Throttling is a protective mechanism that intentionally restricts resource usage when a system is close to hitting its processing limits, so it can remain stable and responsive."
@@ -1538,9 +1538,9 @@ const EXAMS = {
         "q": "What is a 'token' in the context of a generative AI model deployment?",
         "options": [
           "The smallest unit of text or data that a generative AI model can process",
-          "A synonym for an Azure subscription key used to call a generative AI model",
-          "A unit used only to measure video file size",
-          "A synonym for a Foundry resource group"
+          "The secret value that an app sends to authenticate to a deployed model",
+          "The unit of compute capacity that is reserved for a deployment",
+          "The complete response that a model returns for a single prompt"
         ],
         "correct": 0,
         "explain": "A token is the smallest unit of text or data that a generative AI model can process; models break input into tokens such as words, subwords, characters, or punctuation."
@@ -1551,16 +1551,16 @@ const EXAMS = {
         "type": "multi",
         "q": "Which two of the following occur when you deploy a model in Foundry? (Select two.)",
         "options": [
-          "All monitoring and logging are permanently disabled",
+          "The model is retrained on the data in your project",
           "Compute resources such as CPUs, GPUs, and memory are allocated",
           "An API endpoint is created so the model can be securely invoked",
-          "The model is permanently removed from the catalog"
+          "The model is removed from the model catalog"
         ],
         "correct": [
           1,
           2
         ],
-        "explain": "Deploying a model in Foundry allocates compute resources, creates an API endpoint, locks in configuration, and activates monitoring and logging — it does not remove the model from the catalog or disable monitoring."
+        "explain": "Deploying a model in Foundry allocates compute resources, creates an API endpoint, and activates monitoring and logging. It doesn't retrain the model or remove it from the catalog."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
@@ -1578,12 +1578,12 @@ const EXAMS = {
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
-        "q": "What best characterizes a 'lightweight client application' as described for building Foundry-based apps?",
+        "q": "What best describes a lightweight client application for a model in Foundry?",
         "options": [
-          "A large enterprise application requiring a dedicated backend team and complex UI framework, with most state and processing held locally on the user's device",
-          "An application that can only run inside the Foundry portal itself",
-          "A small app that primarily collects user input, calls a remote API, and displays results, with minimal local dependencies and mostly server-side state",
-          "An application that never requires an internet connection"
+          "An app that runs the model on the user's device and keeps all state there",
+          "An app that is built and run inside the playground of the Foundry portal",
+          "An app that collects input, calls a remote API, and displays the results",
+          "An app that hosts its own model endpoint and manages the compute for it"
         ],
         "correct": 2,
         "explain": "A lightweight client application collects input, calls a remote service, and displays results without heavy UI frameworks or complex backend logic, keeping state and compute mostly on the server."
@@ -1591,51 +1591,51 @@ const EXAMS = {
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
-        "q": "How does the module distinguish a generative AI 'model' from an 'agent' in Microsoft Foundry?",
+        "q": "What is the difference between a generative AI model and an agent in Microsoft Foundry?",
         "options": [
-          "A model provides raw intelligence for pure inference, while an agent is a packaged, task-oriented worker built on top of that intelligence",
-          "An agent can never call external tools, unlike a model",
-          "A model requires a Foundry project, but an agent does not",
-          "A model and an agent are exactly the same thing with different pricing"
+          "A model provides the raw intelligence for inference, while an agent is a task-oriented worker built on top of it",
+          "A model can call tools and use knowledge sources on its own, while an agent only returns text for one prompt",
+          "A model is hosted in a Foundry project, while an agent always runs on the device of the person who uses it",
+          "A model is trained on public data, while an agent is a copy of a model that is trained on company data"
         ],
         "correct": 0,
-        "explain": "The module frames it as: models = raw intelligence for pure inference (used directly in the Playground or via the Responses API), while agents = packaged, task-oriented workers built on top of that intelligence."
+        "explain": "A model provides raw intelligence that you can use directly for inference. An agent packages a model with instructions and tools so that it can carry out tasks."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
         "q": "When creating an agent in the Foundry portal, what is the key addition beyond simply testing a model in the Playground?",
         "options": [
-          "Disabling the Model Catalog for that project",
-          "Removing the system instructions entirely",
-          "Adding tools, which let the model act on information, and knowledge, which grounds the model with context",
-          "Switching from Python to JavaScript for all agent code"
+          "A larger context window, which lets the model read longer prompts from each user",
+          "A lower temperature, which makes the responses of the model more predictable",
+          "Tools that let the model act, and knowledge that grounds the model with context",
+          "A higher token quota, which lets the model handle more requests at once"
         ],
         "correct": 2,
-        "explain": "What sets an agent apart from using a model alone is the addition of tools (actions) and knowledge (context) — the model, instructions, and tools together form the packaged agent."
+        "explain": "Tools (actions) and knowledge (context) set an agent apart from using a model alone. Together with the model and instructions, they form the agent."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
-        "q": "To call an existing Foundry agent programmatically using the Project API, what identifier do you need to retrieve the agent?",
+        "q": "You want to call an existing agent from code with the Foundry SDK. Besides the project endpoint, which value identifies the agent?",
         "options": [
-          "The model's temperature setting",
-          "The agent-id, found in the Playground's code view under the .env variables",
-          "The resource group's region name",
-          "The tenant ID of the Azure Active Directory, found on the portal's overview page"
+          "The model deployment name",
+          "The name of the agent",
+          "The Azure subscription ID",
+          "The resource group name"
         ],
         "correct": 1,
-        "explain": "To call the agent programmatically using Foundry's Project API, you need the agent-id, which can be found in the Playground view of the agent when you select the code view and open the .env variables."
+        "explain": "Code connects to the project endpoint and refers to the agent by its name, optionally with a version. The model deployment is part of the agent's own definition."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "easy",
-        "q": "What is the purpose of 'text analysis' as described in the Foundry text analysis module?",
+        "q": "What is the purpose of text analysis?",
         "options": [
-          "Generating new images from a written description",
-          "Automatically examining written text to extract useful information such as sentiment, keywords, entities, or topics",
-          "Converting spoken audio into a written transcript",
-          "Encrypting sensitive text before it is stored"
+          "Generating new images and videos from a written description of a scene or a product",
+          "Examining written text to extract information, such as sentiment, entities, or topics",
+          "Converting spoken audio into a written transcript that people can search or edit",
+          "Finding the location of printed or handwritten text in images and scanned documents"
         ],
         "correct": 1,
         "explain": "Text analysis is the process of automatically examining written text to extract useful information, such as sentiment, keywords, entities, or topics, relying on NLP techniques."
@@ -1645,10 +1645,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Why might a developer choose Azure Language in Foundry Tools over a general-purpose AI model for a text analysis task?",
         "options": [
-          "Azure Language requires no Foundry resource to use",
-          "Azure Language cannot detect the language of a document",
-          "Azure Language uses purpose-built analyzers that return structured, deterministic output, better suited for automated pipelines than a probabilistic general-purpose model",
-          "General-purpose AI models cannot be used for any text analysis tasks"
+          "It can hold longer conversations and remember what users said in earlier sessions",
+          "It can write more creative text and adapt the tone of its output to the audience",
+          "It returns structured, deterministic output that suits automated pipelines",
+          "It can follow any instruction in a prompt without a predefined list of features"
         ],
         "correct": 2,
         "explain": "General-purpose AI models generate results probabilistically, so results can vary between calls; Azure Language's purpose-built analyzers use statistical techniques to return structured, deterministic output for consistent pipelines."
@@ -1656,28 +1656,28 @@ const EXAMS = {
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
-        "q": "When testing Azure Language's language detection feature in the Foundry portal on the text '¡Hola! Me llamo Josefina y vivo en Madrid, España.', what result would you expect?",
+        "q": "You test language detection in Azure Language with the text '¡Hola! Me llamo Josefina y vivo en Madrid, España.' What result would you expect?",
         "options": [
-          "Spanish, ISO code 'es', with a confidence score of 1.00",
-          "French, ISO code 'fr', with a confidence score of 0.75",
-          "English, ISO code 'en', with a confidence score of 0.50",
-          "The service cannot detect the language of this text"
+          "The language name Spanish, the ISO code 'es', and a confidence score",
+          "The language name Spanish and a translation of the text into English",
+          "The country name Spain, the region code 'ES', and a sentiment score",
+          "The entities Josefina and Madrid, each with a category and a score"
         ],
         "correct": 0,
-        "explain": "The module's worked example shows language detection returning Spanish (ISO 6391 code 'es') with a confidence score of 1.00 for that exact sentence."
+        "explain": "Language detection returns the name of the language, its ISO 639-1 code, and a confidence score. Translation, sentiment, and entity recognition are separate features."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
         "q": "What does Azure Language's PII detection capability do?",
         "options": [
-          "It converts a document into a searchable vector index",
-          "It identifies personal details such as names, phone numbers, and addresses in text, and can optionally redact them",
-          "It translates the detected entities into another language",
-          "It generates a new image based on a text prompt"
+          "It finds the main concepts in text and returns them as a list of phrases",
+          "It finds personal details in text, such as names, and can redact them",
+          "It finds well-known entities in text and links them to online articles",
+          "It finds opinions in text and labels them as positive or negative"
         ],
         "correct": 1,
-        "explain": "PII detection identifies personal details in text — such as names, phone numbers, email addresses, and street addresses — and can optionally redact them to support privacy compliance."
+        "explain": "PII detection identifies personal details in text, such as names, phone numbers, email addresses, and street addresses, and can optionally redact them to support privacy compliance."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
@@ -1695,12 +1695,12 @@ const EXAMS = {
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
-        "q": "What is the Model Context Protocol (MCP), as described in the context of connecting an agent to Azure Language?",
+        "q": "What is the Model Context Protocol (MCP)?",
         "options": [
-          "A method for compressing audio files before transcription",
-          "An open standard that defines how AI agents connect to external tools and data sources through a client-server architecture",
-          "A proprietary Microsoft billing protocol for Foundry resources",
-          "A file format used exclusively for storing training images"
+          "A security standard that defines how client apps sign in to Azure services",
+          "An open standard that defines how AI agents connect to tools and data sources",
+          "A file format that defines how training examples are stored for fine-tuning",
+          "A pricing model that defines how the tokens in a context window are billed"
         ],
         "correct": 1,
         "explain": "MCP is an open standard for how AI agents connect to external tools and data sources; the MCP client is the agent, and the MCP server exposes tools, data, or actions in a standard way."
@@ -1710,13 +1710,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What advantage does connecting an agent to the Azure Language MCP server provide over relying on the agent's underlying generative AI model alone?",
         "options": [
-          "It allows the agent to bypass Azure authentication entirely",
-          "It removes the need for the agent to have any instructions",
-          "It converts the agent into a video generation tool",
-          "It gives the agent consistent, structured, deterministic text analysis functionality that a generative model alone can't guarantee"
+          "It lets the agent generate longer responses with a lower token cost",
+          "It lets the agent remember user preferences from earlier conversations",
+          "It lets the agent detect and describe the objects in uploaded images",
+          "It lets the agent return consistent, structured text analysis results"
         ],
         "correct": 3,
-        "explain": "While a generative AI model can understand and generate language, it can't reliably perform deterministic, structured text analysis tasks on its own — the Azure Language MCP server adds that consistent, predictable functionality."
+        "explain": "A generative model can understand language, but its results can vary between calls. The Azure Language MCP server adds consistent, structured text analysis as a tool."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
@@ -1736,10 +1736,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the difference between real-time and batch transcription using Azure Speech's speech-to-text API?",
         "options": [
-          "Real-time transcribes a live audio stream as it happens, while batch transcription processes stored audio files asynchronously on a best-effort basis",
-          "Batch transcription can only process audio shorter than 10 seconds",
-          "There is no functional difference between the two modes",
-          "Real-time transcription cannot be used with a microphone"
+          "Real-time transcribes live audio as it's spoken, while batch processes stored audio files asynchronously",
+          "Real-time transcribes stored files immediately, while batch transcribes several live microphones at once",
+          "Real-time returns text in the spoken language, while batch returns text that is translated into English",
+          "Real-time needs a custom model for each speaker, while batch uses the same base model for all speakers"
         ],
         "correct": 0,
         "explain": "Real-time transcription streams audio from a microphone or similar source and returns text as it's spoken, while batch transcription processes stored audio files (via SAS URI) asynchronously, typically starting within minutes on a best-effort basis."
@@ -1762,10 +1762,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What makes Azure Speech's 'neural' text-to-speech voices sound more natural than older synthesized voices?",
         "options": [
-          "Neural voices are always slower than non-neural voices",
-          "Neural voices use neural networks that overcome common limitations like poor intonation, resulting in more natural-sounding speech",
-          "Neural voices can only speak numbers, not full sentences",
-          "Neural voices require the caller to provide their own recorded audio samples, which are replayed word by word to produce the final speech"
+          "They replay recorded words from a voice actor in the order of the text",
+          "They use neural networks to overcome limitations such as poor intonation",
+          "They use a higher sampling rate to record more detail in the audio",
+          "They use a language model to rewrite the text in a friendlier tone"
         ],
         "correct": 1,
         "explain": "The text-to-speech API includes neural voices that use neural networks to overcome common speech synthesis limitations such as poor intonation, producing more natural-sounding output."
@@ -1787,10 +1787,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What advantage does the Azure Speech Voice Live API provide compared to manually wiring together separate speech-to-text, reasoning, and text-to-speech components?",
         "options": [
-          "It combines everything into one managed service so developers don't need to build and connect the separate pieces themselves",
-          "It eliminates the need for a Foundry resource entirely",
-          "It removes the need for any generative AI model in the conversation",
-          "It only works with pre-recorded audio files, never live microphones, so developers must still build and connect the separate pieces"
+          "It combines the whole pipeline in one managed service, so there is less to build and connect",
+          "It runs the whole pipeline on the user's device, so no audio is sent to the cloud service",
+          "It transcribes recorded audio files in bulk, so large call archives are processed faster",
+          "It trains a custom voice from a short sample, so each agent can sound like a real person"
         ],
         "correct": 0,
         "explain": "Instead of building and connecting many separate pieces, the Voice Live API combines speech-to-text, reasoning, and text-to-speech into one managed service, making it easier and faster to build voice experiences."
@@ -1800,10 +1800,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What benefit does enabling 'Voice mode' for a Foundry agent provide?",
         "options": [
-          "It converts the agent into a video generation tool",
-          "It integrates Azure Speech Voice Live directly into the agent definition, reducing the client code required to use it",
-          "It disables all text-based interaction with the agent",
-          "It automatically translates the agent's responses into every supported language, with no change to the agent definition or client code"
+          "It records each conversation so that the audio can be used to train the agent",
+          "It adds Voice Live to the agent definition, which reduces the client code needed",
+          "It replaces the agent's model with a speech model that answers without text",
+          "It translates the agent's responses so that users can choose their language"
         ],
         "correct": 1,
         "explain": "Enabling Voice mode for a Foundry agent integrates Azure Speech Voice Live into the agent definition itself, so speech configuration is encapsulated in the agent and less client code is required."
@@ -1811,12 +1811,12 @@ const EXAMS = {
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "easy",
-        "q": "What is a 'multimodal model' as described in the Foundry vision module?",
+        "q": "What is a multimodal model?",
         "options": [
-          "An AI model that can understand and work with more than one type of data at the same time, such as text and images",
-          "A model that can only process text, never images",
-          "A model that requires a separate deployment for every input type, such as one for text and a different one for images",
-          "A model used exclusively for speech-to-speech conversations"
+          "A model that can work with more than one type of data, such as text and images",
+          "A model that can write text in more than one language, such as Dutch and English",
+          "A model that is deployed in more than one region to reduce the response time",
+          "A model that combines the answers of more than one agent into a single response"
         ],
         "correct": 0,
         "explain": "Multimodal models are AI models that can understand and work with more than one type of data at the same time, such as text, images, audio, or video."
@@ -1826,10 +1826,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "When using the OpenAI Responses API for image analysis in Foundry, how can an image be included in the same request as a text instruction?",
         "options": [
-          "Images cannot be included in the same request as text",
-          "Only by first converting the image into an audio file",
-          "Only by uploading the image to a separate Foundry project beforehand",
-          "As a URL or as base64-encoded image data alongside the text input"
+          "As a link to a Foundry project that holds the image as a dataset",
+          "As a list of tags and captions that describe what the image shows",
+          "As an embedding vector that is created from the image beforehand",
+          "As a URL or as base64-encoded image data next to the text input"
         ],
         "correct": 3,
         "explain": "A single request to the Responses API can include text input and image input together, with images provided either as URLs or as base64-encoded image data."
@@ -1837,38 +1837,38 @@ const EXAMS = {
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
-        "q": "For most new image-generation projects in Foundry, which model family does Microsoft recommend starting with, due to its improved quality, editing support, and enterprise readiness?",
+        "q": "Which OpenAI model series in Foundry can both generate images from a text prompt and edit existing images?",
         "options": [
-          "Sora 2",
-          "GPT-4.1",
-          "The GPT-Image-1 family, especially GPT-Image-1.5",
-          "FLUX only"
+          "The GPT Realtime series",
+          "The Text Embedding series",
+          "The GPT Image series",
+          "The Whisper series"
         ],
         "correct": 2,
-        "explain": "Microsoft recommends starting with the GPT-Image-1 family, especially GPT-Image-1.5, for most new projects because of its improved quality, editing support, and enterprise readiness."
+        "explain": "GPT Image models accept text and image input and return images, so they can create new images and edit existing ones. Realtime models handle live speech, embedding models return vectors, and Whisper transcribes audio."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
-        "q": "What is GPT-Image-1-Mini optimized for, compared to GPT-Image-1.5?",
+        "q": "What is GPT-Image-2.5-Flare optimized for, compared to GPT-Image-2.5-Sunburst?",
         "options": [
-          "Maximum visual fidelity regardless of cost",
-          "Text-only completions with no image capability, at a reduced price for each token",
-          "Lower latency and reduced cost, at the expense of maximum visual fidelity",
-          "Generating only black-and-white images"
+          "The highest fidelity and the best precision for detailed image edits",
+          "Live speech conversations that include a description of an image",
+          "Speed and lower cost for high-quality, everyday image generation",
+          "Creating embeddings that make a collection of images searchable"
         ],
         "correct": 2,
-        "explain": "GPT-Image-1-Mini is a lighter-weight, more cost-efficient version of GPT-Image-1, optimized for scenarios where lower latency or reduced cost matters more than maximum visual fidelity."
+        "explain": "Flare is the faster and more cost-efficient variant for everyday image generation. Sunburst is the most capable variant, and fits best when fidelity and editing precision matter most."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
         "q": "What does 'base64' encoding allow you to do when working with image generation APIs?",
         "options": [
-          "Compress an image to reduce its file size with no quality loss, ready for upload to any storage",
-          "Translate an image's embedded text into another language",
-          "Convert binary image data into safe ASCII text so it can be embedded inside JSON or URLs",
-          "Convert an image directly into an audio waveform"
+          "Reduce the file size of an image without any visible loss of quality",
+          "Protect an image so that only people with the right key can open it",
+          "Turn binary image data into plain text that can be embedded in JSON",
+          "Turn an image into a vector so that similar images can be found"
         ],
         "correct": 2,
         "explain": "Base64 encoding converts binary data like images into safe ASCII text, allowing binary files to be embedded inside JSON payloads or URLs."
@@ -1876,37 +1876,37 @@ const EXAMS = {
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
-        "q": "What new capability does Sora 2 introduce compared to Sora 1?",
+        "q": "You edit a product photo with a GPT Image model and want to change only the background. What can you add to the request to mark the area to edit?",
         "options": [
-          "Support for generating still images only, with no video output",
-          "Video-to-video remixing and audio generation, along with improved realism",
-          "The removal of all Responsible AI safeguards from generated video, so any prompt is now accepted",
-          "The ability to generate video from text prompts for the first time"
+          "A seed value",
+          "A mask image",
+          "A bounding box label",
+          "A content filter"
         ],
         "correct": 1,
-        "explain": "Sora 2 is a significant upgrade over Sora 1, adding video-to-video remix capability and audio generation, along with improved realism, while both models retain Responsible AI restrictions."
+        "explain": "A mask tells the model which parts of the image it may edit. The text prompt then describes what should appear in the result."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "type": "order",
         "difficulty": "medium",
-        "q": "Put the following steps for generating a video with the Foundry REST interface in the correct order.",
+        "q": "Put the following steps for generating an image with a GPT Image model in code in the correct order.",
         "items": [
-          "Create a video job by submitting a prompt to the videos endpoint",
-          "Poll the job status endpoint until the job reaches 'completed'",
-          "Download the completed video content"
+          "Send a text prompt to the deployed image model",
+          "Read the base64-encoded image data from the response and decode it",
+          "Save the decoded data as an image file"
         ],
-        "explain": "Because video generation is resource-intensive, it runs as an asynchronous job: you create the job, poll for its status, and only download the video once the status is 'completed'."
+        "explain": "The app sends a prompt to the deployed model, and the response contains the image as base64-encoded text. The app decodes that text to binary data and saves it as an image file."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "easy",
         "q": "What does Azure Content Understanding in Foundry Tools do?",
         "options": [
-          "It only converts speech to text, with no support for documents, images, or video, and it returns raw transcripts rather than fields",
-          "It replaces the need for a Foundry resource entirely",
-          "It uses AI to extract structured information from unstructured content such as documents, images, audio, and video",
-          "It exclusively generates new images from text prompts"
+          "It translates documents, images, audio, and video into any other language",
+          "It generates new documents, images, audio, and video from text prompts",
+          "It extracts structured information from documents, images, audio, and video",
+          "It stores documents, images, audio, and video in a searchable archive"
         ],
         "correct": 2,
         "explain": "Azure Content Understanding uses AI to extract structured information from unstructured content, helping applications identify entities, fields, relationships, and meaning across documents, images, audio, and video."
@@ -1928,10 +1928,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is a 'schema' in Azure Content Understanding?",
         "options": [
-          "A billing plan for a Foundry resource",
-          "A visual theme applied to the Foundry portal",
-          "A synonym for an Azure resource group",
-          "A definition of what information you want to extract and how that information should be structured"
+          "The list of users and apps that are allowed to send content for analysis",
+          "The set of sample documents that is used to test the quality of results",
+          "The URL that the app polls to find out when the analysis is complete",
+          "The definition of what information to extract and how to structure it"
         ],
         "correct": 3,
         "explain": "A schema describes what information you want to extract and how it should be structured, listing the specific fields or entities you care about, including structured and nested fields like an Items collection."
@@ -1941,10 +1941,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "How does Azure Content Understanding's schema-based extraction differ from basic OCR?",
         "options": [
-          "Basic OCR only extracts text without understanding meaning or relationships, while schema-based extraction semantically maps text to specific labeled fields even when labels differ or are missing",
-          "There is no meaningful difference between basic OCR and schema-based extraction",
-          "Basic OCR can extract structured JSON fields, but schema-based extraction cannot",
-          "Schema-based extraction cannot process scanned images, only typed digital text"
+          "OCR only reads the text, while schema-based extraction maps values to fields even when labels differ",
+          "OCR maps values to fields even when labels differ, while schema-based extraction only reads the text",
+          "OCR reads handwritten text only, while schema-based extraction reads printed text and typed forms",
+          "OCR detects objects and their location in an image, while schema-based extraction describes the image"
         ],
         "correct": 0,
         "explain": "Basic OCR recognizes printed text but doesn't understand meaning or relationships; Azure Content Understanding's schema-based extraction semantically maps values to fields even when labels differ, such as mapping 'Invoice #' or an unlabeled number to 'InvoiceNumber'."
@@ -1954,10 +1954,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is an 'analyzer' in Azure Content Understanding?",
         "options": [
-          "A billing component that tracks token consumption",
-          "A unit that takes input, applies AI analysis using a defined schema, and produces consistent, structured results",
-          "A synonym for a Foundry project",
-          "A tool used only to measure network latency"
+          "A dashboard that shows how many pages and minutes the service processed",
+          "A unit that applies AI analysis with a schema to produce structured results",
+          "A connection that copies new files from storage to the service",
+          "A person who reviews results with a low score before they're used"
         ],
         "correct": 1,
         "explain": "An analyzer takes input, applies AI analysis, and produces structured results, consistently applying the same schema-based extraction logic to every request."
@@ -1965,25 +1965,25 @@ const EXAMS = {
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "easy",
-        "q": "Which of the following is a prebuilt analyzer identifier mentioned for use with the Content Understanding API?",
+        "q": "Which of the following is a prebuilt analyzer in Azure Content Understanding?",
         "options": [
-          "prebuilt-subscription",
+          "prebuilt-sentiment",
           "prebuilt-invoice",
-          "prebuilt-resourcegroup",
-          "prebuilt-tenant"
+          "prebuilt-translator",
+          "prebuilt-voicelive"
         ],
         "correct": 1,
-        "explain": "The module lists prebuilt analyzers including prebuilt-invoice, prebuilt-imageSearch, prebuilt-audioSearch, and prebuilt-videoSearch — not concepts like tenants or subscriptions, which are unrelated Azure organizational constructs."
+        "explain": "Prebuilt analyzers include prebuilt-invoice, prebuilt-imageSearch, prebuilt-audioSearch, and prebuilt-videoSearch. Sentiment analysis, translation, and live voice belong to other Azure AI services."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
         "q": "Why must a client application poll the Operation-Location URL after submitting content to Azure Content Understanding for analysis?",
         "options": [
-          "Because Azure Content Understanding never returns results programmatically",
-          "Because the analyzer requires the client to resend the same content repeatedly until the job succeeds",
-          "Because polling is required only for image-based content, never for documents",
-          "Because content analysis is asynchronous, so results are retrieved later once the job succeeds"
+          "Because the service needs the content to be sent again for each field",
+          "Because the URL returns a new access key that is needed for each request",
+          "Because the schema is created by the service while the content is analyzed",
+          "Because the analysis is asynchronous and the results are available later"
         ],
         "correct": 3,
         "explain": "Content Understanding analysis is asynchronous, meaning results become available later; the client polls the Operation-Location URL (or analyzerResults) until the job succeeds."
@@ -1991,25 +1991,25 @@ const EXAMS = {
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
-        "q": "Using Azure Content Understanding to analyze a voicemail recording, which of the following could be extracted according to a defined schema?",
+        "q": "You use Azure Content Understanding to analyze voicemail recordings. Which set of fields is a good fit for the schema?",
         "options": [
-          "Only the sampling rate used to record the audio",
-          "Only the file size of the audio recording",
+          "Speaker emotion, voice pitch, breathing pauses, and background music",
+          "File size, sampling rate, audio codec, and the number of channels",
           "Caller, message summary, requested actions, and callback number",
-          "Only the raw audio waveform, with no text or structured fields returned"
+          "Phone model, network provider, signal strength, and call costs"
         ],
         "correct": 2,
-        "explain": "The module's voicemail example defines a schema including caller, message summary, requested actions, callback number, and alternative contact details — all extracted as structured data from the audio."
+        "explain": "A schema describes the information to extract from the content, such as who called, what the message is about, and what to do next. Technical details of the file or the phone aren't part of what is said in the message."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "easy",
         "q": "What problem does Microsoft Foundry IQ primarily solve for organizations building multiple AI agents?",
         "options": [
-          "It only works with a single agent per organization",
-          "It replaces Azure AI Search entirely with a new proprietary database that each agent must host and manage on its own",
-          "It avoids the need to build a separate RAG pipeline for every agent by providing a shared, managed knowledge layer",
-          "It eliminates the need for any generative AI model"
+          "It removes the need to give each agent its own instructions and tools",
+          "It trains a separate model for each agent on the data of the organization",
+          "It avoids a separate RAG pipeline for each agent with shared knowledge bases",
+          "It moves all company documents to one storage account for the agents"
         ],
         "correct": 2,
         "explain": "Building a separate RAG pipeline for every agent can duplicate work and produce inconsistent results; Foundry IQ provides a managed knowledge layer so multiple agents can share centrally managed knowledge bases."
@@ -2030,55 +2030,55 @@ const EXAMS = {
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
-        "q": "What underlying Azure resource provides the indexing and retrieval infrastructure for Foundry IQ?",
+        "q": "Which service, formerly named Azure AI Search, provides the knowledge bases that agents in Microsoft Foundry can query?",
         "options": [
-          "Azure Kubernetes Service",
-          "Azure AI Search",
-          "Azure Content Understanding",
-          "Azure Key Vault"
+          "Fabric IQ",
+          "Foundry IQ",
+          "Work IQ",
+          "Azure Content Understanding"
         ],
         "correct": 1,
-        "explain": "A Foundry IQ solution is based on an Azure AI Search resource that handles the knowledge retrieval underlying the knowledge base."
+        "explain": "Azure AI Search is now Foundry IQ. It provides the indexes, knowledge sources, and knowledge bases that agents use to retrieve grounded answers."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
         "type": "multi",
-        "q": "Which two of the following are listed as supported Foundry IQ knowledge source types? (Select two.)",
+        "q": "Which two of the following are supported knowledge source types in Foundry IQ? (Select two.)",
         "options": [
           "Microsoft SharePoint content",
-          "A printed paper document with no digital copy",
-          "A local spreadsheet stored only on a developer's laptop",
+          "Conversation history in an agent playground",
+          "Evaluation results in a Foundry project",
           "Documents in Azure Blob Storage"
         ],
         "correct": [
           0,
           3
         ],
-        "explain": "Supported knowledge source types include existing Azure AI Search indexes, documents in Azure Blob Storage, SharePoint content, data in Microsoft OneLake, and public web content — not offline-only local files."
+        "explain": "Knowledge sources can be existing search indexes, documents in Azure Blob Storage, SharePoint content, data in Microsoft OneLake, and public web content."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
-        "q": "Before an agent can retrieve content through a Foundry IQ knowledge base in the agent playground, what role must its managed identity be granted on the Azure AI Search resource?",
+        "q": "An agent needs read-only access to the indexes behind a Foundry IQ knowledge base. Which role should you assign to the project's managed identity on the Foundry IQ service?",
         "options": [
-          "Global Administrator",
+          "Storage Blob Data Reader",
           "Search Index Data Reader",
-          "Storage Blob Data Owner",
-          "Billing Reader"
+          "Search Service Contributor",
+          "Key Vault Secrets User"
         ],
         "correct": 1,
-        "explain": "After creating the Foundry IQ resource, you must add the managed identity used by the Foundry project (and any production agents) to the Search Index Data Reader role on the Azure AI Search resource to enable knowledge retrieval."
+        "explain": "Search Index Data Reader gives the managed identity read-only access to search indexes, which is enough to retrieve knowledge. Search Service Contributor manages the service, and the other roles apply to Blob Storage and Key Vault."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
         "q": "How does an agent typically connect to a Foundry IQ knowledge base?",
         "options": [
-          "The knowledge base data is copied directly into the model's training set each time that the agent is deployed to production",
-          "The knowledge base is exposed as a Model Context Protocol (MCP) tool that the agent can call",
-          "The agent must be rewritten in a different programming language",
-          "The connection can only be made through the Azure billing portal"
+          "The knowledge base is copied into the training data of the agent's model",
+          "The knowledge base is exposed as an MCP tool that the agent can call",
+          "The knowledge base is pasted into the instructions of the agent as text",
+          "The knowledge base is added as a second agent that checks each answer"
         ],
         "correct": 1,
         "explain": "Foundry IQ knowledge bases expose an MCP tool for agent integration, giving the agent a standard way to call the knowledge base rather than requiring a custom integration."
@@ -2086,39 +2086,39 @@ const EXAMS = {
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "hard",
-        "q": "According to the guidance on writing agent instructions for grounded answers, what should an agent do if a connected knowledge base doesn't contain enough information to answer a question?",
+        "q": "Your agent uses a connected knowledge base. What should its instructions tell it to do when the knowledge base doesn't contain enough information to answer a question?",
         "options": [
-          "Always fabricate a plausible-sounding answer to avoid appearing unhelpful",
-          "Automatically escalate to deleting the knowledge base",
-          "Switch to a different, unrelated knowledge base without telling the user",
-          "Say that it doesn't know rather than guessing"
+          "Answer from the general knowledge of the model",
+          "Return the closest document without an explanation",
+          "Reuse an answer from an earlier conversation",
+          "Say that it doesn't know the answer"
         ],
         "correct": 3,
-        "explain": "Effective agent instructions should define what to do when evidence is missing — the module's example instruction explicitly says to state that the agent doesn't know rather than guessing."
+        "explain": "Instructions for grounded answers should define what to do when evidence is missing. Saying that it doesn't know keeps the agent from presenting a guess as a fact."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "type": "order",
         "difficulty": "hard",
-        "q": "Put the following steps for connecting an agent to a Foundry IQ knowledge base in the correct order.",
+        "q": "You use the Microsoft Foundry portal and start on the Knowledge tab. Put the following steps for connecting an agent to a Foundry IQ knowledge base in the correct order.",
         "items": [
-          "Create or connect to an Azure AI Search service that supports agentic retrieval",
+          "Create or connect to a Foundry IQ service that supports agentic retrieval",
           "Create a knowledge base and add appropriate knowledge sources",
           "Create or select an agent with a deployed model",
           "Add the knowledge base connection to the agent as an MCP tool",
           "Define instructions telling the agent when and how to use the knowledge base"
         ],
-        "explain": "The described Foundry IQ workflow begins with the Azure AI Search foundation, then builds the knowledge base and sources, then attaches an agent, connects the knowledge base as an MCP tool, and finally writes instructions governing when and how it's used."
+        "explain": "The service comes first, because it hosts the knowledge base and its sources. Then you create or select an agent, connect the knowledge base as an MCP tool, and write instructions that explain when and how to use it."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
         "q": "Why might an organization create separate Foundry IQ knowledge bases for 'Finance policies' and 'Workplace and facilities' rather than combining all content into a single knowledge base?",
         "options": [
-          "Knowledge bases cannot be shared across multiple agents",
-          "Unrelated or contradictory content in one knowledge base can make retrieval less precise, so scope should match a clear set of related user questions",
-          "Only one knowledge base can exist per Azure subscription",
-          "Foundry IQ technically limits every knowledge base to a single document"
+          "Each knowledge base can be used by a single agent only, so every department needs its own",
+          "Unrelated content can make retrieval less precise, so each scope should match related questions",
+          "Each knowledge base can hold a single source type only, so files and sites must be separated",
+          "Unrelated content makes the model forget its instructions, so each scope needs its own model"
         ],
         "correct": 1,
         "explain": "A knowledge base should contain sources that belong together and support a clear set of user questions; adding every available source to one knowledge base isn't necessarily helpful because unrelated or contradictory content can reduce retrieval precision."
@@ -2126,38 +2126,38 @@ const EXAMS = {
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
-        "q": "In the Foundry portal's chat playground, what capability lets you test how a general-purpose AI model extracts the main concepts from a piece of unstructured text?",
+        "q": "Which capability extracts the main concepts from a piece of unstructured text?",
         "options": [
-          "TPM allocation",
+          "Speaker diarization",
           "Key phrase extraction",
-          "Speech-to-speech Voice Live",
-          "Video generation"
+          "Image captioning",
+          "Language detection"
         ],
         "correct": 1,
-        "explain": "Key phrase extraction, tested in the chat playground, identifies the main points from text and can be helpful for tasks like indexing and searching for relevant documents."
+        "explain": "Key phrase extraction identifies the main points in text, which helps with tasks such as indexing and finding relevant documents. Language detection only identifies the language of the text."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
-        "q": "What is the purpose of the 'Responses API' referenced throughout the Foundry generative AI modules?",
+        "q": "What is the purpose of the Responses API in Foundry?",
         "options": [
-          "It only supports audio input, never text or images",
-          "It is a deprecated API replaced entirely by the Azure Language SDK, which now handles all complete AI interactions instead",
-          "It is the modern, unified API within Azure OpenAI for handling complete AI interactions, not just text generation",
-          "It is used exclusively for billing and cost management"
+          "It collects user feedback on model responses and stores it for later evaluation",
+          "It scans model responses for harmful content before they reach the user",
+          "It offers one unified API for AI interactions, including multi-turn chats and tools",
+          "It creates and manages the Azure resources that all model deployments need"
         ],
         "correct": 2,
-        "explain": "The Responses API is described as the modern, unified API within Azure OpenAI for interacting with language models, designed to handle complete AI interactions rather than just text generation."
+        "explain": "The Responses API brings capabilities for chat, tools, and multi-turn conversations together in one unified API for working with models."
       },
       {
         "domain": "Implement AI solutions by using Microsoft Foundry",
         "difficulty": "medium",
         "q": "When building a Python chat client with the Foundry SDK, which two client types does the Foundry SDK expose that most apps use together?",
         "options": [
-          "A Project client (Foundry-native operations) and an OpenAI-compatible client for the Responses API",
-          "A billing client and a networking client",
-          "A resource group client and a tenant client",
-          "A vision client and a video client only"
+          "A Project client and an OpenAI-compatible client",
+          "A Speech client and a Content Understanding client",
+          "A Key Vault client and a Blob Storage client",
+          "A Language client and an Azure Resource Manager client"
         ],
         "correct": 0,
         "explain": "The Foundry SDK exposes a Project client for Foundry-native operations and an OpenAI-compatible client for calling models via the Responses API, and most apps use both together."
@@ -54863,15 +54863,15 @@ const EXAMS = {
       {
         "domain": "Create a foundation for intelligent applications",
         "difficulty": "easy",
-        "q": "Which extensibility option lets a developer build a reusable custom UI control that is packaged in solutions and deployed to Dataverse for use across an environment?",
+        "q": "Which extensibility option lets a developer write code for a custom UI control that is packaged in a solution and can be used in both canvas and model-driven apps?",
         "options": [
-          "Custom connector",
-          "Dataverse plug-in",
-          "Power Apps Component Framework (PCF)",
-          "Business process flow"
+          "Custom connector from OpenAPI",
+          "Dataverse plug-in in C#",
+          "Power Apps component framework (PCF)",
+          "Canvas component library"
         ],
         "correct": 2,
-        "explain": "PCF components let a developer build a reusable UI element as a component, packaged in solutions and deployed to Dataverse for makers to use."
+        "explain": "PCF lets a developer build a reusable code component that is packaged in a solution and deployed to Dataverse. Component libraries are built from existing canvas controls without code, and connectors and plug-ins have no user interface."
       },
       {
         "domain": "Create a foundation for intelligent applications",
@@ -55016,13 +55016,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Why can't a many-to-many relationship's intersect table in Dataverse be customized with additional columns or a custom form?",
         "options": [
-          "Because many-to-many relationships are deprecated",
+          "Because the intersect table is a virtual table whose data stays in an external source",
           "Because the intersect table is a hidden, system-managed table that isn't user-editable",
-          "Because intersect tables only apply to virtual tables",
-          "Because Dataverse doesn't support many-to-many relationships between any two of its tables"
+          "Because the intersect table is owned by the organization instead of by a user or team",
+          "Because the intersect table is locked until the first rows of both tables are related"
         ],
         "correct": 1,
-        "explain": "Many-to-many relationships aren't directly supported by relational databases, so Dataverse uses a hidden intersect table to manage them — it isn't user-editable and doesn't support custom forms or columns."
+        "explain": "Dataverse uses a hidden, system-managed intersect table to support many-to-many relationships. Users can't edit it, so it doesn't support custom forms or columns."
       },
       {
         "domain": "Create a foundation for intelligent applications",
@@ -55040,28 +55040,28 @@ const EXAMS = {
       {
         "domain": "Create a foundation for intelligent applications",
         "difficulty": "hard",
-        "q": "A business rule's Scope is set to 'Entity'. What does this mean?",
+        "q": "A business rule's scope is set to Entity. Where does the rule apply?",
         "options": [
-          "The rule only applies during data import",
-          "The rule applies to all model-driven app forms and to create/update operations on the table — this is the default scope",
-          "The rule applies only to a single specified form",
-          "The rule only runs in canvas apps"
+          "On one specific model-driven app form that you select in the rule",
+          "On all model-driven app forms and when rows are saved on the server",
+          "On all model-driven app forms, but not when rows are saved on the server",
+          "On the server during data import only, but not on model-driven app forms"
         ],
         "correct": 1,
-        "explain": "Entity scope applies the business rule to all model-driven app forms and to create/update operations on the table, and it's the default scope."
+        "explain": "Entity scope applies the rule to all model-driven app forms and to create and update operations on the server. It's also the scope to use when a rule must work in a canvas app."
       },
       {
         "domain": "Create a foundation for intelligent applications",
         "difficulty": "medium",
-        "q": "A business rule is configured to show/hide a column and to generate a business recommendation. Where will this rule NOT behave the same way?",
+        "q": "A business rule shows or hides a column and adds a business recommendation. Where don't these actions work?",
         "options": [
-          "In canvas apps, because show/hide columns, enable/disable columns, and business recommendations aren't supported there",
-          "In model-driven apps, because show/hide columns, enable/disable columns, and business recommendations are canvas-only actions",
-          "It behaves identically in canvas apps and model-driven apps",
-          "Neither app type supports these actions"
+          "In canvas apps, because only model-driven apps support these actions",
+          "In model-driven apps, because only canvas apps support these actions",
+          "In quick create forms, because these actions need a form with tabs",
+          "In both types of apps, because these actions need a JavaScript file"
         ],
         "correct": 0,
-        "explain": "Model-driven apps support all business rule actions, but some actions — including show/hide columns, enable/disable columns, and business recommendations — aren't available in canvas apps."
+        "explain": "Model-driven apps support all business rule actions. Showing or hiding columns, enabling or disabling columns, and business recommendations aren't available in canvas apps."
       },
       {
         "domain": "Create a foundation for intelligent applications",
@@ -55098,26 +55098,26 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A Global Administrator complains they can't view or edit records in a Dataverse-enabled environment even though they manage the tenant. What is the most likely explanation?",
         "options": [
-          "The environment must first be deleted and recreated",
-          "Tenant-level admin roles automatically grant Dataverse data access",
-          "Global Administrators can never access Dataverse under any configuration",
-          "Tenant-level admin roles grant environment management but not automatic Dataverse data access — a System Administrator security role must be explicitly assigned per environment"
+          "The Global Administrator role only grants read access to Dataverse data, so the edit options are hidden",
+          "The environment has a security group, and Global Administrators can't be members of security groups",
+          "The Global Administrator role needs a Power Platform license in each environment that has a database",
+          "The Global Administrator role doesn't include Dataverse data access, so a security role must be assigned"
         ],
         "correct": 3,
-        "explain": "Tenant-level admin roles like Global Administrator grant environment management capabilities but do not automatically grant access to Dataverse data; a System Administrator security role must still be explicitly assigned per environment."
+        "explain": "Tenant-level roles such as Global Administrator let you manage environments, but they don't automatically give access to Dataverse data. A security role, such as System Administrator, must be assigned in the environment."
       },
       {
         "domain": "Create a foundation for intelligent applications",
         "difficulty": "medium",
-        "q": "A maker has only the Environment Maker role and needs to create and update custom tables and security roles. What additional role do they need?",
+        "q": "A maker has only the Environment Maker role and needs to create and update custom tables. Which additional security role do they need?",
         "options": [
           "App Opener",
-          "Environment Admin",
+          "Delegate",
           "Basic User",
           "System Customizer"
         ],
         "correct": 3,
-        "explain": "The Environment Maker role doesn't have privileges on the environment's data, so users who need to create or update entities and security roles also need the System Customizer role."
+        "explain": "The Environment Maker role has no privileges on the environment's data, so makers who create or update tables also need System Customizer. Neither role lets them create or update security roles."
       },
       {
         "domain": "Create a foundation for intelligent applications",
@@ -55204,28 +55204,28 @@ const EXAMS = {
       {
         "domain": "Create a foundation for intelligent applications",
         "difficulty": "medium",
-        "q": "A maker wants the primary column of a table to be guaranteed unique across all rows. What should they do?",
+        "q": "A maker wants to guarantee that the values in the primary column of a table are unique across all rows. What should they do?",
         "options": [
-          "Change the primary column's data type to a whole number instead",
-          "Create an alternate key and assign the primary column to it",
-          "Enable auditing on the primary column",
-          "This is not possible in Dataverse"
+          "Set the primary column to Business Required",
+          "Create an alternate key with the primary column",
+          "Enable auditing for the primary column",
+          "Add the primary column to a rollup column"
         ],
         "correct": 1,
-        "explain": "The tip in the training content states: if you want to make the primary column unique, create an alternate key and assign the Primary Name column to the new key."
+        "explain": "An alternate key enforces unique values for the columns it contains. If you create one with the primary column, Dataverse rejects rows with a duplicate value."
       },
       {
         "domain": "Create a foundation for intelligent applications",
         "difficulty": "medium",
-        "q": "Which of the following column types is a valid 'ingredient' column when constructing a Dataverse alternate key?",
+        "q": "Which of the following column types can you use in a Dataverse alternate key?",
         "options": [
           "Whole Number",
           "Multiple lines of text",
-          "Choice",
+          "Image",
           "File"
         ],
         "correct": 0,
-        "explain": "Alternate key columns can only include Decimal Number, Whole Number, Single line of text, Date Time, and Lookup column types."
+        "explain": "Alternate keys can use decimal, whole number, single line of text, date and time, lookup, and choice columns. Columns for multiple lines of text, files, and images aren't supported."
       },
       {
         "domain": "Create a foundation for intelligent applications",
@@ -55256,7 +55256,7 @@ const EXAMS = {
       {
         "domain": "Create a foundation for intelligent applications",
         "difficulty": "medium",
-        "q": "A maker wants a Prompt column to only run for records that meet specific criteria, in order to reduce unnecessary AI credit consumption. What should they configure?",
+        "q": "A maker wants a Prompt column to run only for records that meet specific criteria, in order to reduce unnecessary Copilot Credit consumption. What should they configure?",
         "options": [
           "An alternate key",
           "A rollup column",
@@ -55264,20 +55264,20 @@ const EXAMS = {
           "A business rule scoped to Entity"
         ],
         "correct": 2,
-        "explain": "Filter conditions let you control when a prompt runs, so it only executes for records that meet specific criteria, reducing unnecessary AI credit consumption."
+        "explain": "Filter conditions control when a prompt runs, so it only executes for records that meet specific criteria. This avoids unnecessary Copilot Credit consumption."
       },
       {
         "domain": "Create a foundation for intelligent applications",
         "difficulty": "hard",
         "q": "How does a row summary differ from a Prompt column?",
         "options": [
-          "A row summary can only be configured for canvas apps",
-          "A row summary requires a Dataverse plug-in to function",
-          "A row summary is not stored as a column value — it's generated on demand when a user views the record, unlike a Prompt column which stores its result",
-          "A row summary is stored as a column value, exactly like a Prompt column"
+          "A row summary is stored in a column and can be used in views, while a Prompt column is only shown on forms",
+          "A row summary is calculated by a recurring job, while a Prompt column is calculated each time a view opens",
+          "A row summary is generated when a user views the record, while a Prompt column stores its result in the row",
+          "A row summary needs a topic in Copilot Studio, while a Prompt column needs a cloud flow to run the prompt"
         ],
         "correct": 2,
-        "explain": "Unlike a Prompt column, a row summary isn't stored as a column value — it's generated on demand when a user views the record, appearing in a collapsible bar on the main form."
+        "explain": "A row summary isn't stored in a column. It's generated when a user views it, in a collapsible bar at the top of a main form or for individual rows in a view."
       },
       {
         "domain": "Create a foundation for intelligent applications",
@@ -55295,12 +55295,12 @@ const EXAMS = {
       {
         "domain": "Create a foundation for intelligent applications",
         "difficulty": "medium",
-        "q": "Auditing is enabled at the environment level, but a maker also wants to audit changes to a specific column. What must be true first?",
+        "q": "Auditing is enabled at the environment level, and a maker also wants to audit changes to a specific column. What else must be in place before column-level auditing works?",
         "options": [
-          "Both environment-level and table-level auditing must be enabled before column-level auditing can be enabled",
-          "Only column-level auditing needs to be enabled; other levels are irrelevant to tracking changes on that specific column",
-          "The column must first be converted to a Prompt column",
-          "Auditing cannot be scoped to individual columns"
+          "Auditing must also be enabled at the table level",
+          "The column must be set to Business Required",
+          "Column security must be enabled for the column",
+          "Change tracking must be enabled for the table"
         ],
         "correct": 0,
         "explain": "Auditing can be configured at environment, table, and column levels; column-level auditing requires both environment-level and table-level auditing to already be enabled."
@@ -55308,7 +55308,7 @@ const EXAMS = {
       {
         "domain": "Create a foundation for intelligent applications",
         "difficulty": "easy",
-        "q": "Which role is automatically assigned to a user the first time they are added to an environment?",
+        "q": "Which role do new Power Apps users get automatically in the default environment?",
         "options": [
           "Environment Maker",
           "System Customizer",
@@ -55316,7 +55316,7 @@ const EXAMS = {
           "System Administrator"
         ],
         "correct": 0,
-        "explain": "A user is automatically associated with the Environment Maker role when they are added to an environment."
+        "explain": "New users who sign up for Power Apps are added to the Environment Maker role in the default environment. In other environments, an admin assigns the roles."
       },
       {
         "domain": "Create a foundation for intelligent applications",
@@ -55347,15 +55347,15 @@ const EXAMS = {
       {
         "domain": "Create a foundation for intelligent applications",
         "difficulty": "easy",
-        "q": "When creating a new custom table using 'Set advanced properties' instead of the modern Copilot-assisted table designer, which setting becomes configurable that is not available in the visual designer at creation time?",
+        "q": "You create a custom table with 'Set advanced properties' instead of the visual table designer. Which settings can you configure that aren't available in the visual designer at creation time?",
         "options": [
-          "The number of rows the table can hold",
-          "Schema name, table type (Activity, Virtual, or Elastic), and record ownership",
-          "The primary column's font color",
-          "The table's display name only"
+          "Column names, data types, and required columns",
+          "Table type, change tracking, and auditing",
+          "Form layout, default view, and charts",
+          "Sample rows, choice values, and column order"
         ],
         "correct": 1,
-        "explain": "Use Set advanced properties when you need to configure settings not available in the visual designer at creation time, such as schema name, table type (Activity, Virtual, or Elastic), or record ownership."
+        "explain": "The New table panel has advanced options such as table type, track changes, and audit changes. In the visual designer, you can already set the row ownership and the schema name."
       },
       {
         "domain": "Create intelligent applications",
@@ -55390,8 +55390,8 @@ const EXAMS = {
         "options": [
           "Defaults(DataSource)",
           "Blank()",
-          "Self.Selected",
-          "IsBlank()"
+          "LookUp(DataSource)",
+          "First(DataSource)"
         ],
         "correct": 0,
         "explain": "Defaults(DataSource) returns a blank record with all default values for that table, intended as the BaseRecord argument when creating new records rather than updating existing ones."
@@ -55427,20 +55427,20 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A color value used across dozens of controls needs to be defined once and referenced everywhere, so that changing the brand color in one place updates every control automatically. What Power Fx feature should be used?",
         "options": [
-          "A component library",
-          "A user-defined function",
-          "A named formula defined in App.Formulas",
-          "A collection created with Collect() at app start"
+          "A context variable that is set in the OnVisible property of each screen",
+          "A collection that is filled in the App.OnStart property",
+          "A named formula that is defined in the App.Formulas property",
+          "A global variable that is set in the OnSelect property of a button"
         ],
         "correct": 2,
-        "explain": "A named formula is defined once in the App.Formulas property and referenced by name anywhere in the app, so updating it in one place updates every control that references it."
+        "explain": "A named formula is defined once in App.Formulas and can be referenced anywhere in the app. Its value is always up to date, and it doesn't depend on a screen, a button, or OnStart code that must run first."
       },
       {
         "domain": "Create intelligent applications",
         "difficulty": "medium",
         "q": "A maker notices the same complex If() conditional formula is being copy-pasted in more than a dozen places across an app. What Power Fx feature is designed for exactly this situation?",
         "options": [
-          "A user-defined function (UDF) that accepts parameters and returns a value",
+          "A user-defined function",
           "A collection",
           "A context variable",
           "A component library"
@@ -55453,13 +55453,13 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "Which statement correctly distinguishes component libraries from named formulas and user-defined functions?",
         "options": [
-          "Component libraries are visual UI building blocks with their own controls and properties, not just formula logic, and can be shared across multiple apps in the same environment",
-          "Component libraries are pure formula logic just like named formulas",
-          "Named formulas can be shared across environments while component libraries cannot",
-          "User-defined functions can only be used inside component libraries"
+          "Component libraries contain visual controls that can be shared across apps in an environment",
+          "Component libraries contain formulas that can be called with parameters from any control",
+          "Component libraries contain global variables that keep their value when a user switches apps",
+          "Component libraries contain data connections that are reused when a solution is imported"
         ],
         "correct": 0,
-        "explain": "Components are visual building blocks with their own controls, properties, and behaviors — different from named formulas and UDFs, which are formula logic — and component libraries let these be shared across multiple apps in the same environment."
+        "explain": "Components are visual building blocks with their own controls and properties, and component libraries share them across apps in an environment. Named formulas and user-defined functions contain formula logic only."
       },
       {
         "domain": "Create intelligent applications",
@@ -55490,15 +55490,15 @@ const EXAMS = {
       {
         "domain": "Create intelligent applications",
         "difficulty": "medium",
-        "q": "A design considerations checklist for a new canvas app should evaluate data source options against which factors?",
+        "q": "You compare data source options for a new canvas app. Which set of factors should you evaluate?",
         "options": [
-          "Whether Copilot Studio is enabled",
-          "Business requirements, licensing/cost, and whether the scenario spans multiple data sources",
-          "Only the app's color scheme",
-          "Only the number of screens planned"
+          "Color theme, font size, and the number of screens",
+          "Business requirements, licensing cost, and data volume",
+          "Screen orientation, control types, and navigation style",
+          "Device brand, browser version, and the location of icons"
         ],
         "correct": 1,
-        "explain": "Selecting a data source depends on existing infrastructure, data volume, whether multiple sources are needed, business requirements, and licensing/cost — for example, Dataverse or SQL require a Per App or Per User plan."
+        "explain": "The choice depends on business requirements, existing infrastructure, data volume, and licensing cost. Premium data sources, such as Dataverse or SQL Server, require a premium license such as Power Apps Premium."
       },
       {
         "domain": "Create intelligent applications",
@@ -55529,12 +55529,12 @@ const EXAMS = {
       {
         "domain": "Create intelligent applications",
         "difficulty": "hard",
-        "q": "After generating a page using natural language in a model-driven app, what accessibility-related feature runs automatically and can auto-remediate issues?",
+        "q": "You generate a page for a model-driven app by describing it in natural language. Which feature scans the generated code for accessibility issues and can fix them for you?",
         "options": [
-          "The Solution Checker",
-          "The Power Platform admin center compliance scan, which flags generated code for admins to fix",
-          "The Dataverse audit log",
-          "The accessibility assistant, which scans the generated code and offers an Auto fix option"
+          "Solution checker",
+          "Monitor",
+          "Code view",
+          "Accessibility assistant"
         ],
         "correct": 3,
         "explain": "After each generation, the accessibility assistant scans the code for issues and offers an Auto fix option to resolve them automatically."
@@ -55581,12 +55581,12 @@ const EXAMS = {
       {
         "domain": "Create intelligent applications",
         "difficulty": "easy",
-        "q": "Where are business process flows managed in Power Apps?",
+        "q": "Where do makers manage business process flows?",
         "options": [
-          "Under Flows > Business process flows, not in Power Automate",
-          "Inside AI Hub",
-          "Inside the Power Platform admin center only, not in Power Apps",
-          "Exclusively inside Power Automate"
+          "In Power Apps, under Flows > Business process flows",
+          "In Power Automate, under My flows > Cloud flows",
+          "In the Power Platform admin center, under Environments",
+          "In Copilot Studio, on the Workflows page"
         ],
         "correct": 0,
         "explain": "Business process flows are managed in Power Apps under Flows > Business process flows, not in Power Automate."
@@ -55594,12 +55594,12 @@ const EXAMS = {
       {
         "domain": "Create intelligent applications",
         "difficulty": "hard",
-        "q": "A maker wants to add a custom command bar button to a model-driven app view that runs logic using the same formula language used in canvas apps, rather than JavaScript. What should they use?",
+        "q": "A maker wants to add a custom button to the command bar of a model-driven app view. The logic must use the same formula language as canvas apps. What should they use?",
         "options": [
-          "A Dataverse plug-in",
-          "An AI Builder prompt",
-          "Power Fx commanding via the command designer",
-          "A Liquid template"
+          "A JavaScript web resource",
+          "A business rule on the table",
+          "Power Fx in the command designer",
+          "A PCF control on the main form"
         ],
         "correct": 2,
         "explain": "Commanding lets makers add custom buttons to the command bar using the command designer, writing Power Fx expressions instead of JavaScript."
@@ -55607,41 +55607,41 @@ const EXAMS = {
       {
         "domain": "Create intelligent applications",
         "difficulty": "hard",
-        "q": "In a model-driven app command's Power Fx expression, which Power Fx functions used commonly in canvas apps are NOT supported in commanding?",
+        "q": "Which set of Power Fx functions can't be used in the commands of a model-driven app?",
         "options": [
           "Notify() and Confirm()",
-          "Set(), Collect(), and UpdateContext(), which rely on canvas-specific state management",
+          "Collect() and UpdateContext()",
           "Patch() and Navigate()",
           "If() and Filter()"
         ],
         "correct": 1,
-        "explain": "Many canvas app Power Fx functions work in commanding, but functions like Set(), Collect(), and UpdateContext() that rely on canvas-specific state management are not supported."
+        "explain": "Functions that depend on canvas app state, such as Set(), Collect(), and UpdateContext(), aren't supported in commanding. Functions such as Notify(), Confirm(), Patch(), Navigate(), If(), and Filter() do work."
       },
       {
         "domain": "Create intelligent applications",
         "difficulty": "easy",
-        "q": "What does Copilot chat allow users to do inside a model-driven app?",
+        "q": "Without any customization, what can users do with Microsoft Copilot in the side pane of a model-driven app?",
         "options": [
-          "Delete records via voice command",
-          "Ask natural-language questions about data they have permission to see, read-only",
-          "Bypass security roles to view all data",
-          "Create and update records through natural language chat on rows they have permission to edit"
+          "Delete rows in tables that they own",
+          "Ask questions about data they can access",
+          "See rows that their security role hides",
+          "Create and update rows that they can edit"
         ],
         "correct": 1,
-        "explain": "Copilot chat is read-only — users can retrieve and explore data through natural language, but they can't create or update records through it."
+        "explain": "By default, Microsoft Copilot only reads Dataverse data that the user already has permission to see. Making changes to data requires customization with an agent."
       },
       {
         "domain": "Create intelligent applications",
         "difficulty": "medium",
-        "q": "Copilot chat is enabled at the environment level by a Power Platform administrator, but a specific app should not show it. What can a maker do?",
+        "q": "In an environment that is enabled for Dynamics 365 apps, Copilot chat is turned on for all model-driven apps. One app shouldn't show it. What should the maker do?",
         "options": [
-          "Nothing — environment settings always override app settings in the app designer, so Copilot chat stays on for every app",
-          "Delete the app and recreate it",
-          "Turn off the Copilot control setting for that specific app in the app designer's Settings > Upcoming tab",
-          "Disable auditing for the app"
+          "Remove the Copilot page from the site map of the app and then publish the app again",
+          "Remove the Basic User security role from everyone who uses the app",
+          "Set Copilot control to Off in the app designer, under Settings > Upcoming",
+          "Turn off the Copilot column in the table properties of every table in the app"
         ],
         "correct": 2,
-        "explain": "Even when Copilot chat is enabled at the environment level, a maker can turn it off for a specific app in the app designer's Settings, on the Upcoming tab, by setting Copilot control to Off."
+        "explain": "The Copilot control setting on the Upcoming tab lets a maker turn off Copilot chat for one app, even when it's on for the environment. In other environments, Copilot chat is being replaced by Microsoft Copilot."
       },
       {
         "domain": "Create intelligent applications",
@@ -55659,11 +55659,11 @@ const EXAMS = {
       {
         "domain": "Create intelligent applications",
         "difficulty": "medium",
-        "q": "By default, which security roles can access the agent feed in a model-driven app?",
+        "q": "Which security roles have access to the agent feed of a model-driven app by default?",
         "options": [
-          "Only the agent's creator",
-          "Basic User and Environment Maker roles only",
-          "All users automatically",
+          "Basic User, App Opener, and Environment Maker",
+          "Delegate and Environment Admin",
+          "App Opener and Basic User",
           "System Administrator and System Customizer"
         ],
         "correct": 3,
@@ -55672,38 +55672,38 @@ const EXAMS = {
       {
         "domain": "Create intelligent applications",
         "difficulty": "medium",
-        "q": "Which type of agent powers the Copilot chat pane of a model-driven app, providing custom topics and knowledge sources?",
+        "q": "Which type of agent do you configure from the app designer to add custom topics and knowledge sources to a model-driven app?",
         "options": [
-          "Data exploration agent",
-          "Autonomous agent",
-          "Document Processing Agent",
+          "Site agent",
+          "Solution Agent",
+          "Data Agent",
           "App assistant agent"
         ],
         "correct": 3,
-        "explain": "App assistant agents provide custom topics, knowledge sources, and conversational capabilities within the Copilot chat pane of the app."
+        "explain": "An app assistant agent adds custom topics and knowledge sources to a model-driven app, and you edit it in Copilot Studio. A site agent belongs to Power Pages, and Data Agent and Solution Agent are part of Plans."
       },
       {
         "domain": "Create intelligent applications",
         "difficulty": "medium",
         "q": "A table has three forms tailored to different security roles. A user's security role doesn't match any of the role-tailored forms. Which form will they see?",
         "options": [
-          "No form will be shown",
-          "The System Administrator's default form for the table",
-          "A randomly selected form",
-          "The fallback form designated for the table"
+          "The form that was most recently published for the table",
+          "The form that is first in the form order of the table",
+          "The quick view form that is linked to the table",
+          "The fallback form that is designated for the table"
         ],
         "correct": 3,
-        "explain": "Each table must have a designated fallback form — the form shown to users whose security role doesn't match any role-tailored form."
+        "explain": "Each table must have a designated fallback form. Users see it when none of their security roles matches a role-tailored form."
       },
       {
         "domain": "Create intelligent applications",
         "difficulty": "easy",
         "q": "In model-driven app form settings, what does 'Form order' control?",
         "options": [
-          "The order in which a user sees the available forms within the set allowed by their security roles",
-          "The order columns appear in a view",
-          "The sequence of business process flow stages",
-          "The alphabetical listing of tables"
+          "The order in which a user sees the forms that their security roles allow",
+          "The order in which the columns and sections appear on a form",
+          "The order in which the tabs of the main form are loaded",
+          "The order in which related records are listed in a subgrid on the form"
         ],
         "correct": 0,
         "explain": "Form order defines the order in which a user sees the available forms, within the set of allowed forms for their security roles."
@@ -55711,12 +55711,12 @@ const EXAMS = {
       {
         "domain": "Create intelligent applications",
         "difficulty": "medium",
-        "q": "Which of the following is a correct constraint on custom pages in a model-driven app?",
+        "q": "Which of the following is a documented guideline for custom pages in a model-driven app?",
         "options": [
-          "It's recommended not to exceed 25 custom pages in a model-driven app, since more can increase first-launch wait time",
-          "Custom pages can only be displayed as a full page, never as a dialog or side pane, which limits where users can open them",
-          "Custom pages are less integrated with the app than embedded canvas apps",
-          "Custom pages must be built entirely without connectors"
+          "More than 25 custom pages in one app can slow down the first launch",
+          "A custom page can only be opened from the site map, not as a dialog",
+          "A custom page can only use Dataverse tables, not other connectors",
+          "More than one custom page in an app needs a separate canvas license"
         ],
         "correct": 0,
         "explain": "The guidance is not to exceed 25 custom pages in a model-driven app, because adding more can increase the wait time users experience on the first app launch after the last publish."
@@ -55726,10 +55726,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "How do custom pages differ from embedded canvas apps in a model-driven app?",
         "options": [
-          "Embedded canvas apps replace custom pages entirely in every scenario",
-          "Custom pages are more tightly integrated with the model-driven app, offering better performance and deeper context awareness than embedded canvas apps",
-          "Custom pages cannot use Power Apps component framework controls",
-          "Custom pages are less flexible and can only show one table"
+          "Custom pages can only be placed on a form, while embedded canvas apps can fill a full page",
+          "Custom pages are more tightly integrated with the app and perform better than embedded apps",
+          "Custom pages are built with HTML and JavaScript, while embedded apps are built with Power Fx",
+          "Custom pages are read-only for users, while embedded canvas apps can create and update rows"
         ],
         "correct": 1,
         "explain": "Unlike embedded canvas apps, which can only be placed on a form like a low-code component, custom pages are more tightly integrated, offering better performance and deeper context awareness."
@@ -55739,10 +55739,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "When configuring a chart for a table in Power Apps, which of the following can be used to itemize the data plotted under Legend Entries (series)?",
         "options": [
-          "Median and Mode",
-          "Average, Count, Max, Min, Sum",
-          "Only Sum",
-          "Only Count"
+          "Average, Median, Mode, Range, and Variance",
+          "Average, Count, Max, Min, and Sum",
+          "Count, First, Last, Median, and Sum",
+          "Sum, Product, Ratio, Rank, and Percentile"
         ],
         "correct": 1,
         "explain": "Under Legend Entries (series), you can select the data to graph along with how to itemize it: Average, Count:All, Count:Non-empty, Max, Min, or Sum."
@@ -55795,10 +55795,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A Power Pages site should only be accessible to internal staff while it's still being built. What site visibility setting should be used, and what is the default for new sites?",
         "options": [
-          "Public; all new sites default to public",
-          "There is no visibility setting in Power Pages",
-          "Private; all new sites are private by default",
-          "Private; all new sites default to public and must be manually set to private"
+          "Public, which is also the default for new sites",
+          "Public with a login page, which isn't the default",
+          "Private, which is also the default for new sites",
+          "Private, which must be set for each new site"
         ],
         "correct": 2,
         "explain": "Setting visibility to private limits access to specific people while a site is in development, and all new Power Pages sites are private by default."
@@ -55838,10 +55838,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "When a site administrator turns on the Site agent option for a Power Pages site, what happens?",
         "options": [
-          "All web roles are reset to default",
-          "An existing Copilot Studio agent is deleted",
-          "The site becomes permanently public",
-          "Power Pages creates an agent in Microsoft Copilot Studio with generative answers enabled, initially as a trial"
+          "The site asks visitors to sign in, so that the agent can use their contact row",
+          "The site adds a chat with a service desk, where employees answer the questions",
+          "The site publishes its pages to AI Builder, where a prompt model is trained",
+          "The site gets an agent in Copilot Studio that gives generative answers"
         ],
         "correct": 3,
         "explain": "Turning on the Site agent option creates an agent in Microsoft Copilot Studio with generative answers enabled; it's initially created as a trial and later uses available Copilot Studio capacity."
@@ -55889,15 +55889,15 @@ const EXAMS = {
       {
         "domain": "Create intelligent applications",
         "difficulty": "medium",
-        "q": "In Copilot Studio, what functionality lets a maker describe agent behavior in natural language to create conversation topics without writing code?",
+        "q": "In Copilot Studio, a maker wants an agent to handle a new subject without building each conversation step by hand. What should they do?",
         "options": [
-          "PCF component authoring",
-          "Topics generated by explaining what the agent should handle, plus generative answers from linked knowledge sources",
-          "Only manual visual flowcharts with no AI assistance",
-          "Dataverse plug-in registration"
+          "Record a desktop flow that types the answers into the chat window",
+          "Describe what the topic should handle and let Copilot generate it",
+          "Import a list of questions as rows in a Dataverse choice column",
+          "Write a Power Fx formula that returns a different answer each time"
         ],
         "correct": 1,
-        "explain": "In Microsoft Copilot Studio, makers can describe agent behavior in natural language: topics can be created by explaining what you want the agent to handle, and generative answers automatically respond from linked knowledge sources."
+        "explain": "Makers can describe in natural language what a topic should handle, and Copilot Studio creates the conversation nodes. Generative answers can also respond from linked knowledge sources."
       },
       {
         "domain": "Build business application logic and automation",
@@ -55915,15 +55915,15 @@ const EXAMS = {
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
-        "q": "When writing a prompt for Copilot to generate a new cloud flow, which format does the training guidance recommend?",
+        "q": "A maker wants to create a cloud flow by describing it in natural language, now that Copilot in the flow designer is retired. What can they use?",
         "options": [
-          "A YAML configuration block",
-          "A 'When X happens, do Y' format, being as specific as possible about connectors involved",
-          "A SQL-style query",
-          "A single keyword describing the connector"
+          "The flow checker in the designer for cloud flows and agent flows",
+          "The Power Automate plugin in a supported AI assistant",
+          "The expression editor in the cloud flow designer",
+          "The solution checker in the Power Apps portal"
         ],
         "correct": 1,
-        "explain": "Effective Copilot prompts for flow creation use a 'When X happens, do Y' format and are as specific as possible, including which connectors to use."
+        "explain": "The Power Automate plugin lets makers create and edit flows in natural language from an approved AI assistant, such as GitHub Copilot. Makers can also build flows by hand in the designer or start from a template."
       },
       {
         "domain": "Build business application logic and automation",
@@ -55943,23 +55943,23 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A flow action fails with an error message containing 'Bad request' and error code 400. What kind of issue does this typically indicate?",
         "options": [
-          "An action configuration issue, where a setting inside the action doesn't work as expected",
-          "A licensing plan issue",
-          "An authentication failure",
-          "A temporary or transient service issue"
+          "A setting inside the action is configured incorrectly",
+          "The plan of the flow owner doesn't include the action",
+          "The connection used by the action has expired",
+          "The service behind the action is temporarily unavailable"
         ],
         "correct": 0,
-        "explain": "Error messages containing 'Bad request' or 'Not found', or codes 400/404, typically indicate action configuration issues — a setting inside one of the flow's actions isn't working as expected."
+        "explain": "Messages with 'Bad request' or 'Not found', or codes 400 and 404, usually mean that a setting inside one of the flow's actions isn't correct. Codes 401 and 403 point to a connection, and 500 and 502 to a temporary issue."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
         "q": "A flow run fails with error code 502. What should be tried first?",
         "options": [
-          "Rebuild the flow from scratch",
-          "Select Resubmit, since 500/502 errors typically indicate a temporary or transient issue",
-          "Switch to a personal Microsoft account",
-          "Disable the trigger permanently"
+          "Edit the failed action and re-enter all of its input values",
+          "Select Resubmit, because these errors are often temporary",
+          "Fix the connection, because the sign-in has probably expired",
+          "Turn off the flow and wait until the next billing period starts"
         ],
         "correct": 1,
         "explain": "If error code 500 or 502 appears, the failure is typically temporary or transient, and simply selecting Resubmit is the recommended first step."
@@ -55969,23 +55969,23 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A user tries to sign in to Power Automate using a personal outlook.com account and cannot proceed. Why?",
         "options": [
-          "Personal accounts require enabling AI Builder first",
-          "Outlook.com accounts require a separate Power Automate subscription for that personal account",
-          "This is a temporary outage unrelated to account type",
-          "Personal Microsoft accounts are no longer supported; a work or school account is required"
+          "Personal accounts need a premium license before they can sign in",
+          "Personal accounts must be invited to an environment by an admin",
+          "Personal accounts can only sign in to the mobile app, not to the portal",
+          "Personal accounts aren't supported, so a work or school account is needed"
         ],
         "correct": 3,
-        "explain": "Power Automate requires a Microsoft work or school account; personal Microsoft accounts such as those ending in outlook.com or gmail.com are no longer supported."
+        "explain": "Support for personal Microsoft accounts in Power Automate ended in July 2025. Users need a work or school account for the portal and for cloud flows."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
         "q": "Which statement about converting a cloud flow to an agent flow is correct?",
         "options": [
-          "It only works for desktop flows",
-          "It's a one-way operation, since billing changes from Power Automate to Copilot Studio capacity",
-          "It removes the flow's trigger entirely",
-          "It can be reversed at any time with no impact"
+          "It can be reversed within 28 days, after which the original cloud flow is deleted",
+          "It can't be reversed, because billing moves to Copilot Studio capacity",
+          "It creates a copy, so that the cloud flow and the agent flow both keep running",
+          "It can be reversed at any time by changing the plan in the flow details"
         ],
         "correct": 1,
         "explain": "Converting a flow to an agent flow is a one-way operation that can't be reversed because the flow's billing changes from Power Automate to Copilot Studio."
@@ -55995,23 +55995,23 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Before converting a cloud flow to an agent flow, which prerequisite must be satisfied?",
         "options": [
-          "The flow must have zero actions",
-          "The flow must be a desktop flow",
-          "The flow must already be part of a solution",
-          "The environment must have Dataverse dual-write enabled"
+          "The flow must use an instant trigger",
+          "The flow must have a premium connector",
+          "The flow must be part of a solution",
+          "The flow must be shared with a co-owner"
         ],
         "correct": 2,
-        "explain": "Before converting, the flow must be a cloud flow (not a desktop flow) and must already be in a solution — indicated by a Solutions tile on the flow's detail page."
+        "explain": "Before you convert it, the flow must be a cloud flow, not a desktop flow, and it must already be in a solution. A Solutions tile on the flow's detail page shows this."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "hard",
         "q": "What happens to capacity consumption when a maker tests an agent flow inside the designer or from an agent's test chat?",
         "options": [
-          "Testing in the designer or test chat doesn't consume capacity",
-          "Testing is not possible for agent flows",
+          "Testing doesn't consume any capacity",
           "Testing consumes Power Automate capacity instead",
-          "It always consumes Copilot Studio capacity at double the normal rate"
+          "Testing consumes the same capacity as a live run",
+          "Testing consumes capacity only after the first 100 runs"
         ],
         "correct": 0,
         "explain": "Testing the agent flow in the designer or from an agent's test chat doesn't consume capacity; only live runs consume Copilot Studio capacity."
@@ -56019,23 +56019,23 @@ const EXAMS = {
       {
         "domain": "Build business application logic and automation",
         "difficulty": "easy",
-        "q": "Which Dataverse connector trigger starts a flow when a manager selects a 'Run Flow' button inside a Power Apps model-driven app process step?",
+        "q": "You want to add an instant cloud flow as a step in a business process flow, so that a manager can run it from the stage. Which trigger should the flow use?",
         "options": [
           "When a row is added, modified or deleted",
-          "When a row is selected",
+          "When Power Apps calls a flow (V2)",
           "When an action is performed",
-          "When a flow step is run from a business process flow"
+          "When a row is selected"
         ],
         "correct": 3,
-        "explain": "The 'When a flow step is run from a business process flow' trigger starts a flow when someone selects the Run Flow button in a business process flow step, such as getting manager approval."
+        "explain": "An instant flow that runs from a business process flow starts with the Microsoft Dataverse trigger When a row is selected. The other Dataverse triggers respond to data changes or actions, and the Power Apps trigger is for flows called from a canvas app."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
-        "q": "A custom business event named 'EmployeeOnboarded' should trigger a flow whenever it fires. Which Dataverse trigger is designed for this?",
+        "q": "A custom business event named 'EmployeeOnboarded' should trigger a flow whenever it fires. Which trigger is designed for this?",
         "options": [
           "When an action is performed",
-          "When a flow step is run from a business process flow",
+          "When Power Apps calls a flow (V2)",
           "When a row is added, modified or deleted",
           "When a row is selected"
         ],
@@ -56045,25 +56045,25 @@ const EXAMS = {
       {
         "domain": "Build business application logic and automation",
         "difficulty": "hard",
-        "q": "A flow uses the 'When a row is added, modified or deleted' trigger with the Change type set to both Add and Modify. Inside the flow, how can the flow determine whether the trigger fired because of a create or an update?",
+        "q": "A flow uses the 'When a row is added, modified or deleted' trigger with the change type set to Added or Modified. How can the flow find out whether a create or an update started the run?",
         "options": [
-          "By checking the record's GUID format",
-          "By inspecting the flow's run history only",
-          "It cannot be determined",
-          "By reading the SdkMessage property via triggerBody()?['SdkMessage'], which contains Create, Update, or Delete"
+          "By reading the Change type setting in the trigger parameters",
+          "By comparing the Created On and Row ID values",
+          "By reading the Scope value in the trigger output",
+          "By reading the SdkMessage value in the trigger output"
         ],
         "correct": 3,
-        "explain": "If a flow triggers on multiple change types, you can use triggerBody()?['SdkMessage'] to get the change type that triggered the flow — it contains Create, Update, or Delete."
+        "explain": "The trigger output contains the SdkMessage property, for example triggerBody()?['SdkMessage']. Its value is Create, Update, or Delete, depending on the change that started the run."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
         "q": "In the 'When a row is added, modified or deleted' Dataverse trigger, what does setting Scope to 'User' do?",
         "options": [
-          "It disables the trigger entirely",
-          "It is the most limiting option — the flow only runs for rows owned by the triggering user",
-          "It applies only to organization-owned tables",
-          "It is the default and lets any user's changes trigger the flow — the least limiting scope option"
+          "The flow runs for rows that are owned by anyone in the business unit",
+          "The flow runs only for rows that are owned by the specific user",
+          "The flow runs for rows that are owned by any team of the user",
+          "The flow runs for rows that are changed by anyone in the environment"
         ],
         "correct": 1,
         "explain": "The User scope option is the most limiting; the flow only runs if the row being modified is owned by the specific user, as opposed to Organization scope which is the default and least limiting."
@@ -56071,15 +56071,15 @@ const EXAMS = {
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
-        "q": "A flow's List rows action is returning too many unnecessary columns in the Dynamic content pane. What option should be configured to limit this?",
+        "q": "The List rows action in a flow returns many columns that you don't need. Which option should you configure to limit the columns?",
         "options": [
-          "Scope",
-          "Change type",
-          "Select columns, specifying a comma-separated list of column logical names",
+          "Row count",
+          "Filter rows",
+          "Select columns",
           "Expand Query"
         ],
         "correct": 2,
-        "explain": "The Select columns option limits the columns returned from the action; you provide a comma-separated list of column logical names, such as firstname,lastname."
+        "explain": "Select columns limits the output to the columns you list by logical name, such as firstname,lastname. Filter rows and Row count limit the rows, and Expand Query adds data from related tables."
       },
       {
         "domain": "Build business application logic and automation",
@@ -56087,9 +56087,9 @@ const EXAMS = {
         "q": "A flow needs to include the full name of a related primary contact when retrieving an Account row, without adding a separate Get a row by ID step. Which advanced option should be used?",
         "options": [
           "Select columns",
-          "Expand Query, using an OData-style expression such as primarycontactid($select=contactid,fullname)",
-          "Change type",
-          "Upsert"
+          "Expand Query",
+          "Filter rows",
+          "Partition ID"
         ],
         "correct": 1,
         "explain": "The Expand Query option under Advanced parameters lets you provide an OData-style expression to include data from related tables, such as primarycontactid($select=contactid,fullname)."
@@ -56112,10 +56112,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In the 'Add a new row' Dataverse action, how are required columns indicated, and what determines whether a column is required?",
         "options": [
-          "They're marked with a red asterisk; a column set as Business Required on the table drives this",
-          "There is no visual indicator for required columns",
-          "They're marked in italics; determined by whether the column is a lookup",
-          "They're marked with a blue checkmark beside the name; determined by the column's data type on the table"
+          "With a red asterisk, if the column is set to Business Required",
+          "With a lock icon, if the column has column security enabled",
+          "With a blue dot, if the column is part of an alternate key",
+          "With italic text, if the column is a lookup to another table"
         ],
         "correct": 0,
         "explain": "Required columns are indicated with a red asterisk next to the column name; a required column is any column on the table set up as Business Required."
@@ -56125,10 +56125,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "In an 'Update a row' Dataverse action, why is it recommended to only set values for columns that actually changed, rather than passing every column?",
         "options": [
-          "Unchanged columns cause the update to fail silently",
-          "Passing an unchanged column value would still register as an update, potentially triggering other automations that watch for changes to that column unnecessarily",
-          "Dataverse only allows five columns per update action",
-          "Passing unchanged values slows down the flow but has no other effect"
+          "Unchanged columns are reset to their default value during the update",
+          "Unchanged columns still count as updated and can trigger other flows",
+          "Unchanged columns are locked until the next update of the row finishes",
+          "Unchanged columns make the action fail when the row has an owner"
         ],
         "correct": 1,
         "explain": "Passing a column value when it isn't actually changing would result in other automations looking for changes on that column being triggered unnecessarily."
@@ -56139,22 +56139,22 @@ const EXAMS = {
         "q": "Which Power Automate action is the core of most approval flows, pausing the flow until a required response arrives?",
         "options": [
           "Start and wait for an approval",
-          "Compose",
-          "Apply to each",
-          "Condition"
+          "Create an approval",
+          "Delay until",
+          "Do until"
         ],
         "correct": 0,
-        "explain": "The Start and wait for an approval action sends a notification to assigned approvers and pauses the flow until the required responses arrive."
+        "explain": "Start and wait for an approval sends a request to the approvers and pauses the flow until the required responses arrive. Create an approval only creates the request, and the flow continues without waiting."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
         "q": "After the Start and wait for an approval action completes, which dynamic content value determines whether the flow proceeds down the approve or reject branch?",
         "options": [
-          "Outcome (Approve or Reject)",
-          "Approval Type",
-          "Title",
-          "Assigned To"
+          "Outcome",
+          "Approval ID",
+          "Responses Comments",
+          "Completion date"
         ],
         "correct": 0,
         "explain": "Once the approval resolves, the Outcome value (Approve or Reject) becomes available as dynamic content, and a subsequent Condition action reads it to branch the flow."
@@ -56177,10 +56177,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A business process flow with branches needs to route differently depending on whether a customer prefers a new or pre-owned car AND has a budget above or below $20,000. Which logical operator combination is allowed within a single branching rule?",
         "options": [
-          "AND and OR can both be combined in the same rule, in whatever order is needed",
-          "Either AND or OR, but not a combination of both, within one rule",
-          "Only NOT is supported",
-          "Branching rules can't use logical operators"
+          "AND and OR can be combined freely in one rule",
+          "AND or OR can be used in one rule, but not both",
+          "Only AND can be used, so OR needs a second flow",
+          "Only one condition is allowed in each rule"
         ],
         "correct": 1,
         "explain": "You can combine multiple conditions in a branching rule by using the AND operator or the OR operator, but not both together in the same rule."
@@ -56188,67 +56188,67 @@ const EXAMS = {
       {
         "domain": "Build business application logic and automation",
         "difficulty": "hard",
-        "q": "Which limit correctly describes business process flow branching guidelines?",
+        "q": "Which limits apply to a business process flow?",
         "options": [
-          "A process can span a maximum of 5 unique Dataverse tables, with a maximum of 30 stages and 30 steps per stage",
-          "Branches can merge partially, with some peer branches merging and others ending the process within the same rule",
-          "Each branch can be up to 50 levels deep",
-          "A process can span unlimited tables but only 5 stages"
+          "A process can use up to 5 tables, with 30 stages and 30 steps per stage",
+          "A process can use up to 10 tables, with 5 stages and 50 steps per stage",
+          "A process can use up to 3 tables, with 20 stages and 10 steps per stage",
+          "A process can use up to 8 tables, with 15 stages and 25 steps per stage"
         ],
         "correct": 0,
-        "explain": "Guidelines state a process can span a maximum of five unique Dataverse tables, use a maximum of 30 stages per process and 30 steps per stage, with each branch no more than 10 levels deep."
+        "explain": "A process can span up to five tables, with up to 30 stages per process and 30 steps per stage. Each branch can be up to five levels deep."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
         "q": "When multiple branches in a business process flow converge, what rule governs how they must merge?",
         "options": [
-          "Merging requires a Dataverse plug-in",
-          "Branches can never merge",
-          "Either all peer branches must merge to a single stage, or each peer branch must independently end the process — not a mix of both",
-          "Only two branches can ever merge"
+          "Peer branches must merge in the same stage where the branching rule was defined",
+          "Peer branches can't merge, so each branch must have its own final stage",
+          "Peer branches must all merge into one stage, or each must end the process",
+          "Peer branches can merge in pairs, while any other branch ends the process"
         ],
         "correct": 2,
-        "explain": "When branches are merged, either all the peer branches must be merged to a single stage, or each peer branch must end the process — a peer branch can't merge with others and end the process at the same time."
+        "explain": "Either all peer branches merge into a single stage, or each peer branch ends the process. A peer branch can't merge with others and end the process at the same time."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "easy",
-        "q": "What is a grounded prompt in AI Builder?",
+        "q": "What makes a prompt in AI Builder a grounded prompt?",
         "options": [
-          "A prompt that can only be used in Copilot Studio",
-          "A prompt that can only run offline",
-          "A static prompt with no configurable inputs",
-          "A natural language instruction that defines input variables allowing dynamic runtime content to be incorporated"
+          "A prompt that is saved in a library so that other makers can copy it",
+          "A prompt that returns its answer in a fixed format, such as JSON",
+          "A prompt that is checked by an admin before makers can use it",
+          "A prompt that uses input variables to include data at runtime"
         ],
         "correct": 3,
-        "explain": "A grounded prompt is a natural language instruction that helps you create a custom prompt by defining input variables to incorporate dynamic runtime content."
+        "explain": "A grounded prompt defines input variables that bring dynamic content into the prompt at runtime. The response is then based on that data."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
-        "q": "When building a prompt in AI Builder's Prompt Builder, how does a maker add data grounding from Dataverse so the prompt can reference record fields?",
+        "q": "When you build a prompt, how do you ground it with data from a Dataverse table?",
         "options": [
-          "Data grounding is automatic and requires no configuration, since prompts can read all Dataverse tables",
-          "By selecting + Add content and choosing Dataverse, then selecting the table and applying filters",
-          "By enabling dual-write",
-          "By writing raw SQL inside the prompt window"
+          "Turn on Dataverse search for the table, so the prompt finds rows by itself",
+          "Select Add content, and then choose the table as a knowledge source",
+          "Select Test, and then paste the rows of the table into the input fields",
+          "Share the table with the prompt, so the model is trained on its rows"
         ],
         "correct": 1,
-        "explain": "In Prompt Builder, selecting + Add content and then Dataverse lets you add a table as a data grounding source, refining the data further with filters."
+        "explain": "In the prompt editor, you type / or select Add content, and then choose a data source such as a Dataverse table. You can also filter the rows that the prompt uses."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
-        "q": "Which Power Automate action, from the AI Builder connector, is used to consume a previously saved grounded prompt inside a cloud flow?",
+        "q": "Which action do you add to a cloud flow to use a prompt that you saved earlier?",
         "options": [
-          "Start and wait for an approval",
+          "Extract information from documents",
           "Run a prompt",
-          "Get a row by ID",
-          "List rows"
+          "Execute agent",
+          "Perform a bound action"
         ],
         "correct": 1,
-        "explain": "To use a prompt in a cloud flow, you add the AI Builder action Run a prompt and select your saved prompt."
+        "explain": "The Run a prompt action lets you select a saved prompt and fill in its inputs. Extract information from documents uses a document processing model instead."
       },
       {
         "domain": "Build business application logic and automation",
@@ -56266,12 +56266,12 @@ const EXAMS = {
       {
         "domain": "Build business application logic and automation",
         "difficulty": "hard",
-        "q": "In Copilot Studio, how do you add a grounded prompt's content-generation behavior to a topic in an agent?",
+        "q": "In Copilot Studio, how do you add a prompt to a topic of an agent?",
         "options": [
-          "Select Add node, then Add a tool > New prompt",
-          "Convert the prompt to a Dataverse plug-in",
-          "Delete the prompt and rebuild it inside Topics manually",
-          "Enable dual-write for the environment"
+          "Select Add node, and then Add a tool > New prompt",
+          "Select Add node, and then Ask a question > Options",
+          "Select Settings, and then Generative AI > Knowledge",
+          "Select Channels, and then Add a channel > Prompt"
         ],
         "correct": 0,
         "explain": "In the topic, select Add node, then Add a tool > New prompt, to add the prompt as a step in the topic."
@@ -56279,41 +56279,41 @@ const EXAMS = {
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
-        "q": "Which node type is used in a Copilot Studio topic to invoke a previously created AI plugin/prompt as part of a conversation flow?",
+        "q": "A topic in Copilot Studio must run a prompt that summarizes the customer's message. Which option in the Add node menu should you use?",
         "options": [
-          "Call an action",
-          "Redirect to another topic",
+          "Add a tool",
           "Ask a question",
-          "Send a message"
+          "Send a message",
+          "Add a condition"
         ],
         "correct": 0,
-        "explain": "After finalizing the prompt as an AI plugin, you add a 'Call an action' node in a Topic to invoke the prompt as part of the conversation."
+        "explain": "Prompts are added to a topic as a tool, which creates a prompt node. The other nodes collect input, show text, or branch the conversation, but they don't run a prompt."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
         "q": "A rollup column has been configured on the Opportunity table. Which relationship type can it aggregate records through?",
         "options": [
-          "Only one-to-many (1:N) relationships",
-          "Only many-to-many (N:N) relationships",
-          "Only relationships involving the ActivityPointer table",
-          "Both 1:N and N:N relationships equally"
+          "One-to-many (1:N) relationships only",
+          "Many-to-many (N:N) relationships only",
+          "One-to-many and many-to-many relationships",
+          "Self-referencing relationships only"
         ],
         "correct": 0,
-        "explain": "Rollup columns can only include records in one-to-many (1:N) relationships — they can't include records related through many-to-many (N:N) relationships."
+        "explain": "Rollup columns can only include records in one-to-many (1:N) relationships. They can't include records related through many-to-many (N:N) relationships."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
-        "q": "A formula column is being configured to calculate a value using a float-based input. What issue will the maker encounter?",
+        "q": "A maker wants to multiply a currency column by a number in a formula column, but the currency column can't be used directly. What should they do?",
         "options": [
-          "Floating point numbers store only an approximation and several Dataverse features, including calculated columns, don't support float",
-          "No issue; float works fine with all Dataverse features",
-          "Float columns are automatically converted to whole numbers",
-          "Formula columns can't use any numeric type"
+          "Wrap the currency column in the Decimal function",
+          "Change the currency column to a rollup column",
+          "Add the currency column to an alternate key",
+          "Set the precision of the currency column to zero"
         ],
         "correct": 0,
-        "explain": "Float should be used only when necessary because floating point numbers store a close approximation of the value, and several Dataverse features — including calculated columns — don't support float."
+        "explain": "Formula columns can't use currency columns directly. The Decimal function converts the value to a decimal number that the formula can calculate with."
       },
       {
         "domain": "Build business application logic and automation",
@@ -56331,12 +56331,12 @@ const EXAMS = {
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
-        "q": "A business rule needs to prompt users to enter a value, enforce a data entry requirement, and perform a calculation, applying consistently whether users work in a canvas app or a model-driven app. Where are business rules created and at what level are they defined?",
+        "q": "Where do you create a business rule, and at which level is it defined?",
         "options": [
-          "Created in the Power Apps maker portal using a declarative drag-and-drop interface, defined at the table level",
-          "Created via C# code, defined at the column level",
-          "Created in the Copilot Studio designer using a declarative drag-and-drop interface, defined at the connector level",
-          "Created in Power BI, defined at the environment level"
+          "In the Power Apps maker portal, at the table level",
+          "In the Power Automate portal, at the connector level",
+          "In the Power Platform admin center, at the environment level",
+          "In the canvas app editor, at the screen level"
         ],
         "correct": 0,
         "explain": "Business rules are created using a declarative, drag-and-drop interface in the Power Apps maker portal and are defined at the table level."
@@ -56344,15 +56344,15 @@ const EXAMS = {
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
-        "q": "A cloud flow is triggered whenever an email arrives, purely to check whether it came from the user's manager, even though most emails don't match. Does each of these trigger checks count against the flow's run limits?",
+        "q": "A cloud flow is triggered by every new email. Its first action is a condition that checks whether the manager sent the email, and most runs end there. Which emails count as a flow run?",
         "options": [
-          "Only successful matches count as runs",
-          "No, checking for a match never counts as a run",
-          "Only failed runs count against the limit",
-          "Yes — every time the flow is triggered, whether or not the condition ultimately matches, it counts as a run"
+          "Only the emails that the manager sent",
+          "Only the emails that are processed without an error",
+          "Only the first email in each 15-minute period",
+          "Every email that triggers the flow"
         ],
         "correct": 3,
-        "explain": "Whenever a flow is triggered, whether by an automatic trigger or manually, the action counts as a run — for example, a flow that checks every incoming email to see if it's from a specific sender must run on every email received."
+        "explain": "Each time a flow is triggered, it counts as a run, even if a condition ends it right away. A trigger condition or filter on the trigger itself prevents unnecessary runs."
       },
       {
         "domain": "Build business application logic and automation",
@@ -56360,9 +56360,9 @@ const EXAMS = {
         "q": "A flow on the free plan triggers again only 5 minutes after its last run, but the plan only allows runs every 15 minutes. What happens?",
         "options": [
           "The run is queued until 15 minutes have passed since the last run",
-          "The trigger silently ignores the event with no record of it in run history",
-          "The run fails permanently with an error",
-          "The flow is automatically deleted"
+          "The run is skipped, and the event isn't processed by the flow at all",
+          "The run fails with error 429, and you have to resubmit it",
+          "The run starts right away, and the next one is delayed longer"
         ],
         "correct": 0,
         "explain": "Your plan determines how often flows can run; if a flow is triggered less than the plan's minimum interval after its last run, it's queued until the required time has passed."
@@ -56383,25 +56383,25 @@ const EXAMS = {
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
-        "q": "A cloud flow needs to relate a new Contact record to an existing Account as its primary contact. How is this typically accomplished using the Dataverse connector's Add a new row / Update a row actions?",
+        "q": "A cloud flow uses the Add a new row or Update a row action and must relate the row to an existing row in another table. What should you configure in the action?",
         "options": [
-          "By using a separate 'Relate' connector unrelated to Add/Update actions",
-          "By using the Compose action",
-          "This can only be done through a Dataverse plug-in written in C# and registered on the Contact table",
-          "By updating the lookup column on the record being added or updated to reference the related row"
+          "Add the name of the related row to the primary column",
+          "Add both rows to the same Dataverse solution",
+          "Set the same alternate key value on both of the rows",
+          "Set the lookup column to refer to the related row"
         ],
         "correct": 3,
-        "explain": "When you use the Add a new row or Update a row actions, you can update lookup columns on the row you're adding or updating to relate it to another row, such as setting an Account's primary contact lookup."
+        "explain": "A lookup column holds the reference to a row in another table. For example, you set the Primary Contact lookup on an account to relate it to a contact."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
         "q": "Which of the following correctly reflects how business rule actions differ between model-driven apps and canvas apps?",
         "options": [
-          "Canvas apps support all business rule actions that model-driven apps do",
-          "Model-driven apps support all business rule actions; canvas apps don't support show/hide columns, enable/disable columns, or business recommendations",
-          "Business rules are exclusive to canvas apps",
-          "Business rules cannot run in either app type"
+          "Canvas apps support all business rule actions, while model-driven apps can't show error messages",
+          "Model-driven apps support all business rule actions, while canvas apps can't show or hide columns",
+          "Canvas apps and model-driven apps support the same business rule actions when the scope is Entity",
+          "Model-driven apps support all business rule actions, while canvas apps can't set column values"
         ],
         "correct": 1,
         "explain": "Model-driven apps support all business rule actions, but canvas apps don't support certain actions, including showing/hiding columns, enabling/disabling columns, and creating business recommendations."
@@ -56409,12 +56409,12 @@ const EXAMS = {
       {
         "domain": "Build business application logic and automation",
         "difficulty": "hard",
-        "q": "An organization wants an agent flow to be callable as a tool from within a Copilot Studio conversation, supporting AI-driven actions like document processing. Where is an agent flow managed and monitored?",
+        "q": "An agent flow is available as a tool for an agent in Copilot Studio. Where do you manage and monitor the agent flow?",
         "options": [
-          "From the Dataverse table designer",
-          "Exclusively from the classic Power Automate 'My flows' list",
-          "From the Workflows page in Copilot Studio",
-          "From the AI Builder model gallery only"
+          "On the My flows page in Power Automate",
+          "On the Flows page in the Power Apps maker portal",
+          "On the Workflows page in Copilot Studio",
+          "On the Prompts page in the AI hub"
         ],
         "correct": 2,
         "explain": "Agent flows are managed and monitored from the Workflows page in Copilot Studio, and can be added as tools in Copilot Studio agents."
@@ -56422,51 +56422,51 @@ const EXAMS = {
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
-        "q": "A prompt column's filter conditions are configured on a table variable in the prompt editor. What is the primary benefit of adding these filter conditions?",
+        "q": "What is the main benefit of adding filter conditions to the prompt of a Prompt column?",
         "options": [
-          "They make the prompt run faster with no other effect",
-          "They convert the prompt column into a rollup column",
-          "They control when the prompt runs, so it only executes for records meeting specific criteria, reducing unnecessary AI credit consumption",
-          "They are required before any prompt column can be saved"
+          "They limit which users can see the result of the prompt in a form",
+          "They shorten the response, so the result fits in the column",
+          "They run the prompt only for matching rows, which saves Copilot Credits",
+          "They let the prompt use the output of other Prompt columns as its input"
         ],
         "correct": 2,
-        "explain": "Filter conditions let you control when a prompt runs so it only executes for records that meet specific criteria, which reduces unnecessary AI credit consumption."
+        "explain": "Filter conditions control when a prompt runs, so it only executes for rows that meet the criteria. This prevents unnecessary Copilot Credit consumption."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
-        "q": "Which statement correctly describes how 'Real-time workflows' relate to other Dataverse business logic tools?",
+        "q": "Which statement describes real-time workflows in Dataverse?",
         "options": [
-          "They are identical to business rules",
-          "They can only run inside canvas apps",
-          "They automate business processes without requiring user interaction",
-          "They require user interaction to run, like business process flows do"
+          "They guide users step by step through the stages of a process",
+          "They validate column values and show messages on a form",
+          "They run business logic immediately, without user interaction",
+          "They calculate column values on a recurring schedule"
         ],
         "correct": 2,
-        "explain": "Real-time workflows automate business processes without requiring user interaction, distinct from business rules (validation) and business process flows (guided, user-facing steps)."
+        "explain": "Real-time workflows automate business logic without user interaction. Business process flows guide users through stages, and business rules validate data on forms."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "hard",
         "q": "A grounded prompt in Copilot Studio references <Proposal.description> and <Proposal.Issuer (Issuer).Name> inside its prompt text. What does this pattern demonstrate?",
         "options": [
-          "Prompts in Copilot Studio cannot reference related table attributes",
-          "This syntax is only valid in Power Fx formulas, not prompts",
-          "Inserting specific column and related-table attribute references directly into the prompt text to ground the AI response in real record data",
-          "The prompt is invalid because it references two different tables"
+          "The prompt returns both values as separate columns in the response table",
+          "The prompt creates a relationship between the Proposal and Issuer tables",
+          "The prompt is grounded in record data, including data from a related table",
+          "The prompt uses Power Fx to calculate a value from two different columns"
         ],
         "correct": 2,
-        "explain": "Grounded prompts let you insert specific attributes — including from related tables via relationship names — directly into the prompt text so the AI-generated response is grounded in real record data."
+        "explain": "You can insert specific attributes into the prompt text, including attributes from related tables. The generated response is then grounded in real record data."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
-        "q": "Which of the following is a correct trigger option under the Dataverse connector's 'When a row is added, modified or deleted' trigger?",
+        "q": "Which settings do you configure to set up the 'When a row is added, modified or deleted' trigger of the Dataverse connector?",
         "options": [
-          "Column visibility",
-          "Field mapping",
+          "Row count, Sort by, and Partition ID",
+          "Action name, Catalog, and Category",
           "Change type, Table name, and Scope",
-          "Alternate key selection"
+          "Row ID, Expand Query, and Select columns"
         ],
         "correct": 2,
         "explain": "To use this trigger, you set up the change type, table, and scope options; all other configuration is optional."
@@ -56475,35 +56475,35 @@ const EXAMS = {
         "domain": "Build business application logic and automation",
         "type": "multi",
         "difficulty": "medium",
-        "q": "Which two of the following are valid outcomes/considerations when using the 'Start and wait for an approval' action? (Select two.)",
+        "q": "Which two statements about the 'Start and wait for an approval' action are true? (Select two.)",
         "options": [
           "Approvers are notified by email, in the Approvals center, and optionally in Microsoft Teams",
-          "The action always requires all assigned approvers to respond before continuing",
-          "The action deletes the triggering record automatically",
+          "The flow continues with the next action while it waits for a response",
+          "The approver must have edit permissions on the flow to respond",
           "The Outcome dynamic content value returns Approve or Reject"
         ],
         "correct": [
           0,
           3
         ],
-        "explain": "The Outcome value (Approve or Reject) becomes available after the approval resolves, and Power Automate notifies assigned approvers via email, the Approvals center, and optionally Teams; whether all or just the first approver must respond depends on the chosen Approval Type."
+        "explain": "Power Automate notifies approvers by email, in the Approvals center, and optionally in Teams. The flow pauses until the required responses arrive, and the Outcome value then shows the result."
       },
       {
         "domain": "Build business application logic and automation",
         "type": "multi",
         "difficulty": "medium",
-        "q": "Which two of the following are documented reasons a Power Automate flow run might fail or be throttled? (Select two.)",
+        "q": "Which two of the following can cause a cloud flow run to fail or be throttled? (Select two.)",
         "options": [
-          "The flow contains a Condition action",
-          "Exceeding the plan's data usage limits, causing throttling",
-          "An authentication/connection error (401/403)",
-          "The flow was created using Copilot instead of manually"
+          "Adding a co-owner to the flow",
+          "Exceeding the limits of the plan",
+          "An expired connection (error 401)",
+          "Moving the flow into a solution"
         ],
         "correct": [
           1,
           2
         ],
-        "explain": "Documented failure causes include authentication errors (401/403 - Unauthorized) and exceeding data usage limits, which causes Power Automate to throttle flow runs; using Condition actions or Copilot to build a flow are not failure causes."
+        "explain": "Expired or invalid connections cause authentication errors such as 401 and 403. Power Automate also throttles flows that exceed the limits of the plan."
       },
       {
         "domain": "Build business application logic and automation",
@@ -56526,12 +56526,12 @@ const EXAMS = {
         "q": "Order the steps to use a grounded AI Builder prompt inside a new cloud flow, from first to last.",
         "items": [
           "Create an instant cloud flow and select a manual trigger",
-          "Add the 'Create text with GPT using a prompt' AI Builder action",
-          "Select the previously created grounded prompt from the dropdown",
+          "Add the 'Run a prompt' action",
+          "Select the previously created prompt from the dropdown",
           "Provide values for the prompt's input fields",
-          "Add a Compose action to view the Output Text, then save and test the flow"
+          "Add a Compose action to view the output text, and then save and test the flow"
         ],
-        "explain": "This follows the documented steps: create the flow, add the AI Builder prompt action, select the saved prompt, supply its inputs, then use Compose to inspect the output before testing."
+        "explain": "You first create the flow, and then add the Run a prompt action, select the saved prompt, and provide its inputs. The Compose action comes last, because it needs the output of the prompt."
       },
       {
         "domain": "Build business application logic and automation",
@@ -56549,38 +56549,38 @@ const EXAMS = {
       {
         "domain": "Build business application logic and automation",
         "difficulty": "easy",
-        "q": "Which Dataverse trigger starts a flow specifically when a user selects a row in a model-driven app and manually runs the associated flow?",
+        "q": "Which trigger starts a flow when a user selects a record in a model-driven app view and manually runs the flow?",
         "options": [
           "When an action is performed",
           "When a row is selected",
-          "When a flow step is run from a business process flow",
+          "When Power Apps calls a flow (V2)",
           "When a row is added, modified or deleted"
         ],
         "correct": 1,
-        "explain": "The 'When a row is selected' trigger starts a flow when a user in a Power Apps model-driven app selects a row and runs the flow."
+        "explain": "The When a row is selected trigger starts an instant flow for the row that the user selected. The other triggers respond to data changes, actions, or a call from a canvas app."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
-        "q": "A calculated/formula column scenario needs to reference values from a table related through a one-to-many relationship, but the maker wants the column to only reference a single, simple source column rather than another rollup column. What kind of column type restriction does this reflect?",
+        "q": "A maker wants a column that totals the values of another rollup column on a related table, but Dataverse doesn't allow it. What explains this?",
         "options": [
-          "There is no such restriction in Dataverse",
-          "A limitation unique to autonumber columns",
-          "A limitation of rollup columns, which can't reference another rollup column or a complex calculated/formula column",
-          "A limitation specific to Choice columns"
+          "Rollup columns can only count related rows, not total their values",
+          "Rollup columns can only aggregate rows from the same table",
+          "Rollup columns can't aggregate another rollup column",
+          "Rollup columns can't aggregate any numeric column"
         ],
         "correct": 2,
-        "explain": "Rollup columns can't reference another rollup column or a complex calculated/formula column — they must reference a simple column."
+        "explain": "Rollup columns can aggregate rows through a one-to-many relationship, but they must reference a simple column. They can't reference another rollup column or a complex calculated or formula column."
       },
       {
         "domain": "Build business application logic and automation",
         "difficulty": "medium",
-        "q": "A maker wants a cloud flow's approval step to notify the approver in Microsoft Teams in addition to email. Is this supported by the Start and wait for an approval action?",
+        "q": "An approver must get a notification in Microsoft Teams as well as by email. Does the Start and wait for an approval action support this?",
         "options": [
-          "Only if the approver has a Copilot Studio license",
-          "No, only email notifications are supported",
-          "Only for approvals triggered by a Dataverse row trigger, not for flows started by any other trigger",
-          "Yes — notifications can go out by email, the Approvals center, and optionally Microsoft Teams"
+          "Yes, but only if the approval type is set to First to respond",
+          "No, a separate Teams action is needed for each of the approvers",
+          "Yes, but the notification in Teams then replaces the email",
+          "Yes, the action can notify approvers by email and in Teams"
         ],
         "correct": 3,
         "explain": "When the Start and wait for an approval action runs, Power Automate sends a notification to everyone assigned by email, in the Power Automate Approvals center, and optionally in Microsoft Teams."
@@ -56590,10 +56590,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "Once an environment's prepaid Copilot Studio capacity is fully consumed by agent flow runs, what happens to new agent flow runs?",
         "options": [
-          "They continue running normally at no cost",
-          "They run but generate no output",
-          "They automatically convert back to standard cloud flows until capacity returns",
-          "New agent flow runs are blocked until capacity becomes available"
+          "They run until the end of the month and are billed afterward",
+          "They are queued and run with a delay of up to 24 hours",
+          "They run as cloud flows and use Power Automate capacity",
+          "They are blocked until capacity becomes available again"
         ],
         "correct": 3,
         "explain": "Once an environment's prepaid Copilot Studio capacity is fully consumed, new agent flow runs are blocked until capacity becomes available again."
@@ -90499,10 +90499,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Compute is the most cost-intensive resource in an Azure Machine Learning workspace. What does Microsoft recommend as a best practice for controlling who can create or resize compute?",
         "options": [
-          "Compute should always be created fresh for every job and deleted by any team member afterward",
-          "Only administrators should create and manage compute resources; data scientists should only use the compute that's made available to them",
-          "Compute permissions should not be restricted since Azure automatically caps spending",
-          "Every data scientist should be given Owner access to compute so they can scale it as needed, with no administrator involved in creating or resizing it"
+          "Allow all data scientists to create compute, and delete unused compute once a month",
+          "Allow only administrators to create compute, and let data scientists use what's available",
+          "Allow all workspace users to resize compute, and set a budget alert on the subscription",
+          "Allow data scientists to create compute instances, and let administrators create clusters"
         ],
         "correct": 1,
         "explain": "Because compute can be the most cost-intensive resource, the recommended practice is to restrict creating and managing compute to administrators, while data scientists just consume the available compute to run their workloads."
@@ -90525,10 +90525,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A team keeps re-authenticating to a storage account every time they reference the same training CSV file across different experiments, and they want to track which version of the file each run used. What should they create instead?",
         "options": [
-          "A data asset that points to the file with a name and version",
-          "A new datastore for every experiment",
-          "A registry replicated to every region",
-          "A compute cluster scoped to the file"
+          "A data asset that points to the file, with a name and version",
+          "A new datastore that points to the folder that holds the file",
+          "An environment that installs the file on each compute target",
+          "A component that loads the file as the first pipeline step"
         ],
         "correct": 0,
         "explain": "A data asset refers to a specific file or folder (with a name and version) and lets you access it repeatedly without re-supplying authentication, unlike a datastore, which only holds connection information."
@@ -90564,10 +90564,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "After training a model, an engineer wants to persist it in the workspace so a specific build can later be identified, deployed, and rolled back to if needed. What must they specify, at minimum, when registering the model?",
         "options": [
-          "Only a text description",
+          "A description and a set of tags",
           "A name and a version",
-          "A pipeline run ID only",
-          "A datastore access key"
+          "A pipeline run ID and a metric",
+          "A datastore and a compute target"
         ],
         "correct": 1,
         "explain": "When you create (register) a model in the workspace, you specify a name and version, which lets you track and reference the exact build you want to deploy or roll back to."
@@ -90590,13 +90590,13 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "Which statement about Azure Machine Learning registries is correct?",
         "options": [
-          "A registry's primary region can be changed at any time after creation",
-          "Registries are used to store transient resources such as running jobs and online endpoint scoring URIs, not durable assets like models or components",
-          "When you create a registry, you define a primary region and additional replication regions, and the primary region can't be changed afterward",
-          "Registry names may start with an underscore or hyphen"
+          "The primary region can be changed after creation, but replication regions can't",
+          "It stores running jobs and endpoints, so that other workspaces can monitor them",
+          "The primary region can't be changed after you create the registry",
+          "It belongs to one workspace, and is deleted together with that workspace"
         ],
         "correct": 2,
-        "explain": "When creating a registry you choose a primary region plus other replication regions; the primary region can't be changed after creation. Registries store durable, workspace-agnostic assets (models, environments, components), not transient, workspace-specific resources like jobs or endpoints, and registry names must start with an alphanumeric character."
+        "explain": "You choose a primary region and optional replication regions when you create a registry, and the primary region can't be changed later. Registries store assets such as models, environments, and components, not workspace resources such as jobs or endpoints."
       },
       {
         "domain": "Design and implement an MLOps infrastructure",
@@ -90621,9 +90621,9 @@ const EXAMS = {
         "q": "A security team requires that an Azure Machine Learning workspace be reachable only from the corporate virtual network, never over the public internet. Which configuration should they implement?",
         "options": [
           "A private endpoint for the workspace",
-          "An additional compute cluster in the VNet",
-          "A registry replicated to the corporate region",
-          "A new environment definition restricting packages"
+          "A compute cluster in the virtual network",
+          "A registry replicated to the same region",
+          "A customer-managed key for the workspace"
         ],
         "correct": 0,
         "explain": "Azure Private Link lets you restrict connections to the workspace to a virtual network by creating a private endpoint, which limits access to private IP addresses within that VNet."
@@ -90633,10 +90633,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "An architect configures a private endpoint for the Azure Machine Learning workspace but leaves the workspace's default Storage Account reachable over the public internet. What is the consequence?",
         "options": [
-          "Traffic between the workspace and the storage account is not protected by the virtual network, even though the workspace itself is",
-          "The workspace fails to start until the storage account is also secured",
-          "The private endpoint automatically extends network protection to the storage account as well",
-          "The private endpoint configuration is rejected by Azure until all dependent resources are private, starting with the default Storage Account"
+          "Traffic between the workspace and the storage account isn't protected by the virtual network",
+          "Jobs in the workspace can't start until the storage account also has a private endpoint",
+          "The private endpoint of the workspace also protects traffic to the storage account",
+          "The storage account automatically blocks public access when the workspace becomes private"
         ],
         "correct": 0,
         "explain": "Securing a workspace with a private endpoint doesn't secure the whole solution by itself. If the storage account isn't also placed behind the virtual network, traffic between the workspace and storage doesn't benefit from the VNet's protection."
@@ -90659,36 +90659,36 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A workspace has public network access set to \"Enabled from selected IPs,\" while its managed online endpoint has public network access set to \"Disabled.\" Based on how these settings interact, what happens?",
         "options": [
-          "Both the workspace and the online endpoint respect the selected IP addresses",
-          "The workspace respects the selected IP addresses, but the online endpoint does not (its access remains governed by its own Disabled setting)",
-          "The online endpoint automatically switches to Enabled to match the workspace",
-          "Neither the workspace nor the online endpoint respects the selected IP addresses"
+          "Both the workspace and the endpoint respect the selected IP addresses",
+          "The workspace respects the selected IP addresses, but the endpoint doesn't",
+          "The endpoint respects the selected IP addresses, but the workspace doesn't",
+          "Neither the workspace nor the endpoint respects the selected IP addresses"
         ],
         "correct": 1,
-        "explain": "According to the documented interaction table, when the workspace is Enabled from selected IPs and the endpoint's own public network access is Disabled, the workspace respects the selected IPs but the online endpoint does not (its own Disabled setting rejects all public traffic)."
+        "explain": "The workspace accepts traffic from the selected IP addresses. The endpoint has its own public network access setting, and because it's Disabled, it rejects all public traffic."
       },
       {
         "domain": "Design and implement an MLOps infrastructure",
         "difficulty": "medium",
         "q": "A workspace is switched from disabled public network access to fully public. What happens to any batch endpoints in that workspace?",
         "options": [
-          "They automatically become fully public along with the workspace",
-          "They are converted into managed online endpoints",
-          "They are deleted because their network configuration is no longer valid",
-          "They remain private; batch endpoints don't support the selected-IP/public network access flag and stay behind the private link configuration"
+          "They become public, because they follow the setting of the workspace",
+          "They become public, but only for the IP addresses that you select",
+          "They stop working until you create them again with a public address",
+          "They stay private, because they keep the settings from their creation"
         ],
         "correct": 3,
-        "explain": "Batch endpoints don't have a public network access flag and don't support the selected-IP configuration; if the workspace was private, its batch endpoints stay private even if the workspace's public network access is later changed."
+        "explain": "Batch endpoints use the network configuration that the workspace had when they were created. Changing the workspace from private to public doesn't affect existing batch endpoints, so you recreate them if they should reflect the change."
       },
       {
         "domain": "Design and implement an MLOps infrastructure",
         "difficulty": "easy",
         "q": "A team wants to provision an Azure Machine Learning workspace and its dependent resources (storage account, key vault, container registry) in a repeatable, declarative way that can be checked into source control and reused across dev, test, and prod. What should they author and deploy?",
         "options": [
-          "A manual walkthrough of the Azure Machine Learning studio UI for each environment",
-          "A Bicep template deployed with the Azure CLI",
-          "A shell script that only creates the compute cluster",
-          "A one-time ARM export taken after resources already exist"
+          "A set of steps in Azure Machine Learning studio, described in a wiki",
+          "A Bicep template that is deployed with the Azure CLI",
+          "A training pipeline that is defined in a YAML file",
+          "A Conda file that lists the required Python packages"
         ],
         "correct": 1,
         "explain": "Infrastructure as code for Machine Learning workspaces and resources is implemented by authoring Bicep templates and deploying them with the Azure CLI, giving a repeatable, version-controlled provisioning process."
@@ -90698,10 +90698,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the primary benefit of automating Azure Machine Learning resource provisioning with GitHub Actions workflows instead of creating resources manually in the portal?",
         "options": [
-          "It eliminates the need for role-based access control on the workspace",
-          "It automatically converts all compute clusters to serverless compute",
-          "It removes the need to define any infrastructure as code",
-          "Resource creation and updates become consistent, repeatable, and triggered automatically by code changes such as pull request merges"
+          "Compute clusters are resized automatically when jobs are waiting",
+          "Access to resources is granted without role assignments in Azure",
+          "Costs are lower, because resources from workflows are discounted",
+          "Changes are deployed consistently and triggered by code changes"
         ],
         "correct": 3,
         "explain": "Automating provisioning with GitHub Actions workflows lets infrastructure changes be deployed consistently and repeatably whenever triggered by events like code pushes or pull request merges, rather than relying on manual, error-prone portal steps."
@@ -90709,12 +90709,12 @@ const EXAMS = {
       {
         "domain": "Design and implement an MLOps infrastructure",
         "difficulty": "medium",
-        "q": "A DevOps engineer wants changes to training scripts and pipeline YAML to merge into the main branch only after passing automated checks, and wants that merge to automatically trigger a GitHub Actions workflow. Which combination of practices accomplishes this?",
+        "q": "Changes to training scripts must pass automated checks before they merge into the main branch, and each merge must start a GitHub Actions workflow. Which combination should a DevOps engineer set up?",
         "options": [
-          "A registry access policy limiting who can read assets",
-          "Branch protection rules on the main branch combined with a GitHub Actions workflow triggered on pull request merge",
-          "A compute cluster autoscale rule tied to CPU usage",
-          "A datastore credential rotation policy"
+          "Azure Policy assignments and a schedule that runs the pipeline",
+          "Branch protection rules and a workflow triggered by the merge",
+          "Workspace role assignments and a workflow that is started by hand",
+          "Resource locks on the workspace and a trigger on new data"
         ],
         "correct": 1,
         "explain": "Protecting the main branch (requiring checks before merge) and triggering a GitHub Actions workflow on a pull request merge is the pattern used to gate and automate the machine learning workflow based on code changes."
@@ -90741,13 +90741,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A data scientist wants to reduce compute cost for a non-urgent batch training job that can tolerate being preempted and restarted. Which compute cluster setting should they choose?",
         "options": [
-          "Dedicated tier",
-          "Kubernetes cluster",
-          "Compute instance",
-          "Low priority tier"
+          "A dedicated tier (tier: dedicated)",
+          "A higher node count (max_instances: 10)",
+          "A longer idle time before scale down",
+          "A low-priority tier (tier: low_priority)"
         ],
         "correct": 3,
-        "explain": "The tier parameter specifies whether virtual machines in a compute cluster are low priority (cheaper, preemptible) or dedicated; low priority is appropriate for cost-sensitive, interruption-tolerant workloads."
+        "explain": "With tier set to low_priority, Azure allocates the cluster's nodes as Spot VMs, which are cheaper but can be evicted. This fits jobs that can be interrupted and restarted."
       },
       {
         "domain": "Design and implement an MLOps infrastructure",
@@ -90767,10 +90767,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What does \"attached compute\" refer to in an Azure Machine Learning workspace?",
         "options": [
-          "A synonym for a compute instance used only for notebooks",
-          "A synonym for serverless compute managed entirely by Azure Machine Learning, with no underlying Azure resources to configure or manage",
-          "A physical on-premises machine connected over VPN",
-          "Attaching other existing Azure compute resources, such as Azure Databricks or Synapse Spark pools, to the workspace"
+          "A compute instance that is assigned to one data scientist for development",
+          "Serverless compute that Azure Machine Learning creates and scales for each job",
+          "A second compute cluster that takes over jobs when the first one is full",
+          "Existing Azure compute, such as Azure Databricks, that is linked to the workspace"
         ],
         "correct": 3,
         "explain": "Attached computes let you attach other Azure compute resources, such as Azure Databricks or Synapse Spark pools, to the Azure Machine Learning workspace so they can be used as compute targets."
@@ -90810,10 +90810,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Where does an Azure Machine Learning datastore keep the actual connection information (such as credentials) used to reach the underlying Azure data service?",
         "options": [
-          "In a plaintext file inside the default file share",
-          "Directly inside the workspace's compute cluster",
-          "In the Azure Key Vault associated with the workspace",
-          "It is not stored anywhere; users must re-enter credentials every time"
+          "In the workspaceblobstore container",
+          "In the compute cluster that runs the job",
+          "In the Azure Key Vault of the workspace",
+          "In the environment that the job uses"
         ],
         "correct": 2,
         "explain": "A datastore is a reference to an Azure data service; the connection information (such as credentials) that the datastore represents is stored securely in the Azure Key Vault created with the workspace."
@@ -90879,10 +90879,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Why might a data scientist explicitly block certain algorithms from being selected by an AutoML classification experiment?",
         "options": [
-          "It guarantees AutoML will always pick the highest-accuracy model",
-          "Their data isn't well suited to that algorithm type, or an organizational policy restricts which algorithm types can be used",
-          "Blocking algorithms is the only way to set a primary metric",
-          "AutoML requires at least one algorithm to be blocked before it will run"
+          "The algorithm takes longer to train than the number of trials that are allowed",
+          "The data isn't suited to the algorithm, or a policy restricts its use",
+          "The algorithm must be blocked before it can be used as a baseline model",
+          "The data has missing values, which block automatic featurization"
         ],
         "correct": 1,
         "explain": "You can block individual algorithms from being selected, which is useful when your data isn't suited to a particular algorithm type or when a policy restricts the algorithm types your organization can use."
@@ -90909,10 +90909,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A data scientist wants to track experiment runs from a notebook running on their local laptop into the same MLflow tracking store used by their Azure Machine Learning AutoML and pipeline jobs. What must they configure?",
         "options": [
-          "Enable the Responsible AI dashboard",
-          "Set MLflow's tracking URI to the Azure Machine Learning workspace's MLflow tracking URI",
-          "Switch from a compute cluster to a compute instance",
-          "Create a brand-new Azure Machine Learning registry"
+          "Attach the laptop to the workspace as a compute target",
+          "Set the MLflow tracking URI to that of the workspace",
+          "Register the notebook as a component in the workspace",
+          "Create a datastore that points to the laptop's log folder"
         ],
         "correct": 1,
         "explain": "To track local notebook runs in the workspace, you install mlflow and azureml-mlflow locally and set mlflow.set_tracking_uri to the workspace's MLflow tracking URI (found in the Azure portal view of the workspace)."
@@ -90922,10 +90922,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is true about MLflow when you run a notebook on an Azure Machine Learning compute instance?",
         "options": [
-          "MLflow is already configured and ready to use, with no manual tracking-URI setup required",
-          "MLflow only works with compute clusters, never compute instances",
-          "MLflow cannot be used from a compute instance at all",
-          "You must purchase the azureml-mlflow package separately from Azure Marketplace before tracking any run"
+          "It's already configured, so you can track runs right away",
+          "It must be enabled in the settings of the workspace first",
+          "It needs a tracking URI that you copy from the Azure portal",
+          "It only tracks runs that are submitted to a compute cluster"
         ],
         "correct": 0,
         "explain": "When running a notebook on a compute instance in the Azure Machine Learning workspace, MLflow is already configured and ready to be used without additional tracking-URI setup."
@@ -91026,10 +91026,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Under the median stopping early termination policy, a run is stopped when its best primary metric is worse than which benchmark?",
         "options": [
-          "The single best trial's final metric value",
+          "The best primary metric of all the training runs so far",
           "The median of the running averages across all training runs",
-          "A fixed absolute threshold configured in advance for every trial",
-          "The mean of only the two most recent trials"
+          "A fixed threshold that is set when the job is created",
+          "The average of the last two intervals of the same run"
         ],
         "correct": 1,
         "explain": "Median stopping policy is applied at every interval starting at a specified delay, and stops a run if its best primary metric is worse than the median of the running averages across all training runs."
@@ -91052,10 +91052,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "In a sweep job's early termination policy configuration, what does setting evaluation_interval to 2 mean?",
         "options": [
-          "The policy is applied every 2 minutes of wall-clock time for as long as the job is running",
-          "The policy is applied every other time the training script reports the primary metric",
-          "Exactly 2 compute nodes are used for the sweep",
-          "The policy waits 2 hours before the sweep job starts"
+          "The policy is applied after the first two trials have finished",
+          "The policy is applied every second time the primary metric is reported",
+          "The policy is applied to two trials at a time during the sweep job",
+          "The policy is applied when the primary metric gets worse twice in a row"
         ],
         "correct": 1,
         "explain": "evaluation_interval determines how often the early termination policy is applied relative to primary-metric reporting; an interval of 2 applies the policy every other time the metric is reported."
@@ -91089,25 +91089,25 @@ const EXAMS = {
       {
         "domain": "Implement machine learning model lifecycle and operations",
         "difficulty": "hard",
-        "q": "Which Azure VM SKU naming convention indicates that a compute size is InfiniBand/RDMA-enabled for accelerated distributed training?",
+        "q": "Which Azure VM SKU naming convention typically indicates that a compute size has InfiniBand (RDMA) hardware for accelerated distributed training?",
         "options": [
-          "SKUs with \"Promo\" appended to the name",
-          "SKUs that start with \"B\", such as Standard_B2s",
-          "SKUs that include an \"r\" in the name, such as Standard_NC24rs_v3",
-          "SKUs that end in \"s\" only, such as the GPU-based Standard_NC24s_v3"
+          "SKUs with an 'a' in the name, such as Standard_D4as_v5",
+          "SKUs with a 'd' in the name, such as Standard_D4ds_v5",
+          "SKUs with an 'r' in the name, such as Standard_ND96isr_H100_v5",
+          "SKUs with a 'p' in the name, such as Standard_D4ps_v5"
         ],
         "correct": 2,
-        "explain": "VM SKUs with an \"r\" in the name, referring to RDMA, contain the InfiniBand hardware required for low-latency, GPU-to-GPU communication; Standard_NC24rs_v3 is InfiniBand-enabled while the otherwise similar Standard_NC24s_v3 is not."
+        "explain": "The 'r' in the name refers to RDMA. These VM sizes contain the InfiniBand hardware for low-latency communication between GPUs on different nodes."
       },
       {
         "domain": "Implement machine learning model lifecycle and operations",
         "difficulty": "medium",
         "q": "What is the primary benefit of using DeepSpeed for a distributed training job in Azure Machine Learning?",
         "options": [
-          "It replaces MLflow as the experiment tracking tool",
-          "It disables data parallelism in favor of sequential training runs",
-          "It eliminates the need for any GPU compute",
-          "Near-linear scalability for increasing model size and GPU count"
+          "Automatic tracking of metrics, parameters, and models for every run",
+          "Automatic selection of the best algorithm and hyperparameters",
+          "Lower storage costs through compression of the training data",
+          "Near-linear scalability as the model size and GPU count increase"
         ],
         "correct": 3,
         "explain": "Azure Machine Learning supports DeepSpeed as a top-level feature to run distributed jobs with near-linear scalability for increased model size and increased GPU numbers."
@@ -91130,10 +91130,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "When you deploy an MLflow-format registered model to an Azure Machine Learning endpoint, what do you NOT need to provide, unlike a custom model deployment?",
         "options": [
-          "A compute target",
-          "An endpoint name",
-          "An entry (scoring) script and an environment",
-          "A model name"
+          "A compute target and the number of instances",
+          "An endpoint name and an authentication mode",
+          "A scoring script and an environment",
+          "A registered model and its version"
         ],
         "correct": 2,
         "explain": "When you deploy an MLflow model, you don't need to provide an entry script or an environment for the deployment, because Azure Machine Learning can infer them from the MLflow model format."
@@ -91143,10 +91143,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A team registers a model in the workspace using the same name as an already-registered model. What happens?",
         "options": [
-          "Registration fails with a duplicate-name error until the existing model is removed",
-          "The previous model version is silently deleted",
-          "The registry automatically increments the version number for that model name",
-          "A brand-new workspace is created to hold the model"
+          "Registration fails until you delete the existing model",
+          "The new model overwrites the files of the existing version",
+          "The new model is registered with a higher version number",
+          "Both models keep the same version and get different tags"
         ],
         "correct": 2,
         "explain": "You identify registered models by name and version; whenever you register a model with the same name as an existing model, the registry increments the version number."
@@ -91156,10 +91156,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which statement correctly describes a constraint on managing registered models in Azure Machine Learning?",
         "options": [
-          "Any registered model can be deleted at any time, regardless of active deployments",
-          "Deleting a registered model automatically deletes every endpoint that used it",
-          "A registered model can only ever have a single version",
-          "A registered model that is being used in an active deployment can't be deleted"
+          "A registered model can't get a new version while a job is using it",
+          "A registered model is deleted together with the last endpoint that used it",
+          "A registered model can't be used by more than one deployment at a time",
+          "A registered model can't be deleted while an active deployment uses it"
         ],
         "correct": 3,
         "explain": "You can't delete a registered model that's being used in an active deployment, which prevents accidentally breaking a live endpoint."
@@ -91169,10 +91169,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A team wants to improve a trained model's inference performance without retraining or changing its accuracy characteristics. Which conversion does Microsoft note can typically double performance?",
         "options": [
-          "Converting the model's registered files to CSV",
-          "Converting the model to ONNX (Open Neural Network Exchange) format",
-          "Re-registering the model under a new name",
-          "Moving the model from an online endpoint to a batch endpoint for scoring"
+          "Converting the model to MLflow format",
+          "Converting the model to ONNX format",
+          "Converting the model to a pickle file",
+          "Converting the model to a pipeline component"
         ],
         "correct": 1,
         "explain": "You can convert a model to ONNX to try to improve performance; typically, converting to ONNX can double performance."
@@ -91199,23 +91199,23 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which authentication mechanism do Azure Machine Learning batch endpoints require?",
         "options": [
-          "Anonymous public access",
-          "Basic username and password",
-          "Microsoft Entra ID",
-          "Key-based authentication only"
+          "A key for the endpoint",
+          "An Azure Machine Learning token",
+          "A Microsoft Entra token",
+          "A shared access signature (SAS)"
         ],
         "correct": 2,
-        "explain": "Batch endpoints authenticate using Microsoft Entra ID, whereas online endpoints support both key-based and Microsoft Entra ID (preview) authentication."
+        "explain": "Batch endpoints only support Microsoft Entra ID authentication. Online endpoints support three modes: keys, Azure Machine Learning tokens, and Microsoft Entra tokens."
       },
       {
         "domain": "Implement machine learning model lifecycle and operations",
         "difficulty": "medium",
         "q": "A team wants to gradually shift live traffic from an existing model deployment to a newly trained one under the same online endpoint, testing the new version on a small percentage of real requests before fully switching over. Which capability supports this progressive rollout?",
         "options": [
-          "Controlled rollout using traffic-percentage allocation across deployments on the endpoint",
-          "Creating a second Azure Machine Learning registry",
-          "Registering a new model version with a different name",
-          "Enabling a private endpoint on the workspace"
+          "Traffic allocation across deployments of one endpoint",
+          "Autoscale rules on the existing model deployment",
+          "A new endpoint with its own scoring URI",
+          "A replicated model version in a registry"
         ],
         "correct": 0,
         "explain": "Controlled rollout for online endpoints lets you create multiple deployments under one endpoint, perform A/B testing by routing traffic between them, and switch traffic by updating the traffic percentage in the endpoint configuration."
@@ -91225,10 +91225,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which statement correctly distinguishes autoscaling behavior between online and batch endpoints?",
         "options": [
-          "Online endpoints can scale compute down to zero, but batch endpoints cannot",
-          "Neither online nor batch endpoints support any form of autoscaling",
-          "Online deployments autoscale based on resource utilization (such as CPU or request volume), while batch endpoints scale based on the number of queued jobs, and only batch endpoints can scale compute down to zero",
-          "Both endpoint types scale identically, purely based on CPU usage"
+          "Online deployments scale on queued jobs and can scale to zero, while batch endpoints scale on CPU and requests",
+          "Online deployments and batch endpoints both scale on CPU usage, and both can scale to zero when they're idle",
+          "Online deployments scale on resource usage, while batch endpoints scale on queued jobs and can scale to zero",
+          "Online deployments need manual scaling, while batch endpoints scale on a schedule and always keep one node"
         ],
         "correct": 2,
         "explain": "Online deployments scale up and down based on resource utilization like CPU, memory, and requests, while batch endpoints scale based on the number of jobs created; scaling compute to zero is supported for batch endpoints but not for online deployments."
@@ -91294,10 +91294,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A deployed classification model's accuracy metric drops below an agreed threshold, and the team wants an automated retraining job to start without manual intervention. Which Azure service should they integrate with Azure Machine Learning model monitoring to trigger this?",
         "options": [
-          "Azure Key Vault",
+          "Azure Monitor workbooks",
           "Azure Event Grid",
           "Azure Container Registry",
-          "Azure Bastion"
+          "Azure Key Vault"
         ],
         "correct": 1,
         "explain": "Azure Machine Learning publishes model monitoring events to Azure Event Grid, which you can use to trigger event-driven processes, such as starting a retraining job when accuracy dips below a threshold."
@@ -91305,12 +91305,12 @@ const EXAMS = {
       {
         "domain": "Implement machine learning model lifecycle and operations",
         "difficulty": "easy",
-        "q": "For data drift and data quality monitoring signals, which reference data gives the most meaningful comparison baseline, according to Microsoft's recommended practice?",
+        "q": "For the data drift and data quality monitoring signals, which reference data does Microsoft recommend as the comparison baseline?",
         "options": [
-          "Only the single most recent production request",
+          "Validation data",
           "Training data",
-          "Randomly generated synthetic data",
-          "Data collected from an unrelated model"
+          "Synthetic data",
+          "Data from a similar model"
         ],
         "correct": 1,
         "explain": "Best practice recommends using training data as the comparison baseline for data drift and data quality signals, and validation data as the baseline for prediction drift."
@@ -91318,41 +91318,41 @@ const EXAMS = {
       {
         "domain": "Design and implement a GenAIOps infrastructure",
         "difficulty": "medium",
-        "q": "A team needs to deploy an open-source Hugging Face model to managed compute in Microsoft Foundry. What project type must they use?",
+        "q": "A team wants to host an open-source Hugging Face model on dedicated GPUs in Microsoft Foundry. The app must use the same project, endpoint, and SDKs as their other Foundry models. Which deployment type should they choose?",
         "options": [
-          "A hub-based project in the Foundry portal (classic)",
-          "An Azure Machine Learning batch endpoint instead of Foundry",
-          "Any Foundry project, since project type doesn't matter",
-          "A serverless-only project"
+          "Managed compute",
+          "Batch endpoint",
+          "Provisioned throughput",
+          "Kubernetes cluster"
         ],
         "correct": 0,
-        "explain": "To work with models that are deployable on managed compute, such as Hugging Face models, you must use a hub-based project in the Foundry portal (classic)."
+        "explain": "Managed compute hosts open-source and community models on dedicated GPUs, and uses the same Foundry resource, project, endpoint, and SDKs as other deployment types. Provisioned throughput reserves capacity for specific models, and the other options belong to Azure Machine Learning."
       },
       {
         "domain": "Design and implement a GenAIOps infrastructure",
         "difficulty": "medium",
-        "q": "Which statement correctly distinguishes billing between a managed compute deployment and a serverless deployment of a foundation model in Microsoft Foundry?",
+        "q": "How does billing differ between a managed compute deployment and a standard pay-per-token deployment in Microsoft Foundry?",
         "options": [
-          "Serverless deployments always require a reserved virtual machine quota",
-          "Both deployment types always bill strictly per token",
-          "Managed compute deployments are always free of charge",
-          "Managed compute bills for the virtual machine core hours the deployment uses, while serverless deployments bill per token for inputs and outputs"
+          "Managed compute bills per request, while pay-per-token bills per hour of uptime",
+          "Managed compute bills per virtual machine node, while pay-per-token bills per user",
+          "Managed compute bills per token at a discount, while pay-per-token has a fixed rate",
+          "Managed compute bills per accelerator hour, while pay-per-token bills for usage"
         ],
         "correct": 3,
-        "explain": "With managed compute, you're billed for the virtual machine core hours the deployment uses; with serverless deployment, you're billed for inputs and outputs to the API, typically in tokens."
+        "explain": "Managed compute is billed hourly for the accelerators that the model instances use, even when there is little traffic. Pay-per-token deployments are billed for the input and output tokens that they process."
       },
       {
         "domain": "Design and implement a GenAIOps infrastructure",
         "difficulty": "easy",
-        "q": "Serverless deployment endpoints for a model in Microsoft Foundry follow which network access setting?",
+        "q": "A team must block public access to the serverless model deployments in a Foundry project. At which level do they change the public network access setting?",
         "options": [
-          "The Azure subscription's global firewall rules",
-          "A setting configured only on the model catalog page",
-          "Nothing; serverless endpoints are always publicly reachable and can't be restricted",
-          "The public network access (PNA) flag of the Foundry hub that contains the project"
+          "The Azure subscription",
+          "The model deployment",
+          "The Foundry project",
+          "The Foundry resource"
         ],
         "correct": 3,
-        "explain": "Endpoints for models deployed as serverless deployments follow the public network access flag setting of the Foundry hub that has the project in which the deployment exists; disabling that flag and using a private endpoint helps secure the deployment."
+        "explain": "Serverless deployments follow the public network access flag of the Foundry resource. Turning off the flag and using a private endpoint helps secure the deployments."
       },
       {
         "domain": "Design and implement a GenAIOps infrastructure",
@@ -91410,10 +91410,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A Foundry project needs to read from a newly created Azure Blob Storage account that was not created as part of the Foundry resource itself. What must be configured before the project can access it?",
         "options": [
-          "Add the Foundry account resource's managed identity to the Storage Blob Data Reader role on that storage account",
-          "Delete and recreate the storage account from inside the Foundry portal",
-          "Grant the Owner role to every user in the organization",
-          "Nothing; access is automatically granted to any storage account in the subscription as soon as the Foundry project is created"
+          "Assign Storage Blob Data Reader to the Foundry resource's managed identity",
+          "Assign Foundry User to the managed identity of the new storage account",
+          "Assign Key Vault Secrets User to all developers in the project",
+          "Assign Reader on the resource group to the Foundry project's users"
         ],
         "correct": 0,
         "explain": "To use resources created outside Foundry, you must grant the Foundry account resource's managed identity appropriate permissions, such as the Storage Blob Data Reader role, on that resource."
@@ -91449,10 +91449,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What happens to Foundry RBAC role restrictions when a caller authenticates using a key instead of Microsoft Entra ID?",
         "options": [
-          "Keys are rejected outright and can never authenticate to Foundry",
-          "Keys only permit read-only operations, never write operations",
-          "The key grants full access without role restrictions, which is why Microsoft recommends Entra ID authentication for granular access control",
-          "RBAC role restrictions still fully apply to key-based calls"
+          "The key gives the same access as the role of the user who created it",
+          "The key gives read access only, so write operations need Entra ID",
+          "The key gives full access, because roles don't apply to key-based calls",
+          "The key gives access to one project, and roles still apply inside it"
         ],
         "correct": 2,
         "explain": "RBAC roles apply when authenticating with Microsoft Entra ID; if you use a key instead, the key grants full access without role restrictions, so Entra ID authentication is recommended for improved security and granular control."
@@ -91460,38 +91460,38 @@ const EXAMS = {
       {
         "domain": "Design and implement a GenAIOps infrastructure",
         "difficulty": "easy",
-        "q": "An agent needs to hold a friendly, natural conversation answering product questions. Which type of model best fits this task, compared to a reasoning model tuned for math and complex logic?",
+        "q": "An agent needs to hold a friendly, natural conversation and answer simple product questions quickly. Which type of model fits this task best?",
         "options": [
-          "A speech-to-text model, such as Whisper",
-          "An embedding-only model",
-          "A reasoning model, such as o1",
-          "A chat completion model, such as GPT-4"
+          "A speech-to-text model",
+          "A text embedding model",
+          "A deep reasoning model",
+          "A chat completion model"
         ],
         "correct": 3,
-        "explain": "A chat completion model like GPT-4 is built to generate natural, conversational text, which fits a friendly-tone, question-answering agent; reasoning models shine at math and complex logic instead."
+        "explain": "A chat completion model generates natural text with low latency, which suits simple product questions. Reasoning models are better for complex logic, but they add latency and cost."
       },
       {
         "domain": "Design and implement a GenAIOps infrastructure",
         "difficulty": "medium",
-        "q": "A team expects very high request volume for a narrow, focused agent task and wants to control cost per request. What should they weigh choosing instead of always defaulting to the largest available model?",
+        "q": "A team expects a very high volume of requests for one narrow, focused agent task, and wants to control the cost per request. Which type of model should they evaluate first?",
         "options": [
-          "Skipping model selection and using whichever model deploys fastest",
-          "A reasoning model, for extra accuracy on simple tasks",
-          "The largest large language model (LLM) available, regardless of cost or request volume",
-          "A small language model (SLM), such as Phi-3, if it's good enough for the focused task"
+          "A reasoning model with a high effort setting",
+          "A multimodal model with audio input",
+          "The largest model in the model catalog",
+          "A small language model for text tasks"
         ],
         "correct": 3,
-        "explain": "Small language models like Phi-3 are cheaper and faster and are often good enough for focused tasks; matching the model to the task rather than always choosing the most powerful option saves money at scale."
+        "explain": "Small language models are cheaper and faster, and are often good enough for a focused task. Larger and reasoning models add cost that a narrow task rarely needs."
       },
       {
         "domain": "Design and implement a GenAIOps infrastructure",
         "difficulty": "medium",
         "q": "A retail agent's product catalog changes constantly as items go in and out of stock. Which grounding approach keeps the agent's answers current without requiring retraining every time inventory changes?",
         "options": [
-          "Disabling content safety filters",
+          "Supervised fine-tuning",
           "Retrieval Augmented Generation (RAG)",
-          "Reducing the model's parameter count",
-          "Fine-tuning on historical support chats"
+          "Few-shot examples in the system message",
+          "Model distillation"
         ],
         "correct": 1,
         "explain": "RAG lets the agent search external data, such as the product catalog, at query time, always pulling the latest data; a fine-tuned model would instead need retraining every time the catalog changes."
@@ -91501,10 +91501,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In Microsoft Foundry, when is a new version of an agent created?",
         "options": [
-          "Only when a user manually clicks a \"create version\" button reserved for admins in the portal interface",
-          "Never; Foundry agents are not versioned",
-          "Whenever you create or update an agent, whether through the portal interface or the Python SDK",
-          "Only once per calendar month, on a fixed schedule"
+          "When you select the option to save a named version in the portal",
+          "When you publish the agent to a channel such as Microsoft Teams",
+          "When you create or update the agent in the portal or with the SDK",
+          "When the model that the agent uses gets a new version in the catalog"
         ],
         "correct": 2,
         "explain": "Microsoft Foundry creates a new agent version whenever you create or update an agent, whether through the portal interface or the Python SDK."
@@ -91514,10 +91514,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A team wants prompt-only changes to be easy for non-technical reviewers to review in pull requests, with a clear version history separate from the deployment code. Which prompt-storage strategy best fits this need?",
         "options": [
-          "Store prompts in separate .txt or .md files, referenced by the deployment script",
-          "Hardcode prompts as literal values in environment variable names",
-          "Store prompts only in the Foundry portal UI, with no source control",
-          "Embed prompts directly as inline strings inside the deployment Python script itself"
+          "Store prompts in separate text files that the deployment script loads",
+          "Store prompts as environment variables in the deployment pipeline itself",
+          "Store prompts in the agent's settings in the Foundry portal only",
+          "Store prompts as strings inside the Python deployment script"
         ],
         "correct": 0,
         "explain": "Storing prompts in separate files (such as .txt or .md) is described as better for nontechnical reviewers and gives a clearer version history than embedding prompts as strings inside deployment code."
@@ -91555,9 +91555,9 @@ const EXAMS = {
         "q": "Before merging a prompt change into the main branch, a team wants a required team review along with a record of testing results and performance comparisons attached to the change. What should they use?",
         "options": [
           "A pull request from the feature branch into main",
-          "Skipping review, since prompts are text rather than application code",
-          "A direct push to main with no review",
-          "Deleting the feature branch immediately after editing"
+          "A direct commit to main with a detailed message",
+          "A tag on the last commit of the feature branch",
+          "A fork of the repository for each prompt version"
         ],
         "correct": 0,
         "explain": "Opening a pull request from the feature branch to main triggers the team review process, and should include testing results and performance comparisons, with review requested from relevant team members before merging."
@@ -91567,10 +91567,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "An application requires predictable low latency and consistent throughput for a steady, high-volume production workload, and standard per-token billing is becoming expensive at that scale. What should the team deploy?",
         "options": [
-          "A standard pay-per-token global deployment only",
-          "A compute instance",
-          "An Azure Machine Learning batch endpoint",
-          "A provisioned throughput (PTU) deployment"
+          "A global standard deployment",
+          "A global batch deployment",
+          "A developer tier deployment",
+          "A provisioned throughput deployment"
         ],
         "correct": 3,
         "explain": "Provisioned throughput units give an application dedicated, reserved model processing capacity, providing predictable latency and consistent throughput, and are the right choice for predictable, high-volume, latency-sensitive production workloads where per-token billing becomes expensive."
@@ -91581,10 +91581,10 @@ const EXAMS = {
         "type": "multi",
         "q": "Which two billing options are available for provisioned throughput (PTU) deployments in Microsoft Foundry? (Select two.)",
         "options": [
-          "A permanently free tier",
-          "Hourly billing for flexible, short-term usage",
-          "Strict per-token billing only",
-          "Azure Reservations for sustained production workloads at a discounted rate"
+          "Monthly billing per named user",
+          "Hourly billing for short-term use",
+          "Billing per token for each request",
+          "Azure Reservations for sustained use"
         ],
         "correct": [
           1,
@@ -91597,10 +91597,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "For language models deployed via serverless API in Microsoft Foundry, what is true about content filtering by default?",
         "options": [
-          "Content filtering can never be disabled for any deployment",
-          "Azure AI Content Safety text moderation filters are applied by default and billed separately",
-          "Content filtering is always disabled by default and must be manually enabled at deployment time",
-          "Content filtering only applies to embedding models"
+          "Filters are off by default, and you turn them on for each deployment",
+          "Filters are on by default, and you might be billed separately for them",
+          "Filters are on by default, and you can't turn them off for a deployment",
+          "Filters are on by default, but only check the prompts and not the output"
         ],
         "correct": 1,
         "explain": "Azure AI implements a default configuration of Azure AI Content Safety text moderation filters for language models deployed via serverless API; you might be billed separately for this filtering, and it can be disabled at deployment time or later."
@@ -91610,10 +91610,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A developer calls a serverless-deployed Foundry model using a generic REST client instead of the Azure OpenAI SDK with the v1 APIs. What is the content-safety risk in this situation?",
         "options": [
-          "The deployment fails to respond to any requests from non-SDK clients",
-          "The model automatically switches from serverless to managed compute",
-          "Content filtering isn't enabled unless implemented separately using Azure AI Content Safety, increasing the risk of exposing users to harmful content",
-          "Content filtering is automatically enforced regardless of which client library is used"
+          "Content filtering runs twice, which increases the latency of each response",
+          "Content filtering only checks the prompts, so harmful output can reach users",
+          "Content filtering isn't applied unless you add Azure AI Content Safety yourself",
+          "Content filtering uses stricter defaults, so safe prompts might be blocked"
         ],
         "correct": 2,
         "explain": "If you use an API other than the Azure OpenAI SDK with the v1 APIs to call a serverless-deployed model, content filtering isn't enabled unless you implement it separately with Azure AI Content Safety, which raises the risk of exposing users to harmful content."
@@ -91623,10 +91623,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A team deployed two versions of a Foundry agent with different system instructions and wants to run identical test scenarios against both to catch regressions before promoting the newer version. Which capability supports this?",
         "options": [
-          "Deleting the older agent version immediately after deploying the new one so only one remains",
-          "Merging both prompt files into a single file with no distinction",
-          "Disabling monitoring for the duration of the comparison",
-          "Comparing responses across deployed agent versions through the Foundry portal or the SDK"
+          "Comparing the token usage of both versions in Azure Cost Management",
+          "Comparing the system instructions of both versions in a pull request",
+          "Comparing the region and quota of both versions in the Azure portal",
+          "Comparing the responses of both versions in the Foundry portal or SDK"
         ],
         "correct": 3,
         "explain": "When you deploy multiple agent versions, you can test identical scenarios across them, compare responses to the same questions, and identify regressions, using either the Foundry portal or the SDK to switch between versions."
@@ -91636,10 +91636,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "For certain Foundry Models sold by Azure, what does \"fungible\" provisioned throughput mean?",
         "options": [
-          "Quota and reservations can be flexibly used across any of those models",
-          "Fungible throughput only applies to embedding models",
-          "Each model requires a completely separate, non-transferable PTU purchase",
-          "Throughput can never be reused once purchased"
+          "Quota and reservations can be used flexibly across those models",
+          "Quota can be exceeded for a short time during peaks in traffic",
+          "Quota that isn't used this month is added to the next month",
+          "Quota can be sold or transferred to another Azure customer"
         ],
         "correct": 0,
         "explain": "Some Foundry Models sold by Azure offer fungible provisioned throughput, meaning you can flexibly use your quota and reservations across any of those models rather than being locked to one specific model."
@@ -91647,12 +91647,12 @@ const EXAMS = {
       {
         "domain": "Design and implement a GenAIOps infrastructure",
         "difficulty": "medium",
-        "q": "A platform team wants to provision a Foundry resource/hub and its dependent resources consistently across dev, test, and prod environments, with the definition checked into source control, similar to how they provision Azure Machine Learning workspaces. What should they author and deploy?",
+        "q": "A platform team wants to provision a Foundry resource and its dependent resources consistently across dev, test, and prod environments, with the definition in source control. What should they author and deploy?",
         "options": [
-          "A Bicep template deployed via the Azure CLI",
-          "A single Foundry resource shared across all environments with no isolation",
-          "An Azure Machine Learning registry",
-          "A one-off manual setup repeated by hand for each environment"
+          "A Bicep template that is deployed with the Azure CLI",
+          "A registry that is replicated to each environment",
+          "A project template that is saved in the Foundry portal",
+          "A pipeline component that is shared between workspaces"
         ],
         "correct": 0,
         "explain": "Infrastructure as code for Foundry resources and project environments follows the same Bicep-template-plus-Azure-CLI pattern used for other Azure Machine Learning infrastructure, giving repeatable, version-controlled provisioning."
@@ -91660,38 +91660,38 @@ const EXAMS = {
       {
         "domain": "Design and implement a GenAIOps infrastructure",
         "difficulty": "hard",
-        "q": "Which statement correctly distinguishes network isolation configuration between managed compute and serverless deployments in Microsoft Foundry?",
+        "q": "A team already secured its Foundry resource for private access, and now adds a managed compute deployment. Which statement about the network configuration is correct?",
         "options": [
-          "Managed compute uses a managed network configured for the Foundry hub, while serverless deployments simply follow the hub's public network access (PNA) flag setting",
-          "Managed compute deployments can never be network isolated",
-          "Both deployment types ignore network configuration entirely",
-          "Serverless deployments require a dedicated virtual network per model"
+          "It uses the same network configuration as the other deployment types in the Foundry resource",
+          "It needs its own virtual network, with a separate private endpoint for each model instance",
+          "It needs outbound internet access, so that the model weights can be pulled from Hugging Face",
+          "It can only be used with public network access, because the GPUs are shared with other customers"
         ],
         "correct": 0,
-        "explain": "Managed compute network isolation is configured through a managed network for the Foundry hub, while serverless deployment endpoints simply follow the hub's public network access (PNA) flag setting."
+        "explain": "Managed compute uses the same resource, endpoint, and network configuration as other deployment types in Foundry. Model weights are stored in Microsoft-managed storage, so the deployment doesn't need outbound access to Hugging Face."
       },
       {
         "domain": "Design and implement a GenAIOps infrastructure",
         "difficulty": "easy",
-        "q": "What must be available in your Azure subscription before you can deploy a model to managed compute for real-time inference in Foundry?",
+        "q": "Which quota do you need before you can deploy an open-source model to managed compute in Microsoft Foundry?",
         "options": [
-          "A configured batch endpoint",
-          "An Azure Machine Learning registry",
-          "Virtual machine quota for the specific compute products needed to run the model",
-          "A provisioned throughput (PTU) reservation"
+          "Tokens per minute (TPM) quota for the region of the project",
+          "Virtual machine core quota for the GPU family in the region",
+          "Managed compute quota, measured as a number of GPUs",
+          "Provisioned throughput unit (PTU) quota for the model"
         ],
         "correct": 2,
-        "explain": "To deploy to managed compute, you need virtual machine quota in your Azure subscription for the specific products required to optimally run the model (some models allow temporarily shared quota for testing)."
+        "explain": "Managed compute has its own quota, which is tracked per accelerator type and measured in GPU count. It's separate from Azure VM quota, token-based quota, and PTU quota."
       },
       {
         "domain": "Design and implement a GenAIOps infrastructure",
         "difficulty": "medium",
-        "q": "An enterprise's built-in Foundry roles don't precisely match a desired, narrow access pattern for a specialized team. What should they create instead of over-granting a built-in role?",
+        "q": "The built-in Foundry roles don't match a narrow access pattern that a specialized team needs. What should the company create instead of assigning a role with too many permissions?",
         "options": [
-          "Switch every user to key-based authentication to bypass RBAC",
-          "Nothing; custom roles aren't supported in Foundry",
-          "Always assign the subscription Owner role as a workaround",
-          "A custom role with specific actions and dataActions defined"
+          "A group assignment for the Foundry Owner role at the project scope",
+          "A policy assignment that denies actions the team shouldn't perform",
+          "A shared API key that is stored in Azure Key Vault for the team",
+          "A custom role with the specific actions and dataActions they need"
         ],
         "correct": 3,
         "explain": "If built-in roles don't meet enterprise requirements, you can create a custom role with precisely defined actions, notActions, dataActions, and notDataActions for exact control."
@@ -91701,10 +91701,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A team wants to grant a partner's service principal access to call only one specific agent's endpoint, without granting access to any other agents in the same Foundry project. What should they do?",
         "options": [
-          "Assign a role such as Foundry Agent Consumer at the scope of that individual agent",
-          "This level of granularity isn't possible in Foundry",
-          "Assign Foundry Owner at the subscription scope",
-          "Grant access to the entire Foundry project instead, so the partner can call that agent's endpoint"
+          "Assign Foundry Agent Consumer at the scope of the agent",
+          "Assign Foundry Agent Consumer at the scope of the project",
+          "Assign Foundry User at the scope of the Foundry resource",
+          "Assign Reader at the scope of the resource group"
         ],
         "correct": 0,
         "explain": "Role assignments can be scoped to an individual agent rather than the whole project, letting you grant endpoint access to just that agent without exposing every other agent in the project."
@@ -91727,10 +91727,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "An agent performs multi-step workflows and calls external tools. The team wants to verify it selected the correct tool and supplied correct parameters. Which evaluator category addresses this?",
         "options": [
-          "Risk and safety evaluators",
-          "General purpose evaluators",
+          "Risk and safety evaluators, such as Protected Materials",
+          "General purpose evaluators, such as Coherence and Fluency",
           "Agent evaluators, such as Tool Selection and Tool Input Accuracy",
-          "Textual similarity evaluators"
+          "Textual similarity evaluators, such as BLEU and ROUGE metrics"
         ],
         "correct": 2,
         "explain": "Agent evaluators (Task Adherence, Task Completion, Intent Resolution, Tool Call Accuracy, Tool Selection, Tool Input Accuracy) are designed for agent applications that perform multi-step workflows or make tool calls and need validation of correct task execution."
@@ -91738,15 +91738,15 @@ const EXAMS = {
       {
         "domain": "Implement generative AI quality assurance and observability",
         "difficulty": "medium",
-        "q": "Which evaluator category should be applied to every customer-facing generative AI application to maintain responsible AI practices and user trust?",
+        "q": "Which evaluator category should you apply to every customer-facing generative AI application, regardless of its design, to help prevent harmful output?",
         "options": [
           "Textual similarity evaluators",
-          "Risk and safety evaluators (Hate and Unfairness, Sexual, Violence, Self-Harm, Protected Materials, Content Safety)",
-          "Azure OpenAI graders",
+          "Risk and safety evaluators",
+          "RAG evaluators",
           "Agent evaluators"
         ],
         "correct": 1,
-        "explain": "Risk and safety evaluators are recommended for all customer-facing applications to ensure responsible AI practices and maintain user trust."
+        "explain": "Risk and safety evaluators check for harmful content such as violence, hate, and self-harm, and are recommended for all customer-facing applications."
       },
       {
         "domain": "Implement generative AI quality assurance and observability",
@@ -91779,10 +91779,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "None of Microsoft Foundry's built-in evaluators check whether a response complies with a company's specific brand-voice guidelines. What should the team create to evaluate this requirement?",
         "options": [
-          "Groundedness Pro, since it's the strictest built-in evaluator",
-          "Only the Coherence evaluator, since it's the closest built-in option",
-          "Nothing; evaluation should be skipped for business-specific requirements",
-          "A custom evaluator implementing their own evaluation logic"
+          "A Groundedness evaluator with a higher threshold",
+          "A Coherence evaluator with brand examples as context",
+          "A Similarity evaluator with one approved response",
+          "A custom evaluator with their own evaluation logic"
         ],
         "correct": 3,
         "explain": "When built-in evaluators don't match specific criteria, you can create custom evaluators to implement your own evaluation logic for business-specific requirements like brand voice compliance."
@@ -91794,8 +91794,8 @@ const EXAMS = {
         "q": "According to recommended evaluation dataset composition, which two of these ranges correctly describe the proportion of a well-composed test dataset? (Select two.)",
         "options": [
           "60-70% common scenarios",
-          "40% common scenarios",
-          "50% edge cases",
+          "30-40% common scenarios",
+          "25-35% edge cases",
           "5-10% edge cases"
         ],
         "correct": [
@@ -91807,25 +91807,25 @@ const EXAMS = {
       {
         "domain": "Implement generative AI quality assurance and observability",
         "difficulty": "medium",
-        "q": "Which fields does the Groundedness evaluator require at minimum, beyond the optional ground_truth field?",
+        "q": "Which inputs does the Groundedness Pro evaluator in Microsoft Foundry require?",
         "options": [
-          "query, response, and context",
-          "context only",
-          "query and response only",
-          "ground_truth only"
+          "The query, response, and context",
+          "The query, response, and ground truth",
+          "The response and a model deployment",
+          "The context and a list of tool calls"
         ],
         "correct": 0,
-        "explain": "The Groundedness evaluator requires query, response, and context as inputs, with ground_truth as an optional field, unlike Intent Resolution or Relevance, which require only query and response (with context optional)."
+        "explain": "Groundedness Pro uses Azure AI Content Safety to check whether the response is strictly consistent with the context, and needs the query, response, and context. The standard Groundedness evaluator also uses a model deployment as the judge, and its query and context are optional."
       },
       {
         "domain": "Implement generative AI quality assurance and observability",
         "difficulty": "medium",
         "q": "A team uploads a revised JSONL evaluation file to a Microsoft Foundry project using the same dataset name as an earlier upload. What happens?",
         "options": [
-          "The previous dataset is silently overwritten with no history retained",
-          "The upload fails due to a name conflict",
-          "A brand-new Foundry project is created automatically",
-          "Foundry automatically creates a new version of the dataset"
+          "The existing dataset is overwritten with the new file",
+          "The upload fails until you choose a different name",
+          "The new rows are added to the end of the existing dataset",
+          "A new version of the dataset is created automatically"
         ],
         "correct": 3,
         "explain": "When you upload a new file with the same dataset name, Foundry automatically creates a new version, enabling you to track changes and compare evaluation results across dataset iterations."
@@ -91848,10 +91848,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "When testing inter-rater reliability among human evaluators scoring the same agent responses, what agreement level (scores within one point of each other) should teams aim for, according to recommended practice?",
         "options": [
-          "Reliability testing isn't necessary once rubrics exist",
+          "At least 50%",
           "At least 80%",
-          "Exactly 50%",
-          "100% exact agreement, or the evaluation process is considered invalid"
+          "At least 95%",
+          "Exactly 100%"
         ],
         "correct": 1,
         "explain": "Teams should aim for at least 80% agreement within one point; if agreement falls below that, additional calibration training is recommended."
@@ -91861,10 +91861,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Three human evaluators rate the same agent response very differently for Intent Resolution, not because the response changed, but because they interpret the scoring scale differently. What should the team create to fix this inconsistency?",
         "options": [
-          "A rule that only one evaluator is ever allowed to score agent responses going forward",
-          "A larger evaluation dataset, without changing scoring guidance",
-          "Removing manual evaluation entirely in favor of automation only",
-          "Detailed evaluation rubrics with concrete example responses at each score level"
+          "A larger dataset with more varied test questions for each score",
+          "A rule that removes the highest and the lowest score each time",
+          "An automated evaluator that replaces the three human evaluators",
+          "A detailed rubric with example responses for each score level"
         ],
         "correct": 3,
         "explain": "Detailed rubrics that define each score level with concrete examples remove ambiguity and establish a shared understanding of quality standards among evaluators, which calibration exercises then reinforce."
@@ -91874,10 +91874,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A team wants an automated evaluation to run only when a pull request modifies prompt or model configuration files, then post pass/fail metrics as a PR comment. Which GitHub Actions configuration achieves this scoped trigger?",
         "options": [
-          "A schedule trigger that runs nightly regardless of what changed",
-          "A pull_request trigger with a paths filter restricted to the prompts/config directories",
-          "A push trigger on every branch with no path filter",
-          "A manual workflow_dispatch trigger only, run by hand each time a prompt or config file changes"
+          "A schedule trigger with a nightly cron expression",
+          "A pull_request trigger with a paths filter",
+          "A push trigger with a branches filter",
+          "A workflow_dispatch trigger with an input"
         ],
         "correct": 1,
         "explain": "The evaluation workflow trigger is configured as `on: pull_request` with a `paths` filter (for example, prompts/** and config/**), so the workflow only runs automatically when relevant files change."
@@ -91887,10 +91887,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What authentication approach does the recommended GitHub Actions evaluation workflow use to access Microsoft Foundry securely, without storing long-lived secrets in the repository?",
         "options": [
-          "A hardcoded API key committed directly to the repository as plain text",
-          "Federated identity credentials tied to the GitHub OIDC issuer",
-          "Basic username and password authentication",
-          "Disabling authentication entirely for CI workflows"
+          "A service principal secret in an encrypted repository secret",
+          "A federated credential tied to the GitHub OIDC issuer",
+          "A Foundry API key in a GitHub environment variable",
+          "A personal access token from the repository owner"
         ],
         "correct": 1,
         "explain": "The workflow configures a federated credential on an app registration, tied to the GitHub Actions OIDC issuer (token.actions.githubusercontent.com), enabling keyless, secure Azure authentication from the workflow."
@@ -91900,10 +91900,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "An automated GitHub Actions evaluation posts a PR comment showing Coherence below the required threshold, with an overall FAILED status. What is the appropriate next step per the recommended workflow?",
         "options": [
-          "Review the output, investigate why the score dropped, and request changes before merging",
-          "Lower the threshold in the evaluation script so the run always passes",
-          "Delete the evaluation results and rerun the workflow repeatedly until it passes the threshold check",
-          "Merge immediately, since only one metric out of several failed"
+          "Review the output, find out why the score dropped, and request changes",
+          "Lower the threshold for Coherence to match the score of this failed run",
+          "Run the workflow again until the metric reaches the threshold",
+          "Merge the change, and watch the metric in production for a week"
         ],
         "correct": 0,
         "explain": "A FAILED status means one or more metrics are below threshold; the recommended action is to review the output, investigate the cause, and request changes to the prompt rather than merging or artificially passing the check."
@@ -91913,10 +91913,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "How does \"response time\" differ from \"latency\" when monitoring a generative AI application?",
         "options": [
-          "Response time excludes network transfer time entirely",
-          "Response time is the total time from request sent to complete response received, including latency plus processing and return time, while latency is just the delay before any response begins",
-          "They are exactly the same measurement, used interchangeably",
-          "Latency only applies to batch endpoints, never to online endpoints"
+          "Response time covers the model's processing only, while latency also includes the network transfer",
+          "Response time lasts until the full response arrives, while latency is the delay before it starts",
+          "Response time is the delay before the response starts, while latency lasts until it's complete",
+          "Response time is an average of all requests, while latency is the time of the slowest request"
         ],
         "correct": 1,
         "explain": "Latency is the delay before a response begins; response time is the total time from when the request is sent until the complete response is received, which includes latency plus processing and return time."
@@ -91926,23 +91926,23 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A cost-conscious team notices an unexpected spike in tokens consumed per request to their deployed generative AI application. What does this most likely indicate?",
         "options": [
-          "The evaluation dataset needs more edge cases",
-          "The model is running unusually fast with no cost impact",
-          "An issue with prompt design or inefficient handling of responses that is driving up operational cost",
-          "Throughput has permanently increased with no other effects"
+          "The application is receiving more requests from users than before",
+          "The endpoint has reached the rate limit of its deployment",
+          "The prompts or responses are longer than they need to be",
+          "The evaluation dataset no longer matches the real questions"
         ],
         "correct": 2,
-        "explain": "Monitoring token usage helps estimate operational cost per request; unexpected spikes in token usage can indicate issues with prompt design or inefficient handling of responses."
+        "explain": "Token usage per request depends on the length of the prompt and the response. An unexpected spike can point to issues with prompt design or inefficient handling of responses, and it raises the cost."
       },
       {
         "domain": "Implement generative AI quality assurance and observability",
         "difficulty": "medium",
         "q": "Which statement correctly describes a documented trade-off between generative AI application monitoring metrics?",
         "options": [
-          "Latency and throughput are completely independent and never interact, even when compute resources are exhausted",
-          "Increasing throughput always reduces failure rates",
-          "A decrease in latency might come at the cost of lower throughput if compute resources are exhausted",
-          "Token usage has no relationship to latency or operational cost"
+          "Higher throughput always leads to a lower failure rate, even at the limits of the infrastructure",
+          "Lower token usage per request leads to higher latency, because responses are generated in parts",
+          "Lower latency might come at the cost of throughput when compute resources are exhausted",
+          "Higher failure rates lead to lower latency, because failed requests are removed from the results"
         ],
         "correct": 2,
         "explain": "These metrics interact: a decrease in latency might come at the cost of lower throughput if compute resources are exhausted, token usage spikes might lead to higher latency and cost, and failure rates can rise when throughput exceeds what the infrastructure can handle."
@@ -91951,28 +91951,28 @@ const EXAMS = {
         "domain": "Implement generative AI quality assurance and observability",
         "difficulty": "medium",
         "type": "multi",
-        "q": "Which two of the following are named causes of failures to monitor in a deployed generative AI application? (Select two.)",
+        "q": "Which two of the following are common causes of failures in a deployed generative AI application? (Select two.)",
         "options": [
-          "Successful cache hits",
+          "Semantic caching",
           "Model timeouts",
           "Input parsing issues",
-          "Correct tool selection"
+          "Response streaming"
         ],
         "correct": [
           1,
           2
         ],
-        "explain": "Named failure sources include model timeouts (the model exceeds the allowed processing time), input parsing issues (the app can't correctly interpret input data), and infrastructure limits; successful cache hits and correct tool selection are positive outcomes, not failure causes."
+        "explain": "Failures can come from model timeouts, input parsing issues, and infrastructure limits. Semantic caching and response streaming are techniques that improve the response time."
       },
       {
         "domain": "Implement generative AI quality assurance and observability",
         "difficulty": "easy",
         "q": "In distributed tracing terminology, what does a \"span\" represent?",
         "options": [
-          "A single unit of work or operation within a trace, such as one model inference call, with its own start and end time",
-          "A metadata key-value pair attached to an operation",
-          "A dataset used for automated evaluation",
-          "The entire end-to-end journey of a request through the whole system"
+          "A single operation in a trace, with its own start and end time",
+          "A key-value pair that adds details to an operation in a trace",
+          "A group of traces that belong to the same user session",
+          "The full path of a request through all parts of the system"
         ],
         "correct": 0,
         "explain": "A span represents a specific unit of work within a trace, such as an HTTP request or a model inference call, and includes timing information like start and end times."
@@ -91982,10 +91982,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What does a \"trace\" represent in observability terminology, as distinct from a span?",
         "options": [
-          "A single HTTP call and nothing more",
-          "The entire journey of a request or operation through a system from start to finish, typically encompassing multiple spans",
-          "A billing statement summarizing token usage",
-          "A code comment describing developer intent"
+          "A single operation, such as one model call, with a start and end time",
+          "The full path of a request through a system, usually with multiple spans",
+          "A numeric value that is measured at regular intervals, such as CPU usage",
+          "A text message that an application writes when an event occurs"
         ],
         "correct": 1,
         "explain": "A trace represents the entire journey of a request as it flows through a system, from start to finish, typically encompassing multiple spans that show how different parts of the system connect."
@@ -91995,10 +91995,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A request flows through multiple services (a front-end, an API gateway, and a model inference call), and the team wants to connect all the resulting spans under one unified view to diagnose a cross-service latency issue. What capability enables this?",
         "options": [
-          "Grid sampling",
+          "Model monitoring",
           "Distributed tracing",
-          "Feature attribution drift",
-          "Data drift monitoring"
+          "Continuous evaluation",
+          "Metric alerts"
         ],
         "correct": 1,
         "explain": "When a request passes through multiple services, distributed tracing connects the data from each service under one trace, making it easier to identify performance issues or failures across the whole system."
@@ -92008,10 +92008,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "Trace data shows a nested span called trip_profile_generation consistently taking 4-6 seconds, while a sibling span, recommend_hike, completes in under 1 second. What does comparing these span durations help the team identify?",
         "options": [
-          "A prompt-injection attack in progress",
-          "A performance bottleneck specific to the trip-profile-generation step",
-          "A data drift issue in the model's training set",
-          "An RBAC misconfiguration on the Foundry project that delays the nested span"
+          "A difference in quality between the two generated responses",
+          "A performance bottleneck in the trip profile generation step",
+          "A data drift issue in the inputs of the hike recommendation",
+          "A missing permission that blocks the trip profile step"
         ],
         "correct": 1,
         "explain": "Comparing span durations within a trace reveals performance bottlenecks; a span that consistently takes far longer than its siblings, like trip_profile_generation here, points to where to focus optimization efforts, such as simplifying the schema, using a faster model, or caching."
@@ -92021,10 +92021,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "In a RAG system, what does a cosine similarity value near 1 between two text embeddings indicate?",
         "options": [
-          "The embedding model failed to process the text",
-          "The two pieces of text are completely unrelated in meaning",
-          "The vectors contain no floating-point values",
-          "The two pieces of text are semantically very similar"
+          "The two texts have the same number of tokens",
+          "The two texts have unrelated meanings",
+          "The two texts are written in the same language",
+          "The two texts have very similar meanings"
         ],
         "correct": 3,
         "explain": "Cosine similarity measures how close two vectors are by calculating the angle between them; a value near 1 means the vectors, and therefore the underlying text, are very similar in meaning."
@@ -92032,15 +92032,15 @@ const EXAMS = {
       {
         "domain": "Optimize generative AI systems and model performance",
         "difficulty": "medium",
-        "q": "A team building a RAG-based agent with Azure AI Search wants the retrieval approach recommended for the most accurate results in generative AI applications, combining keyword matching with semantic and vector matching. Which search technique should they use?",
+        "q": "A RAG-based agent uses an index in Foundry IQ (formerly Azure AI Search). The team wants to match exact keywords and similar meanings in one query request. Which search technique should they use?",
         "options": [
           "Hybrid search",
-          "Semantic search alone",
-          "Vector search alone",
-          "Keyword search alone"
+          "Vector search",
+          "Full-text search",
+          "Fuzzy search"
         ],
         "correct": 0,
-        "explain": "Azure AI Search supports keyword, semantic, vector, and hybrid search; hybrid search combines keyword, semantic, and vector search for the most accurate results and is recommended for generative AI applications."
+        "explain": "Hybrid search runs a full-text query and a vector query in one request, and merges the results. You can add semantic ranking to improve the order of the results further."
       },
       {
         "domain": "Optimize generative AI systems and model performance",
@@ -92074,25 +92074,25 @@ const EXAMS = {
       {
         "domain": "Optimize generative AI systems and model performance",
         "difficulty": "medium",
-        "q": "Following general guidance for chunking documents for Azure AI Search RAG pipelines, what is a reasonable default starting chunk size and overlap?",
+        "q": "You chunk documents by a fixed size for a RAG index in Foundry IQ (formerly Azure AI Search). Which chunk size and overlap does Microsoft recommend as a starting point?",
         "options": [
-          "A fixed 10 characters, regardless of content",
-          "About 512 tokens (roughly 2,000 characters), with around 25% overlap",
-          "1 million tokens, with no overlap",
-          "Exactly 1 token, with 0% overlap"
+          "64 tokens with 75% overlap",
+          "512 tokens with 25% overlap",
+          "4,096 tokens with 50% overlap",
+          "8,192 tokens with no overlap"
         ],
         "correct": 1,
-        "explain": "A common recommended starting point is a chunk size of 512 tokens (about 2,000 characters) with an initial overlap of about 25% (roughly 128 tokens), which balances context preservation against duplication."
+        "explain": "A chunk size of 512 tokens, which is about 2,000 characters, with 25% overlap is a good starting point. It keeps context across chunks without too much duplication."
       },
       {
         "domain": "Optimize generative AI systems and model performance",
         "difficulty": "hard",
         "q": "A RAG pipeline uses one model for summarization and a different model for generating embeddings, each with different maximum input token limits. What should guide the chosen chunk size?",
         "options": [
-          "Chunk size doesn't matter, since Azure AI Search silently truncates all oversized chunks before they reach either of the models",
-          "Choose a chunk size that satisfies the token limits and performance guidelines of all the models being used, not just one",
-          "Always use the largest model's token limit, regardless of the other model's limit",
-          "Ignore token limits entirely and chunk purely by document page count"
+          "The token limit of the embedding model, because only embeddings are stored in the index",
+          "The token limits and performance guidelines of all the models that are used",
+          "The token limit of the largest model, because it can process the chunks of the others",
+          "The average page length of the documents, because the models split the longer chunks"
         ],
         "correct": 1,
         "explain": "When multiple models are involved, such as one for summarization and one for embeddings, you need to find a chunk size that works for all of the models you're using, not just optimize for a single model's limits."
@@ -92102,10 +92102,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Why is a percentage overlap (for example, 25%) typically applied between adjacent fixed-size chunks in a RAG indexing pipeline?",
         "options": [
-          "To maintain continuity and context across chunk boundaries, so meaning that spans two chunks isn't lost",
-          "To intentionally duplicate the entire source document in the index so every chunk contains all of its content",
-          "To reduce the total number of tokens indexed",
-          "To disable semantic search on that index"
+          "To keep context that spans the boundary between two chunks",
+          "To let the index rank longer chunks above shorter chunks",
+          "To reduce the number of chunks that have to be embedded",
+          "To give every chunk exactly the same number of tokens"
         ],
         "correct": 0,
         "explain": "Overlapping a small amount of text between fixed-size chunks helps maintain continuity and context, ensuring smoother transitions between chunks without excessive duplication."
@@ -92115,10 +92115,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A document has embedded Markdown heading structure, and the team wants chunks that preserve context and semantic relationships across sentences and paragraphs rather than splitting purely by a fixed character count. Which chunking approach best fits this need?",
         "options": [
-          "Fixed-size chunking with no regard for document structure",
-          "A single chunk for the entire document, regardless of size or headings",
-          "Random chunking with no defined strategy",
-          "Semantic chunking that uses document structure, such as headings"
+          "Fixed-size chunking with a 25% overlap between the chunks",
+          "Chunking per page, based on the page breaks in the document",
+          "Chunking per sentence, with one vector for each sentence",
+          "Semantic chunking that uses the headings in the document"
         ],
         "correct": 3,
         "explain": "Semantic chunking breaks content into meaningful units that preserve context and semantic relationships across sentences and paragraphs, and can use embedded markup like Markdown or HTML heading syntax to chunk by section."
@@ -92126,22 +92126,22 @@ const EXAMS = {
       {
         "domain": "Optimize generative AI systems and model performance",
         "difficulty": "medium",
-        "q": "What is LoRA (Low-Rank Adaptation), as used when fine-tuning a model in Microsoft Foundry?",
+        "q": "What does LoRA (low-rank adaptation) do when you fine-tune a model?",
         "options": [
-          "A type of automated evaluation metric for groundedness",
-          "A method for generating vector embeddings for search",
-          "A technique that updates only a smaller subset of important model parameters through a lower-rank approximation, making training faster and more cost-effective than retraining every parameter",
-          "A network security protocol used to secure Foundry endpoints"
+          "It lowers the precision of all model weights, so the deployed model needs less memory",
+          "It removes the least important layers of the model before the training starts",
+          "It trains only a small subset of important parameters, which makes training faster",
+          "It trains a smaller model on the responses that a larger model generated"
         ],
         "correct": 2,
-        "explain": "Fine-tuning uses LoRA, which approximates weight changes with a lower-rank representation and updates only a smaller subset of important parameters instead of retraining all of the model's parameters, making training faster and more cost-effective."
+        "explain": "LoRA approximates the weight changes with a lower-rank matrix, so only a smaller subset of important parameters is trained. This makes training faster and more affordable than updating all parameters."
       },
       {
         "domain": "Optimize generative AI systems and model performance",
         "difficulty": "medium",
         "q": "A team has a labeled dataset of prompt-and-response pairs and wants the model to learn to produce outputs matching those patterns for a task that has a clear, well-defined correct approach. Which fine-tuning technique best fits this scenario?",
         "options": [
-          "Grid sampling",
+          "Model distillation",
           "Direct Preference Optimization (DPO)",
           "Reinforcement fine-tuning (RFT)",
           "Supervised fine-tuning (SFT)"
@@ -92156,8 +92156,8 @@ const EXAMS = {
         "options": [
           "Supervised fine-tuning (SFT)",
           "Reinforcement fine-tuning (RFT)",
-          "Grid sampling",
-          "A Bandit early termination policy"
+          "Direct preference optimization (DPO)",
+          "Retrieval augmented generation (RAG)"
         ],
         "correct": 1,
         "explain": "Reinforcement fine-tuning (RFT) optimizes model behavior through iterative feedback using a grader that rewards better responses incrementally, and works well for complex or dynamic tasks with many possible solutions."
@@ -92167,10 +92167,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Direct Preference Optimization (DPO) aligns a model's behavior using which kind of training data?",
         "options": [
-          "Only unlabeled raw text with no structure",
-          "Pairs of preferred and non-preferred responses that reflect human preferences",
-          "Randomly generated noise vectors",
-          "Only numeric regression targets"
+          "Prompts that are each paired with one ideal response",
+          "Pairs of preferred and non-preferred responses",
+          "Prompts with a grader that scores each response",
+          "Long documents without any prompts or labels"
         ],
         "correct": 1,
         "explain": "DPO aligns the model based on human preferences by providing preferred and non-preferred response pairs, and is computationally lighter than traditional reinforcement learning approaches while being equally effective at alignment."
@@ -92180,10 +92180,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What format does Microsoft Foundry require for supervised fine-tuning training data used with chat completion models?",
         "options": [
-          "XML using a fully custom schema",
-          "JSONL (JSON Lines), with each line a conversation containing system, user, and assistant messages",
-          "A binary .pkl file",
-          "A single large CSV file with no defined schema"
+          "CSV, with one column for the prompt and one for the response",
+          "JSONL, with one conversation of role-based messages per line",
+          "Parquet, with one file for each system, user, and assistant role",
+          "Markdown, with one heading for each example conversation"
         ],
         "correct": 1,
         "explain": "Fine-tuning requires a dataset of high-quality examples in JSONL format, where each line is a JSON object representing a conversation with system, user, and assistant messages."
@@ -92193,49 +92193,49 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A team omits the system message from most of their fine-tuning training examples to save space. What is the documented consequence of doing this?",
         "options": [
-          "It has no effect on model accuracy whatsoever",
-          "It automatically improves training speed with no downside",
-          "Leaving the system message blank tends to produce lower-accuracy fine-tuned models, and the same system message used in training should also be used at inference time",
-          "It silently converts the job from supervised fine-tuning to DPO"
+          "The training job fails, because each example must have a system message",
+          "The training takes longer, because the model has to infer the instructions",
+          "The model tends to be less accurate, so use the same system message throughout",
+          "The model only responds correctly when the prompts contain few-shot examples"
         ],
         "correct": 2,
-        "explain": "Including a consistent system message in fine-tuning training data is important; leaving it blank tends to produce lower-accuracy models, and you should use the same system message when deploying the fine-tuned model for inference."
+        "explain": "Leaving the system message blank tends to produce less accurate fine-tuned models. Use the same system message in the training data and when you call the deployed model."
       },
       {
         "domain": "Optimize generative AI systems and model performance",
         "difficulty": "medium",
-        "q": "What is the general guidance for the minimum number of high-quality examples to include when preparing a fine-tuning training dataset?",
+        "q": "How many high-quality examples does Microsoft recommend as a best practice for a fine-tuning training dataset?",
         "options": [
-          "No examples are needed if the system message is sufficiently detailed",
+          "About 10 examples, because extra examples reduce the accuracy",
           "At least hundreds of examples, with more generally being better",
-          "Exactly five examples total",
-          "Exactly one example per intended behavior"
+          "At least one million examples, with synthetic data where needed",
+          "At least as many examples as the model has output tokens"
         ],
         "correct": 1,
-        "explain": "Recommended practice is to aim for at least hundreds of high-quality, representative examples when preparing fine-tuning training data, with more examples generally producing better results."
+        "explain": "The best practice is to provide hundreds, if not thousands, of high-quality examples. A job can start with 10 examples, but so few hardly influence the responses of the model."
       },
       {
         "domain": "Optimize generative AI systems and model performance",
         "difficulty": "medium",
         "q": "A team wants a smaller, cheaper model to achieve response quality similar to a large, expensive model for a specific task, without further training the large model itself. Which technique should they use?",
         "options": [
-          "Model distillation, fine-tuning the smaller \"student\" model on outputs collected from the larger \"teacher\" model",
-          "Data drift monitoring on the smaller model",
-          "Feature attribution drift analysis",
-          "Grid sampling across hyperparameters"
+          "Model distillation",
+          "Direct preference optimization",
+          "Retrieval augmented generation",
+          "Hyperparameter tuning"
         ],
         "correct": 0,
-        "explain": "Distillation transfers the capabilities of a large, expensive \"teacher\" model to a smaller, more efficient \"student\" model by collecting outputs from the teacher and using them to fine-tune the smaller model, achieving similar quality at lower cost and latency."
+        "explain": "Distillation collects outputs from a large teacher model and uses them to fine-tune a smaller student model. The smaller model then reaches similar quality for that task at a lower cost and latency."
       },
       {
         "domain": "Optimize generative AI systems and model performance",
         "difficulty": "medium",
         "q": "A new generative AI application has no historical production data yet, but the team still needs a fine-tuning dataset covering realistic and edge-case scenarios. What should they use to create training examples?",
         "options": [
-          "Synthetic data generation, using a language model or rule-based templates to create task-ready training examples",
-          "Waiting indefinitely until enough real production data accumulates",
-          "Skipping fine-tuning entirely in favor of RAG only, with no alternative considered for the realistic and edge-case scenarios",
-          "Using only adversarial prompts as the entire training dataset"
+          "Synthetic data from a language model or templates",
+          "Public benchmark data that is used to rank models",
+          "The system message repeated with different user names",
+          "Chat logs from an unrelated application in the company"
         ],
         "correct": 0,
         "explain": "When production data is unavailable or incomplete, such as for a new system, synthetic data generation using language models or rule-based templates can create task-ready training examples aligned to the fine-tuning goal."
@@ -92247,9 +92247,9 @@ const EXAMS = {
         "q": "Which two of the following are documented challenges or costs to weigh before committing to fine-tuning a model? (Select two.)",
         "options": [
           "Ongoing hourly hosting costs for the custom model, in addition to upfront training costs",
-          "Fine-tuning always reduces training-data quality requirements to zero",
+          "The fine-tuned model can't be called through the same API as the base model",
           "The fine-tuned model may need retraining when the base model is updated or data changes",
-          "Fine-tuning eliminates all future maintenance work for the model"
+          "The fine-tuned model can't be used together with retrieval augmented generation"
         ],
         "correct": [
           0,
@@ -92288,10 +92288,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "An agency needs its agent to always respond in a specific structured brand voice AND to quote current hotel pricing and availability that changes daily. Which combination of optimization strategies addresses both needs?",
         "options": [
-          "Fine-tuning for consistent style and format, combined with RAG for up-to-date factual data",
-          "Prompt engineering alone, since it can access any external data source directly and enforce any voice",
-          "Model distillation alone, without RAG or fine-tuning",
-          "Grid sampling combined with an early termination policy"
+          "Fine-tuning for the style, combined with RAG for the current data",
+          "Fine-tuning for the current data, combined with RAG for the style",
+          "Prompt engineering for the style, combined with distillation for the data",
+          "Distillation for the style, combined with fine-tuning for the current data"
         ],
         "correct": 0,
         "explain": "Combining RAG and fine-tuning addresses both needs at once: the fine-tuned model ensures the response style and format stay consistent, while RAG retrieves the current, domain-specific pricing and availability data."
@@ -92301,10 +92301,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Compared to prompt engineering, what added infrastructure cost and complexity does RAG typically introduce?",
         "options": [
-          "Only additional GPU training compute costs",
-          "Only additional provisioned throughput unit (PTU) reservation costs",
-          "Setting up and maintaining a search service and index, and processing embeddings, in addition to per-token costs",
-          "No added cost or complexity at all"
+          "Training a custom model and paying hourly hosting costs for it",
+          "Reserving provisioned throughput units for the base model",
+          "Maintaining a search index and creating embeddings for the data",
+          "Collecting labeled examples and a grader to score the output"
         ],
         "correct": 2,
         "explain": "RAG has medium implementation time, complexity, and cost because it requires setting up a search service, creating and maintaining an index, and processing embeddings, on top of the per-token inference costs that prompt engineering alone incurs."
