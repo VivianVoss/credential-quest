@@ -38,6 +38,9 @@ const api = (p, opts = {}) => fetch(`https://api.github.com/repos/${repo}${p}`, 
 const existingRes = await api('/issues?state=open&per_page=100&labels=freshness-check');
 const existing = existingRes.ok ? await existingRes.json() : [];
 const existingByTitle = new Map(existing.map(i => [i.title, i.number]));
+// What the digest lists. New issues are added as they're filed, because
+// GitHub's issue list can lag a few seconds behind and would miss them.
+const open = [...existing];
 
 for (const issue of issues) {
   const openNumber = existingByTitle.get(issue.title);
@@ -63,6 +66,8 @@ for (const issue of issues) {
   if (!res.ok) {
     console.error(`Failed to create issue "${issue.title}": ${res.status} ${await res.text()}`);
   } else {
+    const { number, title } = await res.json();
+    open.push({ number, title });
     console.log(`Created issue: ${issue.title}`);
   }
 }
@@ -79,9 +84,6 @@ async function postDigest() {
   const deferred = JSON.parse(await fs.readFile(path.join(reportDir, 'deferred.json'), 'utf8').catch(() => '[]'));
   const patchSummary = await fs.readFile(path.join(reportDir, 'patch-summary.md'), 'utf8').catch(() => '');
   const patchLines = patchSummary.split('\n').filter(line => line.startsWith('- '));
-
-  const openRes = await api('/issues?state=open&per_page=100&labels=freshness-check');
-  const open = openRes.ok ? await openRes.json() : [];
 
   const merged = process.env.MERGE_OUTCOME === 'success';
   const sections = [
