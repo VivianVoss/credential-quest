@@ -58015,7 +58015,7 @@ const EXAMS = {
         "q": "Who must configure a Copilot connector before a maker can add it to an agent as a knowledge source?",
         "options": [
           "Any maker, directly inside Copilot Studio with no admin involvement",
-          "The Azure AI Search team, via a Bicep template",
+          "The Foundry IQ team, via a Bicep template",
           "The end user, at first sign-in",
           "An administrator, in the Microsoft 365 admin center"
         ],
@@ -58025,20 +58025,20 @@ const EXAMS = {
       {
         "domain": "Integrate and extend agents in Copilot Studio",
         "difficulty": "hard",
-        "q": "What is the critical rule for adding Azure AI Search as a knowledge source in Copilot Studio?",
+        "q": "What is the critical rule for adding Foundry IQ (Azure AI Search) as a knowledge source in Copilot Studio?",
         "options": [
-          "Azure AI Search can only be added by a Global Administrator",
-          "Always enter the endpoint and key manually to avoid unnecessary connection overhead",
-          "Always use the Create new connection dialog — never manually enter an endpoint URL and API key directly in the knowledge source form",
-          "The vector index name must match the agent's name exactly"
+          "Foundry IQ can only be added by a Global Administrator",
+          "Always enter the endpoint URL and API key in the knowledge source form",
+          "Always use the Create new connection dialog to set up the connection",
+          "The name of the vector index must match the name of the agent exactly"
         ],
         "correct": 2,
-        "explain": "Manual endpoint/key entry creates a faulty environment-level connection that can block ALL agents in the environment from adding Azure AI Search. There's no in-product way to delete a broken connection — recovery requires resetting external access or recreating the agent. Always use Create new connection."
+        "explain": "A manually entered endpoint and key can create a faulty data connection. It's stored at the environment level, and Copilot Studio has no interface for deleting it. Recovery means resetting the agent's external access or recreating the agent."
       },
       {
         "domain": "Integrate and extend agents in Copilot Studio",
         "difficulty": "medium",
-        "q": "Which Azure AI Search authentication type is recommended because it uses the signed-in user's identity and removes the overhead of key rotation?",
+        "q": "Which Foundry IQ (Azure AI Search) authentication type in Copilot Studio uses the signed-in user's identity, so that there are no keys to rotate?",
         "options": [
           "Service principal",
           "Access Key",
@@ -58046,12 +58046,12 @@ const EXAMS = {
           "Microsoft Entra ID Integrated"
         ],
         "correct": 3,
-        "explain": "Microsoft Entra ID Integrated authenticates using the signed-in user's identity rather than a stored key or certificate, aligning with organizational identity practices and eliminating key rotation overhead — the recommended option."
+        "explain": "Microsoft Entra ID Integrated authenticates with the identity of the signed-in user. The other types depend on a stored key, certificate, or application credential that someone has to manage."
       },
       {
         "domain": "Integrate and extend agents in Copilot Studio",
         "difficulty": "easy",
-        "q": "How many Azure AI Search vector indexes can be added per data connection in Copilot Studio?",
+        "q": "How many Foundry IQ (Azure AI Search) vector indexes can be added per data connection in Copilot Studio?",
         "options": [
           "Up to five indexes per connection",
           "Indexes are configured per agent, not per connection, with no limit",
@@ -58059,7 +58059,7 @@ const EXAMS = {
           "Only one index per connection"
         ],
         "correct": 3,
-        "explain": "When configuring the Azure AI Search knowledge source, only one vector index can be added per connection."
+        "explain": "When configuring the Foundry IQ knowledge source, only one vector index can be added per connection."
       },
       {
         "domain": "Integrate and extend agents in Copilot Studio",
@@ -63100,7 +63100,7 @@ const EXAMS = {
           "A domain-specific fine-tuned model"
         ],
         "correct": 1,
-        "explain": "Multimodal models (such as GPT-4o) can handle multiple input types, including text and images, in one interaction."
+        "explain": "Multimodal models can handle multiple input types, including text and images, in one interaction."
       },
       {
         "domain": "Identify the business value of generative AI solutions",
@@ -63828,7 +63828,7 @@ const EXAMS = {
           "Copilot Studio",
           "Microsoft Copilot Chat",
           "Microsoft Foundry",
-          "Azure AI Search"
+          "Foundry IQ"
         ],
         "correct": 1,
         "explain": "Microsoft Copilot Chat (formerly Microsoft 365 Copilot Chat) is a conversational interface on web and mobile that is available at no additional cost to users with an eligible Microsoft 365 subscription, distinct from the licensed Copilot experience embedded in apps."
@@ -64242,7 +64242,7 @@ const EXAMS = {
         "q": "Which Foundry Tool is designed to detect objects in images, generate captions, descriptions, and tags, and read text within images?",
         "options": [
           "Azure Document Intelligence",
-          "Azure AI Search",
+          "Foundry IQ",
           "Azure Vision",
           "Azure Language"
         ],
@@ -64269,7 +64269,7 @@ const EXAMS = {
         "options": [
           "Azure Document Intelligence",
           "Azure Vision",
-          "Azure AI Search",
+          "Foundry IQ",
           "Microsoft Copilot Studio"
         ],
         "correct": 0,
@@ -64278,15 +64278,15 @@ const EXAMS = {
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
         "difficulty": "medium",
-        "q": "Which Foundry Tool turns organizational content into a searchable index and is often used to ground generative AI responses in trusted enterprise information?",
+        "q": "Which service turns organizational content into a searchable index and is often used to ground generative AI responses in trusted enterprise information?",
         "options": [
           "Copilot Studio",
-          "Azure AI Search",
+          "Foundry IQ",
           "Azure Vision",
           "Azure Document Intelligence"
         ],
         "correct": 1,
-        "explain": "Azure AI Search turns organizational content into a searchable index and is commonly used to ground generative AI responses in trusted, enterprise-specific information."
+        "explain": "Foundry IQ turns organizational content into a searchable index and is commonly used to ground generative AI responses in trusted enterprise information. Its earlier name, Azure AI Search, may still appear on the exam."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
@@ -64296,7 +64296,7 @@ const EXAMS = {
           "Azure Language",
           "Azure Vision",
           "Microsoft Foundry orchestration alone",
-          "Azure AI Search"
+          "Foundry IQ"
         ],
         "correct": 1,
         "explain": "Azure Vision matches this scenario in Microsoft's training, which describes automated, real-time image and video analysis that detects defects such as scratches or misalignments. For a new project, check the roadmap first: Azure Vision's Image Analysis shuts down on September 25, 2028, and Microsoft suggests Content Understanding or multimodal models in Foundry instead."
@@ -64304,15 +64304,15 @@ const EXAMS = {
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
         "difficulty": "hard",
-        "q": "Scenario: A healthcare organization's staff waste time searching multiple systems for the latest infection control policy. Which Foundry Tool is best suited to enabling fast, intent-based retrieval of this information?",
+        "q": "Scenario: A healthcare organization's staff waste time searching multiple systems for the latest infection control policy. Which service is best suited to enabling fast, intent-based retrieval of this information?",
         "options": [
-          "Azure AI Search",
+          "Foundry IQ",
           "Azure Vision",
           "Azure Migrate",
           "Azure Document Intelligence"
         ],
         "correct": 0,
-        "explain": "Azure AI Search uses semantic search to understand intent and quickly retrieve the most relevant document, such as the latest infection control policy, rather than relying on manual keyword searches across multiple systems."
+        "explain": "Foundry IQ uses semantic search to understand intent and quickly find the most relevant document, such as the latest infection control policy. Its earlier name, Azure AI Search, may still appear on the exam."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
@@ -64465,10 +64465,10 @@ const EXAMS = {
           "Azure Vision alone",
           "Pay-as-you-go pricing alone",
           "Azure Document Intelligence alone",
-          "Foundry Models for creative content generation, combined with Azure AI Search to ground outputs in approved materials"
+          "Foundry Models for creative content generation, combined with Foundry IQ to ground outputs in approved materials"
         ],
         "correct": 3,
-        "explain": "Combining Foundry Models for creative content generation with Azure AI Search to ground outputs in approved brand guidelines and product details matches the scenario of producing creative marketing content that stays compliant with brand standards."
+        "explain": "Combining Foundry Models for creative content generation with Foundry IQ (Azure AI Search) to ground outputs in approved brand guidelines and product details matches the scenario of producing creative marketing content that stays compliant with brand standards."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
@@ -64498,7 +64498,7 @@ const EXAMS = {
           1,
           3
         ],
-        "explain": "Azure Vision and Azure Document Intelligence are Foundry Tools explicitly named in training content for enabling secure, compliant business solutions, alongside Azure Language and Azure AI Search."
+        "explain": "Azure Vision and Azure Document Intelligence are Foundry Tools explicitly named in training content for enabling secure, compliant business solutions, alongside Azure Language and Foundry IQ (Azure AI Search)."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
@@ -94744,7 +94744,7 @@ const EXAMS = {
         "options": [
           "Azure Document Intelligence",
           "Azure Content Understanding",
-          "Azure AI Search",
+          "Foundry IQ",
           "Azure Speech"
         ],
         "correct": 1,
@@ -94865,7 +94865,7 @@ const EXAMS = {
           "Large Language Models (LLMs)"
         ],
         "correct": 1,
-        "explain": "Small Language Models such as Phi-4 offer efficiency and cost-effectiveness, and can run on lower-end hardware or edge devices, unlike LLMs which require more computational resources."
+        "explain": "Small language models are efficient and cost-effective, and can run on lower-end hardware or edge devices. Large language models need more computing power."
       },
       {
         "domain": "Plan and manage an Azure AI solution",
@@ -95450,7 +95450,7 @@ const EXAMS = {
       {
         "domain": "Implement generative AI and agentic solutions",
         "difficulty": "medium",
-        "q": "You need the most relevant retrieval for a RAG application. Each query must match both keywords and vectors, and the merged results must then be reordered by meaning. What should you configure in Azure AI Search?",
+        "q": "You need the most relevant retrieval for a RAG application. Each query must match both keywords and vectors, and the merged results must then be reordered by meaning. What should you configure in Foundry IQ (Azure AI Search)?",
         "options": [
           "Vector search with a larger k",
           "Hybrid search with semantic ranking",
@@ -95463,15 +95463,15 @@ const EXAMS = {
       {
         "domain": "Implement generative AI and agentic solutions",
         "difficulty": "easy",
-        "q": "In a Microsoft Foundry RAG solution, which Azure service provides the retrieval component, letting you bring your own data, build a searchable index, and query it for grounding?",
+        "q": "In a RAG solution on Azure, which service provides the retrieval component, letting you bring your own data, build a searchable index, and query it for grounding?",
         "options": [
-          "Azure AI Search",
+          "Foundry IQ",
           "Azure Content Understanding",
           "Azure Monitor",
           "Azure Translator"
         ],
         "correct": 0,
-        "explain": "Azure AI Search provides the retrieval component for RAG solutions, allowing you to index your own data and query it to retrieve grounding content."
+        "explain": "Foundry IQ provides the retrieval component for RAG solutions. You index your own data and query it to get grounding content. Its earlier name, Azure AI Search, may still appear on the exam."
       },
       {
         "domain": "Implement generative AI and agentic solutions",
@@ -95557,7 +95557,7 @@ const EXAMS = {
         "q": "A team coordinated several agents with a visual workflow in Microsoft Foundry. Foundry retired these workflows on December 1, 2026. What does Microsoft recommend for building new workflows?",
         "options": [
           "Foundry model router",
-          "Azure AI Search skillsets",
+          "Foundry IQ skillsets",
           "Microsoft Agent Framework",
           "Content Understanding analyzers"
         ],
@@ -95878,7 +95878,7 @@ const EXAMS = {
           "An embedding model"
         ],
         "correct": 0,
-        "explain": "Multimodal models such as Phi-4-multimodal-instruct, gpt-4.1, and gpt-4.1-mini support image-based (and in some cases audio-based) input in addition to text, unlike single-modality models."
+        "explain": "Multimodal models accept images, and in some cases audio, in addition to text. Check the model catalog for the input types that each model supports."
       },
       {
         "domain": "Implement computer vision solutions",
@@ -95924,13 +95924,13 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which of the following model families are supported in the Microsoft Foundry model catalog for generating original images from natural language prompts?",
         "options": [
-          "text-embedding-3-large and GPT-4.1",
-          "Whisper and Sora-2",
-          "Phi-4-multimodal-instruct only",
-          "The OpenAI GPT-image series and the Black Forest Labs FLUX series"
+          "OpenAI text embedding models and Cohere rerank models",
+          "OpenAI transcription models and Azure Speech voices",
+          "OpenAI GPT-realtime models only",
+          "The OpenAI GPT-image series and the Microsoft MAI-Image series"
         ],
         "correct": 3,
-        "explain": "Microsoft Foundry supports multiple image-generation models, including the OpenAI GPT-image series and the Black Forest Labs FLUX series. Models are replaced often, so check the model catalog and the retirement schedule before you choose a version."
+        "explain": "Microsoft Foundry supports multiple image-generation models, including the OpenAI GPT-image series and the Microsoft MAI-Image series. Models are replaced often, so check the model catalog and the retirement schedule before you choose a version."
       },
       {
         "domain": "Implement computer vision solutions",
@@ -95961,7 +95961,7 @@ const EXAMS = {
       {
         "domain": "Implement computer vision solutions",
         "difficulty": "easy",
-        "q": "Which of the following is NOT a capability of the Sora 2 video generation model in Microsoft Foundry?",
+        "q": "Which of these tasks needs something other than a video generation model in Microsoft Foundry?",
         "options": [
           "Remixing an existing video with targeted adjustments",
           "Transforming an existing image into video content",
@@ -95969,46 +95969,46 @@ const EXAMS = {
           "Conducting a real-time, two-way spoken conversation"
         ],
         "correct": 3,
-        "explain": "Sora 2 supports text-to-video, image-to-video, video remix, and audio generation in output videos, but real-time two-way spoken conversation is a capability of the Voice Live API, not Sora 2."
+        "explain": "Video generation models can work from a text prompt, a reference image, or a video they generated earlier. For live spoken conversation, use the Voice Live API. Sora 2 retired in Foundry on November 2, 2026, but partner video models are available through fal in preview."
       },
       {
         "domain": "Implement computer vision solutions",
         "difficulty": "medium",
-        "q": "A team wants to generate a Sora 2 video in landscape orientation with a duration of 8 seconds. Which parameter combination is valid?",
+        "q": "An app generated a video that the team likes, but one detail has to change. The rest of the video should stay as close as possible to the original. What should the app do?",
         "options": [
-          "size=\"1920x1080\", seconds=\"8\"",
-          "size=\"1280x720\", seconds=\"10\"",
-          "size=\"1280x720\", seconds=\"8\"",
-          "size=\"720x1280\", seconds=\"6\""
+          "Generate a new video from a longer prompt",
+          "Run the same job again at a higher resolution",
+          "Remix the video with a prompt for the change",
+          "Send the video to Content Understanding"
         ],
         "correct": 2,
-        "explain": "Sora 2 supports only 1280x720 (landscape) or 720x1280 (portrait) resolutions, and only 4, 8, or 12-second durations, so size=\"1280x720\" with seconds=\"8\" is the only valid combination listed."
+        "explain": "A remix makes a targeted change to an existing video instead of generating it from scratch. A new job with a longer prompt could change the whole scene, and Content Understanding analyzes video but doesn't edit it. Microsoft documents remix for Sora 2, which retired on November 2, 2026, so check whether your current video model supports it."
       },
       {
         "domain": "Implement computer vision solutions",
         "difficulty": "medium",
-        "q": "You supply a reference image to the `input_reference` parameter to anchor the first frame of a Sora 2 video. What requirement must that image satisfy?",
+        "q": "A marketing team wants a generated video to show the exact product in an existing photo. What should the app send to the video generation model?",
         "options": [
-          "It must be smaller than 100 KB regardless of the target video size you specify",
-          "It must already be an animated GIF",
-          "Its resolution must exactly match the target video size you specify",
-          "It must have the same aspect ratio as a printed photograph only"
+          "A prompt that describes the product in detail",
+          "A caption that a vision model wrote for the photo",
+          "The photo as a reference image, and a text prompt",
+          "The photo as an edit mask, and a text prompt"
         ],
         "correct": 2,
-        "explain": "Reference images used with the input_reference parameter must have a resolution that exactly matches the target video size (1280x720 or 720x1280); supported formats are JPEG, PNG, and WebP."
+        "explain": "A reference image shows the model what the product looks like, and the prompt describes the scene and the motion. A description or caption loses visual detail, and a mask only marks the area to edit."
       },
       {
         "domain": "Implement computer vision solutions",
         "difficulty": "medium",
-        "q": "After calling `client.videos.create()` to start an asynchronous Sora 2 video generation job, which method should your code call in a polling loop to check whether the job has finished?",
+        "q": "Your app starts a video generation job in Microsoft Foundry. How should the app get the finished video?",
         "options": [
-          "client.videos.check(video.id)",
-          "client.videos.status(video.id)",
-          "client.videos.poll(video.id)",
-          "client.videos.retrieve(video.id)"
+          "Read the video from the response that starts the job",
+          "Stream the frames while the model creates them",
+          "Send the same prompt again until a video is returned",
+          "Check the job status, and download the video when it's ready"
         ],
         "correct": 3,
-        "explain": "The pattern for video generation is to poll using client.videos.retrieve(video.id) until the returned status is 'completed', 'failed', or 'cancelled', then download the result."
+        "explain": "Video generation is asynchronous. The first call returns a job, so the app checks its status until the job succeeds or fails, and then downloads the result. Each repeated prompt would start another job."
       },
       {
         "domain": "Implement computer vision solutions",
@@ -96016,8 +96016,8 @@ const EXAMS = {
         "q": "Which Foundry Tool uses generative AI to transform unstructured documents, images, video, and audio into structured Markdown or JSON output, based on a field schema you define?",
         "options": [
           "Azure Translator",
-          "Azure Computer Vision",
-          "Azure AI Search",
+          "Azure Vision",
+          "Foundry IQ",
           "Azure Content Understanding"
         ],
         "correct": 3,
@@ -96186,20 +96186,20 @@ const EXAMS = {
       {
         "domain": "Implement text analysis solutions",
         "difficulty": "easy",
-        "q": "Which OpenAI-compatible generative model family available in Microsoft Foundry is designed specifically to transcribe spoken audio into text?",
+        "q": "Which model in Microsoft Foundry is designed to transcribe recorded audio files into text?",
         "options": [
-          "gpt-4o-transcribe",
-          "FLUX.1-Kontext-pro",
+          "gpt-transcribe",
+          "gpt-image-2.6-flare",
           "text-embedding-3-large",
-          "gpt-4o-tts"
+          "MAI-Voice-2.1"
         ],
         "correct": 0,
-        "explain": "Models such as gpt-4o-transcribe, gpt-4o-mini-transcribe, and gpt-4o-transcribe-diarize support speech-to-text (transcription) operations."
+        "explain": "Microsoft recommends gpt-transcribe for offline transcription of audio files. The model gpt-image-2.6-flare generates images, text-embedding-3-large creates embeddings, and MAI-Voice-2.1 turns text into speech."
       },
       {
         "domain": "Implement text analysis solutions",
         "difficulty": "medium",
-        "q": "Which method of the AzureOpenAI client do you call to submit an audio file to a generative transcription model such as gpt-4o-transcribe?",
+        "q": "Which method of the OpenAI client do you call to submit an audio file to a transcription model such as gpt-transcribe?",
         "options": [
           "client.audio.transcriptions.create()",
           "client.completions.create()",
@@ -96207,7 +96207,7 @@ const EXAMS = {
           "client.responses.create()"
         ],
         "correct": 0,
-        "explain": "You open the audio file and pass it to client.audio.transcriptions.create(model=..., file=audio_file, response_format=\"text\") to transcribe it using a generative speech-to-text model."
+        "explain": "You open the audio file and pass it to client.audio.transcriptions.create() together with the name of your model deployment. The speech method does the opposite and turns text into audio."
       },
       {
         "domain": "Implement text analysis solutions",
@@ -96325,7 +96325,7 @@ const EXAMS = {
           "Azure Document Intelligence",
           "Azure Translator",
           "Azure Content Understanding",
-          "Azure AI Search"
+          "Foundry IQ"
         ],
         "correct": 0,
         "explain": "Azure Document Intelligence is a cloud-based AI service that uses OCR and deep learning models to extract text, key-value pairs, selection marks, and tables from documents, returning structured JSON output with bounding box coordinates."
@@ -96424,7 +96424,7 @@ const EXAMS = {
       {
         "domain": "Implement information extraction solutions",
         "difficulty": "medium",
-        "q": "In an Azure AI Search enrichment pipeline, what term describes the initial process of extracting the raw contents (text and images) of a source document before enrichment skills are applied?",
+        "q": "In a Foundry IQ (Azure AI Search) enrichment pipeline, what term describes the initial process of extracting the raw contents (text and images) of a source document before enrichment skills are applied?",
         "options": [
           "Index projection",
           "Query parsing",
@@ -96437,7 +96437,7 @@ const EXAMS = {
       {
         "domain": "Implement information extraction solutions",
         "difficulty": "medium",
-        "q": "When an Azure AI Search indexer extracts embedded images from source documents during indexing, into which field does it place the extracted image data so that image-based skills can process it?",
+        "q": "When a Foundry IQ (Azure AI Search) indexer extracts embedded images from source documents during indexing, into which field does it place the extracted image data so that image-based skills can process it?",
         "options": [
           "normalized_images",
           "raw_files",
@@ -96451,7 +96451,7 @@ const EXAMS = {
         "domain": "Implement information extraction solutions",
         "difficulty": "medium",
         "type": "multi",
-        "q": "Which two of the following are examples of built-in skills you can include in an Azure AI Search enrichment skillset? (Select two.)",
+        "q": "Which two of the following are examples of built-in skills you can include in a Foundry IQ (Azure AI Search) enrichment skillset? (Select two.)",
         "options": [
           "Provisioning a new search service tier",
           "Optical character recognition (OCR) of images",
@@ -96480,20 +96480,20 @@ const EXAMS = {
       {
         "domain": "Implement information extraction solutions",
         "difficulty": "easy",
-        "q": "By default, which index fields are included ('retrievable') in the results returned by an Azure AI Search query?",
+        "q": "You create a Foundry IQ (Azure AI Search) index with the REST API and keep the default field attributes. Which fields can appear in query results?",
         "options": [
           "Only facetable fields",
-          "All fields, unless the retrievable attribute is explicitly removed",
+          "All fields, unless you set retrievable to false",
           "Only the key field",
-          "Only fields explicitly marked retrievable"
+          "Only fields that you explicitly mark as retrievable"
         ],
         "correct": 1,
-        "explain": "By default, all fields in an Azure AI Search index are retrievable and included in results unless you explicitly remove that attribute from a field."
+        "explain": "In the REST API, the retrievable attribute is true by default, so you only set it to hide a field from results. The defaults in the SDKs can differ, so check them if you create the index in code."
       },
       {
         "domain": "Implement information extraction solutions",
         "difficulty": "medium",
-        "q": "Which stage of Azure AI Search full-text query processing assigns each matching document a relevance value, using the BM25 algorithm by default?",
+        "q": "Which stage of Foundry IQ (Azure AI Search) full-text query processing assigns each matching document a relevance value, using the BM25 algorithm by default?",
         "options": [
           "Scoring",
           "Query parsing",
@@ -96506,7 +96506,7 @@ const EXAMS = {
       {
         "domain": "Implement information extraction solutions",
         "difficulty": "medium",
-        "q": "You want to export the enriched records produced by an Azure AI Search indexing pipeline as a normalized set of relational tables for reporting, and also save extracted embedded images as separate files. Which feature should you configure in the skillset?",
+        "q": "You want to export the enriched records produced by a Foundry IQ (Azure AI Search) indexing pipeline as a normalized set of relational tables for reporting, and also save extracted embedded images as separate files. Which feature should you configure in the skillset?",
         "options": [
           "A semantic ranker configuration",
           "An additional full-text index",
@@ -96809,7 +96809,7 @@ const EXAMS = {
       {
         "domain": "Implement information extraction solutions",
         "difficulty": "hard",
-        "q": "A Foundry agent uses a knowledge base in Azure AI Search with keyless authentication. Every retrieval fails with 403. The agent only needs to read. What should you assign?",
+        "q": "A Foundry agent uses a knowledge base in Foundry IQ (Azure AI Search) with keyless authentication. Every retrieval fails with 403. The agent only needs to read. What should you assign?",
         "options": [
           "Search Service Contributor to the project's managed identity",
           "Search Index Data Reader to the project's managed identity",
@@ -96840,7 +96840,7 @@ const EXAMS = {
           "Content Understanding with custom analyzers",
           "Azure Speech with an Azure Language pipeline",
           "Document Intelligence with a composed model",
-          "Azure AI Search with a skillset for each file type"
+          "Foundry IQ with a skillset for each file type"
         ],
         "correct": 0,
         "explain": "Content Understanding handles documents, images, audio and video, and can both extract and generate fields. Document Intelligence handles only documents and images of documents."
@@ -97227,7 +97227,7 @@ const EXAMS = {
         "q": "Users upload two or three PDFs in a chat and ask questions about them. The files are not needed after the chat, and the team doesn't want to manage a search index. What should you use?",
         "options": [
           "A Foundry IQ knowledge base for each user",
-          "An Azure AI Search index with an indexer",
+          "A Foundry IQ index with an indexer",
           "Fine-tuning on the files that users upload",
           "File search with a vector store that expires"
         ],
@@ -107126,7 +107126,7 @@ const EXAMS = {
           "The formulary index should disable BM25 entirely and use vector search only, while the guidelines index should favor keyword matching (e.g., vector weight ~0.3)",
           "The formulary index should favor keyword matching (e.g., vector weight ~0.3) while the guidelines index should favor semantic matching (e.g., vector weight ~0.7)",
           "Both indexes should use identical 0.5/0.5 keyword/vector weighting for consistency, since exact drug names and varied clinical language respond the same way to hybrid search",
-          "Vector weighting has no effect on retrieval quality in Azure AI Search"
+          "Vector weighting has no effect on retrieval quality in Foundry IQ"
         ],
         "correct": 1,
         "explain": "Knowledge sources with precise terminology (drug formularies) benefit from weighting toward keyword matching (e.g., 0.7 keyword/0.3 vector), while sources with varied language describing the same concepts (clinical guidelines) benefit from weighting toward semantic matching (e.g., 0.3 keyword/0.7 vector), tuned via the weight parameter on VectorizedQuery and validated with P@5 on labeled test queries."
@@ -107134,7 +107134,7 @@ const EXAMS = {
       {
         "domain": "Develop multi-agent solutions in Azure",
         "difficulty": "hard",
-        "q": "In Azure AI Search hybrid search, what specifically does Reciprocal Rank Fusion (RRF) do, and what does the k_nearest_neighbors parameter on a VectorizedQuery control?",
+        "q": "In Foundry IQ (Azure AI Search) hybrid search, what specifically does Reciprocal Rank Fusion (RRF) do, and what does the k_nearest_neighbors parameter on a VectorizedQuery control?",
         "options": [
           "RRF is only used when semantic ranking is disabled",
           "k_nearest_neighbors sets the number of BM25 keyword matches returned",
@@ -107147,7 +107147,7 @@ const EXAMS = {
       {
         "domain": "Develop multi-agent solutions in Azure",
         "difficulty": "medium",
-        "q": "Azure AI Search's built-in semantic ranker, by default, rescores results retrieved from which stage, and what does it also generate for use in clinical decision support?",
+        "q": "By default, the semantic ranker in Foundry IQ (Azure AI Search) rescores results retrieved from which stage, and what does it also generate for use in clinical decision support?",
         "options": [
           "It rescores only documents that scored zero on BM25",
           "It rescores the full document index directly, generating only relevance scores",
@@ -107225,7 +107225,7 @@ const EXAMS = {
       {
         "domain": "Develop multi-agent solutions in Azure",
         "difficulty": "medium",
-        "q": "When upgrading an Azure AI Search index from one embedding model to another (e.g., switching to a domain-specific clinical embedding model), why can't the existing document vectors simply be reused with new query embeddings, and what deployment pattern avoids downtime during the migration?",
+        "q": "When upgrading a Foundry IQ (Azure AI Search) index from one embedding model to another (e.g., switching to a domain-specific clinical embedding model), why can't the existing document vectors simply be reused with new query embeddings, and what deployment pattern avoids downtime during the migration?",
         "options": [
           "Old vectors can always be reused directly; no migration pattern is needed",
           "Re-embedding is unnecessary as long as the index schema field names stay the same",
@@ -107630,7 +107630,7 @@ const EXAMS = {
       {
         "domain": "Evaluate, optimize, and monitor multi-agent solutions",
         "difficulty": "medium",
-        "q": "When running multi-judge consensus evaluation (e.g., GPT-4o, GPT-4o-mini, and Claude 3.5 Sonnet judging the same interaction), what triggers a case to be flagged for mandatory human review?",
+        "q": "When running multi-judge consensus evaluation (for example, three different models that judge the same interaction), what triggers a case to be flagged for mandatory human review?",
         "options": [
           "Only when every judge scores exactly 0",
           "Multi-judge consensus never requires human review since averaging always resolves disagreement between the individual judge scores",
@@ -108272,7 +108272,7 @@ const EXAMS = {
       {
         "domain": "Secure, govern, and deploy multi-agent solutions",
         "difficulty": "hard",
-        "q": "Fabrikam's security-analyzer version manifest documents a change from gpt-4o (2024-08-06) to gpt-4.1 (2025-04-14) along with a system prompt rewrite affecting 35% of the prompt text. Per the tiered approval-gate design, which approval path applies?",
+        "q": "Fabrikam's security-analyzer version manifest documents an upgrade to a newer model version along with a system prompt rewrite affecting 35% of the prompt text. Per the tiered approval-gate design, which approval path applies?",
         "options": [
           "Automated gates only, since both changes passed unit tests and contract tests, and model version upgrades are objective criteria that evaluation baselines can verify without human review",
           "No approval gate applies to system prompt changes, only to tool configuration changes, so the prompt rewrite can ship automatically while the model upgrade goes through contract tests before being released to tenants",
@@ -108311,15 +108311,15 @@ const EXAMS = {
       {
         "domain": "Secure, govern, and deploy multi-agent solutions",
         "difficulty": "hard",
-        "q": "One Fabrikam enterprise tenant triggers batch processing of an entire 200-file repository, spiking token consumption to over 50,000 TPM for several minutes on the shared gpt-4o deployment. Other tenants making normal single-file review requests start receiving 429 errors. What architectural change specifically addresses this quota storm pattern?",
+        "q": "One Fabrikam enterprise tenant triggers batch processing of an entire 200-file repository, spiking token consumption to over 50,000 TPM for several minutes on the shared model deployment. Other tenants making normal single-file review requests start receiving 429 errors. What architectural change specifically addresses this quota storm pattern?",
         "options": [
-          "Increasing the single shared deployment's TPM allocation indefinitely",
-          "Creating workload-isolated model deployments — e.g., a separate gpt-4o-batch deployment with its own dedicated TPM allocation distinct from gpt-4o-production — so batch workloads can't exhaust the quota interactive tenants depend on",
-          "Disabling all batch processing capabilities system-wide",
+          "Increasing the single shared deployment's TPM allocation each time a tenant reports 429 errors",
+          "Creating separate deployments for batch and chat workloads, each with its own TPM allocation",
+          "Disabling all batch processing capabilities system-wide for every tenant on the platform",
           "Switching every tenant to the Developer subscription tier to reduce individual token usage"
         ],
         "correct": 1,
-        "explain": "The quota storm scenario occurs because a single shared TPM pool lets one tenant's batch surge exhaust capacity needed by everyone else. Workload-isolated deployments — separate gpt-4o-production and gpt-4o-batch deployments with independently allocated TPM — prevent batch workloads from impacting interactive usage."
+        "explain": "The quota storm scenario occurs because a single shared TPM pool lets one tenant's batch surge exhaust capacity needed by everyone else. Workload-isolated deployments, such as chat-production and chat-batch with their own TPM, prevent batch workloads from impacting interactive usage."
       },
       {
         "domain": "Secure, govern, and deploy multi-agent solutions",
