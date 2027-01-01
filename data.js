@@ -11277,10 +11277,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A user reports being blocked from signing in due to a phishing-resistant MFA policy that requires FIDO2 security keys or other passkeys. What should an administrator check first, according to the recommended troubleshooting steps?",
         "options": [
-          "The sign-in logs to confirm the failed attempts and which policy triggered the block",
-          "Immediately disable the Conditional Access policy tenant-wide so the user can sign in again",
-          "The organization's domain verification records",
-          "The user's SharePoint site permissions"
+          "The sign-in logs, to confirm the failed attempts and which policy blocked them",
+          "The user's license, to confirm that it includes Microsoft Entra ID P2",
+          "The named locations, to confirm that the user's network is trusted",
+          "The user's password, to confirm that it hasn't expired"
         ],
         "correct": 0,
         "explain": "The recommended first step is checking sign-in logs to confirm the failed attempts and identify which policy is triggering the block. After that, check whether the user has registered a method the policy accepts. Authenticator push notifications with number matching don't meet the built-in phishing-resistant MFA strength."
@@ -11355,10 +11355,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "Which limitation applies to group-based licensing in the Microsoft 365 admin center, according to the training?",
         "options": [
-          "It supports a maximum of 20 groups per license assignment and does not support nested groups",
-          "It requires PowerShell and cannot be configured in the admin center UI, so every assignment must be scripted",
-          "It can only be used for security groups, never Microsoft 365 groups",
-          "It automatically removes licenses from users who leave the organization"
+          "It handles at most 20 groups at a time and doesn't support nested groups",
+          "It works only through PowerShell, not in the admin center",
+          "It works with security groups but not with Microsoft 365 groups",
+          "It can't remove a license when a user leaves the group"
         ],
         "correct": 0,
         "explain": "Group-based licensing in the admin center handles a maximum of 20 groups at a time and doesn't support nested groups. Users without a specific location inherit the tenant's location, so set it per user if people work in different countries."
@@ -11435,7 +11435,7 @@ const EXAMS = {
       {
         "domain": "Identify the core features and objects of Microsoft 365 services",
         "difficulty": "hard",
-        "q": "A smartphone has been modified to gain privileged 'root access,' bypassing manufacturer restrictions and disabling many built-in security features. What is this device called in the training?",
+        "q": "An Android smartphone has been modified to gain privileged 'root access,' bypassing manufacturer restrictions and disabling many built-in security features. What is this device called in the training?",
         "options": [
           "A hybrid joined device",
           "A jailbroken device",
@@ -11930,10 +11930,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A Marketing team member with a Microsoft 365 Copilot license asks Copilot Chat, 'Show me the latest customer feedback about our mobile app,' and Copilot Chat searches across Outlook, Teams, and SharePoint together. What must an administrator ensure to support this scenario securely?",
         "options": [
-          "That the mobile app's source code is uploaded to SharePoint",
-          "That transcription is disabled tenant-wide",
-          "That Microsoft Search is configured so only content the user has permission to see is included in results",
-          "That every user in the tenant is granted Global Administrator access so Copilot Chat can search across all three apps"
+          "That all customer feedback is first copied to a single SharePoint site",
+          "That the user is assigned the Exchange Administrator role",
+          "That Microsoft Search is configured to return only content the user can access",
+          "That all three apps use the same sensitivity label for their content"
         ],
         "correct": 2,
         "explain": "For cross-app search in Copilot Chat, admins must ensure Microsoft Search is properly configured so only content the requesting user has permission to see is included, and that any connected data sources use properly configured Copilot connectors."
@@ -12107,10 +12107,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "In Microsoft Purview Data Explorer, which of the following can an admin use to narrow down results to just the sensitive files they're concerned about?",
         "options": [
-          "Only the file owner's job title",
-          "Filters are not available in Data Explorer, so admins must open each file",
+          "File owner, job title, and department",
+          "File size, creation date, and last editor",
           "Sensitive info type, sensitivity label, and location",
-          "Only the file's creation date"
+          "Site template, storage used, and number of sharing links"
         ],
         "correct": 2,
         "explain": "Data Explorer lets admins browse or search by sensitive info type, label, or classifier, and then drill down into a location such as a SharePoint site or an Exchange mailbox."
@@ -12269,12 +12269,12 @@ const EXAMS = {
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
         "difficulty": "medium",
-        "q": "How many broad categories of Microsoft 365 Copilot plans does the training describe?",
+        "q": "Which categories of Microsoft 365 Copilot plans does the training describe?",
         "options": [
-          "One universal plan that includes everything",
-          "Two: free and paid only",
+          "Two: free Copilot chat and the paid Microsoft 365 Copilot plan",
+          "Two: one plan for personal use and one plan for work",
           "Three: free Copilot chat, the paid Microsoft 365 Copilot plan, and Copilot Studio",
-          "Four: Personal, Family, Business, and Enterprise only, with no free Copilot chat plan"
+          "Four: Personal, Family, Business, and Enterprise"
         ],
         "correct": 2,
         "explain": "The training describes three plan categories: the free Copilot chat experience (web-grounded), the paid Microsoft 365 Copilot plan (integrated across apps, grounded in Graph data), and Copilot Studio (for building and managing agents). Product pages now label the licenses Basic and Premium, with usage-based billing as a separate option."
@@ -12474,10 +12474,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "What data limitation should admins account for when relying on Microsoft's built-in Copilot admin usage reports and dashboards?",
         "options": [
-          "They cannot be exported under any circumstances, even by an admin who holds the Global Administrator role",
-          "They only ever show data for the current calendar day",
-          "Recent activity can take a few days to appear, and user details might be concealed for privacy",
-          "They update instantly with zero delay"
+          "They can't be exported, so admins have to copy the figures by hand",
+          "They cover only users who also have a Copilot Studio license",
+          "Recent activity can take days to appear, and user details might be concealed",
+          "They show totals for the whole organization and never per-user activity"
         ],
         "correct": 2,
         "explain": "Usage data isn't real time. The training cites a 24-48 hour delay, and Microsoft Learn says reports typically take 24-72 hours and sometimes several days. User names can be concealed and small groups anonymized, so plan monitoring cadence and thresholds around that."
@@ -12601,7 +12601,7 @@ const EXAMS = {
           "No permissions are required to create an agent"
         ],
         "correct": 1,
-        "explain": "To create an agent in SharePoint, a user needs edit permissions on the site, plus a Microsoft 365 Copilot license or pay-as-you-go billing for agents in SharePoint."
+        "explain": "To create an agent in SharePoint, a user needs edit permissions on the site. Licensing is a separate requirement: a Microsoft 365 Copilot license covers it. Microsoft's pages disagree on whether pay-as-you-go billing is enough to create agents or only to use them, so check the current requirements before you plan around it."
       },
       {
         "type": "multi",
@@ -12656,9 +12656,9 @@ const EXAMS = {
         "q": "Does having free Copilot Chat access (included in many Microsoft 365 subscriptions) automatically grant a user the ability to build, publish, or manage agents in Copilot Studio?",
         "options": [
           "No, that takes separate licensing and the correct Power Platform environment role",
-          "No, agent building requires a Global Administrator role instead of any licensing",
-          "Yes, Copilot Chat access and agent-building rights are the same entitlement, so no Copilot Studio licensing or environment role is needed",
-          "Yes, but only on weekdays"
+          "No, that takes the Global Administrator role, whatever licenses the user has",
+          "Yes, because Copilot Chat and Copilot Studio share the same entitlement",
+          "Yes, as long as the agents are shared only within the user's own team"
         ],
         "correct": 0,
         "explain": "Copilot Chat access doesn't automatically grant rights to build, publish, or manage agents in Copilot Studio. That takes separate licensing and the correct environment role in Power Platform, such as Environment Maker."
@@ -12736,9 +12736,9 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Where can an administrator view pending agent approval requests in the Microsoft 365 admin center?",
         "options": [
-          "Reports > Usage",
-          "Settings > Org settings > Reports",
-          "Billing > Licenses",
+          "Reports > Usage > Microsoft 365 Copilot",
+          "Settings > Org settings > Services",
+          "Health > Message center > Inbox",
           "Agents > All agents > Requests"
         ],
         "correct": 3,
@@ -12783,10 +12783,9 @@ const EXAMS = {
           "Creation",
           "Approval and deployment",
           "Maintenance",
-          "Block",
-          "Removal"
+          "Retirement (blocking or removal)"
         ],
-        "explain": "The agent lifecycle moves from Creation (designing the agent, setting guardrails), through Approval and deployment, into ongoing Maintenance, and eventually to Block (preventing tenant-wide access while it stays in inventory) and finally Removal. An agent deleted in the admin center can be restored for 30 days."
+        "explain": "The training describes an agent's lifecycle as creation, approval, deployment, maintenance, and retirement. Retirement takes one of two forms: blocking, which stops everyone in the tenant from using the agent, or removal from the agent inventory. An agent deleted in the admin center can be restored for 30 days."
       },
       {
         "domain": "Perform basic administrative tasks for Copilot and agents",
@@ -17566,9 +17565,9 @@ const EXAMS = {
         "q": "Which feature lets a developer select a block of code and get an explanation of what it does?",
         "options": [
           "The Explain action on the right-click shortcut menu",
-          "Copilot Spaces attachments",
-          "Automated test generation",
-          "The command palette's Diagnostics command, which explains the selected code block"
+          "The Fix action on the right-click shortcut menu",
+          "The Generate Tests action on the right-click shortcut menu",
+          "The Generate Docs action on the right-click shortcut menu"
         ],
         "correct": 0,
         "explain": "Select a block of code, right-click it, and select Explain on the shortcut menu. Copilot explains the selected code, and you can ask follow-up questions in chat."
@@ -17578,13 +17577,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Where in VS Code can a developer find diagnostic information to troubleshoot a GitHub Copilot connection problem?",
         "options": [
-          "By emailing GitHub support with no other troubleshooting steps, then waiting for them to send you the diagnostics to review",
-          "By reinstalling the operating system",
-          "By opening the command palette, entering 'Diagnostics', and selecting 'Developer: Chat Diagnostics'",
-          "Only in the GitHub web UI"
+          "By opening the Extensions view and reading the Copilot release notes",
+          "By opening the Problems panel and filtering the list by 'Copilot'",
+          "By opening the command palette and selecting 'Developer: Chat Diagnostics'",
+          "By opening the Status Bar menu and clearing the 'Inline Suggestions' checkbox"
         ],
         "correct": 2,
-        "explain": "To troubleshoot connection problems, open the VS Code command palette, enter 'Diagnostics', and select 'Developer: Chat Diagnostics'. It opens an editor with information you can inspect or share with support."
+        "explain": "To troubleshoot connection problems, open the VS Code command palette, enter 'Diagnostics', and select 'Developer: Chat Diagnostics'. It opens an editor with information you can inspect or share with support. Some VS Code versions list it as 'GitHub Copilot: Chat Diagnostics'."
       },
       {
         "domain": "Use GitHub Copilot features",
@@ -17592,9 +17591,9 @@ const EXAMS = {
         "q": "When turning off Copilot's ghost text suggestions from the VS Code Status Bar menu, what two scopes are offered?",
         "options": [
           "All languages, or only the language of the active editor",
-          "Disable for weekdays only, or disable for weekends only",
-          "The current file only, or a permanent change that also uninstalls Copilot from VS Code",
-          "There is no scope choice; the change always applies to the whole machine"
+          "The current file, or every file in the open workspace",
+          "The current project, or every project on the computer",
+          "Single-line suggestions, or multi-line suggestions"
         ],
         "correct": 0,
         "explain": "Under Inline Suggestions in the Copilot menu, one checkbox controls ghost text suggestions overall and a language-specific checkbox controls them for the active editor's language."
@@ -17604,10 +17603,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is GitHub Copilot Agent Mode primarily designed to do that differs from traditional autocomplete-style suggestions?",
         "options": [
-          "It only formats code, without generating any logic",
-          "It disables all inline suggestions permanently",
-          "It replaces the need for a GitHub account",
-          "It works through multi-step tasks, using workspace context and tools and iterating on its own output"
+          "It completes the current line faster by using a smaller model",
+          "It answers questions about code without changing any files",
+          "It writes a plan that the developer then carries out by hand",
+          "It works through multi-step tasks, using tools and refining its own output"
         ],
         "correct": 3,
         "explain": "Unlike code completion, which gives static suggestions, Agent Mode works in iterative cycles. It uses relevant workspace context and available tools to make changes across files and refines its output. Developers still review and test the result."
@@ -17617,10 +17616,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "During a task, what does GitHub Copilot Agent Mode do as part of its iterative processing cycle?",
         "options": [
-          "It ignores project structure and always starts from a blank file",
-          "It requires the developer to manually approve each keystroke",
-          "It only edits a single file and stops",
-          "It determines relevant files/dependencies, suggests and executes changes, runs terminal commands, and refines its output iteratively"
+          "It writes a full plan, then waits for the developer to make each change",
+          "It edits only the open file and leaves other files for later prompts",
+          "It generates several versions of the code and asks the developer to choose",
+          "It finds relevant files, makes changes, runs commands, and refines the result"
         ],
         "correct": 3,
         "explain": "Agent Mode determines relevant files and dependencies, suggests and can apply code changes, runs terminal commands as needed, and iterates to refine its output. What it can run depends on the available tools and permissions."
@@ -17630,10 +17629,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "In the Agent Mode example where generated unit tests initially fail due to a syntax error, what does Agent Mode do?",
         "options": [
-          "It stops and requires the developer to fix the error manually",
-          "It analyzes the failure output, proposes a correction, and re-runs the tests if it has permission",
-          "It reverts the entire codebase to the last commit, then asks the developer to write the tests by hand",
-          "It deletes the failing tests permanently"
+          "It stops and asks the developer to fix the error",
+          "It analyzes the failure, proposes a correction, and re-runs the tests if permitted",
+          "It removes the failing tests and reports that the others passed",
+          "It leaves the tests as they are and continues with the next file"
         ],
         "correct": 1,
         "explain": "Agent Mode analyzes the failure output, proposes a correction, and runs the tests again if it has permission and the required tools. Passing tests are useful evidence, but they don't prove that a change is correct."
@@ -17745,15 +17744,15 @@ const EXAMS = {
       {
         "domain": "Use GitHub Copilot features",
         "difficulty": "medium",
-        "q": "Which GitHub feature lets a repository admin automatically assign Copilot as a reviewer on every pull request targeting a protected branch?",
+        "q": "Which GitHub feature lets a repository admin have Copilot added automatically as a reviewer on pull requests that target chosen branches?",
         "options": [
-          "Renaming the default branch",
-          "Enabling GitHub Pages",
-          "Disabling issue templates",
-          "Branch rulesets with 'Automatically request Copilot code review' enabled"
+          "A branch ruleset with 'Require a pull request before merging' enabled",
+          "A branch ruleset with 'Require status checks to pass before merging' enabled",
+          "A branch ruleset with 'Require code scanning results' enabled",
+          "A branch ruleset with 'Automatically request Copilot code review' enabled"
         ],
         "correct": 3,
-        "explain": "Repository admins can create a branch ruleset, choose the target branches, and select 'Automatically request Copilot code review' under Branch rules. Every pull request targeting those branches then gets a Copilot review."
+        "explain": "Repository admins can create a branch ruleset, choose the target branches, and select 'Automatically request Copilot code review' under Branch rules. Pull requests that target those branches then get a Copilot review. Drafts are included only if 'Review draft pull requests' is also selected."
       },
       {
         "domain": "Use GitHub Copilot features",
@@ -17786,10 +17785,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "When creating a Copilot Space, what are the two types of context that can be added to it?",
         "options": [
-          "Branches and Tags only",
+          "Branches and Tags",
           "Instructions and Sources",
-          "Themes and Fonts",
-          "Billing and Licensing"
+          "Prompts and Models",
+          "Extensions and Tools"
         ],
         "correct": 1,
         "explain": "A Space accepts Instructions (free text describing what Copilot should focus on) and Sources (repositories, files, folders, linked issues and pull requests, uploads, or text content) to ground its responses."
@@ -17942,10 +17941,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is the purpose of the Copilot and chat commands in the VS Code command palette, such as 'Chat: Open Chat'?",
         "options": [
-          "To change the developer's GitHub username",
-          "To permanently uninstall the Copilot extension",
-          "To provide quick access to Copilot functions so complex tasks can be performed with only a few keystrokes",
-          "To disable the internet connection"
+          "To manage Copilot billing and seats without leaving the editor",
+          "To choose which other extensions are allowed to use Copilot",
+          "To run Copilot functions quickly with only a few keystrokes",
+          "To change the default shortcuts for inline suggestions"
         ],
         "correct": 2,
         "explain": "The command palette provides quick access to Copilot and chat commands, such as opening the Chat view or starting inline chat, so you can perform tasks with only a few keystrokes."
@@ -18020,10 +18019,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "After context is gathered, where does the built prompt go before reaching the LLM?",
         "options": [
-          "To a third-party ad network",
+          "To the organization's policy server, which approves each prompt",
           "To a proxy server in GitHub's Azure tenant or at another model provider, which filters traffic",
-          "Directly to a public GitHub repository",
-          "Nowhere; it goes straight to the user's local disk, which filters traffic before the LLM reads it"
+          "To GitHub Actions, which runs the prompt on a hosted runner",
+          "To a filter in the editor, which then sends it straight to the LLM"
         ],
         "correct": 1,
         "explain": "Once the prompt is built, it passes securely to a proxy server in GitHub's Azure tenant or at another model provider. The proxy filters traffic and blocks attempts to hack the prompt or manipulate the system."
@@ -18085,10 +18084,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What happens after a suggestion passes all of Copilot's filters and is delivered to the user?",
         "options": [
-          "The user's account is suspended",
+          "The prompt is sent to the LLM a second time to confirm the result",
           "A feedback loop begins, based on how the user modifies or rejects suggestions",
-          "Nothing further happens",
-          "The suggestion is permanently locked, so the user can't edit it or ask for another version"
+          "The suggestion is committed to the current branch for later review",
+          "The suggestion is saved and offered to other users in the organization"
         ],
         "correct": 1,
         "explain": "Once a suggestion is delivered, Copilot starts a feedback loop based on your actions, to learn and improve through modifications and rejections of its suggestions."
@@ -18098,23 +18097,23 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Can GitHub use Copilot interaction data, such as prompts and suggestions, to train AI models?",
         "options": [
-          "No, GitHub never uses interaction data from any Copilot plan to train AI models",
+          "No, not on any plan, including Free and Pro",
           "Yes on Free, Pro, Pro+, and Max unless the user opts out, but not on Business or Enterprise",
-          "Yes on every plan, including Business and Enterprise, and there is no way for anyone to opt out",
-          "Yes on Business and Enterprise only, because those plans share data across the organization"
+          "Yes on every plan, unless the user or an organization admin opts out",
+          "Yes on Free, but not on any of the paid plans"
         ],
         "correct": 1,
-        "explain": "GitHub can use interaction data from Copilot Free, Pro, Pro+, and Max to train AI models unless the user turns the setting off. GitHub doesn't use Copilot Business or Copilot Enterprise data to train AI models."
+        "explain": "GitHub can use interaction data from Copilot Free, Pro, Pro+, and Max to train AI models unless the user turns the setting off. Students and teachers who get Copilot Pro free through GitHub Education aren't affected. GitHub doesn't use Copilot Business or Copilot Enterprise data to train AI models."
       },
       {
         "domain": "Understand GitHub Copilot data and architecture",
         "difficulty": "medium",
         "q": "How can a Copilot Pro subscriber stop GitHub from using their interaction data to train AI models?",
         "options": [
-          "Only an Enterprise admin can opt out on their behalf, by changing a policy for the whole team",
+          "By asking an organization owner to change a policy for their account",
           "By adding a content exclusion for each of their repositories",
           "By disabling 'Allow GitHub to use my data for AI model training' in their Copilot settings",
-          "They can't, because individual subscribers have no such control"
+          "By blocking suggestions that match public code in their Copilot settings"
         ],
         "correct": 2,
         "explain": "Subscribers on Copilot Free, Pro, Pro+, and Max can opt out by setting 'Allow GitHub to use my data for AI model training' to Disabled in their Copilot settings. The setting isn't shown for Business and Enterprise, whose data isn't used for training."
@@ -18125,9 +18124,9 @@ const EXAMS = {
         "q": "How long does GitHub keep Copilot Chat inputs and outputs?",
         "options": [
           "It depends on your plan, your settings, and where you use Copilot",
-          "Always 24 hours, on every plan and in every tool that has Copilot Chat",
-          "Always indefinitely, with no way to change it",
-          "Always 5 minutes, after which everything is deleted"
+          "They're kept for 24 hours, whichever plan or tool you use",
+          "They're kept until you delete the conversation, on every plan",
+          "They're never kept, because chats are discarded after each response"
         ],
         "correct": 0,
         "explain": "Chat retention depends on your Copilot plan, your settings, and where you use Copilot, such as the code editor, Copilot CLI, or GitHub.com. Periods can change, so check the GitHub Copilot Trust Center for current details."
@@ -18137,10 +18136,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "How large is the context window that GitHub Copilot Chat works with?",
         "options": [
-          "Unlimited, spanning the entire GitHub organization's code and every repository in it",
+          "It's the same for every model, but larger on paid plans",
           "It varies, because each model has its own context window and sizes change",
-          "Exactly 4,000 tokens for every model and every plan",
-          "A single line of code only"
+          "It's the same for every model and plan, so only the prompt length matters",
+          "It depends on the size of the repository that's open in the editor"
         ],
         "correct": 1,
         "explain": "The context window is the amount of surrounding code and text the model can process at once. Each model has its own context window, and the sizes change as models change."
@@ -18150,9 +18149,9 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "What does the module recommend to work within Copilot Chat's context window limits?",
         "options": [
-          "Paste the whole repository into each prompt",
-          "Turn off chat and use only code completions",
-          "Repeat the full conversation in every prompt so nothing is lost",
+          "Include every related file so the model sees the full picture",
+          "Move to inline suggestions for anything longer than one file",
+          "Repeat the earlier conversation in each new prompt",
           "Break complex problems into smaller, focused queries"
         ],
         "correct": 3,
@@ -18371,10 +18370,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Why does the module recommend summarizing context or resetting a long Copilot Chat conversation rather than letting it grow indefinitely?",
         "options": [
-          "Because resetting the conversation deletes the developer's GitHub account unless it's done before the history grows too long",
-          "Because Copilot Chat has a hard limit of exactly 5 messages per day",
+          "Because Copilot Chat switches to a weaker model after a set number of turns",
+          "Because long conversations can't be reopened once the editor is closed",
           "Because longer conversations consume more AI credits and become inefficient to process",
-          "Because long conversations are automatically made public"
+          "Because older messages become visible to other members of the organization"
         ],
         "correct": 2,
         "explain": "Longer conversations consume more AI credits, and usage depends on the model and tokens used. Summarizing context, or resetting and starting with focused context, keeps each turn smaller."
@@ -18397,10 +18396,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "What best practice does the module describe for using examples to improve Copilot's initial suggestions?",
         "options": [
-          "Providing well-crafted examples helps Copilot understand patterns quickly, leading to more accurate suggestions with fewer revision cycles",
-          "Examples only work for documentation generation, never for code",
-          "Providing examples always increases the number of AI credits consumed to an unlimited degree, so they should be saved for the final revision cycle only",
-          "Examples should never be included because they confuse the model"
+          "Well-crafted examples help Copilot learn patterns, so suggestions need fewer revisions",
+          "Examples work best after the first suggestion, as feedback on its mistakes",
+          "Examples are best left out of prompts, because they use up the context window",
+          "Examples help with documentation, but tend to mislead Copilot for code and tests"
         ],
         "correct": 0,
         "explain": "The module explains that well-crafted examples help Copilot understand patterns quickly, leading to more accurate initial suggestions that require fewer revision cycles, especially effective for boilerplate and test templates."
@@ -18449,10 +18448,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "In a multi-turn conversation about building a user authentication function (add error handling, then tests, then docs, then optimization), what risk does the module warn about regarding chat history?",
         "options": [
-          "Copilot forgets the entire conversation after exactly two turns, with no way to extend it, so each new request must restate the whole authentication function from the start",
-          "Each new turn automatically deletes the previous code",
-          "Maintaining long conversation histories can become inefficient and consume more AI credits as each turn adds to the growing context",
-          "Chat history is shared publicly with all GitHub users by default"
+          "Copilot starts to ignore new instructions that differ from the first prompt",
+          "Each turn rewrites the function from the beginning, so earlier changes are lost",
+          "Long conversation histories become inefficient and use more AI credits with each turn",
+          "The growing history stops Copilot from reading the file that's open in the editor"
         ],
         "correct": 2,
         "explain": "The module warns that while detailed context helps Copilot understand requirements, maintaining long conversation histories becomes inefficient and consumes more AI credits as the history grows with each turn."
@@ -18525,12 +18524,12 @@ const EXAMS = {
       {
         "domain": "Improve developer productivity with GitHub Copilot",
         "difficulty": "medium",
-        "q": "How can a developer better understand unfamiliar code generated by Copilot while learning a new language like Go?",
+        "q": "A developer who is new to Go doesn't understand a block of code that Copilot generated. What's the most direct way to use Copilot to understand it?",
         "options": [
           "Select the code and ask Copilot Chat to explain it",
-          "Open the GitHub billing dashboard",
-          "Change the Copilot content exclusion settings for the repository",
-          "Add a network firewall rule"
+          "Regenerate the code until a shorter version appears",
+          "Ask Copilot Chat to write unit tests for the code",
+          "Turn on next edit suggestions for Go files"
         ],
         "correct": 0,
         "explain": "For an unfamiliar language such as Go, a developer can select the generated code and ask Copilot Chat to explain it, for example 'Explain how this code works'."
@@ -18683,9 +18682,9 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "Which REST API endpoint returns an enterprise's GitHub Copilot usage metrics report for a single day?",
         "options": [
-          "POST /repos/{owner}/{repo}/issues",
-          "GET /users/{username}/starred",
-          "DELETE /orgs/{org}/copilot/billing",
+          "GET /enterprises/{enterprise}/copilot/metrics/reports/enterprise-28-day/latest",
+          "GET /orgs/{org}/copilot/metrics/reports/organization-1-day?day=YYYY-MM-DD",
+          "GET /enterprises/{enterprise}/copilot/metrics/reports/users-28-day/latest",
           "GET /enterprises/{enterprise}/copilot/metrics/reports/enterprise-1-day?day=YYYY-MM-DD"
         ],
         "correct": 3,
@@ -18761,10 +18760,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Where in a repository's settings can an admin configure content exclusions to prevent Copilot from using certain files?",
         "options": [
-          "The commit message editor",
+          "Settings > General > Features, under 'Excluded files'",
           "Settings > Copilot > Content exclusion, under 'Paths to exclude in this repository'",
-          "The repository's Issues tab",
-          "The GitHub mobile app only"
+          "Settings > Actions > General, under 'Ignored paths'",
+          "Settings > Branches > Branch protection, under 'Restricted paths'"
         ],
         "correct": 1,
         "explain": "Repository administrators open the repository's Settings, select Copilot and then Content exclusion, and enter paths under 'Paths to exclude in this repository'."
@@ -18982,10 +18981,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "If GitHub Copilot suggestions are missing entirely in the editor, which of these is a recommended first troubleshooting step?",
         "options": [
-          "Check the internet connection and confirm that VS Code or your IDE's Copilot extension is up to date",
-          "Immediately uninstall and reinstall the entire operating system, then the Copilot extension",
-          "Delete the whole repository and start a new one",
-          "Switch to a completely different programming language"
+          "Check the internet connection, and check that Copilot is up to date",
+          "Switch to a different model in Copilot Chat and try again",
+          "Add a custom instructions file to the repository",
+          "Ask an admin to assign a second Copilot license"
         ],
         "correct": 0,
         "explain": "For missing suggestions, check the internet connection, update VS Code (Copilot is built in) or the Copilot extension in other IDEs, verify IDE compatibility, and review content exclusion settings."
@@ -19006,15 +19005,15 @@ const EXAMS = {
       {
         "domain": "Configure privacy, content exclusions, and safeguards",
         "difficulty": "hard",
-        "q": "In Visual Studio Code on Windows or Linux, which default keyboard shortcut opens additional Copilot suggestions in a separate pane?",
+        "q": "According to GitHub Docs, which default keyboard shortcut in Visual Studio Code on Windows or Linux opens additional Copilot suggestions in a separate pane?",
         "options": [
           "Ctrl+Enter",
-          "Ctrl+Shift+Delete",
-          "F11",
-          "Alt+F4"
+          "Alt+Enter",
+          "Alt+]",
+          "Alt+\\"
         ],
         "correct": 0,
-        "explain": "Ctrl+Enter opens additional Copilot suggestions in a separate pane, which helps when the first suggestion isn't what you want. Alt+\\ triggers an inline suggestion."
+        "explain": "GitHub Docs lists Ctrl+Enter for opening additional suggestions in a separate pane in VS Code. Alt+Enter does this in some other editors, Alt+] shows the next inline suggestion, and Alt+\\ triggers one. Shortcuts can change between VS Code versions, so check the Keyboard Shortcuts editor if one doesn't work."
       }
     ]
   },
@@ -60320,15 +60319,15 @@ const EXAMS = {
       {
         "domain": "Manage and secure AI services in Microsoft 365",
         "difficulty": "hard",
-        "q": "Which licensing combination extends full Microsoft Entra security features (Conditional Access, ID Protection, ID Governance, network controls) to agents, without needing to purchase separate standalone add-ons?",
+        "q": "Which licensing option lets an organization use Microsoft Entra Conditional Access, ID Governance, and ID Protection for its AI agents?",
         "options": [
-          "Exchange Online Plan 2 combined with Defender for Office 365 Plan 1",
-          "Microsoft Entra ID Free with any Microsoft 365 plan",
-          "Microsoft 365 E3 alone",
-          "Microsoft 365 E5 paired with a Microsoft Agent 365 license, or Microsoft 365 E7 (which includes Agent 365 and Microsoft Entra Suite)"
+          "Microsoft 365 E3 with a Microsoft Agent 365 license",
+          "Microsoft Entra ID P1 with a Microsoft Agent 365 license",
+          "Microsoft 365 E5 without a Microsoft Agent 365 license",
+          "Microsoft 365 E5 with a Microsoft Agent 365 license, or Microsoft 365 E7"
         ],
         "correct": 3,
-        "explain": "Microsoft 365 E7 includes Agent 365 and the Microsoft Entra Suite. Agent 365 is also available as an add-on to Microsoft 365 E5, among other plans, which extends Microsoft security features to agents."
+        "explain": "Microsoft 365 E7 includes Agent 365, which is also available as an add-on to Microsoft 365 E5, among other plans. With Agent 365, Conditional Access and ID Governance for agents need at least Microsoft Entra ID P1 or Microsoft 365 E3, but ID Protection for agents needs at least Microsoft Entra ID P2 or Microsoft 365 E5."
       },
       {
         "domain": "Manage and secure AI services in Microsoft 365",
@@ -63655,10 +63654,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Why might an organization use Microsoft Copilot and Azure AI together rather than choosing only one?",
         "options": [
-          "Because Copilot cannot access enterprise data",
-          "Because they cannot technically coexist",
-          "Because Azure AI is being discontinued",
-          "Because Copilot boosts internal productivity while Azure AI can build domain-specific solutions, and the two can integrate through Copilot Studio for custom experiences"
+          "Because Copilot can't use an organization's own data unless Azure AI is added",
+          "Because an Azure AI subscription includes Copilot licenses at no extra cost",
+          "Because Copilot works only with text, so Azure AI is needed for other file types",
+          "Because Copilot raises everyday productivity, while Azure AI supports custom solutions"
         ],
         "correct": 3,
         "explain": "Organizations often use Copilot and Azure AI together because Copilot boosts internal productivity with predictable costs, while Azure AI builds domain-specific solutions with more control and customization; Copilot Studio can integrate the two for custom experiences."
@@ -63866,10 +63865,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which of the following is listed as a core organizational benefit of Microsoft Copilot?",
         "options": [
-          "Eliminating the need for any employee training",
-          "Replacing human decision-making entirely",
+          "Guaranteeing that generated content is accurate",
+          "Reducing the number of Microsoft 365 licenses needed",
           "Boosting productivity by automating repetitive tasks",
-          "Removing the need for enterprise data governance policies"
+          "Moving company data into a single storage location"
         ],
         "correct": 2,
         "explain": "Boosting productivity by automating repetitive tasks is one of Copilot's three core organizational benefits identified in training content, alongside improved decision quality and strengthened governance."
@@ -63944,10 +63943,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the primary purpose of Microsoft Copilot Search, as distinct from Copilot Chat?",
         "options": [
-          "It replaces Microsoft Graph",
-          "It exclusively manages Copilot licensing",
-          "It builds custom agents without code",
-          "It is a universal, AI-powered search experience across Microsoft 365 apps and connected data sources, using natural language"
+          "To search the public web without using any work data",
+          "To let admins audit the prompts that employees enter",
+          "To build custom agents without writing code",
+          "To find information across Microsoft 365 apps and connected data sources"
         ],
         "correct": 3,
         "explain": "Microsoft Copilot Search is a universal, AI-powered search experience that works across Microsoft 365 apps and connected data sources using natural language, distinct from Copilot Chat's conversational, task-oriented interface."
@@ -64113,10 +64112,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the primary role of Copilot connectors, as distinct from Copilot agents?",
         "options": [
-          "Connectors bring organizational data into Microsoft Copilot so it can access and reason over a broader set of enterprise information, while agents are AI-powered assistants that retrieve insights and act on behalf of users",
-          "Connectors are used only for billing integration",
-          "Connectors and agents are identical features with different names",
-          "Connectors replace the need for Microsoft Graph"
+          "Connectors bring organizational data into Copilot, while agents act on behalf of users",
+          "Connectors run automated tasks for users, while agents store the data those tasks need",
+          "Connectors manage Copilot licenses, while agents manage what each user can access",
+          "Connectors replace Microsoft Graph, while agents add a chat interface to it"
         ],
         "correct": 0,
         "explain": "Copilot connectors bring organizational data into Microsoft Copilot so it can reason over a broader set of enterprise information, while Copilot agents are AI-powered assistants that retrieve insights and act on behalf of users."
@@ -64150,15 +64149,15 @@ const EXAMS = {
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
         "difficulty": "easy",
-        "q": "Which Microsoft Copilot licensing option is a per-user add-on for enterprise customers with eligible Microsoft 365 plans such as E3 or E5?",
+        "q": "Which licensing option gives enterprise users on plans such as Microsoft 365 E3 or E5 full Copilot capabilities across their Microsoft 365 apps for a fixed price per user?",
         "options": [
-          "Pay-as-you-go",
+          "Pay-as-you-go billing",
           "Copilot Studio credits",
-          "Copilot Business",
-          "Microsoft Copilot (add-on)"
+          "Microsoft 365 Copilot Business",
+          "Microsoft Copilot license"
         ],
         "correct": 3,
-        "explain": "The Microsoft Copilot add-on (formerly the Microsoft 365 Copilot add-on) is a per-user license for enterprise customers with eligible Microsoft 365 plans such as E3 or E5, providing full Copilot capabilities across Microsoft 365 apps. Microsoft 365 E7 already includes Copilot, so it needs no add-on."
+        "explain": "The Microsoft Copilot license (formerly the Microsoft 365 Copilot add-on) is priced per user and provides full Copilot capabilities across Microsoft 365 apps. Microsoft also sells it without a qualifying Microsoft 365 subscription, but what each user can do depends on the apps and services they're licensed for. Microsoft 365 E7 already includes Copilot."
       },
       {
         "domain": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
@@ -65097,7 +65096,7 @@ const EXAMS = {
         "domain": "Identify an implementation and adoption strategy for Microsoft's AI apps and services",
         "difficulty": "hard",
         "type": "multi",
-        "q": "Scenario: An adoption team is made up entirely of IT staff and reports the number of support tickets closed. The executive who funds the program has never used Copilot, and teams are slow to start. Which two changes best address these problems? (Select two.)",
+        "q": "Scenario: An adoption team is made up entirely of IT staff and reports the number of support tickets closed. The executive who funds the program isn't visibly involved, and teams are slow to start. Which two changes best address these problems? (Select two.)",
         "options": [
           "Add business stakeholders and run the program as change management",
           "Give the IT team more licenses to assign so that every department is covered sooner",
@@ -65128,10 +65127,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Scenario: A company recruited 30 AI champions, but most went quiet within two months. They never met, and weren't sure what was expected of them. Which change best follows Microsoft's guidance for running a champions program?",
         "options": [
-          "Replace the volunteers with external consultants who train every department once",
-          "Make participation anonymous so that champions don't feel any pressure to contribute",
+          "Choose new champions from among the company's most senior managers",
+          "Give champions early access to new features and let them organize themselves",
           "Appoint a program leader, set clear expectations, and hold regular meetings",
-          "Recruit more champions until enough of them stay active without any support"
+          "Recruit more champions so that every department has at least two"
         ],
         "correct": 2,
         "explain": "Microsoft recommends a program leader, clear requirements for taking part, and regular meetings, at least monthly. Champions also need formal training and recognition for their work. Recruiting more people into the same unstructured program repeats the problem."
@@ -65141,10 +65140,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "Scenario: Two enthusiastic champions drove strong Copilot use in the sales department. After one left and the other changed roles, usage dropped and each team now follows its own practices. What should leadership have put in place to avoid this?",
         "options": [
-          "A larger bonus to keep the two champions in the sales department for longer",
+          "A larger reward for the champions who stay in their departments",
           "Documented standards and a structured enablement program",
-          "A rule that only the IT department may train employees on Copilot",
-          "A pause on adoption until every department had named a champion"
+          "A backup champion in each department, chosen by the current one",
+          "A monthly report that compares Copilot use across departments"
         ],
         "correct": 1,
         "explain": "Microsoft calls this pattern champion dependency: early wins hide the lack of a structured operating model, so adoption stalls when champions leave. The remedy is to formalize how adoption works, document standards, and build enablement that doesn't rely on particular people. Champions still matter, but they can't be the whole plan."
@@ -65154,10 +65153,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Scenario: A company assigned Copilot licenses to every employee and ran one launch webinar. Usage rose briefly, then stalled within weeks. Which barrier to adoption does this best illustrate, and what should the company do?",
         "options": [
-          "Insufficient licensing: buy a higher license tier for all employees",
-          "Weak infrastructure: move the company's files to a new storage platform",
-          "Excessive training: cut back on learning so that employees can explore alone",
-          "Lack of ongoing enablement: add role-based prompts, champions, and continuous learning"
+          "Insufficient licensing: move employees to a higher license tier",
+          "Lack of leadership approval: ask executives to sign off on the rollout again",
+          "Poor data quality: clean up the company's files before any further rollout",
+          "Lack of ongoing enablement: add role-based prompts and continuous learning"
         ],
         "correct": 3,
         "explain": "Assigning licenses is the start of adoption, not the finish. Microsoft recommends continuous enablement, such as onboarding, role-based prompts, champions, and community, because skills and confidence fade after a single training session. Everyone already had a license, so licensing wasn't the obstacle."
@@ -65165,12 +65164,12 @@ const EXAMS = {
       {
         "domain": "Identify an implementation and adoption strategy for Microsoft's AI apps and services",
         "difficulty": "medium",
-        "q": "Scenario: Employees in a claims department resist a new AI assistant because they fear for their jobs. According to Microsoft's guidance on managing resistance, what should the adoption team do first?",
+        "q": "Scenario: Employees in a claims department resist a new AI assistant because they fear for their jobs. Which response best follows Microsoft's guidance on managing resistance?",
         "options": [
-          "Make daily use mandatory and report anyone who doesn't comply to their manager",
-          "Leave the department out of all further communication until the rollout is finished",
-          "Listen to the objections to find out what's causing the resistance",
-          "Send a detailed technical overview of how the AI model was trained"
+          "Share a company-wide message about the productivity gains expected from the assistant",
+          "Start with a more willing department and return to the claims team later",
+          "Ask the team about its objections and use the answers to find the root cause",
+          "Offer the team extra technical training on how the assistant works"
         ],
         "correct": 2,
         "explain": "Microsoft describes resistance as something to uncover rather than overcome. Listening to objections builds trust and shows the root cause, and the team can then respond with clear choices and real examples of the benefits. Strong critics who feel heard can even become advocates."
@@ -65181,9 +65180,9 @@ const EXAMS = {
         "q": "Scenario: A company wants employees to use an AI assistant that drafts emails and summarizes documents, and a person checks all output. Every new use must pass a review board designed for AI that acts on its own, so most teams give up. What should the company change?",
         "options": [
           "Match governance to risk, with light central guardrails and a clear acceptable-use policy",
-          "Remove all governance, because a drafting assistant can't expose any company data",
-          "Keep the review board, and add more members so that it can process requests faster",
-          "Let each department write its own rules and choose its own AI tools without coordination"
+          "Exempt drafting assistants from governance, and rely on employees' own judgment",
+          "Keep the review board, and add members so that it can process requests faster",
+          "Let each department run its own review board and set its own rules"
         ],
         "correct": 0,
         "explain": "Too much control over a simple assistant is a barrier in itself. Microsoft advises matching governance to risk: light, centralized guardrails for an assistant that drafts, and stricter controls for AI that takes action. Removing governance or splitting it by department would invite data exposure and shadow AI."
