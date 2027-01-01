@@ -16,7 +16,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { chromium } from 'playwright';
 import { checkPoster } from './check-poster.mjs';
-import { scrapeExam, diffExam } from './lib.mjs';
+import { scrapeExam, diffExam, newestOutlineDate } from './lib.mjs';
 import { applyPatches, updateLastChecked } from './apply-patches.mjs';
 import { checkQuestions, formatIssue, REVIEW_ISSUE_TITLE } from './questions.mjs';
 
@@ -25,6 +25,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_JS_PATH = path.join(__dirname, '..', '..', 'data.js');
 const REPORT_DIR = path.join(__dirname, 'report');
 const POSTER_STATE_PATH = path.join(__dirname, 'poster-state.json');
+const OUTLINE_DATES_PATH = path.join(__dirname, 'outline-dates.json');
 
 // Remembers the last poster fingerprint. The first run only records a baseline.
 async function checkPosterEdition(textSha256, allIssues, allPatchLines) {
@@ -105,6 +106,8 @@ async function main() {
   if (onlyCodes) allCodes = allCodes.filter(c => onlyCodes.has(c));
 
   const unreadableNames = [];
+  const outlineDates = JSON.parse(await fs.readFile(OUTLINE_DATES_PATH, 'utf8'));
+  const newOutlineDates = [];
 
   for (const code of allCodes) {
     const currentSource = await fs.readFile(DATA_JS_PATH, 'utf8');
@@ -112,9 +115,16 @@ async function main() {
     const stored = EXAMS[code];
 
     const live = await scrapeExam(page, stored);
-    const { patches, issues, nameIssues, unverified, deferred } = diffExam(stored, live);
+    const now = new Date();
+    const lastOutlineDate = outlineDates[code] ?? null;
+    const { patches, issues, nameIssues, outlineIssues, unverified, deferred } = diffExam(stored, live, now, lastOutlineDate);
     allDeferred.push(...deferred);
-    allIssues.push(...nameIssues);
+    allIssues.push(...nameIssues, ...outlineIssues);
+    const outlineDate = newestOutlineDate(live.effectiveDate, lastOutlineDate, now);
+    if (outlineDate !== lastOutlineDate) {
+      outlineDates[code] = outlineDate;
+      newOutlineDates.push(code);
+    }
     if (unverified.includes('cert name')) unreadableNames.push(code);
 
     if (patches.length) {
@@ -145,6 +155,12 @@ async function main() {
   }
 
   await browser.close();
+
+  if (newOutlineDates.length) {
+    const sorted = Object.fromEntries(Object.entries(outlineDates).sort(([a], [b]) => a.localeCompare(b)));
+    await fs.writeFile(OUTLINE_DATES_PATH, `${JSON.stringify(sorted, null, 2)}\n`);
+    allPatchLines.push(`- Recorded the study guide date for ${newOutlineDates.join(', ')}`);
+  }
 
   // ---- Problem C: questions that may be out of date ----
   if (!onlyCodes) {
