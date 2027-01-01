@@ -60,5 +60,39 @@
     "change": "GitHub Copilot usage is billed in AI credits. Premium requests only remain on some existing annual plans",
     "pattern": "\\bpremium requests?\\b|\\bPRUs?\\b",
     "ignore": []
+  },
+  {
+    "change": "Azure AI Search is now Foundry IQ. Questions can mention the old name next to the new one",
+    "pattern": "^(?![\\s\\S]*Foundry IQ)(?=[\\s\\S]*Azure (AI|Cognitive) Search)",
+    "ignore": [
+      "AI-103 #5"
+    ]
+  },
+  {
+    "change": "Sora 2 retired in Foundry on November 2, 2026, and DALL-E is retired",
+    "pattern": "\\bSora\\b|\\bDALL-?E\\b",
+    "ignore": [
+      "AI-103 #100",
+      "AI-103 #101",
+      "MB-820 #153"
+    ]
+  },
+  {
+    "change": "GPT-4o, GPT-4.1, o1, o3 and o4-mini are deprecated or retired in Foundry. Prompt builder still uses GPT-4.1 mini",
+    "pattern": "\\bgpt-4(o|\\.1)?\\b|\\bo1(-pro)?\\b|\\bo3(-mini|-pro)?\\b|\\bo4-mini\\b",
+    "ignore": [
+      "AB-620 #38",
+      "AB-620 #39"
+    ]
+  },
+  {
+    "change": "GPT-Image-1 retired on October 28, 2026. GPT-Image-1.5 and GPT-Image-2 retire on March 1, 2027",
+    "pattern": "\\bgpt-image-(1|2)(?!\\.[56]-)",
+    "ignore": []
+  },
+  {
+    "change": "All FLUX models in Foundry retire in January 2027, and so do the serverless Phi-4 models",
+    "pattern": "\\bFLUX\\b|\\bPhi-4\\b",
+    "ignore": []
   }
 ]
