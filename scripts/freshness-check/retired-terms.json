@@ -45,7 +45,7 @@
     ]
   },
   {
-    "change": "PIM eligible role assignments work for users, not for applications, service principals or managed identities",
+    "change": "PIM eligible role assignments don't work for ordinary applications, service principals or managed identities. Agents and agent identities can use them for Azure resource roles, in preview with a Microsoft 365 E7 license",
     "pattern": "^(?=[\\s\\S]*(\\bPIM\\b|Privileged Identity Management))(?=[\\s\\S]*(managed identit|service principal))",
     "ignore": [
       "AI-500 #113"

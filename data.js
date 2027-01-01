@@ -107939,7 +107939,7 @@ const EXAMS = {
           "OAuth2 authorization code flow with a 90-day refresh token, issued after approval and renewed automatically until it's revoked"
         ],
         "correct": 0,
-        "explain": "With Microsoft Entra Privileged Identity Management (PIM), the engineer has an eligible role assignment that isn't active by default. They request activation, designated approvers review it, and the approved role expires after the set time, which leaves an audit trail. Eligible assignments work for users, but not for applications, service principals, or managed identities, because those can't perform the activation steps. An agent's own identity therefore can't use this pattern."
+        "explain": "With Microsoft Entra Privileged Identity Management (PIM), the engineer has an eligible role assignment that isn't active by default. They request activation, designated approvers review it, and the approved role expires after the set time, which leaves an audit trail. Ordinary applications, service principals, and managed identities can't hold eligible assignments, because they can't perform the activation steps. Agents and agent identities are the exception: in preview, with a Microsoft 365 E7 license, they can activate eligible Azure resource roles."
       },
       {
         "domain": "Secure, govern, and deploy multi-agent solutions",
