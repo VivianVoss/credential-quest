@@ -4357,7 +4357,7 @@ const EXAMS = {
           1,
           2
         ],
-        "explain": "The module states that data, identities and access, endpoints, and configuration choices always remain the customer's responsibility no matter which service model is used. Physical datacenter security and patching host hardware are handled by the cloud provider."
+        "explain": "You always keep responsibility for your data, your endpoints, your accounts, and access management, whichever service model you use. The cloud provider handles the physical datacenter and the host hardware."
       },
       {
         "type": "order",
@@ -4386,7 +4386,7 @@ const EXAMS = {
           "Availability"
         ],
         "correct": 0,
-        "explain": "Integrity means keeping data accurate, complete, and unmodified except through authorized processes. Unauthorized modification of records is a direct violation of integrity. Confidentiality concerns unauthorized viewing, and availability concerns whether authorized users can access systems and data. Accountability isn't one of the three CIA triad properties described in the module."
+        "explain": "Integrity means that data stays accurate and complete, and that only authorized processes change it. Confidentiality is about who can see data, and availability is about whether people can reach it. Accountability isn't part of the CIA triad."
       },
       {
         "domain": "Describe the concepts of security, compliance, and identity",
@@ -4399,7 +4399,7 @@ const EXAMS = {
           "Confidentiality"
         ],
         "correct": 0,
-        "explain": "Availability means ensuring data and systems are accessible to authorized users when needed. DDoS attacks flood services with traffic until they stop responding, directly threatening availability. Confidentiality and integrity are not the primary target of a traffic-flooding attack, and non-repudiation isn't part of the CIA triad covered in this module."
+        "explain": "Availability means that authorized users can reach systems and data when they need them, which is what a DDoS attack prevents. A traffic flood doesn't mainly target confidentiality or integrity, and non-repudiation isn't part of the CIA triad."
       },
       {
         "domain": "Describe the concepts of security, compliance, and identity",
@@ -4438,9 +4438,9 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which of the seven Zero Trust pillars integrates signals from identities, devices, applications, data, infrastructure, and networks to enable automated threat detection and response?",
         "options": [
-          "Infrastructure",
-          "Networks",
-          "Applications",
+          "Infrastructure, both on-premises and cloud",
+          "Networks, both internal and external",
+          "Applications and the APIs they use",
           "Visibility, automation, and orchestration"
         ],
         "correct": 3,
@@ -4496,7 +4496,7 @@ const EXAMS = {
           "Data privacy"
         ],
         "correct": 1,
-        "explain": "Data sovereignty is the concept that data is subject to the laws of the country/region where it's physically collected, held, or processed. Data residency instead governs where data can be physically stored and how it can be transferred internationally. Data privacy concerns the appropriate handling of personal data, and 'data governance' as a standalone compliance term isn't defined in this unit."
+        "explain": "Data sovereignty means that data is subject to the laws of the country or region where it is. Data residency is about where data is stored, data privacy is about handling personal data properly, and data governance is about managing data across its life cycle."
       },
       {
         "type": "multi",
@@ -4506,16 +4506,16 @@ const EXAMS = {
         "options": [
           "Something you are, such as a fingerprint or facial scan",
           "Something you know, such as a password or PIN",
-          "Something you own, such as a company laptop",
+          "Something you request, such as access to a shared folder",
           "Something you have, such as a hardware security key",
-          "Something you remember, such as a security question"
+          "Something you're assigned, such as a role or a license"
         ],
         "correct": [
           0,
           1,
           3
         ],
-        "explain": "The three authentication factor categories are something you know (password, PIN), something you have (mobile device, hardware key, smart card), and something you are (biometric characteristics). 'Something you own' and 'something you remember' aren't the terms used - a security question falls under 'something you know,' not a separate category."
+        "explain": "Authentication factors are something you know, something you have, and something you are. Access requests, roles, and licenses decide what a user can do, and they don't prove who the user is."
       },
       {
         "domain": "Describe the concepts of security, compliance, and identity",
@@ -4566,7 +4566,7 @@ const EXAMS = {
       {
         "domain": "Describe the concepts of security, compliance, and identity",
         "difficulty": "medium",
-        "q": "A user signs in to an application through a central identity provider. Which type of security token proves that the user successfully authenticated and tells the application who the user is?",
+        "q": "A user signs in to an app that uses OpenID Connect with a central identity provider. Which type of security token proves that the user signed in and tells the app who the user is?",
         "options": [
           "Refresh token",
           "ID token",
@@ -4574,17 +4574,17 @@ const EXAMS = {
           "Access token"
         ],
         "correct": 1,
-        "explain": "The ID token is proof that the user has successfully signed in and gives the application information about who the user is, such as name and email. The access token instead grants permission for the application to access a specific resource on the user's behalf (authorization). Refresh tokens and SAML assertions aren't described as the token type used for this specific purpose in this unit."
+        "explain": "In OpenID Connect, the ID token proves that the user signed in and carries claims about who the user is. An access token gives the app access to a resource, a refresh token gets new tokens, and SAML assertions belong to apps that use SAML."
       },
       {
         "domain": "Describe the concepts of security, compliance, and identity",
         "difficulty": "medium",
         "q": "Which limitation of Active Directory Domain Services (AD DS) is a key reason organizations adopted Microsoft Entra ID?",
         "options": [
-          "AD DS doesn't natively support modern authentication protocols like OAuth 2.0 and OpenID Connect used by many cloud and SaaS applications",
-          "AD DS requires a cloud subscription to operate",
-          "AD DS cannot store information about users, devices, or groups",
-          "AD DS cannot authenticate users to on-premises applications"
+          "AD DS doesn't natively support protocols such as OAuth 2.0 and OpenID Connect",
+          "AD DS needs an active cloud subscription before it can authenticate any users",
+          "AD DS can't store information about users, computers, and security groups",
+          "AD DS can't authenticate users to the applications in its own network"
         ],
         "correct": 0,
         "explain": "AD DS was designed for on-premises networks and doesn't natively support modern, standards-based protocols such as OAuth 2.0 and OpenID Connect that many cloud and SaaS applications use, nor does it natively manage mobile devices or support remote access without a VPN. AD DS does store directory information and authenticate users to on-premises applications using protocols like Kerberos and NTLM, and it runs on-premises rather than requiring a cloud subscription."
@@ -4600,7 +4600,7 @@ const EXAMS = {
           "The trust is automatically bidirectional, so both organizations can access each other's resources without any further configuration on either side"
         ],
         "correct": 2,
-        "explain": "The module explicitly states that trust relationships aren't automatically bidirectional - if Organization A trusts Organization B, that doesn't mean Organization B automatically trusts Organization A; a two-way trust must be explicitly configured. Federation works across different vendors and platforms via standard protocols, and trust relationships are ongoing configurations, not single-session grants."
+        "explain": "Trust isn't automatically mutual. If one organization trusts another, the other direction needs its own trust. Federation uses standard protocols, so it works across vendors, and a trust stays in place until someone changes it."
       },
       {
         "domain": "Describe the capabilities of Microsoft Entra",
@@ -4620,10 +4620,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which statement about a Microsoft Entra tenant is accurate?",
         "options": [
-          "A tenant can contain multiple directories, one for each department",
-          "A tenant is an instance of Microsoft Entra ID containing an organization's users, groups, devices, and app registrations, and each tenant has exactly one directory",
-          "A tenant always requires an on-premises Active Directory to exist",
-          "A tenant is a synonym for a security group"
+          "It contains several directories, one for each department",
+          "It's a Microsoft Entra ID instance with exactly one directory",
+          "It needs an on-premises Active Directory domain to exist",
+          "It's a security group that covers the whole organization"
         ],
         "correct": 1,
         "explain": "A Microsoft Entra tenant is an instance of Entra ID holding an organization's identity objects; it serves as a security/administrative boundary and consists of exactly one directory, not multiple."
@@ -4739,12 +4739,12 @@ const EXAMS = {
       {
         "domain": "Describe the capabilities of Microsoft Entra",
         "difficulty": "easy",
-        "q": "According to Microsoft Entra ID, multifactor authentication requires combining two or more of which categories of verification?",
+        "q": "Microsoft Entra multifactor authentication requires two or more of which kinds of verification?",
         "options": [
-          "A username and a password",
-          "A device certificate and a physical location",
-          "Something you own, something you trust, and something you share",
-          "Something you know, something you have, or something you are"
+          "A username, a password, or an email address",
+          "A device name, a location, or an IP address",
+          "Something you request, trust, or share",
+          "Something you know, have, or are"
         ],
         "correct": 3,
         "explain": "Microsoft Entra multifactor authentication requires two or more of: something you know (password/PIN), something you have (a trusted device), or something you are (biometrics)."
@@ -4755,12 +4755,12 @@ const EXAMS = {
         "q": "Which authentication method can be used as a primary sign-in factor in Microsoft Entra ID, but is not supported as a secondary (MFA) factor?",
         "options": [
           "Software OATH token",
-          "Voice call verification",
+          "Microsoft Authenticator push notification",
           "QR code sign-in",
-          "SMS sign-in"
+          "Passkey (FIDO2)"
         ],
         "correct": 2,
-        "explain": "QR code sign-in is listed as primary-only (Yes primary / No secondary). Voice call and software OATH tokens are secondary-only, while SMS sign-in supports both primary and secondary (MFA/SSPR) use."
+        "explain": "A QR code works only as a primary method. Authenticator push notifications and software OATH tokens work only as a second factor, and passkeys can be used for both."
       },
       {
         "domain": "Describe the capabilities of Microsoft Entra",
@@ -4780,10 +4780,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Why are passkeys (FIDO2) considered phishing-resistant?",
         "options": [
-          "They require a password in addition to the key",
-          "They are bound to the specific website origin (domain) where they were registered, so they cannot be used on a fraudulent look-alike site",
-          "They are transmitted over an encrypted VPN tunnel",
-          "They automatically expire after every sign-in"
+          "They have to be combined with a password, so a stolen passkey is useless",
+          "They're bound to the original site, so a fake site can't use them",
+          "They travel through an encrypted VPN tunnel, so nobody can intercept them",
+          "They expire after each sign-in, so a stolen passkey can't be used again"
         ],
         "correct": 1,
         "explain": "Passkeys use public key cryptography bound to the origin where they were registered, so a passkey created for a legitimate site can't be replayed on a fraudulent look-alike site, even an AI-generated one."
@@ -4794,8 +4794,8 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which of the following are listed as phishing-resistant authentication methods in Microsoft Entra ID? (Select three.)",
         "options": [
-          "Voice call verification",
-          "SMS-based verification code",
+          "Authenticator app push notification",
+          "One-time passcode sent by email",
           "FIDO2 security keys",
           "Windows Hello for Business",
           "Certificate-based authentication (CBA)"
@@ -4805,7 +4805,7 @@ const EXAMS = {
           3,
           4
         ],
-        "explain": "Microsoft lists Windows Hello for Business, FIDO2 security keys (and passkeys), and certificate-based authentication as phishing-resistant. SMS and voice call are traditional MFA methods that are increasingly vulnerable to remote phishing."
+        "explain": "Windows Hello for Business, FIDO2 security keys and other passkeys, and certificate-based authentication are phishing-resistant. Push notifications and one-time passcodes can be phished, because attackers can trick users into approving or sharing them."
       },
       {
         "domain": "Describe the capabilities of Microsoft Entra",
@@ -4831,7 +4831,7 @@ const EXAMS = {
           "To let users change or reset their own password without help desk involvement"
         ],
         "correct": 3,
-        "explain": "SSPR lets users reset or change a forgotten/locked password on their own using registered authentication methods, reducing help desk calls. The last option describes account recovery, a separate capability."
+        "explain": "With SSPR, users can change or reset their own password by using authentication methods that they registered, so the help desk gets fewer calls. Getting back in after losing every method is account recovery, which is a separate feature."
       },
       {
         "domain": "Describe the capabilities of Microsoft Entra",
@@ -4851,10 +4851,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "An administrator wants to add company-specific brand names and internal terms to Microsoft Entra password protection. What is true about custom banned password lists?",
         "options": [
-          "They are combined with the global banned password list and validated together, up to a maximum of 1,000 terms",
-          "They apply only to on-premises Active Directory, never to cloud-only accounts",
-          "They replace the global banned password list entirely",
-          "They must contain every weak password variant an organization wants to block, since the system does not detect variations automatically"
+          "They're combined with the global list and can hold up to 1,000 terms",
+          "They apply to on-premises accounts but not to cloud-only accounts",
+          "They replace the global banned password list for the whole tenant",
+          "They need every variation of a term, because none are detected"
         ],
         "correct": 0,
         "explain": "Custom banned password lists are combined with the global list, are capped at 1,000 terms, and only need base terms because the fuzzy-matching algorithm automatically detects weak variants and combinations."
@@ -4959,10 +4959,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is the key difference between a Microsoft Entra built-in role and a custom role?",
         "options": [
-          "Custom roles can only be assigned to groups, never to individual users",
-          "Built-in roles require a P2 license, while custom roles are always free",
-          "Built-in roles have a fixed, unmodifiable set of permissions; custom roles let administrators choose permissions from the same preset list used by built-in roles",
-          "Custom roles automatically apply to every Microsoft 365 service"
+          "Built-in roles can go to users, and custom roles can go only to groups",
+          "Built-in roles need a P2 license, and custom roles are always free",
+          "Built-in roles have fixed permissions, and custom roles let you choose them",
+          "Built-in roles cover one service, and custom roles cover all of Microsoft 365"
         ],
         "correct": 2,
         "explain": "Built-in roles are preconfigured, fixed bundles of permissions. Custom roles let administrators pick permissions from the same preset list; custom roles also require a Microsoft Entra ID P1 or P2 license."
@@ -4985,10 +4985,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "How does Microsoft Entra RBAC differ from Azure RBAC?",
         "options": [
-          "Azure RBAC is a subset of Microsoft Entra RBAC",
-          "They are the same system; the names are used interchangeably",
-          "Microsoft Entra RBAC only applies to guest users",
-          "Microsoft Entra RBAC controls access to Microsoft Entra resources such as users and groups, while Azure RBAC controls access to Azure resources such as virtual machines and storage, using separate data stores for role definitions and assignments"
+          "Azure RBAC is a part of Microsoft Entra RBAC that covers only virtual machines",
+          "They're two names for one system with a shared set of role definitions",
+          "Microsoft Entra RBAC covers guest users, and Azure RBAC covers internal users",
+          "Microsoft Entra RBAC covers directory resources, and Azure RBAC covers Azure resources"
         ],
         "correct": 3,
         "explain": "Although both use the RBAC concept, Microsoft Entra RBAC governs Microsoft Entra resources (users, groups, applications), while Azure RBAC governs Azure resources, and each maintains its own data stores and policy decision points."
@@ -4998,10 +4998,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A security team wants to ensure that any sign-in to a generative AI service like Microsoft 365 Copilot requires the strongest, phishing-resistant authentication, and that access is blocked outright when a user's insider risk level is elevated. Which capability enables this kind of policy?",
         "options": [
-          "Microsoft Entra password protection",
-          "Microsoft Entra Domain Services",
-          "Conditional Access policies targeting the AI service, combined with authentication strength and risk conditions",
-          "Self-service password reset"
+          "Microsoft Entra Password Protection with a custom banned list",
+          "Microsoft Entra Domain Services with a stricter password policy",
+          "Conditional Access with authentication strength and risk conditions",
+          "Self-service password reset with two required methods"
         ],
         "correct": 2,
         "explain": "Conditional Access can target generative AI services directly (or through existing policies), requiring phishing-resistant MFA and blocking access based on insider risk signals from Microsoft Purview adaptive protection."
@@ -5011,10 +5011,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Microsoft Entra ID Governance is designed to help organizations answer which set of questions?",
         "options": [
-          "How many devices are joined to the tenant",
-          "Which authentication methods are enabled tenant-wide",
-          "Which identities should have access to which resources, what are they doing with that access, are there controls in place, and can auditors verify the controls work",
-          "What is the current identity secure score"
+          "Which devices are joined to the tenant, who owns them, and whether they're patched",
+          "Which sign-in methods are turned on, who uses them, and how often they fail",
+          "Who should have access to what, what they do with it, and whether controls work",
+          "Which apps store sensitive files, where they are, and who labeled them"
         ],
         "correct": 2,
         "explain": "ID Governance addresses four key questions about who should have access, what they're doing with it, whether controls exist, and whether those controls can be verified by auditors."
@@ -5089,10 +5089,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which of the following best describes Microsoft Entra Privileged Identity Management (PIM)?",
         "options": [
-          "A tool that blocks all administrator accounts from signing in",
-          "A password policy enforcement tool for on-premises Active Directory",
-          "A service that provides just-in-time, time-bound, approval-based activation of privileged roles, reducing the number of people with standing access",
-          "A reporting dashboard limited to Conditional Access policy conflicts"
+          "It blocks administrator accounts from signing in outside business hours",
+          "It applies password rules to accounts in on-premises Active Directory",
+          "It gives just-in-time, time-bound, approval-based access to privileged roles",
+          "It reports on Conditional Access policies that conflict with each other"
         ],
         "correct": 2,
         "explain": "PIM provides just-in-time, time-bound, approval-based, visible, and auditable activation of privileged roles across Microsoft Entra, Azure, and other Microsoft online services."
@@ -5108,17 +5108,17 @@ const EXAMS = {
           "A delegated approver reviews and approves (or denies) the activation request",
           "The user requests an extension or renewal as the time-bound assignment nears or reaches expiration"
         ],
-        "explain": "PIM's general workflow follows assign, activate, approve/deny, and extend/renew, as described in the PIM unit."
+        "explain": "An administrator first makes the user eligible for the role. The user then activates it with a justification, an approver decides, and the assignment can be extended or renewed when it's about to expire."
       },
       {
         "domain": "Describe the capabilities of Microsoft Entra",
         "difficulty": "medium",
         "q": "In Microsoft Entra ID Protection, what distinguishes a 'sign-in risk' from a 'user risk'?",
         "options": [
-          "User risk is calculated only once per year; sign-in risk is calculated at every sign-in and never reused",
-          "There is no meaningful difference; the terms are interchangeable",
-          "Sign-in risk only applies to guest users; user risk only applies to members",
-          "Sign-in risk is the probability a specific authentication attempt wasn't authorized by the identity owner (e.g., anonymous IP, atypical travel); user risk is the probability that a given identity/account itself is compromised (e.g., leaked credentials)"
+          "Sign-in risk is calculated at each sign-in, and user risk is calculated once a year",
+          "Sign-in risk and user risk are two names for the same score in two different reports",
+          "Sign-in risk applies only to guest users, and user risk applies only to members",
+          "Sign-in risk is about one authentication attempt, and user risk is about the account"
         ],
         "correct": 3,
         "explain": "Sign-in risk is tied to an individual authentication event (anonymous IP, atypical travel, etc.), while user risk reflects the probability that the identity/account itself has been compromised (e.g., leaked credentials)."
@@ -5130,8 +5130,8 @@ const EXAMS = {
         "options": [
           "Microsoft Entra Domain Services",
           "Terms of use policies",
-          "Risk-based Conditional Access policies integrated with Microsoft Entra ID Protection",
-          "Self-service password reset only"
+          "Risk-based Conditional Access policies",
+          "Custom banned password lists"
         ],
         "correct": 2,
         "explain": "Risk-based Conditional Access policies enabled through Identity Protection can require access controls like MFA or secure password reset based on detected risk; successful completion automatically remediates the risk."
@@ -5262,10 +5262,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "How does network segmentation using Azure virtual networks support the Zero Trust 'assume breach' principle?",
         "options": [
-          "It removes the need for encryption between subnets",
-          "It contains the impact of a compromised segment and helps prevent lateral movement to the rest of the network",
-          "It guarantees resources can never be compromised",
-          "It eliminates the need for network security groups"
+          "It makes encryption between subnets and virtual networks unnecessary",
+          "It contains a breach in one segment and makes lateral movement harder",
+          "It makes sure that attackers can't compromise any resource in the network",
+          "It replaces network security groups as the way to filter traffic"
         ],
         "correct": 1,
         "explain": "Segmenting workloads into separate network boundaries lets you contain an attacker within one segment and prevent an attack from spreading laterally through the rest of the network, directly supporting the 'assume breach' Zero Trust principle."
@@ -5301,10 +5301,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Can the default inbound and outbound rules that Azure automatically creates in every NSG be removed?",
         "options": [
-          "Yes, they can be freely deleted at any time",
-          "Yes, but only by a Global Administrator",
-          "No, and there is no way to change their effective behavior, because any new rules are evaluated after them",
-          "No, but they can be overridden by creating new rules with a higher priority (lower priority number)"
+          "Yes, anyone with write access to the NSG can delete them",
+          "Yes, but only a Global Administrator can delete them",
+          "No, and new rules can't change the effect that they have",
+          "No, but new rules with a higher priority can override them"
         ],
         "correct": 3,
         "explain": "The default rules (such as AllowVNetInBound, AllowAzureLoadBalancerInBound, and DenyAllInBound) can't be removed, but you can override their effect by creating new rules with higher priority (a lower priority number), which get evaluated first."
@@ -5314,10 +5314,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "What is the key difference between network security groups (NSGs) and Azure Firewall?",
         "options": [
-          "Azure Firewall replaces the need for NSGs entirely",
-          "NSGs provide distributed traffic filtering within virtual networks in a subscription, while Azure Firewall is a centralized, stateful firewall-as-a-service across subscriptions and virtual networks",
-          "NSGs can only filter outbound traffic while Azure Firewall only filters inbound traffic",
-          "NSGs operate at layer 7 while Azure Firewall only operates at layer 3"
+          "NSGs are an older service, and Azure Firewall replaces them completely in new networks",
+          "NSGs filter traffic at subnets and network interfaces, and Azure Firewall is a central service",
+          "NSGs filter only outbound traffic, and Azure Firewall filters only traffic from the internet",
+          "NSGs filter application-layer traffic, and Azure Firewall works only at the network layer"
         ],
         "correct": 1,
         "explain": "NSGs provide distributed, subnet/NIC-level traffic filtering within virtual networks in each subscription. Azure Firewall is a centralized, stateful, network firewall-as-a-service providing network and application-level protection across different subscriptions and virtual networks. Together they provide defense-in-depth."
@@ -5327,10 +5327,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What problem does Azure Bastion primarily solve?",
         "options": [
-          "It filters traffic based on OWASP rules",
-          "It provides secure RDP/SSH access to VMs through the Azure portal without exposing public IP addresses or RDP/SSH ports to the internet",
-          "It manages TLS/SSL certificates for web apps",
-          "It encrypts data at rest in Azure Storage"
+          "It filters web traffic to apps by using rules against common attacks such as SQL injection",
+          "It gives RDP and SSH access to VMs without exposing them through public IP addresses",
+          "It stores and renews the TLS certificates that web apps use for encrypted connections",
+          "It encrypts the disks of VMs with keys that the customer manages in a key vault"
         ],
         "correct": 1,
         "explain": "Azure Bastion lets you connect to VMs via RDP/SSH directly through the Azure portal over TLS, without needing a public IP on the VM or exposing RDP/SSH ports to the internet, reducing the attack surface from port scanning."
@@ -5415,25 +5415,25 @@ const EXAMS = {
       {
         "domain": "Describe the capabilities of Microsoft security solutions",
         "difficulty": "medium",
-        "q": "What does 'shift-left security' mean in the context of Defender for DevOps?",
+        "q": "What does shift-left security mean in the context of DevOps security in Microsoft Defender for Cloud?",
         "options": [
-          "Disabling security scans in production environments",
-          "Moving all security responsibility to the operations team after deployment, so developers no longer have to think about it",
-          "Shifting monitoring from cloud to on-premises tools",
-          "Moving security checks earlier in the development lifecycle so issues are caught while code is still being written"
+          "Turning off security scans in production so that they run only during development",
+          "Moving all security work to the operations team, after the code has been deployed",
+          "Moving security monitoring from cloud services back to tools that run on-premises",
+          "Moving security checks earlier in development, while the code is being written"
         ],
         "correct": 3,
-        "explain": "Shift-left security integrates security checks earlier in the software development lifecycle, using code, secrets, and open-source dependency scans, rather than discovering vulnerabilities only at the point of deployment."
+        "explain": "Shift-left security moves checks, such as scans of code, secrets, and open-source dependencies, to an earlier point in development. Teams then find problems before deployment, when they're easier to fix."
       },
       {
         "domain": "Describe the capabilities of Microsoft security solutions",
         "difficulty": "easy",
         "q": "What is the primary purpose of Cloud Security Posture Management (CSPM) in Defender for Cloud?",
         "options": [
-          "To provide RDP/SSH access without a public IP",
-          "To encrypt data at rest automatically",
-          "To continuously assess resources for misconfigurations and vulnerabilities and provide hardening recommendations",
-          "To block malicious IP addresses at the network layer"
+          "To give administrators RDP and SSH access without a public IP address",
+          "To encrypt the data in storage accounts and databases automatically",
+          "To assess resources for misconfigurations and recommend how to harden them",
+          "To block traffic from known malicious IP addresses at the network edge"
         ],
         "correct": 2,
         "explain": "CSPM continuously assesses systems for misconfigurations and vulnerabilities, a leading cause of cloud security incidents, alerting staff and aggregating findings into a secure score with hardening recommendations."
@@ -5469,10 +5469,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the Microsoft cloud security benchmark (MCSB)?",
         "options": [
-          "A tool for encrypting Key Vault secrets",
-          "The default, built-in security initiative automatically assigned when Defender for Cloud is enabled, built on CIS and NIST controls",
-          "A Defender plan for protecting Kubernetes clusters",
-          "A paid third-party audit service"
+          "A tool that encrypts and rotates the secrets stored in Azure Key Vault",
+          "A built-in set of controls that Defender for Cloud assesses by default",
+          "A Defender plan that protects Kubernetes clusters and container images",
+          "A paid audit service in which an external firm reviews your environment"
         ],
         "correct": 1,
         "explain": "The MCSB is a Microsoft-authored, built-in security initiative automatically assigned when you enable Defender for Cloud. It builds on Center for Internet Security (CIS) and NIST controls, with cloud-centric guidance, and maps to frameworks like PCI DSS."
@@ -5495,18 +5495,18 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What does Microsoft Defender for Cloud's secure score represent?",
         "options": [
-          "The number of active DDoS attacks",
-          "The number of virtual machines protected",
-          "The cost of your Azure subscription",
-          "An aggregated score reflecting overall security posture based on assessed findings, where a higher score means lower identified risk"
+          "How many attacks were blocked, with a higher score meaning more attacks",
+          "How many virtual machines have protection, as a share of all machines",
+          "How much the Defender plans cost, as a share of the Azure budget",
+          "How good the security posture is, with a higher score meaning lower risk"
         ],
         "correct": 3,
-        "explain": "Secure score aggregates all of Defender for Cloud's security findings into a single score. The higher the score, the lower your identified risk level; it's generated by assessing compliance against the Microsoft cloud security benchmark by default."
+        "explain": "Secure score combines security findings into one number, and a higher score means lower identified risk. The Defender portal has a risk-based Cloud Secure Score, and the Azure portal has the classic score, so the two values can differ."
       },
       {
         "domain": "Describe the capabilities of Microsoft security solutions",
         "difficulty": "medium",
-        "q": "Which advanced Defender CSPM feature uses AI to model how an attacker could chain together multiple vulnerabilities to reach a high-value resource?",
+        "q": "Which Defender CSPM feature shows how an attacker could move from an exposed entry point through several weaknesses to a high-value resource?",
         "options": [
           "Attack path analysis",
           "Cloud security explorer",
@@ -5514,7 +5514,7 @@ const EXAMS = {
           "Regulatory compliance dashboard"
         ],
         "correct": 0,
-        "explain": "Attack path analysis is an AI-powered feature in the advanced Defender CSPM plan that models potential attack paths through your environment, helping teams prioritize risks that could lead to significant damage if exploited."
+        "explain": "Attack path analysis uses the cloud security graph to find entry points that can be exploited from outside and the steps an attacker could take from there. It helps teams fix the risks that could do the most damage first."
       },
       {
         "domain": "Describe the capabilities of Microsoft security solutions",
@@ -5554,9 +5554,9 @@ const EXAMS = {
         "q": "Which capability automatically discovers datastores containing sensitive information and assesses their security posture to reduce the risk of data exposure?",
         "options": [
           "Data security posture management (DSPM)",
-          "Azure Firewall Manager",
-          "Automation rules",
-          "DevOps security overview"
+          "Cloud workload protection for servers",
+          "Azure Firewall Manager policies",
+          "Microsoft Sentinel automation rules"
         ],
         "correct": 0,
         "explain": "Data security posture management (DSPM) automatically discovers datastores containing sensitive data, such as personal or financial records, and surfaces targeted recommendations to reduce exposure risk. It's available with Defender CSPM or Defender for Storage."
@@ -5618,10 +5618,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which technique do modern SIEM/SOAR platforms use to reduce 'alert fatigue' among security analysts?",
         "options": [
-          "Requiring manual log review for every event",
-          "Grouping related alerts from multiple sources into a single, enriched incident with a severity score",
-          "Disabling alerting entirely during business hours",
-          "Sending every individual alert directly to end users so they can review and close each one on their own"
+          "Having analysts read the raw logs of every event each day",
+          "Grouping related alerts into one incident with a severity score",
+          "Turning off alerts outside the team's business hours",
+          "Sending each alert to the affected user to review and close"
         ],
         "correct": 1,
         "explain": "Modern SIEM/SOAR platforms address alert fatigue through incident grouping (correlating related alerts into one case), severity scoring, and automatic enrichment with context, so analysts review fewer, higher-quality incidents instead of a flood of individual alerts."
@@ -5657,10 +5657,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Microsoft Sentinel stores security data across which two complementary tiers?",
         "options": [
-          "The Azure tier and the on-premises tier",
-          "The analytics tier (for real-time alerting and hunting) and the data lake tier (for cost-effective long-term storage)",
-          "The free tier and the premium tier",
-          "A hot tier and a cold tier"
+          "A cloud tier for logs from Azure and an on-premises tier for logs from local servers",
+          "An analytics tier for real-time detection and a data lake tier for long-term storage",
+          "A raw tier for incoming logs and an encrypted tier for logs with personal data",
+          "A primary tier for open incidents and a backup tier in another Azure region"
         ],
         "correct": 1,
         "explain": "The analytics tier is a Log Analytics workspace supporting real-time alerting, hunting, and incident management. The data lake tier is a cost-effective, long-term storage layer, mirrored from the analytics tier, retaining data for up to 12 years."
@@ -5668,25 +5668,25 @@ const EXAMS = {
       {
         "domain": "Describe the capabilities of Microsoft security solutions",
         "difficulty": "medium",
-        "q": "What does Microsoft Sentinel's 'Fusion' correlation engine do?",
+        "q": "A company has onboarded Microsoft Sentinel to the Microsoft Defender portal. What does the Defender XDR correlation engine do there?",
         "options": [
-          "It encrypts data ingested into Sentinel",
-          "It automatically links low-severity signals from multiple sources into high-confidence incidents, helping surface multistage attacks",
-          "It calculates data ingestion billing costs",
-          "It manages certificate rotation for connected data sources"
+          "It encrypts the logs that Sentinel receives from connected data sources",
+          "It combines related alerts into incidents, which helps reveal multistage attacks",
+          "It calculates the cost of the data that Sentinel receives from each source",
+          "It renews the certificates that connected data sources use to send logs"
         ],
         "correct": 1,
-        "explain": "Fusion is a correlation engine that automatically links low-severity signals from multiple sources into high-confidence, actionable incidents, helping surface advanced multistage attacks that individual detection rules might miss on their own."
+        "explain": "The engine correlates alerts from different sources and groups them into incidents, so analysts can see a whole attack. In workspaces that are onboarded to the Defender portal, it takes the place of Sentinel's Fusion engine."
       },
       {
         "domain": "Describe the capabilities of Microsoft security solutions",
         "difficulty": "medium",
         "q": "Why does Microsoft Sentinel map detection coverage to the MITRE ATT&CK framework?",
         "options": [
-          "To determine Key Vault access policies",
-          "To let teams visualize which attacker tactics and techniques their current rules cover, and identify gaps in defenses",
-          "To calculate the secure score",
-          "To automatically generate playbooks"
+          "To decide which users and apps can read the secrets in a key vault",
+          "To show which attacker techniques the rules cover and where gaps are",
+          "To calculate the secure score of the subscriptions that send logs",
+          "To generate the playbooks that respond to each type of incident"
         ],
         "correct": 1,
         "explain": "Mapping detection coverage to the MITRE ATT&CK framework, a global knowledge base of adversary tactics and techniques, lets security teams visualize which attack techniques current analytics rules cover and identify coverage gaps."
@@ -5696,10 +5696,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In Microsoft Sentinel, what is the distinction between an analytics rule and an automation rule?",
         "options": [
-          "An analytics rule detects threats and generates alerts/incidents; an automation rule defines conditions and actions, such as triggering a playbook, for how detected incidents are handled",
-          "Analytics rules are for AWS environments only; automation rules are for Azure only",
-          "There is no distinction; they're the same feature",
-          "An automation rule detects threats while an analytics rule only stores data"
+          "An analytics rule detects threats, and an automation rule handles the incidents",
+          "An analytics rule is for data from AWS, and an automation rule is for Azure data",
+          "An analytics rule is the older name for what's now called an automation rule",
+          "An analytics rule stores data, and an automation rule detects threats in it"
         ],
         "correct": 0,
         "explain": "Analytics rules query data to detect threats and generate alerts, which are grouped into incidents. Automation rules centrally define conditions, like severity or source, and actions, such as assignment or triggering a playbook, for handling those incidents."
@@ -5709,10 +5709,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What distinguishes proactive threat hunting from analytics-rule-based detection in Microsoft Sentinel?",
         "options": [
-          "Threat hunting only works on-premises",
-          "Threat hunting replaces the need for incidents",
-          "Threat hunting lets a team run queries to search for suspicious activity that hasn't triggered an alert yet, rather than waiting for a rule to fire",
-          "Threat hunting is only available with Defender for Endpoint"
+          "Hunting works only with logs that come from on-premises servers",
+          "Hunting replaces incidents, so analysts don't have to manage them",
+          "Hunting looks for activity that hasn't triggered an alert yet",
+          "Hunting needs a Defender for Endpoint agent on every device"
         ],
         "correct": 2,
         "explain": "Rather than waiting for an analytics rule alert, threat hunting lets a security team run hunting queries across data to proactively search for suspicious activity that hasn't yet triggered a rule. A significant finding can be promoted into a custom analytics rule."
@@ -5734,17 +5734,17 @@ const EXAMS = {
           1,
           2
         ],
-        "explain": "Microsoft Sentinel's detection spans rule-based detection (matching patterns against templates from the Content hub), AI/machine learning detection (behavioral baselines and the Fusion correlation engine), and threat intelligence matching against known malicious indicators."
+        "explain": "Sentinel detects threats with rules that look for known patterns, with machine learning that compares activity to a baseline, and by matching logs against known malicious IP addresses, domains, and URLs. Exporting logs by hand and device fingerprinting aren't detection approaches."
       },
       {
         "domain": "Describe the capabilities of Microsoft security solutions",
         "difficulty": "medium",
         "q": "What is the main benefit of combining SIEM and SOAR capabilities, as opposed to using SIEM alone?",
         "options": [
-          "SOAR is only used for compliance reporting, not threat response",
-          "SOAR adds automated, consistent response actions on top of the visibility SIEM provides, reducing the time between detection and containment",
-          "SIEM alone already automates response, so SOAR adds nothing",
-          "SOAR removes the need to collect log data"
+          "SOAR adds compliance reports to the threats that SIEM responds to",
+          "SOAR adds automated response to the visibility that SIEM provides",
+          "SOAR adds a second copy of the logs that SIEM collects and stores",
+          "SOAR removes the need to collect the logs that SIEM depends on"
         ],
         "correct": 1,
         "explain": "SIEM provides visibility by collecting, correlating, and surfacing threats. SOAR adds automated, consistent response, reducing the time between detecting a threat and containing it; the two are designed to complement each other."
@@ -5754,10 +5754,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is Microsoft Defender XDR?",
         "options": [
-          "A single antivirus product for Windows endpoints only",
-          "A certificate management service",
-          "A unified pre- and post-breach enterprise defense suite that coordinates detection, prevention, investigation, and response across endpoints, identities, email, and applications",
-          "A network firewall appliance"
+          "An antivirus product that scans files on Windows endpoints and removes malware",
+          "A service that issues, stores, and renews certificates for servers and apps",
+          "A suite for detection and response across endpoints, identities, email, and apps",
+          "A network firewall appliance that filters traffic between on-premises sites and Azure"
         ],
         "correct": 2,
         "explain": "Microsoft Defender XDR (Extended Detection and Response) is a unified suite that natively coordinates detection, prevention, investigation, and response across endpoints, identities, email, and applications, correlating signals into a single view of an attack."
@@ -5779,17 +5779,17 @@ const EXAMS = {
           3,
           4
         ],
-        "explain": "Defender for Endpoint, Defender for Identity, and Defender for Cloud Apps are all part of the Defender XDR suite, alongside Defender for Office 365, Defender Vulnerability Management, Microsoft Entra ID Protection, and Defender Threat Intelligence. Azure DDoS Protection and Azure Bastion are core infrastructure security services, not part of Defender XDR."
+        "explain": "Defender for Endpoint, Defender for Identity, and Defender for Cloud Apps belong to Defender XDR, and so do Defender for Office 365 and Defender Vulnerability Management. Azure DDoS Protection and Azure Bastion are Azure network security services."
       },
       {
         "domain": "Describe the capabilities of Microsoft security solutions",
         "difficulty": "medium",
         "q": "What does Microsoft Defender XDR's 'automatic attack disruption' capability do?",
         "options": [
-          "It only takes action after a human analyst approves each step",
-          "It generates weekly compliance reports",
-          "It correlates high-fidelity signals into a high-confidence incident and automatically takes response actions, like isolating a device or disabling an account, in real time",
-          "It disables Microsoft Defender for Cloud Apps during an active attack"
+          "It suggests response actions and waits until an analyst has approved each of them",
+          "It sends a weekly report on the attacks that were found and the policies that didn't work",
+          "It contains an attack in progress, for example by isolating a device or disabling an account",
+          "It turns off Defender for Cloud Apps during an attack so that attackers lose access"
         ],
         "correct": 2,
         "explain": "Automatic attack disruption correlates signals from multiple sources into a single high-confidence incident, identifies attacker-controlled assets, and automatically takes containment actions such as isolating devices or disabling accounts, without waiting for human action."
@@ -5799,10 +5799,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What does Microsoft Defender for Office 365 primarily protect against?",
         "options": [
-          "Threats delivered through email links (URLs), attachments, and collaboration tools like Teams and SharePoint",
-          "Compromised on-premises Active Directory accounts",
-          "Misconfigured virtual networks",
-          "Malicious network traffic at layer 3/4"
+          "Threats in email links, attachments, and collaboration tools",
+          "Compromised accounts in on-premises Active Directory",
+          "Misconfigured virtual networks and storage accounts",
+          "Malicious network traffic at the transport layer"
         ],
         "correct": 0,
         "explain": "Microsoft Defender for Office 365 protects against threats like phishing and malware delivered through email links, attachments, and collaboration tools such as SharePoint, Teams, and Outlook."
@@ -5870,10 +5870,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What type of solution is Microsoft Defender for Cloud Apps at its core?",
         "options": [
-          "A cloud access security broker (CASB) that brokers real-time access between users and cloud resources",
-          "A certificate management service",
-          "An endpoint detection and response (EDR) agent",
-          "A network firewall for on-premises data centers"
+          "A cloud access security broker (CASB)",
+          "A certificate authority for cloud apps",
+          "An endpoint detection and response agent",
+          "A firewall for on-premises networks"
         ],
         "correct": 0,
         "explain": "Defender for Cloud Apps delivers fundamental CASB functionality, acting as a gatekeeper to broker real-time access between enterprise users and the cloud resources they use, alongside SSPM, advanced threat protection, and app-to-app protection."
@@ -5935,10 +5935,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Microsoft Defender Vulnerability Management reduces cybersecurity risk through which three core capabilities?",
         "options": [
-          "SIEM, SOAR, and XDR",
-          "Encryption, tokenization, and masking",
-          "Firewall rules, NSGs, and Bastion access",
-          "Continuous asset discovery and monitoring, risk-based intelligent prioritization, and remediation and tracking"
+          "Log collection, incident correlation, and automated playbooks",
+          "Data encryption, tokenization, and dynamic data masking",
+          "Firewall rules, network segmentation, and secure remote access",
+          "Continuous discovery, risk-based prioritization, and remediation"
         ],
         "correct": 3,
         "explain": "Defender Vulnerability Management's three core capabilities are continuous asset discovery and monitoring, risk-based intelligent prioritization using threat intelligence and breach likelihood, and remediation and tracking with built-in workflows."
@@ -5948,10 +5948,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What does Defender Vulnerability Management's risk-based prioritization use to determine which vulnerabilities to address first?",
         "options": [
-          "Alphabetical order of the CVE ID",
-          "Random sampling of devices",
-          "Only the age of the vulnerability",
-          "Microsoft's threat intelligence, breach likelihood predictions, business context, and device assessments"
+          "The alphabetical order of the CVE IDs and the vendor names",
+          "The number of devices, picked at random from each department",
+          "The age of the vulnerability and the date of the last scan",
+          "Threat intelligence, likelihood of a breach, and business context"
         ],
         "correct": 3,
         "explain": "Risk-based intelligent prioritization uses Microsoft's threat intelligence, breach likelihood predictions, business context, and device assessments to focus on vulnerabilities currently exploited in the wild and those affecting high-value or actively breached assets."
@@ -5959,25 +5959,25 @@ const EXAMS = {
       {
         "domain": "Describe the capabilities of Microsoft security solutions",
         "difficulty": "easy",
-        "q": "What is the primary purpose of Microsoft Defender Threat Intelligence (Defender TI)?",
+        "q": "What is the primary purpose of threat intelligence in the Microsoft Defender portal?",
         "options": [
-          "To filter layer 7 web traffic",
-          "To aggregate and enrich threat information, such as DNS records, WHOIS data, and malware indicators, into a single interface for triage, incident response, and threat hunting",
-          "To provide RDP/SSH access to virtual machines",
-          "To manage Key Vault certificates"
+          "To filter web traffic to the organization's apps and block common attacks",
+          "To help analysts understand emerging threats and investigate the attackers",
+          "To give administrators remote access to virtual machines without public IPs",
+          "To store and rotate the keys and certificates that applications use"
         ],
         "correct": 1,
-        "explain": "Defender TI aggregates and enriches critical, often disconnected data sources, such as DNS records, WHOIS information, and malware databases, into a single unified interface, helping analysts triage, investigate, hunt, and assess vulnerabilities faster."
+        "explain": "Threat intelligence in the Defender portal combines Microsoft's threat research with security data from your own organization. Analysts use it to learn about threats, investigate attackers and their infrastructure, and support hunting and incident response."
       },
       {
         "domain": "Describe the capabilities of Microsoft security solutions",
         "difficulty": "easy",
-        "q": "Which of the following roles could allow a user to access the Microsoft Defender portal?",
+        "q": "Which of the following is enough for a user to open the Microsoft Defender portal?",
         "options": [
-          "Only the Global Administrator role",
-          "Global Reader or Security Reader in Microsoft Entra ID",
-          "Any user with a Microsoft 365 consumer account",
-          "Any user on the same virtual network as the tenant's resources"
+          "Nothing less than the Global Administrator role",
+          "The Security Reader role in Microsoft Entra ID",
+          "Any Microsoft 365 consumer account",
+          "Any account on the tenant's virtual network"
         ],
         "correct": 1,
         "explain": "To access the Microsoft Defender portal, a user must be assigned an appropriate role such as Global Reader or Administrator, Security Reader or Administrator, or Security Operator in Microsoft Entra ID."
@@ -5987,10 +5987,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In the Microsoft Defender portal, what does an 'incident' represent?",
         "options": [
-          "A scheduled maintenance window",
-          "A billing statement for security services",
-          "A collection of related alerts, assets, investigations, and evidence that gives a comprehensive view of an entire attack",
-          "A single isolated alert with no other context"
+          "A planned maintenance window for one of the security services",
+          "A monthly statement of what the security services have cost",
+          "A group of related alerts and evidence that describes an attack",
+          "A single alert that hasn't been linked to any other activity"
         ],
         "correct": 2,
         "explain": "An incident is a collection of related alerts, assets, automated investigations, and evidence, acting as a case file the SOC uses to investigate an attack and manage, implement, and document its response, combining incidents from Defender XDR, Sentinel, and other solutions."
@@ -6095,10 +6095,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In Microsoft Purview Compliance Manager, what is a 'control'?",
         "options": [
-          "An automated script that remediates DLP policy violations",
-          "A requirement of a regulation, standard, or policy that defines how to assess and manage configuration, process, and responsibility for meeting it",
-          "A dashboard widget that displays the compliance score trend over time",
-          "A grouping of multiple assessments into a single regulatory template"
+          "A script that automatically fixes violations of data loss prevention policies",
+          "A requirement of a regulation or standard that defines how to assess and meet it",
+          "A dashboard tile that shows how the compliance score changes over time",
+          "A group of several assessments that belong to the same regulatory template"
         ],
         "correct": 1,
         "explain": "A control is a requirement of a regulation, standard, or policy, defining how to assess and manage system configuration, organizational process, and the people responsible for meeting that requirement. An assessment, by contrast, is a grouping of controls from a specific regulation, standard, or policy."
@@ -6150,10 +6150,10 @@ const EXAMS = {
           "Data risk graph",
           "Activity explorer",
           "Compliance Manager",
-          "Content explorer"
+          "Data explorer"
         ],
         "correct": 3,
-        "explain": "Content explorer provides a snapshot of items with a sensitivity label, retention label, or SIT classification, and lets admins with the right role permissions drill down into the scanned source content. Activity explorer instead shows what actions users are taking on labeled content, such as label changes or downgrades, not the content itself."
+        "explain": "Data explorer shows the items that have a sensitivity label, a retention label, or a sensitive information type, and people with the right role can open the content. Activity explorer shows what users do with labeled content, such as changing a label. You may also see data explorer called content explorer."
       },
       {
         "domain": "Describe the capabilities of Microsoft compliance solutions",
@@ -6186,10 +6186,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A sensitivity label is created with the 'Groups & sites' scope and applied to a Microsoft 365 group. What is the effect on the documents stored within that group?",
         "options": [
-          "The label is ignored because 'Groups & sites' labels cannot be applied to Microsoft 365 groups",
-          "The label encrypts every document inside the group using the group owner's key",
-          "The label controls access to the container itself, but documents inside are not automatically labeled",
-          "All individual documents in the group are automatically labeled with the same sensitivity label as the group"
+          "Nothing happens, because this type of label can't be applied to groups",
+          "Every document in the group is encrypted with a key that the owner holds",
+          "Access to the group is controlled, but documents don't get the label",
+          "Every document in the group automatically gets the same sensitivity label"
         ],
         "correct": 2,
         "explain": "Labels with the 'Groups & sites' scope protect content by controlling access to the container — Teams, Microsoft 365 groups, SharePoint sites, Viva Engage communities, or Loop workspaces — where documents are stored. This configuration doesn't result in the individual documents being automatically labeled."
@@ -6296,7 +6296,7 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Adaptive protection in Microsoft Purview dynamically applies controls from which three areas based on a user's insider risk level? (Select three.)",
         "options": [
-          "Microsoft Purview eDiscovery (Premium)",
+          "Microsoft Purview eDiscovery",
           "Microsoft Purview Data Loss Prevention (DLP)",
           "Microsoft Purview Data Lifecycle Management",
           "Microsoft Entra Conditional Access"
@@ -6306,7 +6306,7 @@ const EXAMS = {
           2,
           3
         ],
-        "explain": "Adaptive protection proactively and dynamically applies protection controls from Microsoft Purview DLP, Microsoft Purview Data Lifecycle Management, and Microsoft Entra Conditional Access based on a user's calculated insider risk level. eDiscovery (Premium) is a separate solution that insider risk cases can be escalated to, but it isn't one of the three adaptive protection control surfaces."
+        "explain": "Adaptive protection applies controls from Data Loss Prevention, Data Lifecycle Management, and Conditional Access, based on a user's insider risk level. You can escalate an insider risk case to eDiscovery, but adaptive protection doesn't control it."
       },
       {
         "domain": "Describe the capabilities of Microsoft compliance solutions",
@@ -6351,7 +6351,7 @@ const EXAMS = {
       {
         "domain": "Describe the capabilities of Microsoft compliance solutions",
         "difficulty": "medium",
-        "q": "Which of the following is a Microsoft Purview eDiscovery (Premium) feature, and not part of the base (non-premium) eDiscovery capabilities?",
+        "q": "Which of the following needs the premium eDiscovery features in Microsoft Purview, and isn't included in the standard eDiscovery features?",
         "options": [
           "Placing a hold on content locations to preserve data",
           "Searching content stored in Exchange, SharePoint, and OneDrive for items relevant to a legal case",
@@ -6359,7 +6359,7 @@ const EXAMS = {
           "Review sets that support tagging, filtering, and predictive coding of collected content"
         ],
         "correct": 3,
-        "explain": "Review sets — secure Azure Storage locations where collected items are copied for tagging, filtering, analysis, and predictive coding — are a premium eDiscovery feature, along with OCR, conversation threading, and decryption. Searching content, placing holds, and exporting results are described as base eDiscovery capabilities."
+        "explain": "Review sets are a premium feature, and so are optical character recognition, conversation threading, and decryption. Searching content, placing holds, and exporting results are included in the standard features."
       },
       {
         "domain": "Describe the capabilities of Microsoft compliance solutions",
@@ -6392,10 +6392,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What is a key difference between retention policies and retention labels in Microsoft Purview Data Lifecycle Management?",
         "options": [
-          "Retention labels can only be applied by end users, while retention policies can only be applied by administrators to Microsoft 365 locations",
-          "Retention labels expire after 180 days, while retention policies never expire",
-          "Retention policies only support deletion, while retention labels only support retention",
-          "Retention policies apply the same settings at a site or mailbox level, while retention labels apply settings at an individual item level"
+          "Policies are applied by administrators, and labels can be applied only by users",
+          "Policies never expire, and labels stop working after a fixed period of 180 days",
+          "Policies can only delete content, and labels can only retain content",
+          "Policies apply to whole sites or mailboxes, and labels apply to individual items"
         ],
         "correct": 3,
         "explain": "Retention policies assign the same retention settings to content at a site or mailbox level and can apply to multiple locations at once. Retention labels assign settings at the level of an individual item, such as a document, folder, or email, and an item can have only one retention label at a time."
@@ -6431,10 +6431,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What distinguishes an item labeled as a 'record' in Microsoft Purview Records Management from an item with an ordinary retention label?",
         "options": [
-          "Records are never subject to any retention period and are kept forever automatically, with no disposition review or proof of disposition at the end",
-          "Records are only used for content stored in Exchange mailboxes",
-          "Records have specific restrictions on allowed actions, have their activities logged, and provide proof of disposition at the end of retention",
-          "Records can be freely edited by any user regardless of permissions"
+          "Records are kept forever, without a retention period or a disposition review",
+          "Records can be used only for email messages that are stored in Exchange",
+          "Records restrict certain actions, log activity, and give proof of disposition",
+          "Records can be edited freely by any user, whatever permissions they have"
         ],
         "correct": 2,
         "explain": "When content is labeled as a record, restrictions are put in place to block certain activities, activities are logged, and proof of disposition is kept at the end of the retention period, providing extra control for high-value legal, regulatory, or business-critical items beyond standard retention labeling."
@@ -82234,10 +82234,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "An organization is planning a global town hall and expects up to 50,000 view-only attendees. The default town hall capacity will not be sufficient. What should the engineer recommend?",
         "options": [
-          "Assign additional Teams Phone licenses",
-          "Purchase the Attendee Capacity Pack add-on license",
+          "Assign extra Teams Phone licenses",
+          "Buy an Attendee Capacity Pack",
           "Switch the event to a webinar",
-          "Enable breakout rooms"
+          "Turn on breakout rooms"
         ],
         "correct": 1,
         "explain": "Town halls support up to 10,000 view-only attendees by default; with an Attendee Capacity Pack add-on license, organizers can scale events up to 100,000 attendees."
@@ -82329,13 +82329,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "How far back can historical metrics for call queues and auto attendants be viewed in the Queues app?",
         "options": [
-          "Past 27 days",
+          "Past 45 days",
           "Past 12 months",
           "Past 90 days",
           "Past 7 days"
         ],
         "correct": 0,
-        "explain": "The Queues app provides historical reporting for call queues, auto attendants, and agent queue actions for up to the past 27 days."
+        "explain": "The Queues app shows historical metrics for call queues, auto attendants, and agent queue actions for up to the past 45 days."
       },
       {
         "domain": "Plan and design collaboration communications systems",
@@ -82368,10 +82368,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "If an organization's policy requires Teams traffic to pass through a proxy, which configuration does Microsoft strongly recommend?",
         "options": [
-          "Disabling UDP traffic entirely",
+          "Internal DNS resolution and UDP traffic through the proxy",
           "External DNS resolution and direct UDP-based routing",
           "Internal DNS resolution and TCP-only routing",
-          "Routing all media through the proxy's TLS termination"
+          "External DNS resolution and TCP traffic through the proxy"
         ],
         "correct": 1,
         "explain": "If a proxy must be used, Microsoft recommends using external DNS resolution, direct UDP-based routing, and allowing UDP traffic."
@@ -82570,41 +82570,41 @@ const EXAMS = {
       {
         "domain": "Plan and design collaboration communications systems",
         "difficulty": "medium",
-        "q": "Which resolution is supported on Microsoft Teams Rooms for Android but not on Teams Rooms for Windows?",
+        "q": "Which of these does Microsoft Teams Rooms on Windows support, but Teams Rooms on Android doesn't?",
         "options": [
-          "1280x720 (16:9)",
-          "3840x2160 (16:9)",
-          "1920x1080 (16:9)",
-          "2560x1080 (21:9)"
+          "Locking a meeting",
+          "A 21:9 front-of-room display",
+          "Live closed captions",
+          "A 16:9 front-of-room display"
         ],
         "correct": 1,
-        "explain": "3840x2160 (16:9) resolution is available on Teams Rooms for Android but not on Teams Rooms for Windows, while 2560x1080 (21:9) is available on Windows but not Android."
+        "explain": "Only Teams Rooms on Windows supports 21:9 front-of-room displays, and only with a single display. Both platforms support 16:9 displays, live captions, and meeting lock."
       },
       {
         "domain": "Plan and design collaboration communications systems",
         "difficulty": "medium",
-        "q": "Which video interop platform is supported for Direct Guest Join on Microsoft Teams Rooms for Windows but not on Teams Rooms for Android?",
+        "q": "Which third-party meeting service can Microsoft Teams Rooms join only through cross-platform SIP join, and not through Direct Guest Join?",
         "options": [
           "Zoom",
+          "GoToMeeting",
           "Google Meet",
-          "GoTo Meeting",
           "Cisco Webex"
         ],
         "correct": 1,
-        "explain": "Direct Guest Join on Teams Rooms for Windows supports Zoom, Cisco Webex, and Google Meet, while Teams Rooms for Android supports only Zoom and Cisco Webex."
+        "explain": "Direct Guest Join works with Cisco Webex, Zoom, and Google Meet. GoToMeeting needs cross-platform SIP join, which also requires a paid SIP dialing plan."
       },
       {
         "domain": "Plan and design collaboration communications systems",
         "difficulty": "easy",
-        "q": "Which device management platform is used to manage Microsoft Teams Rooms for Android devices, as opposed to Microsoft Intune used for Windows-based rooms?",
+        "q": "Which enrollment method does Microsoft Intune use to manage Teams Android devices, such as Teams Rooms on Android?",
         "options": [
-          "Microsoft Entra Conditional Access",
-          "Google Workspace Admin",
-          "Microsoft Endpoint Configuration Manager",
-          "Android Open Source Project (AOSP) device management"
+          "Android Enterprise work profile on personal devices",
+          "Google Workspace endpoint management for Android",
+          "Co-management with Microsoft Configuration Manager",
+          "Android Open Source Project (AOSP) management"
         ],
         "correct": 3,
-        "explain": "Teams Rooms for Windows are managed via Microsoft Intune, while Teams Rooms for Android are managed via Android Open Source Project (AOSP) device management."
+        "explain": "Intune enrolls Teams Android devices with AOSP Device Management, which replaced the older Device Administrator method. Teams Rooms on Windows can also be managed in Intune, but as Windows devices."
       },
       {
         "domain": "Plan and design collaboration communications systems",
@@ -82680,9 +82680,9 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "An admin wants to implement Quality of Service (QoS) for Teams meetings by using DSCP markings on specific media ports. In the meeting settings, which network port configuration must they choose?",
         "options": [
-          "Specify port ranges for audio, video, and screen sharing",
-          "Disable port-based traffic entirely",
-          "Use a single shared port for all media types",
+          "Specify port ranges for each media type",
+          "Use only ports below 1024 for all media",
+          "Use one shared port for all media types",
           "Automatically use any available ports"
         ],
         "correct": 0,
@@ -82699,7 +82699,7 @@ const EXAMS = {
           "Tenant-wide only"
         ],
         "correct": 2,
-        "explain": "Per-organizer policy settings, such as 'Automatically admit people,' apply to the meeting organizer and are inherited by all participants in that meeting."
+        "explain": "With a per-organizer setting, such as Who can bypass the lobby, every participant gets the organizer's policy in that meeting."
       },
       {
         "domain": "Configure and manage Teams meetings, webinars, and town halls",
@@ -82720,8 +82720,8 @@ const EXAMS = {
         "q": "At Contoso, Debbie's meeting policy disables cloud recording, while Linda's meeting policy enables it. Debbie organizes a Teams meeting and invites Linda as a participant. Can Linda record this meeting?",
         "options": [
           "Yes, because Linda's own policy allows recording",
-          "No, because only meeting organizers can ever record meetings",
-          "No, because cloud recording is per-organizer and per-user, and the most restrictive policy applies",
+          "No, because only the organizer can ever record",
+          "No, because both of their policies have to allow it",
           "Yes, but only if Linda is made a co-organizer"
         ],
         "correct": 2,
@@ -82886,33 +82886,33 @@ const EXAMS = {
       {
         "domain": "Configure and manage Teams meetings, webinars, and town halls",
         "difficulty": "medium",
-        "q": "A company migrating from Teams live events wants to compare town hall broadcast capacities. What is the maximum broadcast capacity for a standard (non-Premium) Teams town hall, compared to a Premium town hall?",
+        "q": "Without an Attendee Capacity Pack, how many people can attend a Teams event that's view-only apart from Q&A?",
         "options": [
-          "20k vs 50k",
-          "10k vs 20k",
-          "5k vs 10k",
-          "50k vs 100k"
+          "3,000",
+          "10,000",
+          "1,000",
+          "100,000"
         ],
         "correct": 1,
-        "explain": "A standard town hall supports a broadcast capacity of 10k, while a Premium town hall supports 20k; both support up to a 30-hour event duration."
+        "explain": "A view-only event with Q&A can have up to 10,000 attendees. With an Attendee Capacity Pack, organizers can go up to 100,000."
       },
       {
         "domain": "Configure and manage Teams meetings, webinars, and town halls",
         "difficulty": "hard",
-        "q": "An organizer needs organizer-level real-time monitoring during a large town hall event. Which capability tier provides this feature?",
+        "q": "During a large Teams event, an organizer wants to monitor when attendees join and how good their audio and video quality is. What does the organizer need?",
         "options": [
-          "Standard town halls include this by default",
-          "Only webinars include this feature",
-          "Only Premium town halls include this feature",
-          "This feature isn't available in any Teams event type"
+          "Nothing extra, because every Teams license has this",
+          "An Attendee Capacity Pack for the expected audience",
+          "A license that includes the advanced event features",
+          "An Audio Conferencing license and a dial-in number"
         ],
         "correct": 2,
-        "explain": "Organizer-level real-time monitoring is available only with Premium town halls, not with standard town halls."
+        "explain": "Teams event insights is one of the advanced event features, which come with certain licenses, such as Microsoft 365 E3 and E5. An Attendee Capacity Pack only raises the number of attendees."
       },
       {
         "domain": "Configure and manage Teams meetings, webinars, and town halls",
         "difficulty": "medium",
-        "q": "Up to how many attendees can use the Q&A feature in a Teams webinar, in both standard and Premium webinar tiers?",
+        "q": "What's the maximum number of attendees for a Teams event in which attendees can turn on their own microphones and cameras?",
         "options": [
           "1,000 attendees",
           "500 attendees",
@@ -82920,43 +82920,43 @@ const EXAMS = {
           "10,000 attendees"
         ],
         "correct": 0,
-        "explain": "Q&A for webinars is supported for webinars with up to 1,000 attendees, in both standard and Premium webinar features."
+        "explain": "Events where attendees can use their microphone and camera support up to 1,000 attendees. Larger events limit what attendees can do, and the largest ones are view-only with Q&A."
       },
       {
         "domain": "Configure and manage Teams meetings, webinars, and town halls",
         "difficulty": "medium",
         "type": "multi",
-        "q": "Which two of the following webinar features are exclusive to Teams Premium webinars and not available in standard webinars? (Select two.)",
+        "q": "Which two features of Teams events need a license that includes the advanced event features? (Select two.)",
         "options": [
-          "Require attendees to register",
-          "Create a webinar wait list",
-          "Send reminder emails to registrants",
-          "Assign a coorganizer"
+          "Registration for an event with up to 1,000 attendees",
+          "A waitlist for registrations above the event's capacity",
+          "Custom send times for the reminder emails to registrants",
+          "Q&A in an event with up to 1,000 attendees"
         ],
         "correct": [
           1,
           2
         ],
-        "explain": "Creating a webinar wait list and sending reminder emails to registrants are Premium-only webinar features; assigning a coorganizer and requiring registration are available in both standard and Premium webinars."
+        "explain": "The waitlist and custom reminder times are advanced event features. Registration and Q&A for events with up to 1,000 attendees are foundational features, which all eligible Teams licenses include."
       },
       {
         "domain": "Configure and manage Teams meetings, webinars, and town halls",
         "difficulty": "easy",
-        "q": "Teams live events are being retired. After which date will previously scheduled live events no longer be supported at all?",
+        "q": "Microsoft retired Teams live events. What should an organizer schedule instead for a one-to-many broadcast to thousands of employees?",
         "options": [
-          "No retirement date has been set",
-          "December 2026",
-          "February 28, 2027",
-          "July 2026"
+          "A channel meeting",
+          "A Virtual Appointment",
+          "A town hall",
+          "A group call"
         ],
         "correct": 2,
-        "explain": "Teams live events retire in July 2026 with no new events schedulable after that date; events already scheduled remain supported through February 28, 2027, after which live events functionality is fully removed. Microsoft recommends upgrading to Teams town hall."
+        "explain": "Microsoft recommends moving from live events to Teams events, where organizers can use a template to schedule a town hall for a large audience."
       },
       {
         "domain": "Configure and manage Teams meetings, webinars, and town halls",
         "difficulty": "medium",
         "type": "multi",
-        "q": "In the events policy 'Who can attend webinars' setting, which two options are available to the admin? (Select two.)",
+        "q": "In a Teams events policy, which two of these options can an admin choose for 'Who can attend events up to 1k attendees'? (Select two.)",
         "options": [
           "Only Teams Premium licensed users",
           "Only people invited by name",
@@ -82967,7 +82967,7 @@ const EXAMS = {
           2,
           3
         ],
-        "explain": "The events policy 'Who can attend webinars' setting can be set to Everyone or Everyone in my organization excluding guests."
+        "explain": "The setting can be Everyone, Everyone in my organization excluding guests, or Everyone in my organization including guests. The default is Everyone."
       },
       {
         "domain": "Configure and manage Teams meetings, webinars, and town halls",
@@ -82985,15 +82985,15 @@ const EXAMS = {
       {
         "domain": "Configure and manage Teams meetings, webinars, and town halls",
         "difficulty": "medium",
-        "q": "An admin wants to modify the default settings of the built-in Virtual appointment meeting template that ships with Teams Premium. What should they do?",
+        "q": "Your organization has Teams Premium. You want a meeting template in which organizers can't change certain meeting options. What should you do?",
         "options": [
-          "Edit the settings directly on the Virtual appointment template",
-          "They cannot edit this template; they must create a custom template instead if different defaults are needed",
-          "Use PowerShell exclusively, since the admin center doesn't expose these settings",
-          "Apply a sensitivity label, which is the only way to change its defaults"
+          "Turn off meeting templates in the Global template policy",
+          "Create a custom template and lock those options",
+          "Assign a caller ID policy to the meeting organizers",
+          "Turn off SMS notifications in the appointment template"
         ],
         "correct": 1,
-        "explain": "The Virtual appointment template that comes with Teams Premium cannot be edited directly; organizations that need different defaults must create their own custom meeting template."
+        "explain": "In a custom meeting template, you can set values for meeting options and lock them, so organizers can't change them. Meeting template policies only control which templates users can see."
       },
       {
         "domain": "Configure and manage Teams Phone",
@@ -83027,7 +83027,7 @@ const EXAMS = {
         "q": "Which PowerShell cmdlet retrieves a list of validated emergency locations before assigning one to a user's phone number?",
         "options": [
           "Get-CsPhoneNumberAssignment",
-          "Get-CsOnlineLisLocation -ValidationStatus Validated",
+          "Get-CsOnlineLisLocation",
           "Get-CsTenantDialPlan",
           "Get-CsOnlineUser"
         ],
@@ -83130,10 +83130,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "An admin is troubleshooting why a user's Shared Calling policy isn't taking effect. What is the most likely cause?",
         "options": [
-          "The user's dial plan is set to Global",
+          "The user's dial plan is set to the global policy",
           "The auto attendant greeting hasn't been recorded",
-          "The user has a personal phone number assigned, which overrides the Shared Calling policy",
-          "The resource account doesn't have a phone number"
+          "The user has a personal phone number assigned",
+          "The user hasn't recorded a voicemail greeting"
         ],
         "correct": 2,
         "explain": "If a user has a dedicated phone number assigned, the Shared Calling policy has no effect and the user operates as a standard voice user instead; Shared Calling users must not have a personal number assigned."
@@ -83195,10 +83195,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A user configures a call group with 8 members and sets the ring order to 'In the order above.' What actually happens when the user receives an incoming call?",
         "options": [
-          "Only the first 2 members ring",
-          "The call goes directly to voicemail",
-          "All 8 members ring simultaneously, because groups of 6 or more always ring together",
-          "Members ring one at a time in 20-second intervals as configured"
+          "Only the first 2 members in the list ring",
+          "The call goes straight to voicemail",
+          "All 8 members ring at the same time",
+          "Members ring one at a time, for 20 seconds each"
         ],
         "correct": 2,
         "explain": "If a call group has six or more people, incoming calls ring all of them at the same time simultaneously, regardless of whether 'In the order above' (20-second interval ringing) was selected."
@@ -83221,10 +83221,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "An organization is designing a nested call flow where a parent auto attendant transfers calls to several department-specific auto attendants. Do the nested (child) auto attendants each require their own resource account?",
         "options": [
-          "Only if they are configured with Teams channel call routing",
-          "Only if compliance recording is enabled",
-          "Yes, every auto attendant always requires its own resource account",
-          "No, nested auto attendants that only receive transferred calls don't require their own resource account"
+          "Only if they route calls to a Teams channel",
+          "Only if compliance recording is turned on",
+          "Yes, every auto attendant needs its own",
+          "No, not if they only get transferred calls"
         ],
         "correct": 3,
         "explain": "A resource account is required only for an auto attendant or call queue that directly answers calls; nested auto attendants and call queues that receive transferred calls don't require their own resource account, which is the recommended approach since it reduces licensing needs."
@@ -83234,9 +83234,9 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Regardless of whether a phone number will be assigned to it, which license must every resource account used for an auto attendant or call queue be assigned?",
         "options": [
-          "Microsoft Teams Phone Resource Account license",
+          "Microsoft Teams Phone Resource Account",
           "Microsoft Teams Rooms Pro",
-          "Audio Conferencing",
+          "Microsoft Teams Audio Conferencing",
           "Microsoft Teams Phone Standard"
         ],
         "correct": 0,
@@ -83247,9 +83247,9 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A call queue has callback enabled, and its resource account is configured to redirect overflow calls to an external phone number. Beyond the Teams Phone Resource Account license, what else must be assigned to this resource account for outbound calls to succeed?",
         "options": [
-          "A funded pay-as-you-go Calling Plan license or Communications Credits",
-          "A Teams Rooms Pro license",
-          "Nothing further is required",
+          "A pay-as-you-go Calling Plan or Communications Credits",
+          "A Teams Rooms Pro license for the call queue",
+          "Nothing else, because the first license covers calls",
           "A second Teams Phone Resource Account license"
         ],
         "correct": 0,
@@ -83301,15 +83301,15 @@ const EXAMS = {
       {
         "domain": "Configure and manage Teams Phone",
         "difficulty": "medium",
-        "q": "Legacy transfer mode (conference mode off) for call queues is scheduled for removal. In which timeframe?",
+        "q": "What happens if an admin turns off conference mode for a call queue?",
         "options": [
-          "Second half of 2026",
-          "It has already been removed",
-          "First half of 2027",
-          "First half of 2026"
+          "The queue uses transfer mode, which is a legacy mode that Microsoft plans to remove",
+          "The queue stops taking calls until an admin turns conference mode on again",
+          "The queue can no longer play a greeting or hold music to the callers",
+          "The queue sends each caller to voicemail instead of to a representative"
         ],
         "correct": 0,
-        "explain": "Transfer mode (conference mode off) is in legacy mode and scheduled for removal in the second half of 2026, with a Message Center post issued at least three months before removal."
+        "explain": "Without conference mode, a call queue uses transfer mode, which is now a legacy mode. Microsoft recommends conference mode, because it connects callers faster, and will announce the removal of transfer mode in the Message center."
       },
       {
         "domain": "Configure and manage Teams Phone",
@@ -83368,10 +83368,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A call queue has a callback wait-time-in-queue threshold of 60 seconds and a call queue timeout of 120 seconds. The default queue music, which is two minutes long, is playing. What happens to callers in this configuration?",
         "options": [
-          "The call queue timeout occurs before the music finishes, so callback isn't offered",
-          "Callback is always offered after exactly 60 seconds",
-          "Callback is offered immediately when the call enters the queue",
-          "The call is transferred to voicemail after 60 seconds"
+          "The queue times out first, so callback isn't offered",
+          "Callback is offered after exactly 60 seconds",
+          "Callback is offered as soon as the call arrives",
+          "The call goes to voicemail after 60 seconds"
         ],
         "correct": 0,
         "explain": "Even though callers become eligible for callback after 60 seconds, the callback option is only offered after the hold music finishes playing; since the two-minute default music runs longer than the 120-second call queue timeout, the timeout occurs first and callback isn't offered."
@@ -83381,10 +83381,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "For an inbound call to become eligible for a call queue callback, what format must its inbound phone number be in?",
         "options": [
-          "Any internal extension format",
-          "A publicly dialable, nonpremium phone number in E.164 format",
-          "A toll-free number only",
-          "A Direct Routing number only"
+          "An internal extension that the tenant's dial plan allows",
+          "A public, nonpremium number in E.164 format",
+          "A toll-free number in the same country as the queue",
+          "A Direct Routing number that has an extension"
         ],
         "correct": 1,
         "explain": "For a call to become eligible for callback, its inbound phone number must be a publicly dialable, nonpremium phone number in E.164 format, and it must not already be presenting to an agent."
@@ -83424,10 +83424,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "In the United States and Canada, which entities can automatically provide dynamic emergency routing services for Teams Phone users?",
         "options": [
-          "Only third-party Emergency Routing Service providers",
-          "Azure Maps exclusively",
-          "Only Direct Routing SBC vendors",
-          "Microsoft Calling Plans, Operator Connect partners, and Teams Phone Mobile partners"
+          "Only third-party emergency routing service providers",
+          "Azure Maps together with the Teams admin center",
+          "Only Direct Routing with a certified SBC",
+          "Calling Plans, Operator Connect, and Teams Phone Mobile"
         ],
         "correct": 3,
         "explain": "Microsoft Calling Plans, Operator Connect partners, and Teams Phone Mobile partners provide dynamic emergency routing services for users in the United States and Canada."
@@ -83515,10 +83515,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A company wants to prevent users from placing PSTN calls, including emergency calls, from the Teams web client, since dynamic emergency calling isn't supported there. What should the admin do?",
         "options": [
-          "Disable the emergency calling policy for those users",
-          "Remove the users' Teams Phone Standard license",
-          "Assign a Teams calling policy that turns off Web PSTN calling to those users",
-          "Set the users' RegistrarPool to a different domain"
+          "Turn off the emergency calling policy for those users",
+          "Remove the Teams Phone Standard license from those users",
+          "Assign a calling policy with Web PSTN calling turned off",
+          "Move those users to a different registrar pool"
         ],
         "correct": 2,
         "explain": "Since dynamic emergency calling isn't supported on the Teams web client, Microsoft recommends creating a Teams calling policy with the Web PSTN calling setting turned off and assigning it to users of the web client, to prevent PSTN calling from that client."
@@ -83528,10 +83528,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "An admin created an emergency address in the Teams admin center over two years ago and now wants to assign it to a network identifier for dynamic location. What must the admin do?",
         "options": [
-          "Assign it directly; older addresses work without changes",
-          "Contact Microsoft support to unlock the address",
-          "Re-create the address, since emergency addresses older than a couple of years can't be assigned to network identifiers",
-          "Convert the address to a PIN-drop location manually"
+          "Assign it directly, without any changes",
+          "Ask Microsoft support to unlock the address",
+          "Re-create the address, because it's too old",
+          "Convert it manually to a PIN-drop location"
         ],
         "correct": 2,
         "explain": "Emergency addresses that are more than a couple of years old can't be assigned to network identifiers; they need to be re-created before they can be used for dynamic location assignment."
@@ -83571,14 +83571,14 @@ const EXAMS = {
         "domain": "Configure and manage Teams Phone",
         "difficulty": "hard",
         "type": "order",
-        "q": "Put the following steps for enabling a new resource account to make outbound PSTN calls (for callback or external transfer) in the correct order.",
+        "q": "You're enabling a new resource account with a Microsoft Calling Plan number to make outbound PSTN calls, for callback or external transfer. Put the steps in the correct order.",
         "items": [
-          "Create the resource account and assign the Teams Phone Resource Account license",
-          "Assign a phone number to the resource account",
-          "Assign a funded pay-as-you-go Calling Plan license or Communications Credits",
+          "Create the resource account",
+          "Assign the Teams Phone Resource Account license and a funded pay-as-you-go Calling Plan license or Communications Credits",
+          "Assign a Microsoft Calling Plan phone number to the resource account",
           "Configure the callback or external transfer feature on the call queue or auto attendant"
         ],
-        "explain": "A resource account must first be created and licensed, given a phone number, then granted an additional outbound calling license (pay-as-you-go Calling Plan or Communications Credits) before the callback or external transfer feature that depends on outbound PSTN calling is configured."
+        "explain": "Create the resource account first, and then assign its licenses and its phone number. Callback and external transfer can work after the account has a number and a way to pay for outbound calls."
       },
       {
         "domain": "Configure and manage Teams Phone",
@@ -83611,10 +83611,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which of the following best describes the vendors and devices Microsoft Teams SIP Gateway is designed to support?",
         "options": [
-          "Only DECT handsets",
+          "Only DECT handsets, from any manufacturer",
           "Any generic SIP device from any manufacturer",
-          "Only Microsoft-certified Teams IP phones",
-          "A limited set of vendors, including Cisco IP phones with multi-platform SIP firmware, Poly, Yealink, and AudioCodes"
+          "Only phones that are certified for Microsoft Teams",
+          "Certain devices from Cisco, Poly, Yealink, and AudioCodes"
         ],
         "correct": 3,
         "explain": "SIP Gateway supports a limited number of SIP devices to preserve existing investment, including Cisco IP phones with multi-platform SIP firmware and select SIP devices from vendors like Poly, Yealink, and AudioCodes; it's not a general replacement for Teams-certified IP phones."
@@ -83627,10 +83627,10 @@ const EXAMS = {
           "Microsoft Teams Phone Standard",
           "Microsoft Teams Rooms Pro",
           "Audio Conferencing",
-          "Microsoft Teams Shared Devices license"
+          "Microsoft Teams Shared Space"
         ],
         "correct": 3,
-        "explain": "SIP Gateway requires a SIP Phone user to have a Microsoft Teams Phone license; for a non-user device such as a DECT device, the device must instead have a Microsoft Teams Shared Devices license."
+        "explain": "A device that isn't tied to one user, such as a DECT handset or a common area phone, needs a Microsoft Teams Shared Space license. This license was called Microsoft Teams Shared Devices until April 2026. A SIP phone that belongs to a user needs a Teams Phone license for that user."
       },
       {
         "domain": "Configure and manage Teams Rooms and devices",
@@ -83656,25 +83656,25 @@ const EXAMS = {
           "*71*"
         ],
         "correct": 2,
-        "explain": "On a common area SIP phone, the user dials the enrollment feature code *55* followed by the verification code generated in the Teams admin center, for example *55*123456."
+        "explain": "On a common area SIP phone, the user dials *55* followed by the verification code that was generated for that device, for example *55*123456."
       },
       {
         "domain": "Configure and manage Teams Rooms and devices",
         "difficulty": "medium",
-        "q": "Beyond providing a device inventory and the ability to remotely restart devices, how much device management capability does the Teams admin center provide for SIP Gateway devices?",
+        "q": "Microsoft moved the management of SIP Gateway devices out of the Teams admin center. Where do you now see your SIP devices and run remote actions on them?",
         "options": [
-          "Full firmware management equivalent to Teams-certified IP phones",
-          "None; SIP devices can't be managed from the Teams admin center at all",
-          "Full configuration profile management identical to Android Teams devices, including firmware updates",
-          "Very limited; all other management must be done through third-party OEM management tools"
+          "Microsoft Intune admin center",
+          "Microsoft Entra admin center",
+          "Microsoft 365 admin center",
+          "Teams Rooms Pro Management portal"
         ],
         "correct": 3,
-        "explain": "SIP device management in the Teams admin center is very limited—providing device inventory and remote restart—while all other management, such as firmware updates, must be completed through third-party OEM management tools."
+        "explain": "The Teams Rooms Pro Management portal now covers SIP phones together with Teams phones, Teams panels, and Teams Rooms. It has a view of SIP devices, remote actions, and provisioning."
       },
       {
         "domain": "Configure and manage Teams Rooms and devices",
         "difficulty": "medium",
-        "q": "An admin generates a verification code in the Teams admin center to remotely provision a batch of new Teams Android phones. How long is this verification code valid?",
+        "q": "An admin generates a verification code in the Teams Rooms Pro Management portal to remotely provision a batch of new Teams Android phones. How long is this code valid?",
         "options": [
           "7 days",
           "1 hour",
@@ -83682,89 +83682,89 @@ const EXAMS = {
           "30 days"
         ],
         "correct": 2,
-        "explain": "The verification code generated for remote device provisioning is valid for 24 hours."
+        "explain": "The verification code for remote provisioning is valid for 24 hours. After that, the admin has to generate a new one."
       },
       {
         "domain": "Configure and manage Teams Rooms and devices",
         "difficulty": "easy",
-        "q": "What must an admin upload or manually enter in the Teams admin center to begin the remote provisioning process for a batch of new Teams Android devices?",
+        "q": "In the Teams Rooms Pro Management portal, what do you enter for each new Teams Android device to start remote provisioning?",
         "options": [
-          "MAC IDs of the devices, along with a location",
-          "IP addresses of the devices",
-          "Device serial numbers only",
-          "Resource account UPNs"
+          "Its MAC address or hardware ID",
+          "Its IP address and subnet mask",
+          "Its phone number and extension",
+          "Its resource account's password"
         ],
         "correct": 0,
-        "explain": "To remotely provision devices, the admin uploads or manually adds the MAC IDs of the devices being provisioned, along with a location, from the Awaiting Activation tab in the Teams admin center."
+        "explain": "You add the MAC address or hardware ID of each device, one at a time or with a file, together with a location. The portal then generates a verification code to enter on the device."
       },
       {
         "domain": "Configure and manage Teams Rooms and devices",
         "difficulty": "medium",
         "type": "multi",
-        "q": "Which administrative roles can manage Microsoft Teams device tags? (Select two.)",
+        "q": "Which two Microsoft Entra roles can create room groups in the Teams Rooms Pro Management portal? (Select two.)",
         "options": [
-          "SharePoint Administrator",
-          "Teams Device admin",
-          "Exchange Administrator",
-          "Global admin"
+          "Global Reader",
+          "Global Administrator",
+          "Teams Devices Administrator",
+          "Teams Administrator"
         ],
         "correct": [
           1,
           3
         ],
-        "explain": "Managing device tags requires a privileged account that is a member of the Global admin, Teams Service admin, or Teams Device admin role."
+        "explain": "Global Administrator and Teams Administrator can create and change room groups. Teams Devices Administrator and Global Reader can only view them."
       },
       {
         "domain": "Configure and manage Teams Rooms and devices",
         "difficulty": "easy",
-        "q": "What is the maximum length allowed for a Microsoft Teams device tag name?",
+        "q": "How does a device group in the Teams Rooms Pro Management portal differ from a device tag in the Teams admin center?",
         "options": [
-          "100 characters",
-          "10 characters",
-          "25 characters",
-          "50 characters"
+          "A group belongs to an update ring, while a tag belongs to a building",
+          "A group belongs to a license, while a tag belongs to a phone number",
+          "A group belongs to the device, while a tag belongs to its account",
+          "A group belongs to the admin, while a tag belongs to a policy"
         ],
         "correct": 2,
-        "explain": "Device tags in the Teams admin center can be up to 25 characters long."
+        "explain": "A tag is tied to the account that's signed in to the device, while a group is tied to the device itself. When you import a tag as a group, it includes the devices that are signed in with the tagged accounts at that time."
       },
       {
         "domain": "Configure and manage Teams Rooms and devices",
         "difficulty": "medium",
-        "q": "An admin assigns the 'Corporate' device tag to both Teams phones and Teams Rooms devices. While viewing the Devices > Phones pane and filtering by the 'Corporate' tag, what will be returned?",
+        "q": "You import your device tags from the Teams admin center into the Teams Rooms Pro Management portal. What does each tag become there?",
         "options": [
-          "Only Teams Rooms devices tagged Corporate",
-          "Both phones and Teams Rooms devices tagged Corporate",
-          "Only phones tagged Corporate; Teams Rooms devices with that tag aren't shown in this pane",
-          "No devices, because tags can't span multiple device types"
+          "An update ring",
+          "A configuration profile",
+          "A group",
+          "A resource account"
         ],
         "correct": 2,
-        "explain": "A device tag can be assigned to more than one device type, but when you open a specific device pane like Phones, only devices of that type are returned, even if the tag is also applied to other device types."
+        "explain": "Each imported tag becomes a group that contains the devices signed in with the tagged accounts. In the Teams admin center, a tag belongs to the account, while a group in the Teams Rooms Pro Management portal belongs to the device itself."
       },
       {
         "domain": "Configure and manage Teams Rooms and devices",
         "difficulty": "medium",
-        "q": "By default, how many days after release are Teams device firmware updates automatically applied, if the admin hasn't changed the automatic update setting?",
+        "q": "In the Teams Rooms Pro Management portal, which default update ring gets updates for Teams Android devices last?",
         "options": [
-          "Immediately (first weekend after release)",
-          "60 days",
-          "90 days",
-          "30 days"
+          "Staging",
+          "General",
+          "Validation",
+          "Executive"
         ],
         "correct": 3,
-        "explain": "By default, device firmware updates are applied 30 days after release; admins can instead choose 'As soon as available' (applied the first weekend after release) or defer 90 days."
+        "explain": "Updates go to the Staging ring first, then to General, and finally to Executive. Validation was the name of a phase in the Teams admin center, and its devices move to the Staging ring."
       },
       {
         "domain": "Configure and manage Teams Rooms and devices",
         "difficulty": "easy",
-        "q": "An admin manually schedules a device update in the Teams admin center without specifying a future date and time. When will the update be applied?",
+        "q": "Automatic updates for Teams Android devices are managed in the Teams Rooms Pro Management portal. When are these updates installed?",
         "options": [
-          "After 24 hours",
-          "Only after a manual device reboot",
-          "Within a few minutes",
-          "At the next scheduled maintenance window"
+          "As soon as Microsoft releases them",
+          "Each time that a user signs in",
+          "Between 12 AM and 5 AM local time",
+          "On the first Sunday of each month"
         ],
         "correct": 2,
-        "explain": "If an admin doesn't select a future date and time for a manual update, the update is applied to the devices within a few minutes."
+        "explain": "Automatic updates run only in the nightly maintenance window, from 12 AM to 5 AM in the device's local time. An admin can also start a manual update from the device's details page."
       },
       {
         "domain": "Configure and manage Teams Rooms and devices",
@@ -83797,10 +83797,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "To prevent employees' personal peripherals from being automatically discovered and surfaced to admins, what threshold does the personal device filter in the Teams Rooms Pro Management portal require before a peripheral becomes available for management?",
         "options": [
-          "Used by at least one user",
-          "Used for at least 30 days",
+          "Used by at least one user in the organization",
+          "Used in the same room for at least 30 days",
           "Used by at least five unique internal users",
-          "Registered in Intune"
+          "Registered in Intune as a corporate device"
         ],
         "correct": 2,
         "explain": "The personal device filter requires that each peripheral be used by at least five unique users internal to the same organization before the peripheral becomes available for management, filtering out personal devices."
@@ -83847,28 +83847,28 @@ const EXAMS = {
       {
         "domain": "Configure and manage Teams Rooms and devices",
         "difficulty": "medium",
-        "q": "Besides a peripheral connection signal, which other signal can be configured to help Teams automatically detect and update a user's work location, and what is its current release status?",
+        "q": "Besides plugging in to a desk peripheral, what can update a user's work location automatically in Teams?",
         "options": [
-          "Bluetooth beacon signal, generally available",
-          "Wireless network (Wi-Fi SSID/BSSID) signal, currently in preview",
-          "NFC tap signal, currently in preview",
-          "GPS signal, generally available"
+          "Passing a Bluetooth beacon",
+          "Connecting to a configured Wi-Fi network",
+          "Tapping an NFC tag at the office entrance",
+          "Joining a meeting from a Teams Rooms device"
         ],
         "correct": 1,
-        "explain": "A second signal for automatic work location detection is a wireless network connection—mapping SSIDs and BSSIDs to buildings—which is currently in preview, in addition to the peripheral connection signal."
+        "explain": "Admins can map the organization's Wi-Fi networks to buildings, so a user's work location updates when they connect. Desk peripherals are the other signal, and admins can set up one or both."
       },
       {
         "domain": "Configure and manage Teams Rooms and devices",
         "difficulty": "hard",
-        "q": "By default, is automatic work location update enabled or disabled for a Microsoft 365 tenant, and what must users additionally grant for it to work?",
+        "q": "Workplace check-in in Microsoft Places updates a user's work location automatically. Is it on by default, and what do users have to do?",
         "options": [
-          "Off by default, but doesn't require any OS-level permissions",
-          "Enabled by default; no user action needed",
-          "Off by default and requires explicit admin enablement, plus users must grant OS-level location permission to the Teams desktop app",
-          "Enabled by default, but requires users to disable it manually if unwanted"
+          "It's off by default, and users don't have to give Teams any permission",
+          "It's on by default, and users don't have to do anything for it to work",
+          "It's off by default, and users have to give Teams access to location",
+          "It's on by default, and users have to turn it off if they don't want it"
         ],
         "correct": 2,
-        "explain": "Automatic work location update is off by default for all tenants and requires explicit admin enablement; users must also grant OS-level location permission to the Teams desktop app."
+        "explain": "Workplace check-in is always off by default, so an admin has to turn it on. Users also have to let the Teams desktop app use the location settings of their operating system."
       },
       {
         "domain": "Configure and manage Teams Rooms and devices",
@@ -83939,18 +83939,18 @@ const EXAMS = {
         "domain": "Configure and manage Teams Rooms and devices",
         "difficulty": "hard",
         "type": "multi",
-        "q": "Which two of the following licenses enable the desk autorelease feature for a user? (Select two.)",
+        "q": "Which two licenses can you assign to an individual desk so that users can book it and autorelease works? (Select two.)",
         "options": [
-          "Microsoft Teams Rooms Basic license",
+          "Microsoft Teams Rooms Basic",
           "Microsoft Entra ID P1",
-          "Teams Premium license acquired before April 1, 2026",
-          "Microsoft Teams Shared Space license"
+          "Microsoft Teams Shared Space - Single Space",
+          "Microsoft Teams Shared Space"
         ],
         "correct": [
           2,
           3
         ],
-        "explain": "Autorelease for desk reservations is available to users with a Microsoft Teams Shared Space license, or a Teams Premium license acquired before April 1, 2026."
+        "explain": "Individual desks need a space license, which can be Microsoft Teams Shared Space or Shared Space - Single Space. The license goes to the desk, so the people who book it don't need one of their own."
       },
       {
         "domain": "Configure and manage Teams Rooms and devices",
@@ -83985,7 +83985,7 @@ const EXAMS = {
         "q": "To sign in and manage devices through the Microsoft Teams Rooms Pro Management portal, which of the following roles satisfy the access requirement? (Select two.)",
         "options": [
           "Global Administrator in Microsoft Entra ID",
-          "MMR Administrator role in Teams Rooms Pro Management",
+          "Teams Rooms Pro Manager in the portal",
           "Exchange Recipient Administrator",
           "SharePoint Administrator"
         ],
@@ -83993,17 +83993,17 @@ const EXAMS = {
           0,
           1
         ],
-        "explain": "To manage Microsoft Teams Rooms in the Pro Management portal, an account must either hold the Global Administrator role in Microsoft Entra ID or be assigned the MMR Administrator role in Teams Rooms Pro Management."
+        "explain": "You can use a Microsoft Entra role, such as Global Administrator or Teams Administrator, or a role in the portal, such as Teams Rooms Pro Manager. Exchange and SharePoint roles don't give access to the portal."
       },
       {
         "domain": "Configure and manage Teams Rooms and devices",
         "difficulty": "medium",
         "q": "Which device management method has replaced the legacy Android Device Administrator (DA) enrollment method for Teams Android-based devices in Microsoft Intune?",
         "options": [
-          "Mobile Application Management (MAM)",
-          "Windows Autopilot",
-          "Android Open Source Project (AOSP) Device Management",
-          "Apple Business Manager"
+          "Mobile application management (MAM) without enrollment",
+          "Windows Autopilot in self-deploying mode",
+          "Android Open Source Project (AOSP) management",
+          "Apple Business Manager with automated enrollment"
         ],
         "correct": 2,
         "explain": "Teams Android-based devices, including Teams-certified phones, are now managed by Intune via AOSP Device Management, which replaced the legacy Android Device Administrator (DA) enrollment method."
@@ -92450,20 +92450,20 @@ const EXAMS = {
           0,
           2
         ],
-        "explain": "Best practice is to use only Premium SSD or Ultra Disk for production SQL Server data and log files: Premium SSD typically delivers 5-10 ms latency, while Ultra Disk can achieve sub-millisecond to 1-2 ms latency. Standard storage is adequate only for backups."
+        "explain": "For production data and log files, use Premium SSD, Premium SSD v2, or Ultra Disk. Premium SSD v2 and Ultra Disk suit logs that need submillisecond latency, while standard disks are fine for backups and dev/test."
       },
       {
         "domain": "Plan and implement data platform resources",
         "difficulty": "hard",
-        "q": "Your organization already owns SQL Server licenses under Software Assurance and wants to apply them to new Azure VMs instead of paying per-minute for a Marketplace image that includes a SQL Server license. Which licensing approach should you use, and what must you do within 10 days of deploying the VM?",
+        "q": "Your organization owns SQL Server licenses with Software Assurance and wants to use them for new SQL Server VMs in Azure instead of paying for the license by the hour. Which license model should you use, and what does compliance require?",
         "options": [
-          "Use the Pay-as-you-go model; no additional reporting is required",
-          "Use a reserved instance; submit a support ticket to Microsoft to transfer the existing license to the new VM",
-          "Use Azure Hybrid Benefit for SQL Server only, with no reporting requirement",
-          "Bring Your Own License (BYOL); report usage to Microsoft using the License Mobility verification form"
+          "Pay-as-you-go; enter your agreement number on the VM",
+          "Reserved VM instance; move the licenses with a support ticket",
+          "HA/DR license; register each production VM as a replica",
+          "Azure Hybrid Benefit; indicate its use on the SQL Server VM"
         ],
         "correct": 3,
-        "explain": "Customers participating in Software Assurance can Bring Your Own License (BYOL) by deploying a VM image without a preconfigured SQL Server instance and applying their existing license. Usage must be reported to Microsoft via the License Mobility verification form within 10 days of implementing the virtual machine."
+        "explain": "Azure Hybrid Benefit lets you assign SQL Server licenses you already own to a VM, so you pay only for the compute and storage. You have to indicate that you're using it, when you create the VM or later. Pay-as-you-go includes the license cost, and the HA/DR license is only for passive replicas."
       },
       {
         "domain": "Plan and implement data platform resources",
@@ -92496,13 +92496,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Which SQL Server compression option is best suited for columnstore data that is infrequently queried but must be retained for regulatory reasons, accepting a higher CPU cost on read?",
         "options": [
-          "Backup compression",
+          "Standard columnstore compression",
           "Row compression",
           "Page compression",
           "Columnstore archival compression"
         ],
         "correct": 3,
-        "explain": "Columnstore archival compression applies the Microsoft XPRESS compression algorithm on top of already-compressed columnstore data. It's best for rarely-read, retention-driven data, since the CPU cost of decompression outweighs any IO benefit for frequently accessed data."
+        "explain": "Columnstore archival compression adds Microsoft XPRESS compression on top of standard columnstore compression. It suits data that's rarely read but must be kept, because reading it costs more CPU."
       },
       {
         "domain": "Plan and implement data platform resources",
@@ -92591,10 +92591,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "You've configured a SQL Server Failover Cluster Instance (FCI) to protect a critical instance within a single Azure region. What is a key limitation you must plan around?",
         "options": [
-          "FCIs require Azure SQL Database and cannot run on virtual machines",
-          "FCIs provide high availability but not disaster recovery unless combined with another feature like an availability group or log shipping",
-          "FCIs replace the need for shared storage entirely",
-          "FCIs cannot provide high availability for an entire instance"
+          "An FCI protects single databases, but not instance objects such as logins",
+          "An FCI provides high availability, but not disaster recovery on its own",
+          "An FCI keeps a full copy of the data on each node, which doubles storage",
+          "An FCI needs at least one readable secondary replica in the cluster"
         ],
         "correct": 1,
         "explain": "A Failover Cluster Instance provides instance-level high availability within a single region using shared storage, but it does not provide disaster recovery on its own — you must pair it with a feature such as an availability group or log shipping to protect against a regional outage."
@@ -92604,26 +92604,26 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "You're evaluating Azure Site Recovery to protect a transactional SQL Server VM workload. What should you keep in mind about its recovery characteristics compared to a dedicated SQL Server HA/DR feature?",
         "options": [
-          "It is purpose-built for transactional database workloads and outperforms Always On availability groups on both recovery point and RTO",
-          "Because it uses block-level replication with a higher recovery point, your effective RTO becomes essentially equal to your RPO",
-          "It guarantees zero data loss for transactional workloads",
-          "It cannot be used with SQL Server workloads at all"
+          "It matches the recovery point of an availability group in synchronous mode",
+          "Its RPO is higher, at about an hour for application-consistent recovery",
+          "It replicates transactions, so no committed data is lost in a failover",
+          "It protects the VM's operating system disk, but not the SQL Server disks"
         ],
         "correct": 1,
-        "explain": "Azure Site Recovery performs block-level replication and is best suited to stateless workloads. For SQL Server it requires accepting a higher recovery point (more potential data loss), which means the effective recovery time objective ends up being driven by the recovery point objective."
+        "explain": "Azure Site Recovery replicates whole VMs, not database transactions. For SQL Server, expect an RPO of about one hour for application consistency and five minutes for crash consistency. If you need a lower RPO, use a feature such as an availability group."
       },
       {
         "domain": "Plan and implement data platform resources",
         "difficulty": "easy",
-        "q": "When creating an Azure SQL Database through the portal, the default compute + storage configuration bills per second based on vCores actually in use rather than pre-allocating fixed compute. Which compute tier is this?",
+        "q": "Which Azure SQL Database compute tier scales compute automatically with the workload and bills per second for the compute that's used?",
         "options": [
           "Elastic pool",
           "Serverless",
           "Provisioned",
-          "Hyperscale-only"
+          "Dedicated"
         ],
         "correct": 1,
-        "explain": "The Serverless compute tier auto-scales compute and bills per second based on vCores actually used, in contrast to the Provisioned tier, where compute resources are preallocated and billed hourly regardless of usage."
+        "explain": "Serverless scales compute with demand and bills per second for what's used. In the provisioned tier, you choose a fixed amount of compute and pay for it per hour, regardless of use."
       },
       {
         "domain": "Plan and implement data platform resources",
@@ -92667,15 +92667,15 @@ const EXAMS = {
       {
         "domain": "Plan and implement data platform resources",
         "difficulty": "medium",
-        "q": "What is the maximum number of user databases supported on a single Azure SQL Managed Instance?",
+        "q": "What is the maximum number of user databases on an Azure SQL Managed Instance in the Next-gen General Purpose service tier?",
         "options": [
+          "100",
+          "1,000",
           "50",
-          "Unlimited",
-          "10",
-          "100"
+          "500"
         ],
         "correct": 3,
-        "explain": "Unlike Azure SQL Database, which is a single-database model, Azure SQL Managed Instance provides a full instance supporting up to 100 databases, plus access to system databases."
+        "explain": "Next-gen General Purpose supports up to 500 user databases per instance. The classic General Purpose and Business Critical tiers support up to 100."
       },
       {
         "domain": "Plan and implement data platform resources",
@@ -92721,13 +92721,13 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A database on your Azure SQL Managed Instance uses Transparent Data Encryption (TDE) with a Microsoft-managed key. You need to take a manual copy-only backup of that database. What must you do first?",
         "options": [
-          "Move the database out of the managed instance",
-          "Convert the backup to use FILESTREAM",
-          "Disable TDE for that specific database before taking the copy-only backup",
-          "Nothing extra is required; copy-only backups to a URL work regardless of TDE"
+          "Move the database to the Business Critical service tier",
+          "Export the service-managed key and store it with the backup",
+          "Switch to a customer-managed key or turn off encryption",
+          "Nothing; copy-only backups to a URL work with any TDE key"
         ],
         "correct": 2,
-        "explain": "Because manual copy-only backups on Managed Instance must be written to a URL and local storage access isn't permitted, you must disable TDE for the specific database before you can take a user-initiated copy-only backup."
+        "explain": "You can't run a copy-only backup of a database that's encrypted with a service-managed TDE key, because that key can't be exported and the backup couldn't be restored. Use a customer-managed key, or turn off encryption for the database."
       },
       {
         "domain": "Plan and implement data platform resources",
@@ -92745,25 +92745,25 @@ const EXAMS = {
       {
         "domain": "Plan and implement data platform resources",
         "difficulty": "medium",
-        "q": "You're setting up transactional replication to migrate a table to Azure SQL Database as the subscriber. Which authentication method must the subscription use to connect to Azure SQL Database?",
+        "q": "You're setting up transactional replication from an on-premises SQL Server 2019 publisher to Azure SQL Database as the subscriber. Which authentication must the connection to Azure SQL Database use?",
         "options": [
-          "Certificate-based authentication only",
+          "Certificate-based authentication",
           "Windows authentication",
-          "SQL Server authentication logins",
-          "Microsoft Entra ID authentication only"
+          "SQL Server authentication",
+          "Microsoft Entra authentication"
         ],
         "correct": 2,
-        "explain": "Transactional replication to Azure SQL Database can only use SQL Server authentication logins to connect; it cannot be configured from the Azure portal and must be set up via SSMS or T-SQL on the publisher."
+        "explain": "A SQL Server 2019 publisher connects to an Azure SQL Database subscriber with a SQL Server login. Replication with Microsoft Entra authentication needs SQL Server 2022 CU6 or later, enabled by Azure Arc."
       },
       {
         "domain": "Plan and implement data platform resources",
         "difficulty": "medium",
         "q": "When implementing retry logic for application connections during a migration to Azure SQL Database, what is the recommended approach to the delay between retries?",
         "options": [
-          "Wait 60 seconds on the first retry and decrease afterward",
-          "Retry immediately every time with no delay",
-          "Wait exactly 1 second between every retry indefinitely",
-          "Wait at minimum 5 seconds on the first retry, then increase the delay exponentially up to a maximum of 60 seconds"
+          "Wait 60 seconds first, then shorten the delay with each new attempt",
+          "Retry right away, and keep retrying without a delay up to a set limit",
+          "Wait 1 second before every retry, and keep that delay constant",
+          "Wait 5 seconds first, then increase the delay up to 60 seconds"
         ],
         "correct": 3,
         "explain": "Guidance recommends waiting a minimum of 5 seconds before the first retry, then increasing the delay exponentially on each subsequent retry up to a maximum of 60 seconds, while also capping the total number of retries."
@@ -92822,7 +92822,7 @@ const EXAMS = {
           "SQL Server 2022"
         ],
         "correct": 3,
-        "explain": "One-way replication with the Managed Instance link is available for SQL Server 2016 and 2019. SQL Server 2022 adds two-way replication, allowing online failover to the managed instance and online failback to SQL Server directly through the link."
+        "explain": "With SQL Server 2016, 2017, and 2019, the link replicates one way, and failing over breaks it. Starting with SQL Server 2022, it also supports failover in both directions, so you can fail back to SQL Server."
       },
       {
         "domain": "Implement a secure environment",
@@ -92840,12 +92840,12 @@ const EXAMS = {
       {
         "domain": "Implement a secure environment",
         "difficulty": "medium",
-        "q": "You set the Microsoft Entra admin account on an Azure SQL logical server. What is a recommended best practice, and at what scope is this admin account set?",
+        "q": "You set the Microsoft Entra admin for an Azure SQL logical server. What should you use as the admin, and where is it set?",
         "options": [
-          "Set it to an individual user account; it's set at the database level",
-          "Set it to a SQL authentication login; it applies only to a single database",
-          "Set it to a Microsoft Entra group so access doesn't depend on a single login; it's set only through Azure Resource Manager, not at the database level",
-          "Set it to the db_owner role; it must be reconfigured per database"
+          "An individual user account, set separately in each user database",
+          "A SQL authentication login, set in the master database with T-SQL",
+          "A Microsoft Entra group, set for the server through Azure Resource Manager",
+          "A managed identity, added to the db_owner role in each user database"
         ],
         "correct": 2,
         "explain": "Best practice is to make the Microsoft Entra admin account a group rather than an individual login. This account grants sysadmin-like access to the server and all its databases, and it's set only through Azure Resource Manager (portal, PowerShell, or CLI) rather than at the individual database level."
@@ -92881,10 +92881,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In Azure SQL Database, what must be true of a database before you can create contained database users (including Microsoft Entra users) directly at the database level?",
         "options": [
-          "The database must disable Transparent Data Encryption",
-          "The server must have Advanced Threat Protection disabled",
-          "The database must be configured for partial containment, which is enabled by default in Azure SQL Database",
-          "The database must be part of an elastic pool"
+          "Transparent data encryption must be turned on for the database",
+          "The server must allow only Microsoft Entra authentication",
+          "The database must be partially contained, which is the default",
+          "Each user must already have a login in the master database"
         ],
         "correct": 2,
         "explain": "Contained users are added at the database level rather than mapped to an instance-level login, and this requires the database to be configured for partial containment — which is the default in Azure SQL Database and optionally configurable in SQL Server."
@@ -92907,10 +92907,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A stored procedure and the table it queries are owned by the same schema owner, letting a user execute the procedure and implicitly access the table through an unbroken ownership chain, even though the user has no direct SELECT permission on the table. If the procedure is rewritten to run the same query using dynamic SQL (`sp_executesql`), what changes?",
         "options": [
-          "The procedure will fail to compile",
-          "Nothing changes; ownership chaining still applies inside dynamic SQL",
-          "The ownership chain breaks, because dynamic SQL executes outside the calling procedure's context, so the user now needs direct rights to the underlying table",
-          "Dynamic SQL automatically grants the executing user sysadmin rights"
+          "The procedure fails to compile, because dynamic SQL can't query tables",
+          "Nothing; ownership chaining still applies inside the dynamic SQL",
+          "The ownership chain breaks, so the user needs rights on the table",
+          "The dynamic SQL runs as the table owner, so no extra rights are needed"
         ],
         "correct": 2,
         "explain": "Ownership chaining doesn't apply to dynamic SQL, because the dynamic batch executes outside the context of the calling stored procedure. The executing user must have direct permissions on any objects referenced within the dynamic SQL, or the statement will fail with a permission error."
@@ -92933,13 +92933,13 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Server-level fixed roles such as sysadmin and dbcreator are available in SQL Server and Azure SQL Managed Instance. Are equivalent server-level roles available in Azure SQL Database?",
         "options": [
-          "No, but Azure SQL Database provides its own set of server-level roles such as loginmanager and dbmanager in the virtual master database",
-          "Yes, identical fixed server roles are available in Azure SQL Database",
-          "Azure SQL Database only supports the public role",
-          "No server-level roles of any kind exist for Azure SQL Database"
+          "No, it has its own fixed server roles, such as ##MS_DatabaseManager##",
+          "Yes, it has the same fixed server roles as SQL Server, including sysadmin",
+          "No, the public role is the only server-level role that it supports",
+          "No, permissions can be granted only through roles in each database"
         ],
         "correct": 0,
-        "explain": "Azure SQL Database doesn't support the traditional fixed server-level roles used by SQL Server and Managed Instance. Instead it provides database-level roles in the virtual master database — loginmanager (equivalent to securityadmin) and dbmanager (equivalent to dbcreator) — along with several other server-level roles like MS_DatabaseManager."
+        "explain": "Azure SQL Database doesn't have sysadmin or dbcreator. It provides its own fixed server-level roles, whose names start with ##MS_, such as ##MS_DatabaseManager## and ##MS_ServerStateReader##."
       },
       {
         "domain": "Implement a secure environment",
@@ -92985,10 +92985,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "What does Transparent Data Encryption (TDE) protect, and at what level does it operate?",
         "options": [
-          "It encrypts only network traffic between the client and server",
-          "It encrypts the entire database at the page level, protecting data at rest such as backup or data files copied to an unsecured location",
-          "It encrypts only the transaction log, leaving data files unencrypted",
-          "It encrypts individual columns at the application layer"
+          "Data in transit, by encrypting traffic between the client and server",
+          "The whole database at rest, by encrypting its pages on disk",
+          "The transaction log only, by encrypting each record as it's written",
+          "Individual columns, by encrypting their values in the client driver"
         ],
         "correct": 1,
         "explain": "TDE encrypts an entire database at the page level: pages are encrypted as written to disk and decrypted when read into memory. It protects data at rest — for example, against someone restoring a stolen backup or copying data/log files to an unsecured server — but doesn't encrypt at the table/column level or protect data in memory from privileged users."
@@ -93037,10 +93037,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Upon a new connection attempt to a specific Azure SQL database, in what order does Azure SQL Database evaluate firewall rules?",
         "options": [
-          "Database-level rules for that database first; if none match, server-level rules are checked next",
-          "Server-level rules first, then database-level rules",
-          "Only server-level rules are ever evaluated",
-          "Only database-level rules are ever evaluated"
+          "Database-level rules first, then server-level rules if none match",
+          "Server-level rules first, then database-level rules if none match",
+          "Server-level rules only, unless the database is in an elastic pool",
+          "Both sets at the same time, with the most restrictive rule applied"
         ],
         "correct": 0,
         "explain": "Azure SQL Database first checks for a database-level firewall rule matching the database specified in the connection string. If none exists, it then checks the server-level IP firewall rules, which apply to all databases on the server. The connection is allowed if a matching rule is found at either level."
@@ -93102,10 +93102,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What capability does Always Encrypted with secure enclaves add compared to standard Always Encrypted?",
         "options": [
-          "It disables client-side decryption completely",
-          "It replaces TLS for all network encryption",
-          "It removes the need for a column master key entirely",
-          "It enables richer server-side operations — such as pattern matching, comparisons, and indexing — on randomized-encrypted columns via a trusted execution environment"
+          "Automatic decryption of encrypted columns for members of db_owner",
+          "Encryption of all client connections without a TLS certificate",
+          "Column encryption that works without any column master key",
+          "Pattern matching and range comparisons on encrypted columns"
         ],
         "correct": 3,
         "explain": "A secure enclave is a protected region of memory within the SQL Server process that acts as a trusted execution environment, invisible even to a debugger. It allows richer in-database operations — like pattern matching, comparisons, and indexing — on data encrypted with randomized encryption, which standard Always Encrypted can't support."
@@ -93113,25 +93113,25 @@ const EXAMS = {
       {
         "domain": "Implement a secure environment",
         "difficulty": "easy",
-        "q": "What is the most effective long-term defense against SQL injection attacks, as opposed to simply scanning input for suspicious keywords?",
+        "q": "What is the most effective long-term defense against SQL injection, compared with scanning input for suspicious keywords?",
         "options": [
-          "Validating that user input matches the expected data type and format before it reaches the database",
-          "Disabling all stored procedures",
-          "Relying solely on a network firewall",
-          "Granting sysadmin to the application's login"
+          "Using parameterized queries and validating the type, length, and format of input",
+          "Encrypting the sensitive columns and the connections between app and database",
+          "Allowing connections to the server only from the app's own virtual network",
+          "Masking the sensitive columns for every login that the application uses"
         ],
         "correct": 0,
-        "explain": "Keyword scanning provides only minimal protection since injected input can be disguised (for example, using binary data cast back to text). The more effective defense is validating that user input matches the expected data type, length, and format before it's used, complemented by Advanced Threat Protection as an additional layer."
+        "explain": "With parameters, the database treats input as a value and not as code, and validation rejects input that doesn't fit. Keyword scanning can be bypassed, and encryption, masking, and network rules don't stop injected statements that arrive through the app."
       },
       {
         "domain": "Implement a secure environment",
         "difficulty": "medium",
         "q": "You enable both server-level and database-level SQL auditing for the same Azure SQL Database, without changing storage account, retention, or event categories. What's the recommended guidance here?",
         "options": [
-          "Database-level auditing is deprecated and should never be used",
-          "It's generally not recommended to enable both simultaneously unless a database needs different storage, retention, or event settings than the rest of the server",
-          "This is the recommended configuration in all cases",
-          "Server-level auditing only applies to newly created databases"
+          "Use only database-level auditing, because it overrides server auditing",
+          "Use only server-level auditing, unless a database needs its own settings",
+          "Keep both, because each one records events that the other can't capture",
+          "Keep both, because server-level auditing covers only new databases"
         ],
         "correct": 1,
         "explain": "If server auditing is enabled, every database is audited regardless of its own database-level settings. Enabling both together is discouraged unless a specific database needs a different storage account, retention period, workspace, or event categories than the rest of the server — otherwise, server-level auditing alone is recommended."
@@ -93167,22 +93167,22 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Which T-SQL command classifies an existing column as containing personally identifiable email information?",
         "options": [
-          "ADD SENSITIVITY CLASSIFICATION TO [schema].[table].[column] WITH (LABEL='PII', INFORMATION_TYPE='Email')",
-          "CREATE SECURITY POLICY ... ADD FILTER PREDICATE",
-          "GRANT CLASSIFY ON [table] TO [user]",
-          "ALTER TABLE ... ADD MASKED WITH (FUNCTION = 'email()')"
+          "ADD SENSITIVITY CLASSIFICATION TO dbo.Customer.Email WITH (LABEL = 'PII', INFORMATION_TYPE = 'Email')",
+          "CREATE SECURITY POLICY EmailFilter ADD FILTER PREDICATE dbo.fnEmail(Email) ON dbo.Customer",
+          "CREATE COLUMN MASTER KEY EmailKey WITH (KEY_STORE_PROVIDER_NAME = 'AZURE_KEY_VAULT', KEY_PATH = '...')",
+          "ALTER TABLE dbo.Customer ALTER COLUMN Email ADD MASKED WITH (FUNCTION = 'email()')"
         ],
         "correct": 0,
-        "explain": "ADD SENSITIVITY CLASSIFICATION is the T-SQL statement used to classify a column, specifying a LABEL and INFORMATION_TYPE. Since SQL Server 2019, this classification metadata is stored in the sys.sensitivity_classifications catalog view. The second option is for Dynamic Data Masking, an unrelated feature."
+        "explain": "ADD SENSITIVITY CLASSIFICATION stores a sensitivity label and an information type as metadata for the column. The other statements belong to row-level security, Always Encrypted, and dynamic data masking."
       },
       {
         "domain": "Implement a secure environment",
         "difficulty": "medium",
         "q": "A user has only SELECT permission on a table with Dynamic Data Masking applied to its EmailAddress column, and has not been granted UNMASK permission. What does that user see when querying the column?",
         "options": [
-          "An obfuscated/masked version of the value, since masking is enforced at the presentation layer for users without UNMASK permission",
-          "A permission error preventing the query from running at all",
-          "The actual plaintext email address, because SELECT permission is sufficient and masking only applies to users with no SELECT permission at all",
+          "A masked version of the address",
+          "A permission error and no rows",
+          "The full address in plaintext",
           "A NULL value in every row"
         ],
         "correct": 0,
@@ -93193,10 +93193,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "A user without UNMASK permission runs SELECT INTO to copy data from a dynamically masked column into a new table. What ends up in the new table's column?",
         "options": [
-          "Random data unrelated to the source column",
-          "The masked values, since SELECT INTO / INSERT INTO copies what the querying user actually sees",
-          "The operation fails and no data is copied",
-          "The original, unmasked plaintext values"
+          "A NULL value in every row",
+          "The masked values",
+          "Nothing, because the statement fails",
+          "The original plaintext values"
         ],
         "correct": 1,
         "explain": "Copying data from a masked column using SELECT INTO or INSERT INTO results in masked data appearing in the target table, because the querying user (without UNMASK) only ever sees the masked representation of the values."
@@ -93204,15 +93204,15 @@ const EXAMS = {
       {
         "domain": "Implement a secure environment",
         "difficulty": "medium",
-        "q": "Which Dynamic Data Masking function would you apply to display a phone number so that only the last four digits are visible, in the format XXXX-XXXX-XXXX-1234?",
+        "q": "Which Dynamic Data Masking function would you use to show only the last four digits of a card number, in the format XXXX-XXXX-XXXX-1234?",
         "options": [
-          "partial() (the credit-card-style masking function)",
+          "partial()",
           "email()",
           "random()",
           "default()"
         ],
         "correct": 0,
-        "explain": "The partial() masking function (used for the built-in credit-card-style pattern) masks all but a specified number of trailing characters, producing a format like XXXX-XXXX-XXXX-1234 that reveals only the last four digits."
+        "explain": "The partial() function shows the characters you choose at the start or end and puts a custom string in between. The default() function masks the whole value, and email() and random() are meant for email addresses and numeric ranges."
       },
       {
         "domain": "Implement a secure environment",
@@ -93246,9 +93246,9 @@ const EXAMS = {
         "q": "What kind of attack risk should you specifically guard against when implementing row-level security, where an attacker crafts a WHERE clause that triggers an error (such as divide-by-zero) only when a filtered condition is true?",
         "options": [
           "Cross-site scripting",
-          "Side-channel attack (information leakage through inference)",
+          "Side-channel attack",
           "Brute-force credential attack",
-          "SQL injection"
+          "Privilege escalation attack"
         ],
         "correct": 1,
         "explain": "This is a side-channel attack: even though row-level security prevents direct viewing of filtered rows, an attacker can infer information by observing whether a deliberately crafted expression (like a divide-by-zero) causes an error, revealing whether the filtered condition was true. Limiting the ability to run unplanned/ad hoc queries helps mitigate this."
@@ -93273,15 +93273,15 @@ const EXAMS = {
       {
         "domain": "Implement a secure environment",
         "difficulty": "medium",
-        "q": "Which Advanced Threat Protection alert is triggered specifically when a user or application connects to a database it has never accessed before?",
+        "q": "Which Advanced Threat Protection alert is raised when an account signs in to a database that it hasn't used in the last 60 days?",
         "options": [
-          "Access from unusual location",
-          "Brute force SQL credentials",
+          "Log on from an unusual location",
+          "Suspected brute force attack using a valid user",
           "Potential SQL injection",
-          "Access from unfamiliar principal"
+          "Login from a principal user not seen in 60 days"
         ],
         "correct": 3,
-        "explain": "'Access from unfamiliar principal' is raised when a user or application logs into a database it hasn't previously accessed. 'Access from unusual location' instead flags an unusual geographic login location, and 'Brute force SQL credentials' flags many failed logins with different credentials."
+        "explain": "This alert flags an account that hasn't signed in to the database in the last 60 days. The unusual location alert is about where the sign-in comes from, and the brute force alert is about many failed sign-ins."
       },
       {
         "domain": "Implement a secure environment",
@@ -93351,15 +93351,15 @@ const EXAMS = {
       {
         "domain": "Monitor, configure, and optimize database resources",
         "difficulty": "medium",
-        "q": "Where would you look to find data and transaction log file read/write latency that isn't exposed through Windows Performance Monitor?",
+        "q": "Which dynamic management object shows how long users waited for reads and writes on each data and log file?",
         "options": [
           "sys.database_automatic_tuning_options",
           "sys.dm_db_index_physical_stats",
-          "sys.dm_os_volume_stats",
+          "sys.dm_io_virtual_file_stats",
           "sys.query_store_wait_stats"
         ],
         "correct": 2,
-        "explain": "sys.dm_os_volume_stats is a dynamic management view that exposes data and transaction log file read/write latency — a metric only available through a DMV query, not through Windows Performance Monitor."
+        "explain": "sys.dm_io_virtual_file_stats returns I/O statistics for each data and log file, including total read and write wait time in milliseconds. Divide the wait time by the number of reads or writes to get the average latency."
       },
       {
         "domain": "Monitor, configure, and optimize database resources",
@@ -93390,25 +93390,25 @@ const EXAMS = {
       {
         "domain": "Monitor, configure, and optimize database resources",
         "difficulty": "medium",
-        "q": "Which monitoring solution, currently in preview, collects detailed monitoring data from Azure SQL Database, elastic pools, and Managed Instance into a central data store (such as Azure Data Explorer or a Fabric Real-Time Intelligence database) for low-latency analysis across your entire SQL estate?",
+        "q": "Which experience in Microsoft Fabric lets you monitor Azure SQL databases, SQL Server instances, and Azure Cosmos DB in one place, without moving them to Fabric?",
         "options": [
-          "Extended Events",
-          "Database watcher",
-          "Microsoft Defender for SQL",
-          "Query Performance Insight"
+          "Data Activator",
+          "Database Hub",
+          "Mirroring",
+          "Data pipelines"
         ],
         "correct": 1,
-        "explain": "Database watcher (currently in preview) is a monitoring solution purpose-built for Azure SQL Database and Managed Instance. It centralizes monitoring data from multiple resources into a data store you choose (Azure Data Explorer or Microsoft Fabric Real-Time Intelligence) and provides single-pane-of-glass dashboards."
+        "explain": "Database Hub brings together metadata, signals, and actions for databases that stay in their existing subscriptions and environments. Microsoft recommends it as the replacement for database watcher, which retires on April 30, 2027."
       },
       {
         "domain": "Monitor, configure, and optimize database resources",
         "difficulty": "hard",
         "q": "You configure Resource Governor with a resource pool that caps a workload group's maximum CPU at 70%. When no other workloads are contending for CPU, what happens?",
         "options": [
-          "The workload may use up to 100% of available CPU, because the min/max CPU percentage limits only apply when there's CPU contention",
-          "The workload is hard-capped at 70% CPU at all times",
-          "The workload is denied any CPU access until contention appears",
-          "The setting is ignored entirely unless memory limits are also configured"
+          "It can use up to 100% of the CPU",
+          "It's always held to 70% of the CPU",
+          "It gets only its minimum CPU percentage",
+          "It moves to the default workload group"
         ],
         "correct": 0,
         "explain": "All Resource Governor pool settings are hard limits except minimum/maximum CPU percentage, which only takes effect when there's CPU contention. With no contention, a workload capped at a 70% maximum can still use up to 100% of available CPU cycles."
@@ -93418,10 +93418,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In Resource Governor, what determines which workload group an incoming session is assigned to?",
         "options": [
-          "The database compatibility level",
-          "The session's isolation level",
-          "The classifier function, executed when the connection is established",
-          "The Query Store configuration"
+          "The compatibility level of the database it connects to",
+          "The transaction isolation level that the session requests",
+          "The classifier function that runs when the session connects",
+          "The Query Store capture mode of the database it connects to"
         ],
         "correct": 2,
         "explain": "The classifier function runs when a connection is established and returns the name of the workload group the session should be classified into. If it returns NULL, 'default', or a nonexistent group name, the session goes into the default workload group."
@@ -93429,28 +93429,28 @@ const EXAMS = {
       {
         "domain": "Monitor, configure, and optimize database resources",
         "difficulty": "hard",
-        "q": "For an Azure SQL Database provisioned with 2 vCores, roughly how many tempdb data files does the platform automatically provision (subject to a maximum of 16)?",
+        "q": "How many tempdb data files does Azure SQL Managed Instance create by default?",
         "options": [
           "1 file",
-          "16 files, regardless of vCore count",
+          "4 files",
           "8 files",
-          "4 files"
+          "12 files"
         ],
         "correct": 3,
-        "explain": "In Azure SQL Database, the number of tempdb data files scales with vCore count — for example, 2 vCores yields around 4 files — up to a maximum of 16. This isn't configurable through T-SQL; it's tied to the deployment/compute size. Azure SQL Managed Instance instead always provisions 12 tempdb files regardless of vCores."
+        "explain": "Azure SQL Managed Instance creates 12 tempdb data files and one log file by default. You can change the number of files, their growth increments, and the maximum size."
       },
       {
         "domain": "Monitor, configure, and optimize database resources",
         "difficulty": "medium",
-        "q": "Where are tempdb's database files always physically stored for SQL Server on an Azure VM, helping ensure low I/O latency by default?",
+        "q": "Where does Microsoft recommend placing tempdb for most SQL Server workloads on an Azure VM that isn't part of a failover cluster instance?",
         "options": [
-          "Standard HDD",
+          "The operating system disk",
           "A remote file share",
           "Azure Blob Storage",
-          "The VM's local (temporary) SSD drive"
+          "The VM's local temporary SSD"
         ],
         "correct": 3,
-        "explain": "tempdb's data files are always automatically stored on the VM's local SSD drive, which offers very low latency since it's physically attached to the host — meaning tempdb I/O performance generally shouldn't be a concern by default."
+        "explain": "The local temporary SSD is attached to the host, so it offers very low latency, and tempdb is recreated at every restart anyway. For a failover cluster instance, the usual recommendation is shared storage."
       },
       {
         "domain": "Monitor, configure, and optimize database resources",
@@ -93494,15 +93494,15 @@ const EXAMS = {
       {
         "domain": "Monitor, configure, and optimize database resources",
         "difficulty": "hard",
-        "q": "You enable Automatic Plan Correction (FORCE_LAST_GOOD_PLAN) on a database. Under which condition would the database engine automatically force the recommended plan?",
+        "q": "You turn on automatic plan correction (FORCE_LAST_GOOD_PLAN) for a database. Which condition makes the database engine force the last good plan?",
         "options": [
-          "When the previous plan had a higher error rate, the estimated CPU gain exceeds 10 seconds, and the forced plan performs better than the previous one",
-          "Only during scheduled maintenance windows",
-          "Whenever any new plan is generated, regardless of performance",
-          "Only when a DBA manually approves each recommendation"
+          "The estimated CPU gain is over 10 seconds, or the new plan has more errors",
+          "The new plan was compiled outside the database's maintenance window",
+          "The new plan has a higher estimated cost, whatever CPU time it really uses",
+          "A database administrator approved the recommendation in Query Store"
         ],
         "correct": 0,
-        "explain": "Automatic plan correction forces a recommended plan when: the previous plan had a higher error rate than the recommended plan, the estimated CPU gain is greater than 10 seconds, and the forced plan has demonstrated better performance than the previous one. It reverts to the prior behavior after 15 executions if the forced plan doesn't hold up."
+        "explain": "The engine forces the recommended plan if the estimated CPU gain is higher than 10 seconds, or if the new plan has more errors than the recommended one. It then verifies that the forced plan really performs better."
       },
       {
         "domain": "Monitor, configure, and optimize database resources",
@@ -93546,7 +93546,7 @@ const EXAMS = {
       {
         "domain": "Monitor, configure, and optimize database resources",
         "difficulty": "medium",
-        "q": "To enable the full set of Intelligent Query Processing features on SQL Server 2022 or Azure SQL, which database compatibility level should you set?",
+        "q": "Which database compatibility level should you set on SQL Server 2022 to use the intelligent query processing features that were introduced in that version?",
         "options": [
           "150",
           "110",
@@ -93554,7 +93554,7 @@ const EXAMS = {
           "160"
         ],
         "correct": 3,
-        "explain": "Compatibility level 160 enables the full set of Intelligent Query Processing features for SQL Server 2022 and Azure SQL, while level 150 enables an earlier subset introduced with SQL Server 2019."
+        "explain": "Features such as parameter sensitive plan optimization and degree of parallelism feedback need compatibility level 160 on SQL Server 2022. Level 150 gives you the SQL Server 2019 features, and SQL Server 2025 adds more at level 170."
       },
       {
         "domain": "Monitor, configure, and optimize database resources",
@@ -93598,20 +93598,20 @@ const EXAMS = {
       {
         "domain": "Monitor, configure, and optimize database resources",
         "difficulty": "medium",
-        "q": "Which permission is required to query server-scoped dynamic management views, as opposed to database-scoped DMVs?",
+        "q": "On SQL Server 2019, which least-privileged permission lets you query server-scoped dynamic management views?",
         "options": [
-          "db_owner membership only",
+          "ALTER SERVER STATE",
           "VIEW DATABASE STATE",
           "VIEW SERVER STATE",
           "CONTROL SERVER"
         ],
         "correct": 2,
-        "explain": "Server-scoped DMVs require the VIEW SERVER STATE permission on the server, while database-scoped DMVs require VIEW DATABASE STATE within the specific database."
+        "explain": "On SQL Server 2019 and earlier, server-scoped views need VIEW SERVER STATE, and database-scoped views need VIEW DATABASE STATE. SQL Server 2022 and later use VIEW SERVER PERFORMANCE STATE for most server-scoped views."
       },
       {
         "domain": "Monitor, configure, and optimize database resources",
         "difficulty": "hard",
-        "q": "Which dynamic management view is specific to Azure SQL Database and provides Azure-specific resource consumption information not available in on-premises SQL Server?",
+        "q": "Which dynamic management view exists in Azure SQL Database but not in SQL Server, and returns the recent CPU, I/O, and memory use of a database?",
         "options": [
           "sys.dm_db_index_physical_stats",
           "sys.dm_os_wait_stats",
@@ -93619,7 +93619,7 @@ const EXAMS = {
           "sys.dm_exec_sessions"
         ],
         "correct": 2,
-        "explain": "sys.dm_db_resource_stats is specific to Azure SQL Database and reports Azure-specific resource consumption data. sys.dm_os_wait_stats, by contrast, is server-scoped and not applicable in the Azure SQL Database model, since Azure SQL Database doesn't expose an instance-wide scope in the same way."
+        "explain": "sys.dm_db_resource_stats returns the CPU, I/O, and memory use of a database in Azure SQL Database. The other views are also available in SQL Server, and they show index fragmentation, waits, and sessions."
       },
       {
         "domain": "Monitor, configure, and optimize database resources",
@@ -93652,10 +93652,10 @@ const EXAMS = {
         "difficulty": "easy",
         "q": "Is Query Store enabled by default for new databases in Azure SQL Database?",
         "options": [
-          "No, it must always be manually enabled in Azure SQL Database",
-          "Yes, it's enabled by default in Azure SQL Database and for new databases in SQL Server 2022+",
-          "Query Store isn't available in Azure SQL Database at all",
-          "It's enabled only when Business Critical tier is selected for the new database in Azure SQL Database"
+          "No, you have to turn it on for each database",
+          "Yes, it's on for every new database",
+          "No, it's available only in SQL Server",
+          "Only for databases in the Business Critical tier"
         ],
         "correct": 1,
         "explain": "Query Store is enabled by default for new databases in Azure SQL Database and for new databases in SQL Server 2022 and later. For SQL Server 2016 through 2019, it must be manually enabled with ALTER DATABASE ... SET QUERY_STORE = ON."
@@ -93676,12 +93676,12 @@ const EXAMS = {
       {
         "domain": "Monitor, configure, and optimize database resources",
         "difficulty": "medium",
-        "q": "Two transactions deadlock, each waiting on a resource the other holds. How does SQL Server resolve this, and which transaction does it typically terminate?",
+        "q": "Two transactions deadlock, each waiting for a resource that the other holds. Which transaction does SQL Server end by default?",
         "options": [
-          "It terminates both transactions automatically",
-          "It terminates the transaction that started first",
-          "It waits indefinitely for the application to resolve the deadlock manually",
-          "It terminates whichever transaction has performed the least amount of work that would need to be rolled back (the deadlock victim)"
+          "Both, so that neither one holds a lock",
+          "The one that started first",
+          "The one that has waited the longest",
+          "The one that's least expensive to roll back"
         ],
         "correct": 3,
         "explain": "SQL Server's deadlock monitor detects the cycle and resolves it by choosing a deadlock victim — the transaction that has done the least work to undo — and kills that transaction so the other can proceed. Deadlocks are recorded by default in the system_health Extended Events session."
@@ -93704,10 +93704,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "You want reporting queries against an OLTP database to avoid blocking write operations, using a consistent snapshot of data as it existed at the start of each query, without changing application code to use explicit snapshot transactions. Which isolation level setting achieves this at the database level?",
         "options": [
-          "Read Committed Snapshot Isolation (RCSI)",
-          "Read uncommitted",
-          "Repeatable read",
-          "Serializable"
+          "Read committed snapshot (RCSI)",
+          "Read uncommitted isolation",
+          "Repeatable read isolation",
+          "Serializable isolation"
         ],
         "correct": 0,
         "explain": "Read Committed Snapshot (RCSI) uses row versioning so read operations take no row or page locks and see a consistent snapshot of data as of the start of the statement — commonly used in mixed OLTP/reporting workloads to prevent reads from blocking writes, without requiring the SNAPSHOT isolation level's explicit update-conflict handling."
@@ -93715,12 +93715,12 @@ const EXAMS = {
       {
         "domain": "Monitor, configure, and optimize database resources",
         "difficulty": "easy",
-        "q": "In SQL Server, at what scope is a session's transaction isolation level set?",
+        "q": "At what scope does SET TRANSACTION ISOLATION LEVEL apply in SQL Server?",
         "options": [
-          "Per session, using SET TRANSACTION ISOLATION LEVEL",
+          "Per session",
           "Per database",
-          "Per login, permanently",
-          "Globally for the entire instance, across all sessions"
+          "Per login",
+          "Per instance"
         ],
         "correct": 0,
         "explain": "There's no global or database-wide isolation level setting that applies to all queries; isolation level is a session-level setting configured with SET TRANSACTION ISOLATION LEVEL (except for database-level RCSI/Snapshot enablement, which changes the default behavior of READ COMMITTED)."
@@ -93743,10 +93743,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A query plan shows an index seek on a nonclustered index followed by a Key Lookup operator to retrieve additional columns from the clustered index. What change to the nonclustered index would most directly eliminate the Key Lookup?",
         "options": [
-          "Drop the nonclustered index entirely",
-          "Add the additional columns needed by the query as included columns, creating a covering index",
-          "Change the index to a filtered index",
-          "Convert the index to a columnstore index"
+          "Rebuild it with a lower fill factor",
+          "Add the extra columns as included columns",
+          "Add a filter predicate for the selected rows",
+          "Update its statistics with a full scan"
         ],
         "correct": 1,
         "explain": "Adding the extra columns referenced by the query as included (nonkey) columns on the nonclustered index creates a covering index — the index alone can satisfy the query, eliminating the need for a Key Lookup back to the clustered index/table."
@@ -93806,7 +93806,7 @@ const EXAMS = {
       {
         "domain": "Monitor, configure, and optimize database resources",
         "difficulty": "medium",
-        "q": "Which query hint overrides the server or Resource Governor's configured max degree of parallelism setting for a single query?",
+        "q": "Which query hint overrides the server's max degree of parallelism setting for a single query?",
         "options": [
           "OPTION (USE PLAN)",
           "OPTION (RECOMPILE)",
@@ -93814,17 +93814,17 @@ const EXAMS = {
           "OPTION (MAXDOP n)"
         ],
         "correct": 3,
-        "explain": "OPTION (MAXDOP n) overrides both the sp_configure 'max degree of parallelism' server setting and any Resource Governor limit for that specific query."
+        "explain": "OPTION (MAXDOP n) overrides the max degree of parallelism that's set with sp_configure, and it can even exceed it. If Resource Governor sets a lower limit for the workload group, that limit still applies."
       },
       {
         "domain": "Configure and manage automation of tasks",
         "difficulty": "easy",
         "q": "Which SQL Server maintenance plan task actually validates the logical and physical consistency of every page in a database?",
         "options": [
-          "Check Database Integrity (DBCC CHECKDB)",
-          "Shrink Database",
+          "Check Database Integrity",
+          "Reorganize Index",
           "Update Statistics",
-          "Cleanup History"
+          "Maintenance Cleanup"
         ],
         "correct": 0,
         "explain": "The Check Database Integrity task runs DBCC CHECKDB, which is the only way to check an entire database for corruption. It should be scheduled regularly and aligned with your backup retention window."
@@ -93834,10 +93834,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A DBA includes a 'Shrink Database' task in a recurring nightly maintenance plan. What is the main concern with doing this regularly?",
         "options": [
-          "It has no real performance impact and is always safe",
-          "It permanently deletes user data",
-          "It causes severe index fragmentation and is very I/O and CPU intensive, so it's not recommended for regular maintenance",
-          "It disables Transparent Data Encryption"
+          "It breaks the log backup chain, so point-in-time restore fails",
+          "It takes the database offline until the task has finished",
+          "It fragments indexes heavily and uses a lot of I/O and CPU",
+          "It turns off transparent data encryption for the database"
         ],
         "correct": 2,
         "explain": "Regularly shrinking a database moves data to free up space, which causes severe index fragmentation and is I/O/CPU intensive — harming performance. It's recommended not to include shrink operations in regular scheduled maintenance."
@@ -93860,10 +93860,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "In SQL Server Agent, what is the relationship between jobs and schedules?",
         "options": [
-          "One-to-one: each job can only ever have one schedule, and a schedule can only ever be applied to one job",
-          "Many-to-many: a job can have multiple schedules, and a schedule can be applied to multiple jobs",
-          "Schedules can only be created by the Maintenance Plan Wizard",
-          "Jobs cannot be scheduled; they must be run manually"
+          "One-to-one: each job has a single schedule that no other job can use",
+          "Many-to-many: a job can have several schedules, and jobs can share them",
+          "One-to-many: a job can have several schedules, but jobs can't share them",
+          "Many-to-one: jobs can share a schedule, but each job can have only one"
         ],
         "correct": 1,
         "explain": "SQL Server Agent jobs and schedules have a many-to-many relationship: a single job can be triggered by multiple schedules, and a single schedule can be attached to multiple jobs. (Note that the Maintenance Plan Wizard specifically creates one schedule per plan rather than reusing independent schedules.)"
@@ -93873,23 +93873,23 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "You manage dozens of SQL Server instances and want to define a maintenance job once and push it out consistently to all of them. Which SQL Server Agent capability supports this?",
         "options": [
-          "Elastic jobs",
-          "Query Store hints",
-          "A multiserver environment, using a primary server to distribute jobs to target servers",
-          "Azure Policy initiatives"
+          "Event forwarding to a central management instance",
+          "A proxy account that's used on every instance",
+          "A multiserver setup with a master and target servers",
+          "An operator that's defined on every instance"
         ],
         "correct": 2,
-        "explain": "In a SQL Server Agent multiserver environment, you designate one instance as the primary server, which stores and distributes jobs to target servers. Target servers periodically connect to the primary to pick up job definitions and schedules, letting you define a job once and deploy it enterprise-wide."
+        "explain": "In a multiserver environment, you define jobs on the master server (MSX), and the target servers (TSX) download and run them. Event forwarding, proxies, and operators don't distribute jobs."
       },
       {
         "domain": "Configure and manage automation of tasks",
         "difficulty": "medium",
         "q": "In SQL Server Agent's alerting system, what is the role of an 'Operator'?",
         "options": [
-          "It's a built-in server role for managing SQL Agent",
-          "It's the T-SQL script executed by a job step",
-          "It's an alias for a person or group (typically an email group) who receives job or alert notifications",
-          "It's a scheduled task that runs DBCC CHECKDB"
+          "A fixed database role that manages SQL Server Agent",
+          "A stored credential that a job step can run under",
+          "An alias for the people who receive notifications",
+          "A condition that starts a response to an event"
         ],
         "correct": 2,
         "explain": "An Operator is an alias, typically mapped to an email group, that represents who should be notified about job completions or alerts. Using an email group (rather than an individual) provides redundancy and simplifies maintenance when staff changes."
@@ -94027,15 +94027,15 @@ const EXAMS = {
       {
         "domain": "Configure and manage automation of tasks",
         "difficulty": "hard",
-        "q": "You're building a Standard (single-tenant) Logic App workflow and choose the built-in version of the SQL Server connector rather than the managed connector. What key limitation does the built-in version have?",
+        "q": "You're building a Standard logic app workflow and want to start it with a trigger from the built-in SQL Server connector. What must you do first?",
         "options": [
-          "It has no triggers and only supports one operation: Execute Query",
-          "It cannot connect to any Azure SQL resource",
-          "It requires an Integration Service Environment",
-          "It supports only Azure SQL Database, not SQL Server or Managed Instance"
+          "Turn on change tracking for the table",
+          "Install the on-premises data gateway",
+          "Turn on Query Store for the database",
+          "Link an integration account to the logic app"
         ],
         "correct": 0,
-        "explain": "The built-in SQL Server connector, which runs in-process with the single-tenant Logic Apps runtime, has no triggers and offers only a single operation (Execute Query) — compared to the managed connector, which offers full trigger and action support."
+        "explain": "The built-in SQL Server triggers, such as When a row is inserted, rely on change tracking, so you have to turn it on for the table. The built-in connector doesn't need the on-premises data gateway."
       },
       {
         "domain": "Configure and manage automation of tasks",
@@ -94055,10 +94055,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Compared to an equivalent ARM JSON template, what is a primary practical benefit of using Bicep to define the same Azure SQL Database deployment?",
         "options": [
-          "Bicep can only be used with PowerShell, not the Azure CLI",
-          "Bicep supports resource types that ARM JSON can never support",
-          "Bicep files are more concise and easier to read/write than the equivalent JSON, while compiling down to ARM templates with full support for all resource types and API versions",
-          "Bicep eliminates the need for a resource group"
+          "It deploys faster, because it bypasses Azure Resource Manager",
+          "It supports resource types that ARM JSON templates can't define",
+          "Its syntax is more concise and easier to read than ARM JSON",
+          "It deploys databases without needing a resource group"
         ],
         "correct": 2,
         "explain": "Bicep is a more concise, readable declarative language that compiles to ARM templates. It has continuous support for all resource types and API versions as soon as they're released by resource providers, without needing to wait for tooling updates."
@@ -94094,10 +94094,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What built-in reliability feature do elastic job executions have that helps them handle transient failures automatically?",
         "options": [
-          "Elastic jobs bypass all authentication",
-          "Elastic jobs run only once and never retry",
-          "Elastic jobs automatically roll back the entire target database on any failure",
-          "Elastic job executions are automatically retried on failure"
+          "Failed executions move to a second job agent",
+          "Failed executions go to a dead-letter queue",
+          "Failed executions roll back the target database",
+          "Failed executions are retried automatically"
         ],
         "correct": 3,
         "explain": "With elastic jobs, executions are logged and failures are automatically retried, which makes the service more resilient to transient failures without requiring manual intervention."
@@ -94159,10 +94159,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "Your business defines an RPO of 15 minutes for a database, but transaction log backups are currently scheduled every 30 minutes. What is the practical consequence?",
         "options": [
-          "There's no consequence; RPO and backup frequency are unrelated",
-          "The RPO overrides the backup schedule automatically",
-          "SQL Server automatically reduces the backup interval to meet the RPO",
-          "The database can only realistically be recovered to the last backup taken, which could be up to 30 minutes old — missing the stated 15-minute RPO"
+          "None, because the RPO depends only on how often full backups run",
+          "None, because SQL Server shortens the interval to meet the RPO",
+          "Recovery could take up to 30 minutes, so the RTO would be missed",
+          "You could lose up to 30 minutes of data, so the RPO would be missed"
         ],
         "correct": 3,
         "explain": "The features and schedules in place must actually support the stated RPO. If transaction log backups run every 30 minutes but the RPO is 15 minutes, the achievable recovery point is only as good as the last available backup — up to 30 minutes old — so the RPO target would be missed."
@@ -94172,10 +94172,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Why should RTO and RPO typically be defined separately for high availability (HA) events versus disaster recovery (DR) events?",
         "options": [
-          "RPO doesn't apply to HA events at all",
-          "They should always be identical regardless of scope",
-          "HA events are localized and typically recover much faster (e.g., an AG failover within a region, potentially seconds), while DR involves standing up a new datacenter and can take much longer",
-          "DR events never have a defined RTO"
+          "RPO applies only to DR, because an HA failover never loses data",
+          "Azure sets the HA targets, while you choose the DR targets",
+          "DR recovery usually takes much longer than a local HA failover",
+          "RTO applies only to HA, because DR has no recovery deadline"
         ],
         "correct": 2,
         "explain": "HA events are localized and generally quick to recover from — for example, an availability group failing over within an Azure region might take only seconds. DR involves recovering in a different datacenter or region entirely, which can take considerably longer, so separate, realistic RTOs/RPOs should be defined for each scenario."
@@ -94185,10 +94185,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "After a node-level hardware failure on Azure SQL Database, the platform automatically creates a new node and reattaches storage. What must application code do to handle this transparently?",
         "options": [
-          "Switch to a different database engine",
-          "Manually restart the SQL Server service",
-          "Implement retry logic, since all connections are dropped and in-flight transactions are lost during the failover",
-          "Nothing; connections are preserved automatically"
+          "Switch to the read-only endpoint until the new node is ready",
+          "Restart the database, because it stays offline after a failover",
+          "Retry failed operations, because open connections are dropped",
+          "Nothing, because open connections move to the new node"
         ],
         "correct": 2,
         "explain": "Because all connections drop and in-flight transactions are lost when Azure SQL Database recovers from a node-level failure, application code must implement retry logic — a best practice for any cloud application designed to handle transient failures."
@@ -94211,10 +94211,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "Accelerated Database Recovery (ADR) is enabled by default in Azure SQL Database and Azure SQL Managed Instance. Can it be turned off?",
         "options": [
-          "No, because it's a significant factor in the availability SLA and is on by default and can't be turned off",
-          "Only by contacting Microsoft support",
+          "No, it's always on in both services",
+          "Only through Microsoft support",
           "Only in the Business Critical tier",
-          "Yes, it can be disabled per database at any time"
+          "Yes, for each database with T-SQL"
         ],
         "correct": 0,
         "explain": "Accelerated Database Recovery (which uses a persisted version store to allow instant transaction rollback and faster recovery) is a significant factor in Azure SQL's availability SLA, so it's enabled by default and cannot be disabled in Azure SQL Database or Managed Instance."
@@ -94276,10 +94276,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "What is the primary benefit of a Failover Cluster Instance (FCI) from an application's perspective when a failover occurs between nodes?",
         "options": [
-          "The application must be manually reconfigured to a new IP address",
-          "FCIs don't support failover at all",
-          "The FCI appears as a single local instance using a virtual network name, so clients and applications don't need to be reconfigured after a failover",
-          "The application must reconnect using a different database name"
+          "Clients can read from the passive node while the active one is busy",
+          "Clients keep their open transactions when the active node changes",
+          "Clients connect to the same virtual network name after a failover",
+          "Clients can use a local copy of the data on each of the nodes"
         ],
         "correct": 2,
         "explain": "An FCI appears on the network as a single local SQL Server instance via a virtual network name, so it's transparent to applications — they don't know or need to know which node the instance is currently running on, eliminating reconfiguration after failover."
@@ -94287,15 +94287,15 @@ const EXAMS = {
       {
         "domain": "Plan and configure a high availability and disaster recovery (HA/DR) environment",
         "difficulty": "hard",
-        "q": "When configuring an Always On availability group listener in Azure, what must be created and configured with a unique probe port for the listener to function correctly?",
+        "q": "Your SQL Server VMs are in a single subnet, and you configure a virtual network name (VNN) listener for an Always On availability group. What must you create and configure with a health probe so that clients can reach the listener?",
         "options": [
           "An elastic job agent",
           "A Managed Instance link",
-          "An internal Azure load balancer (ILB)",
+          "An Azure load balancer",
           "An Azure Site Recovery vault for the replicas"
         ],
         "correct": 2,
-        "explain": "An internal Azure load balancer (ILB) must be configured for the AG listener, since applications and users can't otherwise reach the listener unless directly connected to the VM hosting the primary replica. Each IP address on the listener requires its own unique probe port (typically a high port number like 59999) for the listener to work."
+        "explain": "In a single subnet, a VNN listener needs an Azure load balancer that uses a health probe to find the current primary replica. You can avoid it by placing the VMs in multiple subnets or by using a distributed network name (DNN) listener."
       },
       {
         "domain": "Plan and configure a high availability and disaster recovery (HA/DR) environment",
@@ -94315,10 +94315,10 @@ const EXAMS = {
         "difficulty": "hard",
         "q": "You configure Azure Site Recovery for a VM running SQL Server and want to reduce your RPO by increasing the App Consistent Snapshot Frequency. What potential side effect should you be aware of?",
         "options": [
-          "There's no side effect; it's always safe to set this as low as possible",
-          "The VSS-based snapshot causes a brief I/O freeze and thaw, which can impact SQL Server, especially if features like an AG are also configured",
-          "It automatically disables Always On availability groups",
-          "It permanently prevents the VM from being recovered"
+          "Each snapshot truncates the transaction log and breaks log backups",
+          "Each snapshot briefly freezes I/O, which can affect SQL Server",
+          "Frequent snapshots turn off crash-consistent recovery points",
+          "Frequent snapshots switch the replication to synchronous mode"
         ],
         "correct": 1,
         "explain": "Azure Site Recovery uses Volume Shadow Copy Service (VSS) for application-consistent snapshots, which briefly freezes and thaws I/O. Increasing snapshot frequency increases how often this happens, which can affect SQL Server performance — an effect that can be magnified if other HA features like an AG are also running on that VM."
@@ -94328,10 +94328,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "After failing over to replica VMs using Azure Site Recovery, what must you do before those replica VMs are protected again?",
         "options": [
-          "You must manually reinstall SQL Server on the replicas",
-          "You must recreate the entire Recovery Services vault",
-          "Nothing further is needed",
-          "The replica VMs must be reprotected, since they aren't automatically protected once brought online after failover"
+          "Reinstall the SQL Server IaaS Agent extension",
+          "Create a new Recovery Services vault",
+          "Nothing, because protection resumes on its own",
+          "Reprotect the VMs to start replication again"
         ],
         "correct": 3,
         "explain": "One consideration with Azure Site Recovery is that after a failover, the newly active replica VMs in the target region aren't automatically protected — they must be reprotected to establish replication again (for example, back toward the original region)."
@@ -94354,10 +94354,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "For an active geo-replication relationship between two Azure SQL databases to avoid replication performance issues, what is required or recommended about the primary and secondary?",
         "options": [
-          "Only the primary needs a service tier; the secondary is tier-less",
-          "They must be in the same Azure region",
-          "All databases in the relationship must share the same service tier, and the secondary should match the primary's compute size",
-          "The secondary must always be smaller than the primary to save cost"
+          "They need the same compute size, but their service tiers can differ",
+          "They need to be in the same region and the same resource group",
+          "They need the same service tier, ideally with the same compute size",
+          "They need the Business Critical tier, but any compute size works"
         ],
         "correct": 2,
         "explain": "All databases in an active geo-replication relationship must have the same service tier. It's also recommended to configure the geo-secondary with the same compute size as the primary to avoid replication overhead and performance impact from a large write workload."
@@ -94365,15 +94365,15 @@ const EXAMS = {
       {
         "domain": "Plan and configure a high availability and disaster recovery (HA/DR) environment",
         "difficulty": "medium",
-        "q": "You need to configure a secondary geo-replica for an Azure SQL Database in a different Azure subscription than the primary. How is this accomplished?",
+        "q": "You need a geo-replica of an Azure SQL database in a subscription that belongs to a different Microsoft Entra tenant than the primary. How do you set up active geo-replication?",
         "options": [
-          "This isn't possible under any circumstances",
-          "By converting the database to Azure SQL Managed Instance first, then adding the secondary through the Azure portal UI",
-          "By using an elastic job agent",
-          "Cross subscription geo-replication, which is only available programmatically (not via the Azure portal UI)"
+          "With the Azure portal, as in a single tenant",
+          "With a failover group that spans both tenants",
+          "With an elastic job that copies the changes",
+          "With T-SQL commands on both of the servers"
         ],
         "correct": 3,
-        "explain": "Cross subscription geo-replication allows a secondary replica to exist in a different subscription than the primary, but this configuration is only available programmatically (PowerShell/CLI/REST/T-SQL) — not through the Azure portal UI."
+        "explain": "You can use the Azure portal for another subscription only if both subscriptions are in the same Microsoft Entra tenant. Across tenants, you set up the geo-secondary with T-SQL."
       },
       {
         "domain": "Plan and configure a high availability and disaster recovery (HA/DR) environment",
@@ -94391,25 +94391,25 @@ const EXAMS = {
       {
         "domain": "Plan and configure a high availability and disaster recovery (HA/DR) environment",
         "difficulty": "medium",
-        "q": "Comparing active geo-replication to auto-failover groups for Azure SQL Database, which capability is available with failover groups but NOT with geo-replication alone?",
+        "q": "Comparing active geo-replication to failover groups for Azure SQL Database, which capability is available with failover groups but NOT with geo-replication alone?",
         "options": [
-          "Support for read-scale",
-          "The ability to place the secondary in the same region as the primary without updating the application connection string",
-          "Automatic failover of multiple databases simultaneously without updating the application connection string",
-          "The ability to have multiple readable replicas"
+          "Readable secondary databases for read-only workloads",
+          "A secondary database in the same region as the primary",
+          "Failover of several databases as one group, with no connection string change",
+          "Asynchronous replication of transactions to the secondary"
         ],
         "correct": 2,
-        "explain": "Auto-failover groups support automatic failover and can fail over multiple databases simultaneously, all without the application needing to update its connection string (since it points to the failover group's listener). Geo-replication instead requires the application to update its connection string after a manual failover, but does support multiple replicas and same-region placement, which failover groups don't."
+        "explain": "A failover group can fail over several databases together, and its listener endpoints stay the same, so the connection string doesn't change. With active geo-replication alone, you fail over each database and update the connection string yourself. Both options replicate asynchronously to readable secondaries."
       },
       {
         "domain": "Plan and configure a high availability and disaster recovery (HA/DR) environment",
         "difficulty": "hard",
         "q": "In an auto-failover group, what does the GracePeriodWithDataLossHours setting (default one hour) control?",
         "options": [
-          "How often auto-failover group seeding occurs",
-          "How long a read-only replica stays disabled after failover",
-          "How long Azure waits before triggering an automatic failover, balancing faster failover against giving the secondary more time to fully synchronize and reduce data loss",
-          "How long database backups are retained"
+          "How long the first seeding of the secondary can take",
+          "How long the old primary stays read-only after a failover",
+          "How long Azure waits before a failover that can lose data",
+          "How long backups of the old primary are kept after a failover"
         ],
         "correct": 2,
         "explain": "GracePeriodWithDataLossHours controls how long Azure waits before triggering an automatic failover when the primary is unreachable. Waiting longer can mean less data loss (since the secondary has more time to catch up), which matters for organizations with a tighter RPO."
@@ -94435,7 +94435,7 @@ const EXAMS = {
           "WITH CHECKSUM",
           "WITH RECOVERY",
           "WITH REPLACE only",
-          "WITH NORECOVERY or WITH STANDBY"
+          "WITH NORECOVERY"
         ],
         "correct": 3,
         "explain": "Restoring WITH NORECOVERY (or WITH STANDBY) leaves the database in a restoring state so that additional differential or transaction log backups can still be applied. If you omit these options, SQL Server performs recovery immediately and no further backups can be layered on top."
@@ -94445,10 +94445,10 @@ const EXAMS = {
         "difficulty": "medium",
         "q": "A database is set to the SIMPLE recovery model. What HA/DR capability does this rule out?",
         "options": [
-          "Full database backups",
-          "Transaction log backups, and therefore granular point-in-time restore",
-          "Restoring the database at all",
-          "Differential backups"
+          "Restores from full database backups",
+          "Point-in-time restore from log backups",
+          "Restores from copy-only full backups",
+          "Restores from differential backups"
         ],
         "correct": 1,
         "explain": "The SIMPLE recovery model doesn't support transaction log backups, since the log is truncated automatically. This means you can't achieve fine-grained point-in-time recovery — only FULL (or BULK_LOGGED, with some limitations) recovery models allow transaction log backups."
@@ -94495,28 +94495,28 @@ const EXAMS = {
       {
         "domain": "Plan and configure a high availability and disaster recovery (HA/DR) environment",
         "difficulty": "medium",
-        "q": "If the Azure SQL logical server hosting a database is deleted, what happens to that database's automated backups?",
+        "q": "An Azure SQL logical server with soft delete retention was deleted by mistake yesterday. How can you get its databases back?",
         "options": [
-          "They're automatically moved to a new server",
-          "They convert automatically to long-term retention backups",
-          "They're deleted at the same time as the server, with no way to recover them",
-          "They're retained indefinitely on a separate storage account, ready for a later restore"
+          "Attach the database files from Blob Storage to a new server",
+          "Create a server with the same name, which reconnects the databases",
+          "Restore the server, then restore its databases from backups",
+          "Fail over to the paired region, where the server still exists"
         ],
         "correct": 2,
-        "explain": "If the server containing a database is deleted, all of that database's automated backups are deleted at the same time and cannot be recovered. If only the database (not the server) is deleted, it can still be restored normally from the deleted-databases list."
+        "explain": "Within the soft delete retention period, you can restore the deleted logical server and then restore its databases. Without that protection, only databases with long-term retention backups can be restored, to a different server."
       },
       {
         "domain": "Plan and configure a high availability and disaster recovery (HA/DR) environment",
         "difficulty": "easy",
         "q": "Where are Azure SQL Database's and Azure SQL Managed Instance's automated backups stored, and what redundancy do they use by default?",
         "options": [
-          "In an on-premises backup archive",
-          "In read-access geo-redundant storage (RA-GRS) blobs replicated to a paired datacenter",
-          "On the same VM disk as the database, with no redundancy or copy to a paired datacenter",
-          "On local SSD only, never replicated"
+          "In locally redundant blobs in the same datacenter",
+          "In geo-redundant blobs, copied to a paired region",
+          "In zone-redundant blobs within the primary region",
+          "On the local SSD storage of the database's compute node"
         ],
         "correct": 1,
-        "explain": "Automated backups for Azure SQL Database and Managed Instance are stored in read-access geo-redundant storage (RA-GRS) blobs, replicated to an Azure-paired datacenter, protecting the backups from an outage affecting a single datacenter."
+        "explain": "By default, automated backups go to geo-redundant storage blobs that are replicated to a paired region. You can choose another redundancy option if the backups have to stay in the region."
       }
     ]
   },
